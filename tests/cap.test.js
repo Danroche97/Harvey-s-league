@@ -34,7 +34,7 @@ eq(deadOf('b').y,{2026:3,2027:2,2028:1,2029:0,2030:0},'5-yr drop');
 assert.ok(!deadOf('c'),'3-yr dead cap cleared by edit');
 assert.ok(!deadOf('d'),'2-yr drop has no dead cap');
 eq(row(T1,'e').y,{2026:3,2027:5,2028:4,2029:3,2030:2},'traded player keeps deal; extension starts 2027');
-assert.ok(row(T1,'e').c.ext && row(T1,'e').ir,'extended + IR');
+assert.ok(row(T1,'e').ext && row(T1,'e').ir,'extended + IR');
 eq(row(T1,'h').y[2026],3,'rookie signed by edit');
 eq(row(T2,'g').y,{2026:1,2027:0,2028:0,2029:0,2030:0},'pickup = 1 yr');
 eq(T2.dead.map(d=>d.y),[{2026:0,2027:1,2028:0,2029:0,2030:0}],'commish dead cap in 2027');
@@ -45,3 +45,30 @@ assert.ok(!r.unsigned.length,'nobody unsigned');
 console.log('ALL ENGINE CHECKS PASS');
 console.log(r.log.map(l=>l.r+': '+l.text).join('\n'));
 console.log(r.problems.map(p=>p.msg).join('\n'));
+
+// ---- extensions and going over the cap ----
+{
+  const base2={asOf:1000,season:2026,contracts:{
+    cee:{r:1,L:5,ext:true,from:'sheet'},    // extended by team 1 (the "+")
+    x:{r:1,L:20,ext:false,from:'sheet'},     // pushes team 1 near the cap
+    y:{r:2,L:2,ext:false,from:'sheet'}, z:{r:2,L:2,ext:false,from:'sheet'}}};
+  const nm2={cee:'CeeDee Lamb',x:'Big Deal',y:'Why Guy',z:'Zed Guy'};
+  const pl2=id=>[nm2[id]||id,'WR','XX'];
+  const lg=[{league:{season:'2026'},txs:[ tx(2000,{cee:2},{cee:1},'trade') ]}];      // CeeDee traded to team 2
+  const ros=[{roster_id:1,owner_id:'u1',players:['x']},{roster_id:2,owner_id:'u2',players:['cee','y','z']}];
+  const led=[
+    {When:'1970-01-01T00:00:03Z',Type:'Extension',Team:'Miller',Player:'CeeDee Lamb',Years:'5',Season:'2027',Id:'a'},   // new team: allowed
+    {When:'1970-01-01T00:00:04Z',Type:'Extension',Team:'Miller',Player:'Why Guy',Years:'3',Season:'2027',Id:'b'},       // 2nd in 2027: flagged
+    {When:'1970-01-01T00:00:05Z',Type:'Extension',Team:'Miller',Player:'CeeDee Lamb',Years:'4',Season:'2028',Id:'c'},   // same team again: flagged
+    {When:'1970-01-01T00:00:06Z',Type:'Contract',Team:'DR',Player:'Big Deal',Years:'40',Season:'',Id:'d'}];             // over the cap: allowed
+  const r2=Cap.build({cfg,base:base2,leagues:lg,rosters:ros,users:[],player:pl2,ledger:led});
+  const msgs=r2.problems.map(p=>p.msg);
+  eq(msgs.length,2,'two extension problems flagged: '+msgs.join(' | '));
+  assert.ok(msgs.some(m=>m.includes('already used its 2027 extension')),'one per offseason');
+  assert.ok(msgs.some(m=>m.includes("can't extend the same player twice")),'same team twice');
+  assert.ok(r2.teams[2].rows.find(x=>x.pid==='cee').ext,'shows Extended for new team after it extends');
+  assert.ok(!r2.teams[2].canExtend('cee') && r2.teams[2].canExtend('z'),'canExtend per player');
+  eq(r2.teams[1].over,6,'team 1 over the cap by 6, not blocked');
+  eq(r2.teams[2].over,0,'team 2 not over');
+  console.log('EXTENSION + OVER-CAP CHECKS PASS');
+}

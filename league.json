@@ -82,7 +82,7 @@
       "category": "Salary cap",
       "title": "The cap is 34 years",
       "summary": "Each player's contract length counts against your cap. All your contracts together can't go over 34 years.",
-      "details": "- A player on a 3-year deal costs **3** this season, then 2 next season, then 1.\n- The app keeps the cap **automatically** from Sleeper. The Cap tab shows every team live.\n- Players on **IR count against the cap** while they're hurt. This keeps people from stashing injured players for free, so leave yourself room to sign a replacement off waivers."
+      "details": "- A player on a 3-year deal costs **3** this season, then 2 next season, then 1.\n- The app keeps the cap **automatically** from Sleeper. The Cap tab shows every team live.\n- Players on **IR count against the cap** while they're hurt. This keeps people from stashing injured players for free, so leave yourself room to sign a replacement off waivers.\n\n**Going over the cap isn't blocked.** It can happen through a trade or a waiver claim. When it does, a red **Over the cap** banner shows on Home, on the Cap tab and on that team's page, so the commish can work it out with the owner."
     },
     {
       "id": "fa-deals",
@@ -103,7 +103,7 @@
       "category": "Salary cap",
       "title": "One extension per offseason",
       "summary": "Each offseason you can extend one player to a new deal of up to 5 years, as long as you stay under the cap.",
-      "details": "- An extension **replaces** the old contract. It isn't added on top. A player with 2 years left who signs a 5-year extension has 5 years, not 7.\n- You can't extend a player you've already extended. A **+** after a name on the cap sheet marks an extended player.\n- If you trade for a player, you can extend him the next offseason, even if his old team already did.\n- There's an extension deadline each offseason. Once you announce an extension, it can't change before that deadline."
+      "details": "- An extension **replaces** the old contract. It isn't added on top. A player with 2 years left who signs a 5-year extension has 5 years, not 7.\n- You can't extend a player **you've** already extended. The app marks him **Extended**.\n- If you trade for a player, **you** can extend him, even if his old team already did.\n- There's an extension deadline each offseason. Once you announce an extension, it can't change before that deadline."
     },
     {
       "id": "guaranteed",

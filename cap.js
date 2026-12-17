@@ -62,6 +62,9 @@ window.Cap = (() => {
     const K = {};                                     // pid → {r, L, s, ext, from, since}
     for (const [pid, c] of Object.entries(base.contracts)) K[pid] = {r:c.r, L:c.L, s:base.season, ext:c.ext, from:c.from};
     const dead = (base.dead || []).map(d => ({...d}));
+    // who has extended whom: a team can't extend the same player twice, but a new team can
+    const extBy = {}; for (const [pid, c] of Object.entries(base.contracts)) if (c.ext) extBy[pid] = new Set([c.r]);
+    const extUsed = {};                               // roster id → {season: [pid]}
     const log = [], problems = [];
     const note = (r, when, text, kind, ref) => log.push({r, when, text, kind, ref});
     const nm = pid => player(pid)[0];
@@ -120,8 +123,15 @@ window.Cap = (() => {
       if (row.Player && !pid){ bad(`Couldn't find a player called “${row.Player}”.`); continue; }
       if (type === 'contract' || type === 'extension' || type === 'sign'){
         if (!pid || isNaN(yrs)){ bad('A contract needs a player and a number of years.'); continue; }
-        const ext = type === 'extension' || (K[pid]?.ext && type !== 'sign');
-        K[pid] = {r:rid, L:yrs, s:ys, ext, from:'commish', pre: ys > season ? K[pid] : null};
+        if (type === 'extension'){
+          // flag, never block: the commish sorts it out with the owner
+          if (extBy[pid]?.has(rid)) bad(`${tabOf[rid]} already extended ${nm(pid)} once. A team can't extend the same player twice.`);
+          const u = ((extUsed[rid] ??= {})[ys] ??= []);
+          if (u.length) bad(`${tabOf[rid]} already used its ${ys} extension on ${nm(u[0])}. It's one extension per offseason.`);
+          if (yrs > 5) bad(`Extensions are up to 5 years. ${nm(pid)} got ${yrs}.`);
+          u.push(pid); (extBy[pid] ??= new Set()).add(rid);
+        }
+        K[pid] = {r:rid, L:yrs, s:ys, from:'commish', pre: ys > season ? K[pid] : null};
         note(rid, when, `${type === 'extension' ? 'Extended' : 'Set'} ${nm(pid)} to ${yrs} yrs (${ys})${row.Note ? ' · '+row.Note : ''}`, 'edit', row.Id);
       } else if (type === 'dead cap' || type === 'deadcap' || type === 'penalty'){
         if (isNaN(yrs)){ bad('Dead cap needs a number of years.'); continue; }
@@ -148,12 +158,13 @@ window.Cap = (() => {
         const c = K[pid];
         if (!c || left(c, season) === 0) unsigned.push({r:r.roster_id, pid, expired:!!c});
         else if (c.r !== r.roster_id) misplaced.push({r:r.roster_id, pid, was:c.r});
-        return {pid, c, ir:ir.has(pid), y:Object.fromEntries(years.map(y => [y, left(c, y)]))};
+        return {pid, c, ir:ir.has(pid), ext:!!extBy[pid]?.has(r.roster_id), y:Object.fromEntries(years.map(y => [y, left(c, y)]))};
       });
       const D = dead.filter(d => d.r === r.roster_id && years.some(y => left(d, y)))
         .map(d => ({...d, y:Object.fromEntries(years.map(y => [y, left(d, y)]))}));
       const used = Object.fromEntries(years.map(y => [y, rows.reduce((a, x) => a + x.y[y], 0) + D.reduce((a, d) => a + d.y[y], 0)]));
-      teams[r.roster_id] = {tab:tabOf[r.roster_id], rows, dead:D, used, room:C.limit - used[season],
+      teams[r.roster_id] = {tab:tabOf[r.roster_id], rows, dead:D, used, room:C.limit - used[season], over:Math.max(0, used[season] - C.limit),
+        extUsed:extUsed[r.roster_id] || {}, canExtend:pid => !extBy[pid]?.has(r.roster_id),
         log:log.filter(l => l.r === r.roster_id).sort((a, b) => (b.when ?? 9e15) - (a.when ?? 9e15))};
     }
     return {season, years, limit:C.limit, teams, unsigned, misplaced, problems, log:log.sort((a, b) => (b.when ?? 9e15) - (a.when ?? 9e15)),

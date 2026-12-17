@@ -162,6 +162,8 @@ async function vHome(){
   const c = S.cfg, ann = c.announcements || [];
   let h = ann.slice(0,2).map(a=>`<div class="card notice"><div class="mute small">${fmtDate(a.date)} · from the commish</div>
     <h3 style="margin:4px 0">${esc(a.title)}</h3>${md(a.body)}</div>`).join('');
+  const capNow = await loadCap().catch(()=>null);
+  if (capNow) h = overList(capNow) + h;
   if (postseason() && S.seeds.length){
     const L = loserTeam();
     h += `<div class="card loser">${av(L)}<div><span class="mute small">League loser · lowest seed</span><h3>${esc(L.name)}</h3>
@@ -195,8 +197,9 @@ async function vStandings(){
   const cut = playoffTeams(), n = S.seeds.length;
   const tag = t => t.seed <= 2 && cut >= 6 ? '<span class="pill">Bye</span>' : t.seed <= cut ? '<span class="pill">Playoffs</span>'
     : t.seed === n ? '<span class="pill hot">League loser</span>' : '<span class="pill">Toilet Bowl</span>';
+  const capS = S.cap;
   let h = `<h2>Standings</h2><div class="scroll"><table class="std"><thead><tr><th>#</th><th>Team</th><th>W-L</th><th>PF</th><th>PA</th></tr></thead><tbody>`+
-    S.seeds.map(x=>`<tr class="${x.seed===cut?'cut':''}"><td>${x.seed}</td><td class="tm"><a href="#team-${x.rid}">${av(x)}<span>${esc(x.name)}<br>${tag(x)}</span></a></td>
+    S.seeds.map(x=>`<tr class="${x.seed===cut?'cut':''}"><td>${x.seed}</td><td class="tm"><a href="#team-${x.rid}">${av(x)}<span>${esc(x.name)}<br>${tag(x)}${capS?.teams[x.rid]?.over?' <span class="pill hot">Over cap</span>':''}</span></a></td>
       <td>${x.wins}-${x.losses}${x.ties?'-'+x.ties:''}</td><td>${pts(x.pf)}</td><td>${pts(x.pa)}</td></tr>`).join('')+
     `</tbody></table></div><p class="mute small">Records include the weekly game against the league median. Ties are broken by points for. The lowest seed is the league loser.</p>`;
   if (postseason()){
@@ -212,6 +215,13 @@ const capBar = (used, limit) => { const pct = Math.min(100, used/limit*100);
   return `<span class="cbar ${used>limit?'over':''}"><i style="width:${pct}%"></i></span>`; };
 const when = t => t ? new Date(t).toLocaleDateString(undefined,{month:'short',day:'numeric'}) : 'Commish';
 const isCommish = () => !!store.get('pass');
+// extensions happen in the offseason before a season, so mid-season the next one is for season + 1
+const extSeason = () => +S.league.season + (['regular','post'].includes(S.state?.season_type) ? 1 : 0);
+const overBanner = (cap, rid) => { const T = cap.teams[rid];
+  return T.over ? `<div class="banner"><b>Over the cap by ${T.over}</b> · ${T.used[cap.season]} of ${cap.limit} years used.
+    This owner needs to cut or trade to get back under. Talk to the commish.</div>` : ''; };
+const overList = cap => { const o = S.seeds.filter(t=>cap.teams[t.rid].over);
+  return o.length ? `<div class="banner"><b>Over the cap</b>${o.map(t=>`<br><a href="#team-${t.rid}">${esc(t.name)} (${esc(cap.teams[t.rid].tab)}): over by ${cap.teams[t.rid].over}</a>`).join('')}</div>` : ''; };
 const canWrite = () => !!S.cfg.cap?.appsScriptUrl;
 
 function attention(cap){
@@ -234,7 +244,7 @@ async function vCap(){
   const recent = cap.log.slice(0,12).map(l=>`<li><span class="mute small">${when(l.when)} · ${tName(l.r)}</span><br>${esc(l.text)}</li>`).join('');
   return `<h2>Salary cap · ${y}</h2>
     <p class="mute small" style="margin:-4px 0 12px">${cap.limit}-year cap, kept automatically from Sleeper: pickups get 1-year deals, drops void the deal and leave dead cap for guaranteed years, trades move the deal. IR counts.</p>
-    ${attention(cap)}${rows}
+    ${overList(cap)}${attention(cap)}${rows}
     <h2>Latest cap moves</h2><div class="card"><ul class="log">${recent || '<li class="mute">Nothing since the contracts were frozen on '+esc(new Date(cap.asOf).toLocaleDateString())+'.</li>'}</ul></div>
     <a class="card link" href="#commish">${isCommish()?'Commish tools':'Commish? Unlock editing'} <span>›</span></a>`;
 }
@@ -249,7 +259,7 @@ async function vTeam(rid){
   const rows = T.rows.slice().sort((a,b)=>b.y[y]-a.y[y] || player(a.pid)[0].localeCompare(player(b.pid)[0]));
   const row = x => {
     const p = player(x.pid), c = x.c, g = Cap.deadFor(x.y[y]);
-    const tags = [x.ir?'<span class="pill hot">IR</span>':'', c?.ext?'<span class="pill">Extended</span>':'',
+    const tags = [x.ir?'<span class="pill hot">IR</span>':'', x.ext?'<span class="pill">Extended</span>':'',
       c?.from==='pickup'?'<span class="pill">Pickup</span>':'', !x.y[y]?'<span class="pill hot">Unsigned</span>':''].join(' ');
     return `<tr><td class="pl"><b>${esc(p[0])}</b> <span class="mute small">${esc(p[1])} ${esc(p[2])}</span> ${tags}
       ${g?`<div class="mute small">Cutting him: ${g}-yr dead cap</div>`:''}
@@ -259,9 +269,12 @@ async function vTeam(rid){
   const dead = T.dead.map(d=>`<tr class="deadrow"><td class="pl"><b>Dead cap</b>${d.pid?' · '+esc(player(d.pid)[0]):''}<div class="mute small">${esc(d.why)}</div></td>
     ${Y.map(yy=>`<td>${d.y[yy]||'<span class="mute">–</span>'}</td>`).join('')}</tr>`).join('');
   const log = T.log.map(l=>`<li><span class="mute small">${when(l.when)}</span> ${esc(l.text)}${C&&l.kind==='edit'&&canWrite()&&l.ref?` <button class="mini" data-del="${esc(l.ref)}">Undo</button>`:''}</li>`).join('');
-  return head + `<div class="card capsum"><div><span class="mute small">${y} cap used</span><b class="${T.room<0?'over':''}">${T.used[y]}<span class="mute">/${cap.limit}</span></b></div>
+  const es = extSeason(), used = T.extUsed[es] || [];
+  const extLine = `<p class="small" style="margin:10px 2px 0"><b>${es} extension:</b> ${used.length ? 'used on '+esc(player(used[0])[0]) : '<span class="ok">still available</span>'}.
+    <span class="mute">One per offseason, up to 5 years. “Extended” players can't be extended again by this team.</span></p>`;
+  return head + overBanner(cap, rid) + `<div class="card capsum"><div><span class="mute small">${y} cap used</span><b class="${T.room<0?'over':''}">${T.used[y]}<span class="mute">/${cap.limit}</span></b></div>
       <div><span class="mute small">Room</span><b class="${T.room<0?'over':''}">${T.room}</b></div>
-      <div><span class="mute small">${y+1} committed</span><b>${T.used[y+1]}</b></div>${capBar(T.used[y],cap.limit)}</div>
+      <div><span class="mute small">${y+1} committed</span><b>${T.used[y+1]}</b></div>${capBar(T.used[y],cap.limit)}</div>${extLine}
     ${C?`<div class="btns"><button class="btn ghost" data-new="contract" data-rid="${rid}">Set a contract</button><button class="btn ghost" data-new="dead" data-rid="${rid}">Add dead cap</button></div>`:''}
     <h3 style="margin:18px 0 6px">Contracts</h3>
     <div class="scroll"><table class="ctab"><thead><tr><th>Player</th>${Y.map(yy=>`<th>${yy}</th>`).join('')}</tr></thead><tbody>
@@ -308,6 +321,7 @@ function openEditor(opt){
     <div class="two"><label>Years<input id="edYears" type="number" min="0" max="10" inputmode="numeric" value="${dead?'1':esc(cur||'')}"></label>
     <label>Starting season<input id="edSeason" type="number" inputmode="numeric" value="${y}"></label></div>
     <label>Note<input id="edNote" placeholder="${dead?'Why':'Optional'}"></label>
+    <p id="edWarn" class="small over"></p>
     <p id="edMsg" class="small mute">${canWrite()?'':'In-app saving isn\'t set up yet, so add this row to the App Ledger tab yourself.'}</p>
     <div class="btns"><button class="btn" id="edSave" value="save">${canWrite()?'Save':'Show the row'}</button><button class="btn ghost" value="cancel" formnovalidate>Cancel</button></div></form>`;
   document.body.append(d); d.showModal();
@@ -323,6 +337,20 @@ function openEditor(opt){
     try { await Cap.writeLedger(S.cfg.cap, store.get('pass'), {action:'add', ...row}); d.close(); S.cap = null; render(); }
     catch(err){ msg.textContent = err.message; d.querySelector('#edSave').disabled = false; }
   });
+  const warn = () => {
+    const ty = d.querySelector('#edType').value, tb = d.querySelector('#edTeam').value, nmv = Cap.norm(d.querySelector('#edPlayer').value);
+    const r = S.seeds.find(t=>(cap?.teams[t.rid]?.tab||t.tab)===tb)?.rid, T = cap?.teams[r], ys = +d.querySelector('#edSeason').value;
+    const p = (S.teams[r]?.roster.players||[]).find(id=>Cap.norm(player(id)[0])===nmv);
+    const w = [];
+    if (ty==='Extension' && T){
+      if (p && !T.canExtend(p)) w.push(`${tb} has already extended ${player(p)[0]}. A team can't extend the same player twice.`);
+      if ((T.extUsed[ys]||[]).length) w.push(`${tb} already used its ${ys} extension on ${player(T.extUsed[ys][0])[0]}.`);
+      if (+d.querySelector('#edYears').value > 5) w.push('Extensions are up to 5 years.');
+    }
+    d.querySelector('#edWarn').textContent = w.length ? w.join(' ') + ' You can still save it, and it will be flagged.' : '';
+  };
+  d.querySelector('#edType').addEventListener('change', e=>{ if (e.target.value==='Extension') d.querySelector('#edSeason').value = extSeason(); warn(); });
+  for (const id of ['#edTeam','#edPlayer','#edYears','#edSeason']) d.querySelector(id).addEventListener('input', warn);
   d.querySelector('#edTeam').addEventListener('change', e=>{
     const r = S.seeds.find(t=>(cap?.teams[t.rid]?.tab||t.tab)===e.target.value)?.rid;
     d.querySelector('#edList').innerHTML = (S.teams[r]?.roster.players||[]).map(p=>`<option value="${esc(player(p)[0])}">`).join('');
