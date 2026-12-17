@@ -133,11 +133,11 @@ async function bracket(list, title, note){
     const wk = playoffStart() + r - 1, ms = await matchups(wk).catch(()=>[]);
     const score = rid => { const m = (ms||[]).find(x=>x.roster_id===rid); return m && m.points ? pts(m.points) : ''; };
     const src = n => { const g = list.find(x=>x.m===n); return g ? [g.t1,g.t2].map(t=>S.teams[t]?.seed).filter(Boolean).join(' v ') : ''; };
-    const games = list.filter(m=>m.r===r && (m.t1 || m.t2 || m.t1_from || m.t2_from)).sort((a,b)=>(a.p||0)-(b.p||0) || a.m-b.m).map(m=>{
-      const lab = m.p===1 ? (r===rounds ? 'Final' : '') : m.p===3 ? '3rd place' : m.p===5 ? '5th place' : '';
+    const games = list.filter(m=>m.r===r && (m.t1 || m.t2 || m.t1_from || m.t2_from || m.p===5)).sort((a,b)=>(a.p||0)-(b.p||0) || a.m-b.m).map(m=>{
+      const lab = m.p===1 ? (r===rounds ? 'Final' : '') : m.p===3 ? '3rd place' : m.p===5 ? 'Grudge match · lottery odds' : '';
       const row = (rid, from) => rid ? `<div class="bt ${m.w===rid?'won':''} ${m.l===rid?'lost':''}"><span class="sd">${S.teams[rid]?.seed||''}</span>
           <span class="nm">${tName(rid)}</span><span class="sc">${score(rid)}</span></div>`
-        : `<div class="bt mute"><span class="sd"></span><span class="nm">${from ? (from.w?'Winner':'Loser')+' of '+(src(from.w||from.l)||'round '+(r-1)) : (r>1 ? 'To be decided (reseeds)' : 'Bye')}</span></div>`;
+        : `<div class="bt mute"><span class="sd"></span><span class="nm">${from ? (from.w?'Winner':'Loser')+' of '+(src(from.w||from.l)||'round '+(r-1)) : m.p===5 ? 'A round 1 loser' : (r>1 ? 'To be decided (reseeds)' : 'Bye')}</span></div>`;
       return `<div class="game">${lab?`<div class="mute small">${lab}</div>`:''}${row(m.t1, m.t1_from)}${row(m.t2, m.t2_from)}</div>`;
     }).join('');
     out.push(`<div class="round"><h3>Week ${wk}</h3>${games}</div>`);
@@ -149,11 +149,12 @@ function lottery(){
   const L = S.cfg.lottery || [], lb = S.lb || [];
   if (!L.length) return '';
   const fin = lb.find(m=>m.p===1 && m.t1_from), third = lb.find(m=>m.p===3 && m.t1_from);
-  const who = [fin?.w, fin?.l, third?.w, third?.l];
+  const grudge = (S.wb || []).find(m=>m.p===5);
+  const who = [fin?.w, fin?.l, third?.w, third?.l, grudge?.w, grudge?.l];
   return `<h2>Draft lottery odds</h2><div class="card">`+L.map((x,i)=>`<div class="odds"><span class="nm">${esc(x.place)}<br>
     <span class="mute small">${who[i] ? tName(who[i]) : 'To be decided'}</span></span>
     <span class="obar"><i style="width:${(x.chances/23*100).toFixed(0)}%"></i></span><b>${esc(x.chances)}/75</b></div>`).join('')+
-    `<p class="mute small">Top 3 picks of rounds 1 and 2 are drawn. Out of 75 total chances.</p></div>`;
+    `<p class="mute small">Top 3 picks of rounds 1 and 2 are drawn. The grudge match is between the two teams that lose in round 1 of the playoffs.</p></div>`;
 }
 
 /* ---------- views ---------- */

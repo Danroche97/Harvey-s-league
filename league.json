@@ -59,6 +59,14 @@
     {
       "place": "Toilet Bowl 4th place",
       "chances": 10
+    },
+    {
+      "place": "Grudge match winner",
+      "chances": 7
+    },
+    {
+      "place": "Grudge match loser",
+      "chances": 3
     }
   ],
   "announcements": [
@@ -129,8 +137,8 @@
       "id": "lottery",
       "category": "Draft",
       "title": "Draft lottery",
-      "summary": "A lottery decides the top 3 picks of rounds 1 and 2. Toilet Bowl finish sets the odds.",
-      "details": "- Odds are out of 75: **23, 18, 14, 10**, then 7 and 3.\n- A team that wins a pick is removed from the draw for the next one.\n- Round 1 doesn't snake into round 2. Round 2 does snake into round 3.\n- The rest of rounds 1 and 2 go to unselected teams in order of their odds, then by playoff results.\n- From round 3 on, the lottery doesn't matter.\n- You get one pick for each open roster spot you have at the start of the draft."
+      "summary": "A lottery decides the top 3 picks of rounds 1 and 2. Your Toilet Bowl finish, or the grudge match, sets your odds.",
+      "details": "- **Odds, out of 75:** Toilet Bowl champion 23, runner-up 18, 3rd place 14, 4th place 10, grudge match winner 7, grudge match loser 3.\n- The **grudge match** is between the two teams that lose in the first round of the playoffs.\n- A team that wins a pick is removed from the draw for the next one.\n- Round 1 doesn't snake into round 2. Round 2 does snake into round 3.\n- The rest of rounds 1 and 2 go to unselected teams in order of their odds, then by playoff results.\n- From round 3 on, the lottery doesn't matter.\n- You get one pick for each open roster spot you have at the start of the draft."
     },
     {
       "id": "draft-penalties",
@@ -199,8 +207,8 @@
       "id": "money",
       "category": "Money",
       "title": "Buy-in and payouts",
-      "summary": "The buy-in, payouts and punishment are agreed before each draft. Paying late costs you draft picks.",
-      "details": "These are the numbers in the 2024 by-laws, which may be out of date:\n\n- **Buy-in:** $80, due by the end of the regular season.\n- **Payouts:** 1st place $500, 2nd place $155, highest score each week $17.50.\n- **Late payment:** lose your 3rd if you're late into the new year, upgraded to your 1st after March. After that comes a warning letter, then removal from the league."
+      "summary": "The buy-in is $100 this season. Payouts and the punishment are agreed before each draft, and paying late costs you draft picks.",
+      "details": "- **Buy-in:** **$100** for 2026, due by the end of the regular season.\n- **Payouts** (2024 numbers, may be out of date): 1st place $500, 2nd place $155, highest score each week $17.50.\n- **Late payment:** lose your 3rd if you're late into the new year, upgraded to your 1st after March. After that comes a warning letter, then removal from the league."
     },
     {
       "id": "changes",
