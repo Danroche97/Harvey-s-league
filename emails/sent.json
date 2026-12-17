@@ -14,5 +14,21 @@
    "DS"
   ],
   "test": true
+ },
+ "2026-w14-sample-2:test": {
+  "at": "2026-12-17T05:59:00.041Z",
+  "teams": [
+   "DR",
+   "Miller",
+   "Paul",
+   "Shelly",
+   "Zack",
+   "Ryan",
+   "Billy",
+   "Alec",
+   "Nick",
+   "DS"
+  ],
+  "test": true
  }
 }
