@@ -604,7 +604,7 @@ async function vHistory(){
 }
 
 // Records: top 3s, built by tools/build-history.mjs. A {pts, count} entry is a score many shared (usually 0).
-const REC_CATS = [['weeks','Team weeks'],['seasons','Seasons'],['best','Best starts by position'],['worst','Worst starts by position'],['bench','Wasted on the bench']];
+const REC_CATS = [['weeks','Team weeks'],['seasons','Seasons'],['best','Best starts by position'],['worst','Worst starts by position'],['bench','Wasted on the bench'],['pseason','Best player seasons']];
 function recordsView(h){
   const R = h.records;
   if (!R) return '<p class="empty">Records will show after the next history update.</p>';
@@ -634,6 +634,13 @@ function recordsView(h){
   if (recCat === 'worst') o += POS.map(p=>table(`${p}`, R.posLow[p]||[], player, true)).join('')
     + '<p class="mute small">When more than two starts share a score, they show as one line with a count. Zeros (usually a player who sat out) are just counted.</p>';
   if (recCat === 'bench') o += '<p class="mute small">The most points a player scored while sitting on the bench, by position. Ouch.</p>' + POS.map(p=>table(`${p}`, R.benchHigh[p]||[], player)).join('');
+  if (recCat === 'pseason'){
+    const ps = x => `${esc(x.name)}<div class="small mute">${oLink(x.uid)}${x.started < x.pts ? ` · ${pts(x.started)} started` : ''}</div>`;
+    o += '<p class="mute small">The most points in a regular season by a player who was on the same team all season, counting every week, started or on the bench.</p>'
+      + POS.map(p=>`<div class="card rec"><h3>${p}</h3>${(R.playerSeason?.[p]||[]).length ? `<table class="std hist rec"><tbody>${R.playerSeason[p].map((x,i)=>
+        `<tr><td>${MEDAL[i]}</td><td><b>${pts(x.pts)}</b></td><td>${ps(x)}</td><td class="mute small">${x.season}</td></tr>`).join('')}</tbody></table>` : '<p class="mute small">None yet.</p>'}</div>`).join('');
+    return o;
+  }
   return o + '<p class="mute small">Team weeks and player records include playoff and Toilet Bowl games.</p>';
 }
 

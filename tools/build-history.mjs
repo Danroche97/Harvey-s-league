@@ -446,9 +446,28 @@ function records(){
   const full = seasons.filter(x => x.weeksDone >= x.playoffStart - 1)
     .flatMap(x => x.teams.map(t => ({uid:t.uid, season:x.season, pf:r2(t.pf), pa:r2(t.pa), w:t.w, l:t.l})));
   const seasonTop = (k, dir) => [...full].sort((a, b) => dir * (b[k] - a[k])).slice(0, 3);
+  // best regular seasons by a player who was on the same team's roster every week of it (IR counts),
+  // counting all his points, started or on the bench
+  const kept = [];
+  for (const x of seasons.filter(x => x.weeksDone >= x.playoffStart - 1)){
+    const wks = Array.from({length:x.playoffStart - 1}, (_, i) => weekly[`${x.season}-${i + 1}`] || []);
+    if (wks.some(l => !l.length)) continue;
+    for (const m0 of wks[0]){
+      if (!m0.uid) continue;
+      for (const pid of m0.players){
+        const pos = P(pid).pos; if (!POS.includes(pos)) continue;
+        let total = 0, started = 0, stayed = true;
+        for (const l of wks){ const m = l.find(y => y.rid === m0.rid);
+          if (!m || !m.players.includes(pid)){ stayed = false; break; }
+          const v = m.pp[pid] || 0; total += v; if (m.starters.includes(pid)) started += v; }
+        if (stayed) kept.push({uid:m0.uid, pid, name:P(pid).name, pos, season:x.season, pts:r2(total), started:r2(started), weeks:wks.length});
+      }
+    }
+  }
   return {
     weekHigh:top(weeks, 1), weekLow:top(weeks, -1),
     posHigh:byPos(starts, 1), posLow:byPos(starts, -1), benchHigh:byPos(bench, 1),
+    playerSeason:byPos(kept, 1),
     mostPF:seasonTop('pf', 1), fewestPF:seasonTop('pf', -1), mostPA:seasonTop('pa', 1), fewestPA:seasonTop('pa', -1),
   };
 }
