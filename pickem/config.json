@@ -3,7 +3,32 @@
   "season": 2026,
   "sheetId": "1WY5MaU_kFcwvnkijX9xY4Wr-c7JngHekbfTvxGuJEmo",
   "appsScriptUrl": "",
-  "players": ["Zack", "Ryan", "Nick", "Tom", "Jonathan", "Dan", "Paul", "DJ", "DR", "Jerry"],
-  "segments": [[1, 6], [7, 12], [13, 18]],
-  "survivorChampion": "DR"
+  "players": [
+    "Zack",
+    "Ryan",
+    "Nick",
+    "Tom",
+    "Jonathan",
+    "Dan",
+    "Paul",
+    "DJ",
+    "DR",
+    "Jerry"
+  ],
+  "segments": [
+    [
+      1,
+      6
+    ],
+    [
+      7,
+      12
+    ],
+    [
+      13,
+      18
+    ]
+  ],
+  "survivorChampion": "DR",
+  "superBowlPicks": {}
 }

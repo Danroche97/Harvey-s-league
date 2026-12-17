@@ -38,7 +38,7 @@ async function load(){
     }
     await addScores(weeks);
     S.weeks = weeks;
-    loadSeeds();
+    loadSeeds(); loadFpi();
     $('#sub').textContent = `${S.cfg.season} season · ${S.me ? 'You are ' + S.me : 'Tap 👤 to pick who you are'}`;
   } catch (e) {
     console.error(e); $('#view').innerHTML = `<p class="empty">Couldn't load: ${esc(e.message)}</p>`;
@@ -90,6 +90,25 @@ async function loadSeeds(){
     S.seeds = seeds; store.set('seeds', {at: Date.now(), seeds});
     if (/^#standings/.test(location.hash)) render();
   } catch (e) { console.warn('standings', e); }
+}
+
+// ESPN's Football Power Index: each team's chance to win its division, make the playoffs, win the Super Bowl
+async function loadFpi(){
+  const hit = store.get('fpi', null);
+  if (hit && Date.now() - hit.at < 3600e3){ S.fpi = hit.fpi; return; }
+  try {
+    const j = await getJSON(`https://site.api.espn.com/apis/fitt/v3/sports/football/nfl/powerindex?season=${S.cfg.season}`);
+    const keys = (j.categories || []).find(c => c.name === 'projections')?.names || [];
+    const fpi = {};
+    for (const t of j.teams || []){
+      const v = t.categories.find(c => c.name === 'projections')?.values || [], at = k => +v[keys.indexOf(k)] || 0;
+      const div = at('probwindiv'), po = at('probmakeplayoffs');
+      fpi[Sc.team(t.team.abbreviation)] = {div, po, wc: Math.max(0, po - div), sb: at('probwintitle'), makeSb: at('probmaketitlegame'),
+        rec: `${t.categories.find(c => c.name === 'fpi')?.values?.slice(11, 13).join('-') || ''}`};
+    }
+    S.fpi = fpi; store.set('fpi', {at: Date.now(), fpi});
+    if (/^#preseason/.test(location.hash)) render();
+  } catch (e) { console.warn('fpi', e); }
 }
 
 /* ---------- scoring helpers ---------- */
@@ -166,7 +185,7 @@ function playoffBonus(){
 }
 
 /* ---------- views ---------- */
-const VIEWS = {picks: viewPicks, weeks: viewWeeks, standings: viewStandings, survivor: viewSurvivor, rules: viewRules, me: viewMe};
+const VIEWS = {preseason: viewPreseason, picks: viewPicks, weeks: viewWeeks, standings: viewStandings, survivor: viewSurvivor, rules: viewRules, me: viewMe};
 function render(){
   if (!S.cfg || !S.weeks) return;
   const [t, arg] = (location.hash.slice(1) || 'picks').split('/');
@@ -321,21 +340,7 @@ function viewStandings(){
     <div class="card"><span class="small mute">Mortal lock king</span><b>${locks[0].lockPts > 0 ? '+' : ''}${locks[0].lockPts}</b>${esc(locks[0].n)} (${locks[0].lockW}-${locks[0].lockL})</div>
     <div class="card"><span class="small mute">Worst locks</span><b>${locks.at(-1).lockPts}</b>${esc(locks.at(-1).n)} (${locks.at(-1).lockW}-${locks.at(-1).lockL})</div>
     <div class="card"><span class="small mute">Underdog whisperer</span><b>${dogs[0].dog}</b>${esc(dogs[0].n)}'s outright upsets</div></div>`;
-  // playoff picks
-  const spots = S.archive?.standings?.playoffPicks;
-  if (spots?.length){
-    const fin18 = S.weeks.find(w => w.week === 18)?.games?.every(g => g.final) && S.weeks.find(w => w.week === 18)?.games?.length;
-    h += `<h2>Preseason playoff picks</h2><p class="small mute">3 points for the right team in the right spot, 1 for a playoff team in the wrong spot. ${fin18 ? '' : bonus ? '<b>If the season ended today</b>, using ESPN\'s current seeds.' : 'Points show once ESPN\'s standings load.'}</p>
-    <div class="gridwrap" tabindex="0" role="region" aria-label="Playoff picks"><table class="grid"><thead><tr><th>Spot</th>${names().map(n => `<th>${esc(n)}</th>`).join('')}</tr></thead><tbody>`;
-    spots.forEach((s, i) => {
-      h += `<tr><th>${esc(s.conf)} ${esc(s.spot.replace(/^(AFC|NFC) /, ''))}</th>${names().map(n => {
-        const m = bonus?.[n]?.marks[i];
-        return `<td class="${m === 3 ? 'o-ats' : m === 1 ? 'o-fav' : ''}">${esc(s.picks[n] || '')}</td>`;
-      }).join('')}</tr>`;
-    });
-    if (bonus) h += `<tr class="tot"><th>Points</th>${names().map(n => `<td><b>${bonus[n].pts}</b></td>`).join('')}</tr>`;
-    h += `</tbody></table></div>`;
-  }
+  if (S.archive?.standings?.playoffPicks?.length) h += `<p class="small"><a href="#preseason">Preseason picks and each one's chances →</a></p>`;
   h += sheetCheck();
   return h;
 }
@@ -361,6 +366,53 @@ function sheetCheck(){
   }
   return `<details class="card check"><summary><b>Sheet check</b> <span class="mute small">${items.length ? `${items.length} difference${items.length > 1 ? 's' : ''}` : 'all weeks match'}</span></summary>
     <p class="small mute">The app scores every pick from ESPN's final scores and the rules. This lists every finished week where the sheet's total doesn't match. The commish settles each one (see <code>adjustments</code> in config.json).</p><ul class="small">${items.join('') || '<li>Every week matches.</li>'}</ul></details>`;
+}
+
+// Preseason picks: division winners, wild cards (and Super Bowl winners if config.json has them), with the
+// chance each one comes true from ESPN's FPI. A division pick hits if that team wins the division; a wild-card
+// pick hits if that team gets a wild card. A playoff team in the wrong spot still earns 1.
+function spotChance(s, t){
+  const f = S.fpi?.[t]; if (!f) return null;
+  const div = /East|North|South|West/.test(s.spot);
+  return {hit: div ? f.div : f.wc, any: f.po, exp: div ? 3 * f.div + (f.po - f.div) : 3 * f.wc + f.div};
+}
+const pct = x => x == null ? '–' : x >= 99.95 ? '✓' : x < 0.05 ? '✗' : x < 1 ? '<1%' : x > 99 ? '>99%' : Math.round(x) + '%';
+const heat = x => x == null ? '' : x >= 99.95 ? 'o-ats' : x < 0.05 ? 'dead' : x >= 50 ? 'p-hi' : x >= 15 ? 'p-mid' : 'p-lo';
+function viewPreseason(arg){
+  const spots = S.archive?.standings?.playoffPicks || [], ns = names(), sb = S.cfg.superBowlPicks || {};
+  if (!spots.length) return `<h2>Preseason picks</h2><p class="empty">No preseason picks in the sheet.</p>`;
+  const who = ns.includes(arg) ? arg : ns.includes(S.me) ? S.me : ns[0];
+  let h = `<h2>Preseason picks</h2><p class="small mute">Made before Week 1 and locked for the season. Chances are ESPN's Football Power Index${S.fpi ? '' : ' (loading…)'}: for a division pick, the chance that team wins the division; for a wild card, the chance it gets a wild card.</p>`;
+  // projected bonus
+  if (S.fpi){
+    const rows = ns.map(n => ({n, exp: spots.reduce((a, s) => a + (spotChance(s, s.picks[n])?.exp || 0) / 100, 0),
+      max: 3 * spots.length, now: playoffBonus()?.[n]?.pts})).sort((a, b) => b.exp - a.exp);
+    h += `<div class="tablewrap"><table class="tbl"><thead><tr><th>Projected bonus</th><th>Expected</th><th>If it ended today</th></tr></thead><tbody>
+      ${rows.map(r => `<tr class="${r.n === S.me ? 'me' : ''}"><td><a href="#preseason/${encodeURIComponent(r.n)}">${esc(r.n)}</a></td><td><b>${r.exp.toFixed(1)}</b></td><td>${r.now ?? '–'}</td></tr>`).join('')}
+      </tbody></table></div><p class="small mute">Expected = 3 × chance of the exact spot + 1 × chance of making the playoffs in another spot, added up over all 14 picks.</p>`;
+  }
+  // one person's card
+  h += `<div class="weeknav" role="navigation" aria-label="People">${ns.map(n => `<a class="chip" href="#preseason/${encodeURIComponent(n)}"${n === who ? ' aria-current="page"' : ''}>${esc(n)}</a>`).join('')}</div>`;
+  h += `<div class="card"><h3>${esc(who)}'s picks</h3>`;
+  for (const conf of ['AFC', 'NFC']){
+    h += `<p class="small mute conf">${conf}</p><ul class="fut">`;
+    for (const s of spots.filter(x => x.conf === conf)){
+      const t = s.picks[who], c = spotChance(s, t), x = c?.hit;
+      h += `<li><span class="spot">${esc(s.spot.replace(/^(AFC|NFC) /, ''))}</span><b>${esc(t || '—')}</b>
+        <span class="bar" aria-hidden="true"><i class="${heat(x)}" style="width:${x == null ? 0 : Math.max(2, x)}%"></i></span><span class="p ${heat(x)}">${pct(x)}</span></li>`;
+    }
+    h += `</ul>`;
+  }
+  if (sb[who]){ const x = S.fpi?.[Sc.team(sb[who])]?.sb; h += `<p class="small mute conf">Super Bowl</p><ul class="fut"><li><span class="spot">Champion</span><b>${esc(sb[who])}</b><span class="bar" aria-hidden="true"><i class="${heat(x)}" style="width:${x == null ? 0 : Math.max(2, x)}%"></i></span><span class="p">${pct(x)}</span></li></ul>`; }
+  h += `</div>`;
+  // everyone
+  h += `<h2>Everyone's picks</h2><div class="gridwrap" tabindex="0" role="region" aria-label="Everyone's preseason picks"><table class="grid fgrid"><thead><tr><th>Spot</th>${ns.map(n => `<th class="${n === S.me ? 'me' : ''}">${esc(n)}</th>`).join('')}</tr></thead><tbody>`;
+  for (const s of spots) h += `<tr><th>${esc(s.conf)} ${esc(s.spot.replace(/^(AFC|NFC) /, ''))}</th>${ns.map(n => {
+    const x = spotChance(s, s.picks[n])?.hit; return `<td class="${heat(x)}">${esc(s.picks[n] || '')}<small>${pct(x)}</small></td>`; }).join('')}</tr>`;
+  if (Object.keys(sb).length) h += `<tr><th>Super Bowl</th>${ns.map(n => { const x = S.fpi?.[Sc.team(sb[n] || '')]?.sb; return `<td class="${heat(x)}">${esc(sb[n] || '')}<small>${sb[n] ? pct(x) : ''}</small></td>`; }).join('')}</tr>`;
+  h += `</tbody></table></div><p class="small mute">✓ = locked in, ✗ = can't happen any more.</p>`;
+  if (!Object.keys(sb).length) h += `<p class="small mute">Super Bowl picks aren't in the sheet yet. Once they are, they'll show here with each team's title odds.</p>`;
+  return h;
 }
 
 function viewSurvivor(){

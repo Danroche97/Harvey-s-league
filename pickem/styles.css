@@ -141,3 +141,24 @@ table{border-collapse:collapse;width:100%}
 .namegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin-bottom:14px}
 .pinform label,.resetform label{display:block;margin:10px 0;font-weight:600}
 .pinform input,.resetform input,.resetform select{display:block;width:100%;margin-top:4px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px}
+
+/* preseason picks */
+.p-hi{background:var(--ats);color:var(--ats-ink)}
+.p-mid{background:var(--fav);color:var(--fav-ink)}
+.p-lo{background:var(--dog);color:var(--dog-ink)}
+.fut{list-style:none;margin:0 0 8px;padding:0}
+.fut li{display:grid;grid-template-columns:6.5em 3em 1fr 3.4em;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}
+.fut li:last-child{border-bottom:0}
+.fut .spot{color:var(--mute);font-size:14px}
+.fut .bar{display:block;width:100%;justify-self:stretch;height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.fut .bar i{display:block;height:100%;border-radius:99px}
+.fut .bar i.dead{background:var(--line)}
+.fut .p{text-align:center;font-weight:700;font-size:14px;border-radius:8px;padding:1px 0}
+.fut .p.dead{color:var(--mute)}
+.conf{margin:10px 0 2px;font-weight:600;letter-spacing:.04em}
+.fgrid td small{display:block;font-size:12px;opacity:.85}
+.tbl tr.me td{font-weight:700}
+nav#tabs a{font-size:12px}
+.fut .bar i.o-ats,.fut .bar i.p-hi{background:var(--ats-ink)}
+.fut .bar i.p-mid{background:light-dark(#d9a400,#e0b84a)}
+.fut .bar i.p-lo{background:var(--dog-ink)}
