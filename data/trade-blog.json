@@ -1,0 +1,2376 @@
+{
+ "note": "Posts with \"by\":\"seed\" were written by hand from the trade data; tools/write-trade-blog.mjs adds new ones with Claude.",
+ "posts": {
+  "753988299449856000": {
+   "initial": {
+    "title": "Miller Buys the Bell Cow",
+    "body": "Miller wants points now and gets them: Aaron Jones has been a 17.8-per-game engine and walks straight into the starting lineup. The 4th-rounder thrown in is a nice little rebate.\n\nDS goes the other way and buys two 24-year-olds, Josh Jacobs and Michael Pittman Jr., plus Miller's 2nd. In dynasty that is a lot of runway for one 27-year-old running back. DS gives up the best player in the deal and still gets the best package.",
+    "grades": [
+     {
+      "uid": "740995002905288704",
+      "team": "Miller",
+      "grade": "B"
+     },
+     {
+      "uid": "741831358837862400",
+      "team": "DS",
+      "grade": "A-"
+     }
+    ],
+    "verdict": "DS wins on volume and age; Miller wins this Sunday.",
+    "written": "2021-10-13",
+    "by": "seed"
+   },
+   "review": {
+    "title": "Jones Delivered, but DS Built a Lineup",
+    "body": "Jones did exactly what Miller paid for: 220.1 points over the next year, every one of them in the starting lineup. No complaints there.\n\nBut DS turned one back into two starters. Pittman put up 231.6 started points on his own, Jacobs added 159.2, and Miller's 2nd was a free swing on top. The original take holds: one great back for two good young starters is a win for DS.",
+    "grades": [
+     {
+      "uid": "740995002905288704",
+      "team": "Miller",
+      "grade": "B"
+     },
+     {
+      "uid": "741831358837862400",
+      "team": "DS",
+      "grade": "A"
+     }
+    ],
+    "verdict": "DS won it: Pittman alone matched Jones, and Jacobs and a 2nd were the bonus.",
+    "written": "2022-10-13",
+    "by": "seed"
+   }
+  },
+  "761253687023824896": {
+   "initial": {
+    "title": "A First for a 30-Year-Old Receiver",
+    "body": "Miller sends a 2022 1st to Mike I. for Keenan Allen, who is putting up 14.5 a game at age 30. That is a win-now price for a steady but aging WR2.\n\nMike I. gets the asset that never gets hurt and never gets old. Unless Miller is sure this is the year, this is a lot to pay.",
+    "grades": [
+     {
+      "uid": "740995002905288704",
+      "team": "Miller",
+      "grade": "C"
+     },
+     {
+      "uid": "741829262113611776",
+      "team": "Mike I.",
+      "grade": "B+"
+     }
+    ],
+    "verdict": "Mike I. gets the better asset; Miller gets a reliable starter.",
+    "written": "2021-11-02",
+    "by": "seed"
+   },
+   "review": {
+    "title": "Allen Was Fine. Fine Is Not a 1st.",
+    "body": "Keenan Allen gave Miller 150.6 started points over the next year: a usable WR2, nothing more. For a first-round pick, Miller needed a difference-maker and got a steady hand.\n\nMike I. walked away with a 1st in a superflex rookie draft, which can turn into anything. This one aged better on the Mike I. side.",
+    "grades": [
+     {
+      "uid": "740995002905288704",
+      "team": "Miller",
+      "grade": "C"
+     },
+     {
+      "uid": "741829262113611776",
+      "team": "Mike I.",
+      "grade": "B+"
+     }
+    ],
+    "verdict": "Mike I. won by not having to do anything.",
+    "written": "2022-11-02",
+    "by": "seed"
+   }
+  },
+  "761305970721849344": {
+   "initial": {
+    "title": "Swap of Spare Parts",
+    "body": "DR moves up from a 5th to Mike I.'s 3rd and only gives up A.J. Dillon, a backup averaging 7.1 points. For a contender, Dillon is a handcuff, not a starter.\n\nMike I. buys a lottery ticket on a young back stuck behind Aaron Jones. Small trade, small stakes, and DR gets the better pick.",
+    "grades": [
+     {
+      "uid": "735771372873240576",
+      "team": "DR",
+      "grade": "B+"
+     },
+     {
+      "uid": "741829262113611776",
+      "team": "Mike I.",
+      "grade": "C+"
+     }
+    ],
+    "verdict": "DR gets a better pick for a backup back.",
+    "written": "2021-11-02",
+    "by": "seed"
+   },
+   "review": {
+    "title": "Dillon Went Nowhere, DR Banked the Pick",
+    "body": "Dillon gave Mike I. 39.8 points across two rostered weeks before moving on. The lottery ticket did not hit.\n\nDR turned a 5th into a 3rd and gave up a handcuff to do it. Minor, but clean.",
+    "grades": [
+     {
+      "uid": "735771372873240576",
+      "team": "DR",
+      "grade": "A-"
+     },
+     {
+      "uid": "741829262113611776",
+      "team": "Mike I.",
+      "grade": "D"
+     }
+    ],
+    "verdict": "DR won a small one.",
+    "written": "2022-11-02",
+    "by": "seed"
+   }
+  },
+  "764186034627080192": {
+   "initial": {
+    "title": "Ryan Buys Cooper Kupp",
+    "body": "This is the trade of the season. Ryan gets Cooper Kupp, who is scoring 26.2 points a game, the best number in fantasy, plus a 4th. Mike I. gets Marquise Brown (18 a game), Ryan's 2022 and 2023 firsts and a 2023 3rd.\n\nThat is a huge haul, and Mike I. clearly wins the asset count. But Kupp is putting up the kind of numbers that win titles. If Ryan lifts the 2021 trophy, nobody will ask about the picks.",
+    "grades": [
+     {
+      "uid": "741829262113611776",
+      "team": "Mike I.",
+      "grade": "B+"
+     },
+     {
+      "uid": "741830308315795456",
+      "team": "Ryan",
+      "grade": "A-"
+     }
+    ],
+    "verdict": "Mike I. gets the bigger haul; Ryan gets the best player in fantasy.",
+    "written": "2021-11-10",
+    "by": "seed"
+   },
+   "review": {
+    "title": "378.9 Points and a Ring",
+    "body": "Kupp gave Ryan 378.9 points in the starting lineup over the next year, and Ryan won the 2021 title. This is what going all-in is supposed to look like.\n\nHollywood Brown gave Mike I. only 69.9 points over 8 weeks. The two firsts were real value, but the headline player fizzled. Picks are potential; a championship is permanent.",
+    "grades": [
+     {
+      "uid": "741829262113611776",
+      "team": "Mike I.",
+      "grade": "C+"
+     },
+     {
+      "uid": "741830308315795456",
+      "team": "Ryan",
+      "grade": "A+"
+     }
+    ],
+    "verdict": "Ryan won, with a championship to prove it.",
+    "written": "2022-11-10",
+    "by": "seed"
+   }
+  },
+  "764248988710006784": {
+   "initial": {
+    "title": "Zack Rents Chuba Hubbard",
+    "body": "Zack sends a 6th to Ryan for Chuba Hubbard, who has been averaging 11.6 as a fill-in starter. Cheap, sensible depth for a team chasing points.\n\nRyan sells a back who is about to lose his job back to the starter. Fair on both sides.",
+    "grades": [
+     {
+      "uid": "496100358313996288",
+      "team": "Zack",
+      "grade": "B"
+     },
+     {
+      "uid": "741830308315795456",
+      "team": "Ryan",
+      "grade": "B"
+     }
+    ],
+    "verdict": "Fair price for a fill-in back.",
+    "written": "2021-11-10",
+    "by": "seed"
+   },
+   "review": {
+    "title": "The Rental Ran Out",
+    "body": "Hubbard gave Zack 23.7 points and only 9.3 of them in the lineup before the job dried up. A 6th is next to nothing, but so was the return.",
+    "grades": [
+     {
+      "uid": "496100358313996288",
+      "team": "Zack",
+      "grade": "D"
+     },
+     {
+      "uid": "741830308315795456",
+      "team": "Ryan",
+      "grade": "B"
+     }
+    ],
+    "verdict": "Ryan won by default.",
+    "written": "2022-11-10",
+    "by": "seed"
+   }
+  },
+  "764255622903533568": {
+   "initial": {
+    "title": "Backs for Backs, Picks for Picks",
+    "body": "DR takes Darrel Williams (14.9 a game) and Ryan's 2022 3rd; Ryan takes Melvin Gordon (12.4) and DR's 2023 5th. Both are veteran backs riding hot hands.\n\nDR gets the better pick and the better recent production. Slight edge to DR.",
+    "grades": [
+     {
+      "uid": "735771372873240576",
+      "team": "DR",
+      "grade": "B+"
+     },
+     {
+      "uid": "741830308315795456",
+      "team": "Ryan",
+      "grade": "B-"
+     }
+    ],
+    "verdict": "Slight edge to DR.",
+    "written": "2021-11-10",
+    "by": "seed"
+   },
+   "review": {
+    "title": "Neither Back Mattered",
+    "body": "Darrel Williams never logged a rostered week for DR: zero points. Gordon gave Ryan 41 started points. Neither back changed a season.\n\nDR still came away with the 3rd-rounder, the most valuable piece in the deal. Ryan got a few points; DR got the pick.",
+    "grades": [
+     {
+      "uid": "735771372873240576",
+      "team": "DR",
+      "grade": "C+"
+     },
+     {
+      "uid": "741830308315795456",
+      "team": "Ryan",
+      "grade": "C"
+     }
+    ],
+    "verdict": "A wash, with a slight pick edge to DR.",
+    "written": "2022-11-10",
+    "by": "seed"
+   }
+  },
+  "764262211832168448": {
+   "initial": {
+    "title": "Miller Takes a Flyer on Odell",
+    "body": "Miller gives up a 3rd for Odell Beckham Jr. and a 6th. OBJ is averaging 6.9 a game and is 29. That is buying the name, not the production.\n\nMike I. moves up from a 6th to a 3rd for a struggling receiver. Easy yes.",
+    "grades": [
+     {
+      "uid": "740995002905288704",
+      "team": "Miller",
+      "grade": "C-"
+     },
+     {
+      "uid": "741829262113611776",
+      "team": "Mike I.",
+      "grade": "B+"
+     }
+    ],
+    "verdict": "Mike I. wins on value.",
+    "written": "2021-11-10",
+    "by": "seed"
+   },
+   "review": {
+    "title": "OBJ Gave Miller 59 Points",
+    "body": "Beckham produced 83.7 points for Miller, 59.1 of them in the lineup. That is a bench receiver for a 3rd-round price.\n\nMike I. holds the better pick. The original take holds.",
+    "grades": [
+     {
+      "uid": "740995002905288704",
+      "team": "Miller",
+      "grade": "C-"
+     },
+     {
+      "uid": "741829262113611776",
+      "team": "Mike I.",
+      "grade": "B+"
+     }
+    ],
+    "verdict": "Mike I. won the pick swap.",
+    "written": "2022-11-10",
+    "by": "seed"
+   }
+  },
+  "764274299325558784": {
+   "initial": {
+    "title": "DR Buys a Pick, With a Receiver Attached",
+    "body": "DR adds Laviska Shenault (7.2 a game) and Nick's 2022 4th for Jordan Howard, who has not played a snap this season. DR is clearly buying the pick.\n\nNick gets a body at running back. Not much to see here, but DR gets something for nothing.",
+    "grades": [
+     {
+      "uid": "735771372873240576",
+      "team": "DR",
+      "grade": "B"
+     },
+     {
+      "uid": "741830222634450944",
+      "team": "Nick",
+      "grade": "C"
+     }
+    ],
+    "verdict": "DR gets a pick for a back who was not playing.",
+    "written": "2021-11-10",
+    "by": "seed"
+   },
+   "review": {
+    "title": "Nobody Played, DR Kept the Pick",
+    "body": "Shenault never scored a point for DR, and Howard gave Nick 14.6 points without a single start. The only real piece in this trade was the 4th-rounder, and DR has it.",
+    "grades": [
+     {
+      "uid": "735771372873240576",
+      "team": "DR",
+      "grade": "B"
+     },
+     {
+      "uid": "741830222634450944",
+      "team": "Nick",
+      "grade": "D"
+     }
+    ],
+    "verdict": "DR won a trade where nobody played.",
+    "written": "2022-11-10",
+    "by": "seed"
+   }
+  },
+  "764275048591835136": {
+   "initial": {
+    "title": "Quarterback Swap in Superflex",
+    "body": "Mike I. gets Teddy Bridgewater (16.1 a game) and Zack's 3rd; Zack gets Matt Ryan (17.8) and a 7th. In superflex, Zack gets the slightly better quarterback, but he is 36.\n\nMike I. gets the younger QB and the better pick. Reasonable for both.",
+    "grades": [
+     {
+      "uid": "741829262113611776",
+      "team": "Mike I.",
+      "grade": "B"
+     },
+     {
+      "uid": "496100358313996288",
+      "team": "Zack",
+      "grade": "B-"
+     }
+    ],
+    "verdict": "Mike I. gets the pick; Zack gets the points.",
+    "written": "2021-11-10",
+    "by": "seed"
+   },
+   "review": {
+    "title": "Neither QB Lasted",
+    "body": "Bridgewater gave Mike I. 57.3 points over 8 weeks; Matt Ryan gave Zack 25.1 over 4. Neither quarterback became a long-term answer.\n\nMike I. scored more and got the better pick, so the original take holds.",
+    "grades": [
+     {
+      "uid": "741829262113611776",
+      "team": "Mike I.",
+      "grade": "B"
+     },
+     {
+      "uid": "496100358313996288",
+      "team": "Zack",
+      "grade": "D+"
+     }
+    ],
+    "verdict": "Mike I. won a battle of stopgaps.",
+    "written": "2022-11-10",
+    "by": "seed"
+   }
+  },
+  "764285736315895808": {
+   "initial": {
+    "title": "DR Sells Kelce for a Haul",
+    "body": "DR sends Travis Kelce, the TE1 at 16.1 a game, to Miller. In return DR gets T.J. Hockenson (13.4 a game, age 24) and Miller's 2023 1st and 2nd. Miller also gets a 4th.\n\nKelce is 32, and DR gets a younger starting tight end plus two premium picks. That is a dynasty win for DR. Miller makes this move only if Miller is going for it right now.",
+    "grades": [
+     {
+      "uid": "735771372873240576",
+      "team": "DR",
+      "grade": "A"
+     },
+     {
+      "uid": "740995002905288704",
+      "team": "Miller",
+      "grade": "B"
+     }
+    ],
+    "verdict": "DR gets the better future; Miller gets the better tight end.",
+    "written": "2021-11-10",
+    "by": "seed"
+   },
+   "review": {
+    "title": "Kelce Was Elite, but DR Won the Long Game",
+    "body": "Kelce gave Miller 307.9 points in the lineup over the next year: elite production. Hockenson gave DR 162 points, a starter but not a star.\n\nThe twist is that DR later flipped Hockenson to Ryan for Kyle Pitts and kept Miller's 2023 1st and 2nd. And two years later DR bought Kelce back from Miller. Miller won the points; DR won the assets.",
+    "grades": [
+     {
+      "uid": "735771372873240576",
+      "team": "DR",
+      "grade": "A-"
+     },
+     {
+      "uid": "740995002905288704",
+      "team": "Miller",
+      "grade": "B+"
+     }
+    ],
+    "verdict": "Close: Miller got elite points, DR got two premium picks.",
+    "written": "2022-11-10",
+    "by": "seed"
+   }
+  },
+  "764556257431527424": {
+   "initial": {
+    "title": "DS Pays Up for Kareem Hunt",
+    "body": "DS wants Kareem Hunt's 17.4 a game and pays a 2022 2nd and a 2023 1st to get him. Mike I. also gets Miles Sanders (9.0 a game).\n\nThat is a lot of draft capital for a 26-year-old back. Mike I. wins this one on paper.",
+    "grades": [
+     {
+      "uid": "741829262113611776",
+      "team": "Mike I.",
+      "grade": "B+"
+     },
+     {
+      "uid": "741831358837862400",
+      "team": "DS",
+      "grade": "C"
+     }
+    ],
+    "verdict": "Mike I. gets the picks and a usable back.",
+    "written": "2021-11-11",
+    "by": "seed"
+   },
+   "review": {
+    "title": "Sanders Outscored Hunt",
+    "body": "This one went Mike I.'s way all around. Sanders gave Mike I. 176.6 points (146.2 started), while Hunt gave DS 93.9.\n\nMike I. also kept a 2nd and a 1st. The original take holds, and it turned out worse for DS than it looked.",
+    "grades": [
+     {
+      "uid": "741829262113611776",
+      "team": "Mike I.",
+      "grade": "A"
+     },
+     {
+      "uid": "741831358837862400",
+      "team": "DS",
+      "grade": "D"
+     }
+    ],
+    "verdict": "Mike I. won easily.",
+    "written": "2022-11-11",
+    "by": "seed"
+   }
+  },
+  "764639732297814016": {
+   "initial": {
+    "title": "Miller Bets on Jalen Hurts",
+    "body": "In superflex, quarterbacks are king. Miller gets Jalen Hurts, 23 years old and scoring 22.1 a game with his legs. Paul gets Carson Wentz (21.3 in two games), a 2022 4th and a 2024 2nd.\n\nPaul gets more pieces, but Hurts is the younger, better quarterback. Miller wins this if Hurts keeps the job.",
+    "grades": [
+     {
+      "uid": "740995002905288704",
+      "team": "Miller",
+      "grade": "A"
+     },
+     {
+      "uid": "422072208043540480",
+      "team": "Paul",
+      "grade": "B-"
+     }
+    ],
+    "verdict": "Miller wins if Hurts holds the job.",
+    "written": "2021-11-11",
+    "by": "seed"
+   },
+   "review": {
+    "title": "Hurts Became the Franchise",
+    "body": "Hurts gave Miller 327.6 started points over the next year, and Miller later named the team after him. Wentz gave Paul 126.6 points, only 61.9 of them in the lineup.\n\nPaul still got a 2nd out of it, but this was a franchise quarterback for a bridge.",
+    "grades": [
+     {
+      "uid": "740995002905288704",
+      "team": "Miller",
+      "grade": "A+"
+     },
+     {
+      "uid": "422072208043540480",
+      "team": "Paul",
+      "grade": "C-"
+     }
+    ],
+    "verdict": "Miller won big.",
+    "written": "2022-11-11",
+    "by": "seed"
+   }
+  },
+  "766027289728303104": {
+   "initial": {
+    "title": "Miller Pays Future Picks for Dillon",
+    "body": "Miller gives up a 2024 1st and 3rd for A.J. Dillon and two 2022 3rds. That is a lot of future value for a backup back and some mid-round picks now.\n\nMike I. is happy to wait two years for a 1st. Edge Mike I.",
+    "grades": [
+     {
+      "uid": "740995002905288704",
+      "team": "Miller",
+      "grade": "C"
+     },
+     {
+      "uid": "741829262113611776",
+      "team": "Mike I.",
+      "grade": "B+"
+     }
+    ],
+    "verdict": "Mike I. wins by waiting.",
+    "written": "2021-11-15",
+    "by": "seed"
+   },
+   "review": {
+    "title": "Dillon Sat on Miller's Bench",
+    "body": "Dillon scored 139.8 points for Miller, but only 22.3 of them counted in the starting lineup. The two 3rds are useful, but a future 1st is worth more.\n\nThe take holds: Mike I. got the more valuable pick.",
+    "grades": [
+     {
+      "uid": "740995002905288704",
+      "team": "Miller",
+      "grade": "C-"
+     },
+     {
+      "uid": "741829262113611776",
+      "team": "Mike I.",
+      "grade": "B+"
+     }
+    ],
+    "verdict": "Mike I. won the long view.",
+    "written": "2022-11-15",
+    "by": "seed"
+   }
+  },
+  "766434742919888896": {
+   "initial": {
+    "title": "Mike I. Bets on Trevor Lawrence",
+    "body": "Mike I. buys rookie quarterback Trevor Lawrence (13.3 a game) and two 6ths for a 2022 5th and a 2023 4th. In superflex, a 22-year-old former No. 1 overall pick for mid-round picks is great value, even while he struggles.\n\nRyan sells low on a young quarterback. Hard to see the upside for Ryan.",
+    "grades": [
+     {
+      "uid": "741829262113611776",
+      "team": "Mike I.",
+      "grade": "A"
+     },
+     {
+      "uid": "741830308315795456",
+      "team": "Ryan",
+      "grade": "C"
+     }
+    ],
+    "verdict": "Mike I. buys low on a young quarterback.",
+    "written": "2021-11-16",
+    "by": "seed"
+   },
+   "review": {
+    "title": "Lawrence Turned Into a Starter",
+    "body": "Lawrence gave Mike I. 225.4 points over the next year, 207 of them in the lineup. That is a real starting quarterback for a 5th and a 4th.\n\nRyan got two mid-round picks. The take held.",
+    "grades": [
+     {
+      "uid": "741829262113611776",
+      "team": "Mike I.",
+      "grade": "A"
+     },
+     {
+      "uid": "741830308315795456",
+      "team": "Ryan",
+      "grade": "D+"
+     }
+    ],
+    "verdict": "Mike I. won.",
+    "written": "2022-11-16",
+    "by": "seed"
+   }
+  },
+  "767839936459235328": {
+   "initial": {
+    "title": "Zack Grabs Jaylen Waddle",
+    "body": "Zack gets rookie receiver Jaylen Waddle (13.2 a game) and a 6th; DS gets Alex Collins, a 27-year-old back averaging 10.5, and moves up from a 6th to a 3rd.\n\nThe pick upgrade is real, but Zack gets a 23-year-old receiver who is already producing. Advantage Zack.",
+    "grades": [
+     {
+      "uid": "496100358313996288",
+      "team": "Zack",
+      "grade": "A"
+     },
+     {
+      "uid": "741831358837862400",
+      "team": "DS",
+      "grade": "C-"
+     }
+    ],
+    "verdict": "Zack wins on youth.",
+    "written": "2021-11-20",
+    "by": "seed"
+   },
+   "review": {
+    "title": "Waddle Was a Steal",
+    "body": "Waddle gave Zack 274.7 started points over the next year. Collins gave DS 5.3.\n\nThat is about as lopsided as trades get.",
+    "grades": [
+     {
+      "uid": "496100358313996288",
+      "team": "Zack",
+      "grade": "A+"
+     },
+     {
+      "uid": "741831358837862400",
+      "team": "DS",
+      "grade": "F"
+     }
+    ],
+    "verdict": "Zack won big.",
+    "written": "2022-11-20",
+    "by": "seed"
+   }
+  },
+  "768289646961975296": {
+   "initial": {
+    "title": "DR Buys a 2nd With Landry",
+    "body": "DR swaps Darnell Mooney (11.3 a game, age 24) and a 4th for Jarvis Landry (8.5, age 29) and Billy's 2022 2nd. DR moves up from a 4th to a 2nd and gives up some youth to do it.\n\nBilly gets the younger, better receiver. A fair deal with two different goals.",
+    "grades": [
+     {
+      "uid": "735771372873240576",
+      "team": "DR",
+      "grade": "B+"
+     },
+     {
+      "uid": "741830504143601664",
+      "team": "Billy",
+      "grade": "B"
+     }
+    ],
+    "verdict": "DR gets the better pick; Billy gets the better player.",
+    "written": "2021-11-21",
+    "by": "seed"
+   },
+   "review": {
+    "title": "Mooney Paid Off for Billy",
+    "body": "Mooney gave Billy 172 points, 158.1 of them started. Landry gave DR only 30.2.\n\nDR still moved up from a 4th to a 2nd, but Billy got a real starter.",
+    "grades": [
+     {
+      "uid": "735771372873240576",
+      "team": "DR",
+      "grade": "C"
+     },
+     {
+      "uid": "741830504143601664",
+      "team": "Billy",
+      "grade": "A-"
+     }
+    ],
+    "verdict": "Billy won on the field.",
+    "written": "2022-11-21",
+    "by": "seed"
+   }
+  },
+  "864946548067422208": {
+   "initial": {
+    "title": "Jeudy for CEH and a 2nd",
+    "body": "Preseason swap: DR gets Jerry Jeudy, a 23-year-old receiver, and Billy gets Clyde Edwards-Helaire plus DR's 2nd. DR pays a pick for a receiver with upside.\n\nBilly gets a starting back and a pick. Fair, depending on which young player you believe in.",
+    "grades": [
+     {
+      "uid": "735771372873240576",
+      "team": "DR",
+      "grade": "B"
+     },
+     {
+      "uid": "741830504143601664",
+      "team": "Billy",
+      "grade": "B"
+     }
+    ],
+    "verdict": "Fair: upside for a pick.",
+    "written": "2022-08-15",
+    "by": "seed"
+   },
+   "review": {
+    "title": "Jeudy Won the Swap",
+    "body": "Jeudy gave DR 179.9 points (100.5 started); CEH gave Billy 98.3 (68.8 started). The 2nd softens it for Billy, but DR got the better player.",
+    "grades": [
+     {
+      "uid": "735771372873240576",
+      "team": "DR",
+      "grade": "B+"
+     },
+     {
+      "uid": "741830504143601664",
+      "team": "Billy",
+      "grade": "C+"
+     }
+    ],
+    "verdict": "DR won on points.",
+    "written": "2023-08-15",
+    "by": "seed"
+   }
+  },
+  "872555476217430016": {
+   "initial": {
+    "title": "MVS for a 2024 8th",
+    "body": "DS buys Marquez Valdes-Scantling for a 2024 8th. That is very cheap for a receiver who might start.\n\nPaul gets a pick two years out that will probably never matter.",
+    "grades": [
+     {
+      "uid": "422072208043540480",
+      "team": "Paul",
+      "grade": "C+"
+     },
+     {
+      "uid": "741831358837862400",
+      "team": "DS",
+      "grade": "B"
+     }
+    ],
+    "verdict": "Cheap depth for DS.",
+    "written": "2022-09-05",
+    "by": "seed"
+   },
+   "review": {
+    "title": "Cheap and Fine",
+    "body": "MVS gave DS 75.8 points, 25.3 of them started, before DS flipped him to Mike I. for Raheem Mostert. Not much, but an 8th is not much either.",
+    "grades": [
+     {
+      "uid": "422072208043540480",
+      "team": "Paul",
+      "grade": "B-"
+     },
+     {
+      "uid": "741831358837862400",
+      "team": "DS",
+      "grade": "B-"
+     }
+    ],
+    "verdict": "Fair, small trade.",
+    "written": "2023-09-05",
+    "by": "seed"
+   }
+  },
+  "888175587334885376": {
+   "initial": {
+    "title": "Billy Gives Away D'Andre Swift?",
+    "body": "DS gets D'Andre Swift (16.9 a game, age 24) and Billy's 2023 2nd. On Sleeper, Billy gets nothing back.\n\nEither part of this deal lives outside the app, or Billy just handed over a starting back and a 2nd. On the record alone, DS wins by a mile.",
+    "grades": [
+     {
+      "uid": "741830504143601664",
+      "team": "Billy",
+      "grade": "F"
+     },
+     {
+      "uid": "741831358837862400",
+      "team": "DS",
+      "grade": "A+"
+     }
+    ],
+    "verdict": "DS wins by a mile, on the record.",
+    "written": "2022-10-18",
+    "by": "seed"
+   },
+   "review": {
+    "title": "Swift Gave DS 230 Points",
+    "body": "Swift gave DS 230.9 started points over the next year. Billy still has nothing to show for it on Sleeper.\n\nIf there was a side deal, it is not in the league record, so the grades stand.",
+    "grades": [
+     {
+      "uid": "741830504143601664",
+      "team": "Billy",
+      "grade": "F"
+     },
+     {
+      "uid": "741831358837862400",
+      "team": "DS",
+      "grade": "A+"
+     }
+    ],
+    "verdict": "DS won the most lopsided trade in league history.",
+    "written": "2023-10-18",
+    "by": "seed"
+   }
+  },
+  "888228744094138368": {
+   "initial": {
+    "title": "DR Sells Kamara for Picks",
+    "body": "DR moves Alvin Kamara (12.8 a game, age 27) to Miller for A.J. Dillon, a 2023 3rd and a 2025 2nd. Miller also gets a 6th.\n\nDR is selling an aging back before he declines. Miller gets the best player in the deal. Both sides make sense.",
+    "grades": [
+     {
+      "uid": "735771372873240576",
+      "team": "DR",
+      "grade": "B"
+     },
+     {
+      "uid": "740995002905288704",
+      "team": "Miller",
+      "grade": "B+"
+     }
+    ],
+    "verdict": "Fair; Miller gets the best player.",
+    "written": "2022-10-18",
+    "by": "seed"
+   },
+   "review": {
+    "title": "Kamara Gave Miller Points",
+    "body": "Kamara gave Miller 183.1 points, 177.4 of them started. Dillon gave DR 121.6, with only 48.3 started.\n\nDR got two picks out of it, but Miller got the better player. A year later Miller flipped Kamara to Zack for a 1st.",
+    "grades": [
+     {
+      "uid": "735771372873240576",
+      "team": "DR",
+      "grade": "B-"
+     },
+     {
+      "uid": "740995002905288704",
+      "team": "Miller",
+      "grade": "A-"
+     }
+    ],
+    "verdict": "Miller won on the field.",
+    "written": "2023-10-18",
+    "by": "seed"
+   }
+  },
+  "897658577861500928": {
+   "initial": {
+    "title": "DR Buys Kyle Pitts",
+    "body": "DR gives up T.J. Hockenson (13.8 a game) and a 3rd for Kyle Pitts (8.7 a game). DR is betting on a 22-year-old's talent over a proven starter.\n\nRyan gets the better tight end today and a pick on top. That is a lot to give for hope.",
+    "grades": [
+     {
+      "uid": "735771372873240576",
+      "team": "DR",
+      "grade": "C+"
+     },
+     {
+      "uid": "741830308315795456",
+      "team": "Ryan",
+      "grade": "A-"
+     }
+    ],
+    "verdict": "Ryan gets the safer tight end.",
+    "written": "2022-11-13",
+    "by": "seed"
+   },
+   "review": {
+    "title": "Hockenson Thrived, Pitts Did Not",
+    "body": "Hockenson gave Ryan 289.4 points (256.3 started). Pitts gave DR 33.5 before DR sent him to Miller for a 9th.\n\nThis one hurt.",
+    "grades": [
+     {
+      "uid": "735771372873240576",
+      "team": "DR",
+      "grade": "D"
+     },
+     {
+      "uid": "741830308315795456",
+      "team": "Ryan",
+      "grade": "A+"
+     }
+    ],
+    "verdict": "Ryan won big.",
+    "written": "2023-11-13",
+    "by": "seed"
+   }
+  },
+  "897662228562739200": {
+   "initial": {
+    "title": "Paul Adds Jeff Wilson",
+    "body": "Paul gets Jeff Wilson (11.4 a game) and a 2023 3rd; Mike I. gets Melvin Gordon and Paul's 2024 2nd. Paul is paying a future 2nd for a back now.\n\nClose, and depends on what Wilson does.",
+    "grades": [
+     {
+      "uid": "422072208043540480",
+      "team": "Paul",
+      "grade": "B-"
+     },
+     {
+      "uid": "741829262113611776",
+      "team": "Mike I.",
+      "grade": "B"
+     }
+    ],
+    "verdict": "Close.",
+    "written": "2022-11-13",
+    "by": "seed"
+   },
+   "review": {
+    "title": "Wilson Gave Little, Gordon Gave Nothing",
+    "body": "Wilson gave Paul 36.7 points; Gordon gave Mike I. none before being flipped to DS a day later. Mike I. got the better pick.",
+    "grades": [
+     {
+      "uid": "422072208043540480",
+      "team": "Paul",
+      "grade": "C"
+     },
+     {
+      "uid": "741829262113611776",
+      "team": "Mike I.",
+      "grade": "B"
+     }
+    ],
+    "verdict": "Mike I. got the better pick.",
+    "written": "2023-11-13",
+    "by": "seed"
+   }
+  },
+  "898220474092417024": {
+   "initial": {
+    "title": "Nick Buys Geno and Lazard",
+    "body": "Nick adds quarterback Geno Smith (17.5 a game) and receiver Allen Lazard (14.7) for a 2023 2nd and a 2025 9th. In superflex, a hot starting quarterback alone is worth a 2nd.\n\nPaul gets a good pick. Nick gets two starters.",
+    "grades": [
+     {
+      "uid": "422072208043540480",
+      "team": "Paul",
+      "grade": "B"
+     },
+     {
+      "uid": "741830222634450944",
+      "team": "Nick",
+      "grade": "A-"
+     }
+    ],
+    "verdict": "Nick gets two starters.",
+    "written": "2022-11-15",
+    "by": "seed"
+   },
+   "review": {
+    "title": "Geno Paid the Rent",
+    "body": "Geno gave Nick 107.5 started points in 7 weeks, and Lazard added 61.4. Paul got a 2nd.\n\nNeither side regrets it.",
+    "grades": [
+     {
+      "uid": "422072208043540480",
+      "team": "Paul",
+      "grade": "B"
+     },
+     {
+      "uid": "741830222634450944",
+      "team": "Nick",
+      "grade": "B+"
+     }
+    ],
+    "verdict": "A fair trade.",
+    "written": "2023-11-15",
+    "by": "seed"
+   }
+  },
+  "898346214888890368": {
+   "initial": {
+    "title": "DR Swaps Henry for Etienne",
+    "body": "DR sells Derrick Henry (21.1 a game, age 29) for Travis Etienne (14.3, age 24) and a 4th. DR gets the younger back and a pick.\n\nBilly gets the best back in the deal for a title run. A smart dynasty move by DR.",
+    "grades": [
+     {
+      "uid": "735771372873240576",
+      "team": "DR",
+      "grade": "A-"
+     },
+     {
+      "uid": "741830504143601664",
+      "team": "Billy",
+      "grade": "B"
+     }
+    ],
+    "verdict": "DR wins on age.",
+    "written": "2022-11-15",
+    "by": "seed"
+   },
+   "review": {
+    "title": "Both Backs Delivered",
+    "body": "Etienne gave DR 240.2 points (190.3 started). Henry gave Billy 242.3, all started.\n\nAn even trade on the field, but DR also got the 4th and the younger back.",
+    "grades": [
+     {
+      "uid": "735771372873240576",
+      "team": "DR",
+      "grade": "A-"
+     },
+     {
+      "uid": "741830504143601664",
+      "team": "Billy",
+      "grade": "B+"
+     }
+    ],
+    "verdict": "DR won slightly.",
+    "written": "2023-11-15",
+    "by": "seed"
+   }
+  },
+  "898354520671924224": {
+   "initial": {
+    "title": "DR Buys James Cook",
+    "body": "DR gets rookie James Cook (5.9 a game) and a 2025 4th for Cordarrelle Patterson (15.4 a game, age 32). DR buys youth.\n\nMiller gets a productive veteran for now. In dynasty, DR wins.",
+    "grades": [
+     {
+      "uid": "735771372873240576",
+      "team": "DR",
+      "grade": "A-"
+     },
+     {
+      "uid": "740995002905288704",
+      "team": "Miller",
+      "grade": "C"
+     }
+    ],
+    "verdict": "DR wins on youth.",
+    "written": "2022-11-15",
+    "by": "seed"
+   },
+   "review": {
+    "title": "Cook Won It for DR",
+    "body": "Cook gave DR 199.8 points. Patterson gave Miller 44.3, none started.\n\nThe take held up, and then some.",
+    "grades": [
+     {
+      "uid": "735771372873240576",
+      "team": "DR",
+      "grade": "A"
+     },
+     {
+      "uid": "740995002905288704",
+      "team": "Miller",
+      "grade": "F"
+     }
+    ],
+    "verdict": "DR won.",
+    "written": "2023-11-15",
+    "by": "seed"
+   }
+  },
+  "898399487779827712": {
+   "initial": {
+    "title": "Ryan Buys Godwin",
+    "body": "Ryan gets Chris Godwin (11.8 a game) for Treylon Burks, a 2023 3rd and a 2023 2nd. Ryan is buying a receiver for the stretch run.\n\nDS gets a young receiver and two good picks. Fair price for a starter.",
+    "grades": [
+     {
+      "uid": "741830308315795456",
+      "team": "Ryan",
+      "grade": "B"
+     },
+     {
+      "uid": "741831358837862400",
+      "team": "DS",
+      "grade": "B"
+     }
+    ],
+    "verdict": "Fair price.",
+    "written": "2022-11-16",
+    "by": "seed"
+   },
+   "review": {
+    "title": "Godwin Gave Ryan 226 Points",
+    "body": "Godwin gave Ryan 226.8 started points. Burks gave DS 80.3. DS also got a 2nd and a 3rd.\n\nRyan won on the field, which is what Ryan wanted.",
+    "grades": [
+     {
+      "uid": "741830308315795456",
+      "team": "Ryan",
+      "grade": "A-"
+     },
+     {
+      "uid": "741831358837862400",
+      "team": "DS",
+      "grade": "C+"
+     }
+    ],
+    "verdict": "Ryan won on points.",
+    "written": "2023-11-16",
+    "by": "seed"
+   }
+  },
+  "898405356521316352": {
+   "initial": {
+    "title": "Mike I. Buys James Conner",
+    "body": "One day after getting Melvin Gordon from Paul, Mike I. flips him and a 2024 4th to DS for James Conner (10.3 a game).\n\nMike I. upgrades at running back for a mid-round pick.",
+    "grades": [
+     {
+      "uid": "741829262113611776",
+      "team": "Mike I.",
+      "grade": "B"
+     },
+     {
+      "uid": "741831358837862400",
+      "team": "DS",
+      "grade": "C"
+     }
+    ],
+    "verdict": "Mike I. gets the better back.",
+    "written": "2022-11-16",
+    "by": "seed"
+   },
+   "review": {
+    "title": "Conner Delivered",
+    "body": "Conner gave Mike I. 114.9 started points in 7 weeks. Gordon gave DS 12.",
+    "grades": [
+     {
+      "uid": "741829262113611776",
+      "team": "Mike I.",
+      "grade": "A-"
+     },
+     {
+      "uid": "741831358837862400",
+      "team": "DS",
+      "grade": "D"
+     }
+    ],
+    "verdict": "Mike I. won.",
+    "written": "2023-11-16",
+    "by": "seed"
+   }
+  },
+  "898451328681205760": {
+   "initial": {
+    "title": "Miller Rents James Robinson",
+    "body": "Miller gives up a 2023 4th for James Robinson (9.5 a game). Low price, low ceiling.\n\nDS happily takes the pick.",
+    "grades": [
+     {
+      "uid": "740995002905288704",
+      "team": "Miller",
+      "grade": "C"
+     },
+     {
+      "uid": "741831358837862400",
+      "team": "DS",
+      "grade": "B"
+     }
+    ],
+    "verdict": "DS gets the pick.",
+    "written": "2022-11-16",
+    "by": "seed"
+   },
+   "review": {
+    "title": "Robinson Scored 2 Points",
+    "body": "Robinson gave Miller 2 points. DS got a 4th.",
+    "grades": [
+     {
+      "uid": "740995002905288704",
+      "team": "Miller",
+      "grade": "F"
+     },
+     {
+      "uid": "741831358837862400",
+      "team": "DS",
+      "grade": "B+"
+     }
+    ],
+    "verdict": "DS won.",
+    "written": "2023-11-16",
+    "by": "seed"
+   }
+  },
+  "898757490710454272": {
+   "initial": {
+    "title": "Miller Lands Amon-Ra",
+    "body": "Miller gets Amon-Ra St. Brown (15.7 a game, age 23) for David Montgomery, a 2024 4th and a 2025 1st.\n\nA young star receiver is worth a future 1st. Mike I. gets a solid back and a good pick, but Miller gets the best player.",
+    "grades": [
+     {
+      "uid": "740995002905288704",
+      "team": "Miller",
+      "grade": "A-"
+     },
+     {
+      "uid": "741829262113611776",
+      "team": "Mike I.",
+      "grade": "B"
+     }
+    ],
+    "verdict": "Miller wins on talent.",
+    "written": "2022-11-16",
+    "by": "seed"
+   },
+   "review": {
+    "title": "St. Brown Was the Prize",
+    "body": "St. Brown gave Miller 130.9 started points in 7 weeks. Montgomery gave Mike I. 92.2 in the same stretch.\n\nMike I. holds a 2025 1st, but Miller got a young star.",
+    "grades": [
+     {
+      "uid": "740995002905288704",
+      "team": "Miller",
+      "grade": "A"
+     },
+     {
+      "uid": "741829262113611776",
+      "team": "Mike I.",
+      "grade": "B"
+     }
+    ],
+    "verdict": "Miller won.",
+    "written": "2023-11-16",
+    "by": "seed"
+   }
+  },
+  "899082022906150912": {
+   "initial": {
+    "title": "MVS for Mostert",
+    "body": "Mike I. gets Marquez Valdes-Scantling and a 2025 5th; DS gets Raheem Mostert (10.7 a game) and a 2025 4th.\n\nDS moves up a round and gets a working back. Slight edge DS.",
+    "grades": [
+     {
+      "uid": "741829262113611776",
+      "team": "Mike I.",
+      "grade": "C"
+     },
+     {
+      "uid": "741831358837862400",
+      "team": "DS",
+      "grade": "B"
+     }
+    ],
+    "verdict": "DS slightly.",
+    "written": "2022-11-17",
+    "by": "seed"
+   },
+   "review": {
+    "title": "Mostert Paid Off",
+    "body": "Mostert gave DS 53 started points. MVS gave Mike I. 40.9, only 5.8 started.",
+    "grades": [
+     {
+      "uid": "741829262113611776",
+      "team": "Mike I.",
+      "grade": "C"
+     },
+     {
+      "uid": "741831358837862400",
+      "team": "DS",
+      "grade": "B+"
+     }
+    ],
+    "verdict": "DS won.",
+    "written": "2023-11-17",
+    "by": "seed"
+   }
+  },
+  "1004814527742996480": {
+   "initial": {
+    "title": "Zack Gets His 3rd Back",
+    "body": "Draft-day swap: Zack gets his own 2023 3rd back and pays with a 2024 3rd. Same round, one year apart.\n\nZack wants the pick now; DS is happy to wait.",
+    "grades": [
+     {
+      "uid": "496100358313996288",
+      "team": "Zack",
+      "grade": "B"
+     },
+     {
+      "uid": "741831358837862400",
+      "team": "DS",
+      "grade": "B"
+     }
+    ],
+    "verdict": "Even.",
+    "written": "2023-09-05",
+    "by": "seed"
+   },
+   "review": {
+    "title": "Pick Swap, No Change",
+    "body": "Same round, one year apart. Nothing about this swap has changed.",
+    "grades": [
+     {
+      "uid": "496100358313996288",
+      "team": "Zack",
+      "grade": "B"
+     },
+     {
+      "uid": "741831358837862400",
+      "team": "DS",
+      "grade": "B"
+     }
+    ],
+    "verdict": "Even.",
+    "written": "2024-09-04",
+    "by": "seed"
+   }
+  },
+  "1004828881079164928": {
+   "initial": {
+    "title": "DR Moves Up a Round",
+    "body": "DR gets Nick's 2024 3rd for Billy's 2023 4th. DR moves up a round in exchange for waiting a year.\n\nNick wants the pick now.",
+    "grades": [
+     {
+      "uid": "735771372873240576",
+      "team": "DR",
+      "grade": "B+"
+     },
+     {
+      "uid": "741830222634450944",
+      "team": "Nick",
+      "grade": "B"
+     }
+    ],
+    "verdict": "DR slightly.",
+    "written": "2023-09-05",
+    "by": "seed"
+   },
+   "review": {
+    "title": "DR Got the Better Pick",
+    "body": "DR got a round higher for a year's wait. Still DR.",
+    "grades": [
+     {
+      "uid": "735771372873240576",
+      "team": "DR",
+      "grade": "B+"
+     },
+     {
+      "uid": "741830222634450944",
+      "team": "Nick",
+      "grade": "B"
+     }
+    ],
+    "verdict": "DR slightly.",
+    "written": "2024-09-04",
+    "by": "seed"
+   }
+  },
+  "1004912742484086784": {
+   "initial": {
+    "title": "Ryan Loads Up on 2023 Picks",
+    "body": "Ryan gets three 2023 picks (two 4ths and a 5th) for a 2024 6th, a 2025 4th and a 2025 5th. Ryan wants picks now; DS is banking them for later.\n\nThree picks for three picks.",
+    "grades": [
+     {
+      "uid": "741830308315795456",
+      "team": "Ryan",
+      "grade": "B"
+     },
+     {
+      "uid": "741831358837862400",
+      "team": "DS",
+      "grade": "B"
+     }
+    ],
+    "verdict": "Even.",
+    "written": "2023-09-05",
+    "by": "seed"
+   },
+   "review": {
+    "title": "Even Pick Swap",
+    "body": "Ryan used the 2023 picks right away; DS waited. Still even.",
+    "grades": [
+     {
+      "uid": "741830308315795456",
+      "team": "Ryan",
+      "grade": "B"
+     },
+     {
+      "uid": "741831358837862400",
+      "team": "DS",
+      "grade": "B"
+     }
+    ],
+    "verdict": "Even.",
+    "written": "2024-09-04",
+    "by": "seed"
+   }
+  },
+  "1014574284175507456": {
+   "initial": {
+    "title": "DR Goes All In on Lamar and Kelce",
+    "body": "DR adds Lamar Jackson (19.2 a game) and Travis Kelce (17.6) for Deebo Samuel (19.5), DR's 2024 1st and a 2025 3rd. In superflex, Lamar is a franchise quarterback, and DR gets Kelce back two years after selling him to Miller.\n\nMiller gets a 1st and a good receiver. DR gets the two best players in the deal.",
+    "grades": [
+     {
+      "uid": "735771372873240576",
+      "team": "DR",
+      "grade": "A"
+     },
+     {
+      "uid": "740995002905288704",
+      "team": "Miller",
+      "grade": "B"
+     }
+    ],
+    "verdict": "DR gets the two best players.",
+    "written": "2023-10-02",
+    "by": "seed"
+   },
+   "review": {
+    "title": "Lamar and Kelce Delivered",
+    "body": "Lamar gave DR 334.6 started points and Kelce added 193.9. DR made the 2023 final. Deebo gave Miller 226.3, a strong return, and Miller holds DR's 2024 1st.\n\nBoth sides got value, but DR got the most.",
+    "grades": [
+     {
+      "uid": "735771372873240576",
+      "team": "DR",
+      "grade": "A+"
+     },
+     {
+      "uid": "740995002905288704",
+      "team": "Miller",
+      "grade": "B"
+     }
+    ],
+    "verdict": "DR won.",
+    "written": "2024-10-01",
+    "by": "seed"
+   }
+  },
+  "1014589902681448448": {
+   "initial": {
+    "title": "Miller Takes Kyle Pitts",
+    "body": "Miller gets Kyle Pitts (7.0 a game) for a 2024 9th. A 23-year-old tight end for almost nothing.\n\nDR gives up on Pitts after a rough year.",
+    "grades": [
+     {
+      "uid": "735771372873240576",
+      "team": "DR",
+      "grade": "C"
+     },
+     {
+      "uid": "740995002905288704",
+      "team": "Miller",
+      "grade": "A"
+     }
+    ],
+    "verdict": "Miller wins.",
+    "written": "2023-10-02",
+    "by": "seed"
+   },
+   "review": {
+    "title": "Pitts Started for Miller",
+    "body": "Pitts gave Miller 146.4 started points. DR got a 9th.",
+    "grades": [
+     {
+      "uid": "735771372873240576",
+      "team": "DR",
+      "grade": "D"
+     },
+     {
+      "uid": "740995002905288704",
+      "team": "Miller",
+      "grade": "A"
+     }
+    ],
+    "verdict": "Miller won.",
+    "written": "2024-10-01",
+    "by": "seed"
+   }
+  },
+  "1017584466635669504": {
+   "initial": {
+    "title": "Nick Buys Davante Adams",
+    "body": "Nick gets Davante Adams (22.7 a game, age 31) for Rachaad White and a 2024 1st. A win-now move for Nick.\n\nPaul gets a young starting back and a 1st. Paul gets the better long-term package.",
+    "grades": [
+     {
+      "uid": "422072208043540480",
+      "team": "Paul",
+      "grade": "A-"
+     },
+     {
+      "uid": "741830222634450944",
+      "team": "Nick",
+      "grade": "B"
+     }
+    ],
+    "verdict": "Paul gets the better long-term package.",
+    "written": "2023-10-10",
+    "by": "seed"
+   },
+   "review": {
+    "title": "White Outscored Adams",
+    "body": "White gave Paul 208.4 started points; Adams gave Nick 150.6. Paul also got a 1st and won the 2023 title.\n\nPaul won this one going away.",
+    "grades": [
+     {
+      "uid": "422072208043540480",
+      "team": "Paul",
+      "grade": "A"
+     },
+     {
+      "uid": "741830222634450944",
+      "team": "Nick",
+      "grade": "C"
+     }
+    ],
+    "verdict": "Paul won.",
+    "written": "2024-10-09",
+    "by": "seed"
+   }
+  },
+  "1018314697646448640": {
+   "initial": {
+    "title": "Nick Gambles on Kyler",
+    "body": "Nick gets Kyler Murray, who has not played yet this season, for Daniel Jones (10.2 a game) and a 2024 4th.\n\nIn superflex, Kyler's ceiling is worth the wait. Nick gets the better quarterback.",
+    "grades": [
+     {
+      "uid": "741830308315795456",
+      "team": "Ryan",
+      "grade": "B"
+     },
+     {
+      "uid": "741830222634450944",
+      "team": "Nick",
+      "grade": "A-"
+     }
+    ],
+    "verdict": "Nick gets the better quarterback.",
+    "written": "2023-10-12",
+    "by": "seed"
+   },
+   "review": {
+    "title": "Kyler Was the Better QB",
+    "body": "Kyler gave Nick 124.6 started points. Daniel Jones gave Ryan 1.9.",
+    "grades": [
+     {
+      "uid": "741830308315795456",
+      "team": "Ryan",
+      "grade": "D"
+     },
+     {
+      "uid": "741830222634450944",
+      "team": "Nick",
+      "grade": "A"
+     }
+    ],
+    "verdict": "Nick won.",
+    "written": "2024-10-11",
+    "by": "seed"
+   }
+  },
+  "1018329809132544000": {
+   "initial": {
+    "title": "Shelly Pays Big for DK Metcalf",
+    "body": "Shelly gets DK Metcalf (14.2 a game, age 26) and pays with Zay Flowers (12.4, age 23), a 2024 1st and a 2024 2nd.\n\nThat is a rookie receiver and two premium picks for one veteran. Miller wins this.",
+    "grades": [
+     {
+      "uid": "740995002905288704",
+      "team": "Miller",
+      "grade": "A"
+     },
+     {
+      "uid": "793537340185374720",
+      "team": "Shelly",
+      "grade": "B-"
+     }
+    ],
+    "verdict": "Miller wins.",
+    "written": "2023-10-12",
+    "by": "seed"
+   },
+   "review": {
+    "title": "Flowers Outscored Metcalf",
+    "body": "Flowers gave Miller 226.5 started points; Metcalf gave Shelly 166.6. Miller also got a 1st and a 2nd.",
+    "grades": [
+     {
+      "uid": "740995002905288704",
+      "team": "Miller",
+      "grade": "A+"
+     },
+     {
+      "uid": "793537340185374720",
+      "team": "Shelly",
+      "grade": "C"
+     }
+    ],
+    "verdict": "Miller won.",
+    "written": "2024-10-11",
+    "by": "seed"
+   }
+  },
+  "1018333003110449152": {
+   "initial": {
+    "title": "Shelly Adds McLaurin",
+    "body": "Shelly gets Terry McLaurin (12.6 a game) for the Jets defense and a 2024 3rd.\n\nShelly gets the better player.",
+    "grades": [
+     {
+      "uid": "793537340185374720",
+      "team": "Shelly",
+      "grade": "B+"
+     },
+     {
+      "uid": "741830308315795456",
+      "team": "Ryan",
+      "grade": "B-"
+     }
+    ],
+    "verdict": "Shelly gets the better player.",
+    "written": "2023-10-12",
+    "by": "seed"
+   },
+   "review": {
+    "title": "McLaurin Was a Bench Piece",
+    "body": "McLaurin gave Shelly 134.5 points, but only 60.7 started. Ryan got a 3rd.",
+    "grades": [
+     {
+      "uid": "793537340185374720",
+      "team": "Shelly",
+      "grade": "C+"
+     },
+     {
+      "uid": "741830308315795456",
+      "team": "Ryan",
+      "grade": "B"
+     }
+    ],
+    "verdict": "Ryan slightly.",
+    "written": "2024-10-11",
+    "by": "seed"
+   }
+  },
+  "1018343745424887808": {
+   "initial": {
+    "title": "Zack Buys Alvin Kamara",
+    "body": "Zack gets Alvin Kamara (20.1 a game) for Antonio Gibson, a 2025 1st and a 2025 5th.\n\nMiller sells Kamara a year after buying him from DR. Zack gets the best player.",
+    "grades": [
+     {
+      "uid": "740995002905288704",
+      "team": "Miller",
+      "grade": "B"
+     },
+     {
+      "uid": "496100358313996288",
+      "team": "Zack",
+      "grade": "A-"
+     }
+    ],
+    "verdict": "Zack gets the best player.",
+    "written": "2023-10-12",
+    "by": "seed"
+   },
+   "review": {
+    "title": "Kamara Was the Star",
+    "body": "Kamara gave Zack 329.5 started points. Gibson gave Miller 13.7. Miller still holds Zack's 1st.",
+    "grades": [
+     {
+      "uid": "740995002905288704",
+      "team": "Miller",
+      "grade": "C+"
+     },
+     {
+      "uid": "496100358313996288",
+      "team": "Zack",
+      "grade": "A"
+     }
+    ],
+    "verdict": "Zack won.",
+    "written": "2024-10-11",
+    "by": "seed"
+   }
+  },
+  "1021864897149468672": {
+   "initial": {
+    "title": "Nick Buys Low on Jonathan Taylor",
+    "body": "Nick gets Jonathan Taylor (8.0 a game in his first two games back) and a 2024 5th for K.J. Osborn and a 2024 2nd. Buying low on a star back.\n\nRyan gets a 2nd for a back who is not producing yet.",
+    "grades": [
+     {
+      "uid": "741830308315795456",
+      "team": "Ryan",
+      "grade": "B-"
+     },
+     {
+      "uid": "741830222634450944",
+      "team": "Nick",
+      "grade": "A"
+     }
+    ],
+    "verdict": "Nick wins.",
+    "written": "2023-10-22",
+    "by": "seed"
+   },
+   "review": {
+    "title": "Taylor Was a Steal",
+    "body": "Taylor gave Nick 164.5 started points. Osborn gave Ryan 0. Ryan has a 2nd.",
+    "grades": [
+     {
+      "uid": "741830308315795456",
+      "team": "Ryan",
+      "grade": "C-"
+     },
+     {
+      "uid": "741830222634450944",
+      "team": "Nick",
+      "grade": "A+"
+     }
+    ],
+    "verdict": "Nick won.",
+    "written": "2024-10-21",
+    "by": "seed"
+   }
+  },
+  "1137507503656783872": {
+   "initial": {
+    "title": "DR Trades Three Late Picks for One",
+    "body": "DR gets Nick's 2025 6th for three late 2024 picks (an 8th and two 9ths). Consolidation.",
+    "grades": [
+     {
+      "uid": "735771372873240576",
+      "team": "DR",
+      "grade": "B"
+     },
+     {
+      "uid": "741830222634450944",
+      "team": "Nick",
+      "grade": "B"
+     }
+    ],
+    "verdict": "Even.",
+    "written": "2024-09-05",
+    "by": "seed"
+   },
+   "review": {
+    "title": "Even",
+    "body": "Late picks for one slightly earlier pick. Nothing has changed.",
+    "grades": [
+     {
+      "uid": "735771372873240576",
+      "team": "DR",
+      "grade": "B"
+     },
+     {
+      "uid": "741830222634450944",
+      "team": "Nick",
+      "grade": "B"
+     }
+    ],
+    "verdict": "Even.",
+    "written": "2025-09-05",
+    "by": "seed"
+   }
+  },
+  "1137515131376705536": {
+   "initial": {
+    "title": "Late-Round Swap",
+    "body": "DR moves up a round in 2025, from a 10th to Zack's 9th. Small change.",
+    "grades": [
+     {
+      "uid": "735771372873240576",
+      "team": "DR",
+      "grade": "B"
+     },
+     {
+      "uid": "496100358313996288",
+      "team": "Zack",
+      "grade": "B"
+     }
+    ],
+    "verdict": "Even.",
+    "written": "2024-09-05",
+    "by": "seed"
+   },
+   "review": {
+    "title": "Even",
+    "body": "A 9th for a 10th. Nothing happened.",
+    "grades": [
+     {
+      "uid": "735771372873240576",
+      "team": "DR",
+      "grade": "B"
+     },
+     {
+      "uid": "496100358313996288",
+      "team": "Zack",
+      "grade": "B"
+     }
+    ],
+    "verdict": "Even.",
+    "written": "2025-09-05",
+    "by": "seed"
+   }
+  },
+  "1137575489339801600": {
+   "initial": {
+    "title": "DR Lands Justin Jefferson",
+    "body": "Season-opener blockbuster: DR gets Justin Jefferson for Brandon Aiyuk, straight up. No picks, no filler, just two WR1s changing jerseys.\n\nJefferson is the better player by a clear margin and only a year older. Ryan must see something in Aiyuk that the rest of us do not. DR wins this the moment it is accepted.",
+    "grades": [
+     {
+      "uid": "735771372873240576",
+      "team": "DR",
+      "grade": "A"
+     },
+     {
+      "uid": "741830308315795456",
+      "team": "Ryan",
+      "grade": "C"
+     }
+    ],
+    "verdict": "DR wins.",
+    "written": "2024-09-06",
+    "by": "seed"
+   },
+   "review": {
+    "title": "Jefferson Was a Superstar",
+    "body": "Jefferson gave DR 323.9 started points over the next year. Aiyuk gave Ryan 58.1 before falling out of the lineup.\n\nRyan still won the 2024 title, which says a lot about the rest of that roster. This trade did not help.",
+    "grades": [
+     {
+      "uid": "735771372873240576",
+      "team": "DR",
+      "grade": "A+"
+     },
+     {
+      "uid": "741830308315795456",
+      "team": "Ryan",
+      "grade": "D"
+     }
+    ],
+    "verdict": "DR won, by more than 250 points.",
+    "written": "2025-09-06",
+    "by": "seed"
+   }
+  },
+  "1147156893039800320": {
+   "initial": {
+    "title": "Pickens for Dobbins",
+    "body": "Paul gets George Pickens (11.4 a game, age 24); Ryan gets J.K. Dobbins (12.6, age 26), who is healthy and running well again.\n\nA receiver-for-back swap that fits both rosters. Paul gets the younger player, Ryan gets the hotter one. Even.",
+    "grades": [
+     {
+      "uid": "422072208043540480",
+      "team": "Paul",
+      "grade": "B"
+     },
+     {
+      "uid": "741830308315795456",
+      "team": "Ryan",
+      "grade": "B"
+     }
+    ],
+    "verdict": "Even: depends on whether you need a receiver or a back.",
+    "written": "2024-10-02",
+    "by": "seed"
+   },
+   "review": {
+    "title": "Even on the Field, and Ryan Got a Ring",
+    "body": "Pickens gave Paul 193 points but only 121 of them in the lineup. Dobbins gave Ryan 177.8, with 138.8 started, and Ryan won the 2024 title.\n\nThe original take holds: nearly identical output. Ryan used his more, and that is the tiebreaker. Two years later Ryan bought Pickens back.",
+    "grades": [
+     {
+      "uid": "422072208043540480",
+      "team": "Paul",
+      "grade": "B"
+     },
+     {
+      "uid": "741830308315795456",
+      "team": "Ryan",
+      "grade": "B+"
+     }
+    ],
+    "verdict": "Even, with a slight edge to the team that won the title.",
+    "written": "2025-10-02",
+    "by": "seed"
+   }
+  },
+  "1151839549526507520": {
+   "initial": {
+    "title": "Ryan Buys Saquon Barkley",
+    "body": "Ryan gets Saquon Barkley, who is scoring 24.5 a game in a new offense, for rookie Braelon Allen, a 2025 1st and a 2025 3rd.\n\nThat is a real price, and Barkley is 28. But he is the best back in fantasy right now, and Ryan is chasing a title. DS gets a 21-year-old back and two good picks. This is a classic win-now vs. rebuild trade, and both sides know exactly what they are doing.",
+    "grades": [
+     {
+      "uid": "741830308315795456",
+      "team": "Ryan",
+      "grade": "A"
+     },
+     {
+      "uid": "741831358837862400",
+      "team": "DS",
+      "grade": "B"
+     }
+    ],
+    "verdict": "Ryan wins now; DS wins later, maybe.",
+    "written": "2024-10-15",
+    "by": "seed"
+   },
+   "review": {
+    "title": "Saquon Won Ryan a Title",
+    "body": "Barkley gave Ryan 339.1 started points over the next year, and Ryan won the 2024 championship. That is exactly what a 1st is for.\n\nAllen gave DS 38.6 points. DS later swapped the 2025 1st to Zack for Zack's 2026 1st, so the rebuild is still pending. A trophy beats a pick.",
+    "grades": [
+     {
+      "uid": "741830308315795456",
+      "team": "Ryan",
+      "grade": "A+"
+     },
+     {
+      "uid": "741831358837862400",
+      "team": "DS",
+      "grade": "C"
+     }
+    ],
+    "verdict": "Ryan won, with a ring to prove it.",
+    "written": "2025-10-15",
+    "by": "seed"
+   }
+  },
+  "1263330749159854080": {
+   "initial": {
+    "title": "DR Consolidates Late Picks",
+    "body": "Rookie-draft day: DR sends a 2025 6th and 7th to Ryan for Ryan's 2026 5th. Two lottery tickets become one slightly better ticket next year.",
+    "grades": [
+     {
+      "uid": "735771372873240576",
+      "team": "DR",
+      "grade": "B"
+     },
+     {
+      "uid": "741830308315795456",
+      "team": "Ryan",
+      "grade": "B"
+     }
+    ],
+    "verdict": "Even.",
+    "written": "2025-08-19",
+    "by": "seed"
+   },
+   "review": {
+    "title": "Still Even",
+    "body": "Late picks rarely matter, and these did not change anything. Even.",
+    "grades": [
+     {
+      "uid": "735771372873240576",
+      "team": "DR",
+      "grade": "B"
+     },
+     {
+      "uid": "741830308315795456",
+      "team": "Ryan",
+      "grade": "B"
+     }
+    ],
+    "verdict": "Even.",
+    "written": "2026-08-19",
+    "by": "seed"
+   }
+  },
+  "1263338172125827072": {
+   "initial": {
+    "title": "Ryan Stocks Up on Late Picks",
+    "body": "Ryan takes DS's 2025 7th and 8th for a 2026 7th. Ryan likes this rookie class more than next year's.",
+    "grades": [
+     {
+      "uid": "741830308315795456",
+      "team": "Ryan",
+      "grade": "B"
+     },
+     {
+      "uid": "741831358837862400",
+      "team": "DS",
+      "grade": "B"
+     }
+    ],
+    "verdict": "Even.",
+    "written": "2025-08-19",
+    "by": "seed"
+   },
+   "review": {
+    "title": "Still Even",
+    "body": "Late picks moved around. Nothing to grade.",
+    "grades": [
+     {
+      "uid": "741830308315795456",
+      "team": "Ryan",
+      "grade": "B"
+     },
+     {
+      "uid": "741831358837862400",
+      "team": "DS",
+      "grade": "B"
+     }
+    ],
+    "verdict": "Even.",
+    "written": "2026-08-19",
+    "by": "seed"
+   }
+  },
+  "1263658902684176384": {
+   "initial": {
+    "title": "Zack and DS Swap Firsts",
+    "body": "Zack gets a 2025 1st (originally Ryan's, the one DS got for Saquon Barkley) for Zack's own 2026 1st.\n\nZack wants to pick this year. DS gambles that Zack's 2026 pick lands higher than Ryan's 2025 pick did. Even.",
+    "grades": [
+     {
+      "uid": "496100358313996288",
+      "team": "Zack",
+      "grade": "B"
+     },
+     {
+      "uid": "741831358837862400",
+      "team": "DS",
+      "grade": "B"
+     }
+    ],
+    "verdict": "Even.",
+    "written": "2025-08-19",
+    "by": "seed"
+   },
+   "review": {
+    "title": "Firsts Swapped, Verdict Pending",
+    "body": "Zack used the 2025 1st; DS holds Zack's 2026 1st. Where that 2026 pick lands decides this one.",
+    "grades": [
+     {
+      "uid": "496100358313996288",
+      "team": "Zack",
+      "grade": "B"
+     },
+     {
+      "uid": "741831358837862400",
+      "team": "DS",
+      "grade": "B"
+     }
+    ],
+    "verdict": "Still even.",
+    "written": "2026-08-19",
+    "by": "seed"
+   }
+  },
+  "1264031997538340864": {
+   "initial": {
+    "title": "DR Grabs a 2026 7th",
+    "body": "DR gets Nick's 2026 7th for a 2025 8th and 9th. Deep-roster housekeeping.",
+    "grades": [
+     {
+      "uid": "735771372873240576",
+      "team": "DR",
+      "grade": "B"
+     },
+     {
+      "uid": "741830222634450944",
+      "team": "Nick",
+      "grade": "B"
+     }
+    ],
+    "verdict": "Even.",
+    "written": "2025-08-20",
+    "by": "seed"
+   },
+   "review": {
+    "title": "Still Even",
+    "body": "Late picks. Even.",
+    "grades": [
+     {
+      "uid": "735771372873240576",
+      "team": "DR",
+      "grade": "B"
+     },
+     {
+      "uid": "741830222634450944",
+      "team": "Nick",
+      "grade": "B"
+     }
+    ],
+    "verdict": "Even.",
+    "written": "2026-08-20",
+    "by": "seed"
+   }
+  },
+  "1277125012544835584": {
+   "initial": {
+    "title": "Miller Buys Javonte Williams",
+    "body": "Miller gets Javonte Williams, who is off to a 19.2-a-game start, for Brian Thomas Jr., a 23-year-old receiver stuck at 8.5 a game.\n\nThis is a sell-low on Thomas by Paul, or a smart buy-low, depending on your view. Miller gets the hot hand. Even at the time.",
+    "grades": [
+     {
+      "uid": "740995002905288704",
+      "team": "Miller",
+      "grade": "B"
+     },
+     {
+      "uid": "422072208043540480",
+      "team": "Paul",
+      "grade": "B"
+     }
+    ],
+    "verdict": "Even: hot hand vs. upside.",
+    "written": "2025-09-26",
+    "by": "seed"
+   },
+   "review": {
+    "title": "Williams Ran Away With It",
+    "body": "Williams gave Miller 267 points over the next year, 248 of them in the lineup. Thomas gave Paul 121.3 points, half of them on the bench.\n\nThomas is still young, so Paul may yet get value. But a year later, this one is Miller's.",
+    "grades": [
+     {
+      "uid": "740995002905288704",
+      "team": "Miller",
+      "grade": "A"
+     },
+     {
+      "uid": "422072208043540480",
+      "team": "Paul",
+      "grade": "C+"
+     }
+    ],
+    "verdict": "Miller won.",
+    "written": "2026-09-26",
+    "by": "seed"
+   }
+  },
+  "1283805731010666496": {
+   "initial": {
+    "title": "Shelly Pays Two Picks for Achane",
+    "body": "Shelly gets De'Von Achane (18.5 a game, age 24) for Shelly's 2026 1st and 3rd.\n\nA lot of draft capital, but Achane is a young star at running back. Miller adds two more picks to a big collection. Slight edge to Miller, because 1sts are hard to get back.",
+    "grades": [
+     {
+      "uid": "740995002905288704",
+      "team": "Miller",
+      "grade": "B+"
+     },
+     {
+      "uid": "793537340185374720",
+      "team": "Shelly",
+      "grade": "B"
+     }
+    ],
+    "verdict": "Close; slight edge to Miller.",
+    "written": "2025-10-14",
+    "by": "seed"
+   },
+   "review": {
+    "title": "Achane Delivered",
+    "body": "Achane gave Shelly 199.3 started points in 11 weeks rostered. Miller has Shelly's 2026 1st and 3rd.\n\nShelly got what Shelly paid for: a young star back. The picks are still picks.",
+    "grades": [
+     {
+      "uid": "740995002905288704",
+      "team": "Miller",
+      "grade": "B"
+     },
+     {
+      "uid": "793537340185374720",
+      "team": "Shelly",
+      "grade": "B+"
+     }
+    ],
+    "verdict": "Shelly slightly.",
+    "written": "2026-10-14",
+    "by": "seed"
+   }
+  },
+  "1285325296752431104": {
+   "initial": {
+    "title": "DR Gets CeeDee Lamb",
+    "body": "DR gets CeeDee Lamb, 27, for Tre Tucker and DR's 2026 1st.\n\nLamb has been banged up and is at 19.1 a game, but he is a top-5 receiver when healthy. A 1st for a star receiver is a fair price, and Alec is building for later. DR gets the best player.",
+    "grades": [
+     {
+      "uid": "735771372873240576",
+      "team": "DR",
+      "grade": "A"
+     },
+     {
+      "uid": "807685850866503680",
+      "team": "Alec",
+      "grade": "B"
+     }
+    ],
+    "verdict": "DR wins.",
+    "written": "2025-10-18",
+    "by": "seed"
+   },
+   "review": {
+    "title": "Lamb Was a Star, but Alec Won the Year",
+    "body": "Lamb gave DR 316.8 started points over the next year. Tucker gave Alec 69.8, and Alec holds DR's 2026 1st.\n\nAlec still won the 2025 title, and DR finished runner-up again. On the trade alone, DR won. Lamb is also the player DR extended.",
+    "grades": [
+     {
+      "uid": "735771372873240576",
+      "team": "DR",
+      "grade": "A"
+     },
+     {
+      "uid": "807685850866503680",
+      "team": "Alec",
+      "grade": "B-"
+     }
+    ],
+    "verdict": "DR won the trade; Alec won the title.",
+    "written": "2026-10-18",
+    "by": "seed"
+   }
+  },
+  "1295569744585293824": {
+   "initial": {
+    "title": "Ryan Trades Adams for Odunze",
+    "body": "Ryan gets Rome Odunze (16.1 a game, age 23) and pays with Davante Adams (17.0, age 33) and a 2026 3rd.\n\nThe points are close, but the ages are a decade apart. Ryan gets younger without getting worse. Billy gets one more good run from Adams.",
+    "grades": [
+     {
+      "uid": "741830308315795456",
+      "team": "Ryan",
+      "grade": "A-"
+     },
+     {
+      "uid": "741830504143601664",
+      "team": "Billy",
+      "grade": "B"
+     }
+    ],
+    "verdict": "Ryan wins on age.",
+    "written": "2025-11-15",
+    "by": "seed"
+   },
+   "review": {
+    "title": "Adams Outscored Odunze",
+    "body": "Adams gave Billy 172.1 started points over the next year; Odunze gave Ryan 114.5, with 106 started.\n\nRyan still has the younger player, so this could swing back. For now, Billy won the year.",
+    "grades": [
+     {
+      "uid": "741830308315795456",
+      "team": "Ryan",
+      "grade": "B"
+     },
+     {
+      "uid": "741830504143601664",
+      "team": "Billy",
+      "grade": "B+"
+     }
+    ],
+    "verdict": "Billy slightly, for now.",
+    "written": "2026-11-15",
+    "by": "seed"
+   }
+  },
+  "1386046136925564928": {
+   "initial": {
+    "title": "Pick Swap: Miller Waits a Year",
+    "body": "Miller swaps a 2026 5th for Ryan's 2027 5th. Same round, one year later. Ryan wants to pick sooner.",
+    "grades": [
+     {
+      "uid": "740995002905288704",
+      "team": "Miller",
+      "grade": "B"
+     },
+     {
+      "uid": "741830308315795456",
+      "team": "Ryan",
+      "grade": "B"
+     }
+    ],
+    "verdict": "Even.",
+    "written": "2026-07-23",
+    "by": "seed"
+   }
+  },
+  "1392669107165360128": {
+   "initial": {
+    "title": "Pick Swap: Ryan Wants This Class",
+    "body": "Ryan gets Alec's 2026 7th for a 2027 6th. Ryan pays a round to pick a year earlier.",
+    "grades": [
+     {
+      "uid": "741830308315795456",
+      "team": "Ryan",
+      "grade": "B"
+     },
+     {
+      "uid": "807685850866503680",
+      "team": "Alec",
+      "grade": "B"
+     }
+    ],
+    "verdict": "Even.",
+    "written": "2026-08-10",
+    "by": "seed"
+   }
+  },
+  "1392949158104530944": {
+   "initial": {
+    "title": "Pick Swap: Paul Moves Up in Time",
+    "body": "Paul gets Alec's 2026 5th for a 2027 4th. Paul gives up a round to pick a year sooner.",
+    "grades": [
+     {
+      "uid": "422072208043540480",
+      "team": "Paul",
+      "grade": "B"
+     },
+     {
+      "uid": "807685850866503680",
+      "team": "Alec",
+      "grade": "B+"
+     }
+    ],
+    "verdict": "Slight edge to Alec for the higher round.",
+    "written": "2026-08-11",
+    "by": "seed"
+   }
+  },
+  "1392989189544345600": {
+   "initial": {
+    "title": "Paul Moves Up Within the 4th",
+    "body": "Paul gets Ryan's 2026 4th and gives up Paul's own 2026 4th plus a 2027 6th. Paul is moving up within the round, and paying a late pick for it.",
+    "grades": [
+     {
+      "uid": "422072208043540480",
+      "team": "Paul",
+      "grade": "B"
+     },
+     {
+      "uid": "741830308315795456",
+      "team": "Ryan",
+      "grade": "B"
+     }
+    ],
+    "verdict": "Even.",
+    "written": "2026-08-11",
+    "by": "seed"
+   }
+  },
+  "1393310007365218304": {
+   "initial": {
+    "title": "DR Moves Up Within the 5th",
+    "body": "DR gets Zack's 2026 5th and gives up DR's own 5th plus a 7th. DR moves up within the round for the price of a late pick.",
+    "grades": [
+     {
+      "uid": "735771372873240576",
+      "team": "DR",
+      "grade": "B"
+     },
+     {
+      "uid": "496100358313996288",
+      "team": "Zack",
+      "grade": "B"
+     }
+    ],
+    "verdict": "Even.",
+    "written": "2026-08-12",
+    "by": "seed"
+   }
+  },
+  "1415747146103181312": {
+   "initial": {
+    "title": "Miller Buys Tetairoa McMillan",
+    "body": "Miller gets Tetairoa McMillan, a 24-year-old receiver who is scoring 18.6 a game. Paul gets DJ Moore (12.1, age 30), Germie Bernard (4.3, age 23) and Miller's 2027 1st.\n\nMcMillan is the best and youngest proven player in the deal, and young star receivers are the best asset in dynasty. But a 1st plus a starter is a real price. Close, with a slight edge to Miller.",
+    "grades": [
+     {
+      "uid": "740995002905288704",
+      "team": "Miller",
+      "grade": "B+"
+     },
+     {
+      "uid": "422072208043540480",
+      "team": "Paul",
+      "grade": "B"
+     }
+    ],
+    "verdict": "Close; slight edge to Miller.",
+    "written": "2026-10-13",
+    "by": "seed"
+   }
+  },
+  "1416614826041495552": {
+   "initial": {
+    "title": "Miller Buys Jordan Love for a 2nd",
+    "body": "Three days after the McMillan trade, Miller adds Jordan Love (18.0 a game, age 28) for a 2027 2nd.\n\nIn superflex, a starting quarterback in his prime for a 2nd is cheap. Miller is clearly all in for 2026.",
+    "grades": [
+     {
+      "uid": "740995002905288704",
+      "team": "Miller",
+      "grade": "A-"
+     },
+     {
+      "uid": "741830308315795456",
+      "team": "Ryan",
+      "grade": "B-"
+     }
+    ],
+    "verdict": "Miller wins.",
+    "written": "2026-10-16",
+    "by": "seed"
+   }
+  },
+  "1421008850844168192": {
+   "initial": {
+    "title": "DR Goes Back to Kyle Pitts",
+    "body": "DR trades for Kyle Pitts (10.7 a game) for the second time, giving up Pat Freiermuth and a 2027 4th.\n\nPitts is the better player right now. DS gets a tight end and a pick. Even.",
+    "grades": [
+     {
+      "uid": "735771372873240576",
+      "team": "DR",
+      "grade": "B"
+     },
+     {
+      "uid": "741831358837862400",
+      "team": "DS",
+      "grade": "B"
+     }
+    ],
+    "verdict": "Even.",
+    "written": "2026-10-28",
+    "by": "seed"
+   }
+  },
+  "1422750917760909312": {
+   "initial": {
+    "title": "DR Swaps Lamar for Jayden Daniels",
+    "body": "Quarterback for quarterback: DR sends Lamar Jackson (19.8 a game, age 30) to Ryan for Jayden Daniels (21.4, age 26).\n\nDaniels is four years younger and scoring more. In dynasty superflex, that is a clear win for DR. Ryan gets a proven star for the playoff run.",
+    "grades": [
+     {
+      "uid": "735771372873240576",
+      "team": "DR",
+      "grade": "A"
+     },
+     {
+      "uid": "741830308315795456",
+      "team": "Ryan",
+      "grade": "B"
+     }
+    ],
+    "verdict": "DR wins on age and points.",
+    "written": "2026-11-01",
+    "by": "seed"
+   }
+  },
+  "1422991061772427264": {
+   "initial": {
+    "title": "Ryan Reloads With Pickens and Cousins",
+    "body": "Ryan gets George Pickens (13.9 a game, age 26) back, along with Kirk Cousins (17.6, age 38). Paul gets two young players: Luther Burden III (13.9, age 23) and Kyle Monangai (14.8, age 24).\n\nRyan is in win-now mode, and Cousins is a short-term quarterback. Paul gets the younger pieces. Even, with different goals.",
+    "grades": [
+     {
+      "uid": "422072208043540480",
+      "team": "Paul",
+      "grade": "B"
+     },
+     {
+      "uid": "741830308315795456",
+      "team": "Ryan",
+      "grade": "B"
+     }
+    ],
+    "verdict": "Even: youth for now.",
+    "written": "2026-11-02",
+    "by": "seed"
+   }
+  }
+ },
+ "updated": "2026-12-17T00:59:42.910Z"
+}

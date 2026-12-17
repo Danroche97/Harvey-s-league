@@ -43,6 +43,7 @@ The examples in `league.json` are placeholders, so replace them with your real r
 - **Matchups:** any week, with both starting lineups and player points
 - **Standings:** seeds with playoff, Toilet Bowl and league loser tags, both brackets, and draft lottery odds. Tap a team to see its contracts.
 - **Cap:** every team's cap use against the 34-year limit, plus a **Sheet check** for the commish
+- **History:** the trophy case, all-time standings (head-to-head, median and playoff records), start/sit accuracy for every owner and season, owner pages with head-to-head records against everyone, and the trade archive with graded blog posts
 - **Rules:** the by-laws as a searchable rulebook
 - **Moves** (linked from Home): trades, waivers and free-agent pickups by week
 
@@ -96,6 +97,29 @@ Normally you never need this. If the starting point ever has to be rebuilt, edit
 `node tests/cap.test.js` checks the cap rules: pickups, the 3, 4 and 5-year dead-cap cases, trades, extensions and each edit type.
 
 Data comes from Sleeper's public read-only API, which needs no login. Player names are cached on each phone for a day.
+
+## League history and the trade blog
+
+Past seasons don't change, so the History tab reads two files instead of making hundreds of Sleeper requests:
+
+- `data/history.json`: every season, game, start/sit grade and trade. Rebuild it with `node tools/build-history.mjs` (it follows `previous_league_id` back to the league's first season).
+- `data/trade-blog.json`: one post per trade. Every trade gets an **initial reaction** with a letter grade for each side, written only from what was known that day. A year later it gets a **1 year later review** written from how the players actually scored on their new teams.
+
+**Start/sit accuracy** is the share of starting spots, in regular-season weeks, filled by a player who was in that week's best possible lineup. The best lineup fills the fixed slots first, then the flex spots from narrowest to widest. Ties count as correct.
+
+### Writing new posts with Claude
+
+`tools/write-trade-blog.mjs` writes the missing posts with the Claude API (model `claude-opus-5-5`). It writes an initial reaction for each new trade, and a review for each trade that turned a year old. Posts already in the file are kept.
+
+```
+npm install
+ant auth login        # or set ANTHROPIC_API_KEY
+node tools/build-history.mjs && node tools/write-trade-blog.mjs
+```
+
+Use `--dry-run` to see the prompts without calling the API, `--limit 5` to write only a few, and `--redo <tradeId>` to rewrite one trade. Server-side fallbacks are on: if Claude's safety checks decline a post, the API retries it on a fallback model in the same call. The first 64 posts were written from the same data (marked `"by":"seed"`). Edit any post by hand in `data/trade-blog.json`.
+
+**Automatic updates:** `.github/workflows/history.yml` runs both scripts every morning and commits any changes. On GitHub, add your key under Settings → Secrets and variables → Actions as `ANTHROPIC_API_KEY`. Without the key, the history still updates; only new posts wait.
 
 ## Updating the app's code
 

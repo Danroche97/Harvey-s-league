@@ -179,7 +179,7 @@ td.tm{white-space:normal}
 .check{margin-top:20px}
 .bracket{grid-auto-columns:minmax(175px,1fr)}
 .av{display:inline-block}
-@media(max-width:480px){.std th:nth-child(5),.std td:nth-child(5){display:none}}
+@media(max-width:480px){.std:not(.hist) th:nth-child(5),.std:not(.hist) td:nth-child(5){display:none}}
 
 /* automatic cap + commish */
 .warn{border-color:var(--pylon)}
@@ -206,3 +206,36 @@ dialog .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .banner a{color:#fff;font-weight:600}
 .ok{color:var(--win);font-weight:600}
 #edWarn:empty{display:none}
+
+/* ----- history ----- */
+.back{display:inline-block;margin-top:16px;font-weight:600;text-decoration:none;color:var(--mute)}
+.troph{display:flex;gap:14px;align-items:flex-start}
+.troph .yr{font:800 28px/1 "Barlow Condensed",sans-serif;color:var(--pylon)}
+.troph .champ{font-weight:700;font-size:18px}
+.troph a,table.hist a,.post a{text-decoration:none;font-weight:600}
+table.hist td{vertical-align:top}
+table.hist .small{font-weight:400}
+table.ss td{text-align:center}
+table.ss td.top{color:var(--pylon);font-weight:800}
+a.card.trade{display:block;text-decoration:none}
+a.card.trade h3{margin:4px 0 8px}
+.tside{display:flex;gap:10px;align-items:flex-start;margin-top:6px;font-size:15px}
+.tside.me b{color:var(--pylon)}
+.grade{flex:none;display:inline-grid;place-items:center;min-width:34px;height:28px;padding:0 6px;border-radius:8px;
+  font:800 16px/1 "Barlow Condensed",sans-serif;background:var(--line);color:var(--ink)}
+.grade.gA{background:var(--win);color:#fff}
+.grade.gB{background:light-dark(#cfe8d9,#244a36)}
+.grade.gC{background:light-dark(#f3e3b5,#4a4124)}
+.grade.gD,.grade.gF{background:var(--pylon);color:#fff}
+.grades{display:flex;flex-wrap:wrap;gap:8px 16px;margin:8px 0 4px;font-weight:600}
+.post p{margin:10px 0}
+.post .verdict{font-weight:700;border-left:3px solid var(--pylon);padding-left:10px}
+ul.assets{list-style:none;padding:0;margin:8px 0 0}
+ul.assets li{padding:8px 0;border-top:1px solid var(--line)}
+ul.assets li:first-child{border-top:0}
+nav#tabs a{font-size:12px}
+table.hist th,table.hist td{padding-left:6px;padding-right:6px}
+table.hist td.tm{white-space:nowrap}
+table.hist td:first-child,table.hist th:first-child{color:inherit;width:auto}
+table.hist td:nth-child(2),table.hist th:nth-child(2){text-align:right}
+table.ss td:nth-child(n+2),table.ss th:nth-child(n+2){text-align:center}

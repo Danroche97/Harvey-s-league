@@ -417,17 +417,177 @@ function vSetup(err){
     <p class="mute small">You can still read the house rules while you're not connected.</p></div>`;
 }
 
+/* ---------- history: all-time records, start/sit, trade archive ---------- */
+let HIST = null;
+async function loadHistory(){
+  if (HIST) return HIST;
+  const get = f => fetch(f, {cache:'no-cache'}).then(r=>{ if (!r.ok) throw new Error(f+' is missing'); return r.json(); });
+  const [h, blog] = await Promise.all([get('data/history.json'), get('data/trade-blog.json').catch(()=>({posts:{}}))]);
+  h.blog = blog.posts || {};
+  h.byYear = Object.fromEntries(h.seasons.map(s=>[s.season, s]));
+  h.trades.sort((a,b)=>a.created-b.created);
+  return HIST = h;
+}
+const oName = uid => S.cfg.cap?.owners?.[uid]?.tab || S.cfg.formerOwners?.[uid] || HIST?.owners[uid]?.name || 'Unknown';
+const oLink = uid => `<a href="#owner-${esc(uid)}">${esc(oName(uid))}</a>`;
+const pct = (w, l, t=0) => (w+l+t) ? ((w + t/2) / (w+l+t) * 100).toFixed(1) + '%' : '–';
+const ord = n => n + (n%100>10 && n%100<14 ? 'th' : ({1:'st',2:'nd',3:'rd'}[n%10] || 'th'));
+const gradeCls = g => 'grade g' + (g||'?')[0];
+
+// One row per owner: regular-season head-to-head, median games, playoff games, titles.
+function allTime(h){
+  const A = {};
+  const row = uid => A[uid] ??= {uid, w:0, l:0, t:0, mw:0, ml:0, pw:0, pl:0, pf:0, seasons:0, titles:0, finals:0, losers:0, ss:[0,0]};
+  for (const s of h.seasons) for (const t of s.teams){
+    const r = row(t.uid);
+    r.w += t.w; r.l += t.l; r.t += t.t; r.mw += t.mw; r.ml += t.ml; r.pf += t.pf; r.seasons++;
+    if (t.ss){ r.ss[0] += t.ss.correct; r.ss[1] += t.ss.slots; }
+    if (s.champion === t.uid) r.titles++;
+    if (s.runnerUp === t.uid) r.finals++;
+    if (s.status === 'complete' && s.lowestSeed === t.uid) r.losers++;
+  }
+  for (const g of h.games) if (g[6]){
+    if (g[3] > g[5]){ row(g[2]).pw++; row(g[4]).pl++; } else if (g[5] > g[3]){ row(g[4]).pw++; row(g[2]).pl++; }
+  }
+  return Object.values(A).map(r=>({...r, all:(r.w + r.mw + r.t/2) / (r.w+r.l+r.t+r.mw+r.ml)}))
+    .sort((a,b)=>b.all - a.all);
+}
+
+async function vHistory(){
+  const h = await loadHistory(), rows = allTime(h);
+  const done = h.seasons.filter(s=>s.status==='complete').reverse();
+  const cur = h.seasons.find(s=>s.status!=='complete');
+  let o = `<h2>League history</h2><p class="mute small" style="margin-top:-6px">${h.seasons[0].season}–${h.seasons.at(-1).season} · ${h.games.length} games · ${h.trades.length} trades</p>`;
+
+  o += `<h2>Trophy case</h2>` + done.map(s=>`<div class="card troph"><div class="yr">${s.season}</div><div>
+      <div class="champ">🏆 ${oLink(s.champion)}</div>
+      <div class="small">Runner-up ${oLink(s.runnerUp)}${s.third?` · 3rd ${oLink(s.third)}`:''}</div>
+      <div class="small mute">Top seed ${oLink(s.topSeed)} · League loser ${oLink(s.lowestSeed)}${s.toiletWinner?` · Toilet Bowl ${oLink(s.toiletWinner)}`:''}</div>
+    </div></div>`).join('') + (cur ? `<p class="mute small">${cur.season} is still being played.</p>` : '');
+
+  o += `<h2>All-time standings</h2><div class="scroll"><table class="std hist"><thead><tr><th>Owner</th><th>Win %</th><th>H2H</th><th>Median</th><th>Playoffs</th><th>🏆</th></tr></thead><tbody>` +
+    rows.map(r=>`<tr><td class="tm">${oLink(r.uid)} <span class="mute small">${r.seasons}y</span></td>
+      <td><b>${(r.all*100).toFixed(1)}%</b></td><td>${r.w}-${r.l}${r.t?'-'+r.t:''}</td><td>${r.mw+r.ml ? r.mw+'-'+r.ml : '–'}</td>
+      <td>${r.pw+r.pl ? r.pw+'-'+r.pl : '–'}</td><td>${r.titles || ''}</td></tr>`).join('') +
+    `</tbody></table></div><p class="mute small">Win % counts regular-season games, both head-to-head and against the league median (played since 2023). Playoff games are shown separately. Tap an owner for their head-to-head records.</p>`;
+
+  o += startSit(h);
+  const recent = h.trades.slice(-3).reverse();
+  o += `<h2>Trades</h2>` + recent.map(t=>tradeCard(h, t)).join('') + `<a class="card link" href="#trades">All ${h.trades.length} trades, with grades <span>›</span></a>`;
+  return o;
+}
+
+// Start/sit: share of lineup slots filled by a player who belonged in the best possible lineup.
+function startSit(h){
+  const yrs = h.seasons.map(s=>s.season);
+  const best = Object.fromEntries(h.seasons.map(s=>[s.season, Math.max(...s.teams.map(t=>t.ss?.pct||0))]));
+  const rows = allTime(h).map(r=>({...r, car: r.ss[1] ? r.ss[0]/r.ss[1]*100 : 0})).sort((a,b)=>b.car-a.car);
+  const cell = (uid, y) => { const t = h.byYear[y].teams.find(x=>x.uid===uid); if (!t?.ss) return '<td class="mute">–</td>';
+    return `<td class="${t.ss.pct===best[y]?'top':''}" title="${t.ss.correct} of ${t.ss.slots} slots">${t.ss.pct.toFixed(0)}</td>`; };
+  return `<h2>Start/sit accuracy</h2><div class="scroll"><table class="std hist ss"><thead><tr><th>Owner</th><th>Career</th>${yrs.map(y=>`<th>${String(y).slice(2)}</th>`).join('')}</tr></thead><tbody>` +
+    rows.map(r=>`<tr><td class="tm">${oLink(r.uid)}</td><td><b>${r.car.toFixed(1)}%</b></td>${yrs.map(y=>cell(r.uid,y)).join('')}</tr>`).join('') +
+    `</tbody></table></div><p class="mute small">The share of starting spots, in regular-season weeks, filled by a player who was in that week's best possible lineup. If your 3rd-best WR sat while a worse one started, that slot is a miss. Ties count as correct. Orange is the best that year.</p>`;
+}
+
+async function vOwner(uid){
+  const h = await loadHistory(), me = h.owners[uid];
+  if (!me) return '<p class="empty">No owner with that ID.</p>';
+  const r = allTime(h).find(x=>x.uid===uid);
+  let o = `<a class="back" href="#history">‹ History</a><h2>${esc(oName(uid))}</h2>
+    <p class="mute small" style="margin-top:-6px">@${esc(me.name)} · ${r.seasons} season${r.seasons>1?'s':''} · ${(r.all*100).toFixed(1)}% all-time${r.titles?` · ${r.titles}× champion`:''}</p>`;
+  const finish = (s, t) => s.champion===uid ? '🏆 Champion' : s.runnerUp===uid ? 'Runner-up' : s.third===uid ? '3rd place'
+    : s.status==='complete' && s.lowestSeed===uid ? '<span class="pill hot">League loser</span>' : s.toiletWinner===uid ? 'Toilet Bowl winner' : (s.status==='complete' ? '' : 'In progress');
+  o += `<h2>By season</h2><div class="scroll"><table class="std hist"><thead><tr><th>Year</th><th>Seed</th><th>Record</th><th>PF</th><th>Start/sit</th></tr></thead><tbody>` +
+    h.seasons.filter(s=>s.teams.some(t=>t.uid===uid)).reverse().map(s=>{ const t = s.teams.find(x=>x.uid===uid);
+      return `<tr><td>${s.season}<div class="mute small">${esc(me.seasons[s.season]?.team||'')}</div>${finish(s,t)?`<div class="small"><b>${finish(s,t)}</b></div>`:''}</td><td>${ord(t.seed)}</td>
+        <td>${t.w}-${t.l}${t.t?'-'+t.t:''}${s.median?`<div class="mute small">+${t.mw}-${t.ml} median</div>`:''}</td>
+        <td>${Math.round(t.pf)}</td><td>${t.ss?Math.round(t.ss.pct)+'%':'–'}</td></tr>`; }).join('') + `</tbody></table></div>`;
+
+  const H = {};
+  for (const g of h.games){
+    let op, mp, opP;
+    if (g[2]===uid){ op=g[4]; mp=g[3]; opP=g[5]; } else if (g[4]===uid){ op=g[2]; mp=g[5]; opP=g[3]; } else continue;
+    const x = H[op] ??= {w:0,l:0,t:0,pw:0,pl:0,pf:0,pa:0,n:0,last:null};
+    const win = mp>opP, loss = mp<opP;
+    if (g[6]){ if (win) x.pw++; if (loss) x.pl++; } else { if (win) x.w++; else if (loss) x.l++; else x.t++; }
+    x.pf += mp; x.pa += opP; x.n++; x.last = g;
+  }
+  o += `<h2>Head to head</h2><div class="scroll"><table class="std hist"><thead><tr><th>Opponent</th><th>Record</th><th>Win %</th><th>Playoffs</th><th>Avg score</th></tr></thead><tbody>` +
+    Object.entries(H).sort((a,b)=>(b[1].w-b[1].l)-(a[1].w-a[1].l)).map(([op,x])=>`<tr><td class="tm">${oLink(op)}</td>
+      <td>${x.w}-${x.l}${x.t?'-'+x.t:''}</td><td>${pct(x.w,x.l,x.t)}</td><td>${x.pw+x.pl?x.pw+'-'+x.pl:'–'}</td>
+      <td class="small">${pts(x.pf/x.n)} – ${pts(x.pa/x.n)}</td></tr>`).join('') +
+    `</tbody></table></div><p class="mute small">Regular-season games only in Record; playoff and consolation-bracket games are in Playoffs.</p>`;
+
+  const mine = h.trades.filter(t=>t.sides.some(s=>s.uid===uid)).reverse();
+  o += `<h2>Trades (${mine.length})</h2>` + (mine.map(t=>tradeCard(h, t, uid)).join('') || '<p class="empty">No trades yet.</p>');
+  return o;
+}
+
+/* ----- trades ----- */
+const got = s => [...s.players.map(p=>esc(p.name)), ...s.picks.map(k=>`${k.season} R${k.round}`), ...(s.faab?['$'+s.faab+' FAAB']:[])].join(', ') || 'nothing';
+const gradeFor = (post, uid) => post?.grades?.find(g=>g.uid===uid)?.grade;
+function tradeCard(h, t, focus){
+  const post = h.blog[t.id] || {}, P = post.review || post.initial;
+  return `<a class="card trade" href="#trade-${t.id}">
+    <div class="mute small">${fmtDate(t.date)} · ${t.season} week ${t.week}${post.review?' · 1 year later':''}</div>
+    ${P?`<h3>${esc(P.title)}</h3>`:''}
+    ${t.sides.map(s=>`<div class="tside${focus===s.uid?' me':''}"><span class="${gradeCls(gradeFor(P,s.uid))}">${esc(gradeFor(P,s.uid)||'–')}</span>
+      <span><b>${esc(oName(s.uid))}</b> gets ${got(s)}</span></div>`).join('')}
+  </a>`;
+}
+
+let tradeWho = '';
+async function vTrades(){
+  const h = await loadHistory();
+  const who = [...new Set(h.trades.flatMap(t=>t.sides.map(s=>s.uid)))].sort((a,b)=>oName(a).localeCompare(oName(b)));
+  const list = h.trades.filter(t=>!tradeWho || t.sides.some(s=>s.uid===tradeWho)).reverse();
+  let o = `<a class="back" href="#history">‹ History</a><h2>Trade archive</h2>
+    <p class="mute small" style="margin-top:-6px">Every trade since ${h.trades[0].season}. Each one gets an initial reaction with grades, and a "1 year later" review once a year has passed. Grades shown are the latest.</p>
+    <div class="chips" role="group" aria-label="Owner"><button data-who="" aria-pressed="${!tradeWho}">Everyone</button>${who.map(u=>`<button data-who="${esc(u)}" aria-pressed="${tradeWho===u}">${esc(oName(u))}</button>`).join('')}</div>`;
+  let yr = null;
+  for (const t of list){
+    if (t.season !== yr){ yr = t.season; o += `<h2>${yr}</h2>`; }
+    o += tradeCard(h, t, tradeWho);
+  }
+  return o;
+}
+
+async function vTrade(id){
+  const h = await loadHistory(), t = h.trades.find(x=>x.id===id);
+  if (!t) return '<p class="empty">No trade with that ID.</p>';
+  const post = h.blog[t.id] || {}, today = new Date().toISOString().slice(0,10);
+  const side = s => `<div class="card"><h3>${oLink(s.uid)} gets</h3><ul class="assets">` +
+    s.players.map(p=>`<li><b>${esc(p.name)}</b> <span class="mute small">${esc(p.pos)}${p.age?' · age '+Math.round(p.age):''}</span>
+      <div class="small mute">Before: ${p.before.games ? p.before.ppg+' pts/game in '+p.before.games+' games' : 'had not played yet that season'}</div>
+      <div class="small">After: ${pts(p.after.pts)} pts (${pts(p.after.startedPts)} started) over ${p.after.weeksOnTeam} week${p.after.weeksOnTeam===1?'':'s'} on the roster${t.reviewDue > today ? ' so far' : ''}</div></li>`).join('') +
+    s.picks.map(k=>`<li><b>${k.season} round ${k.round} pick</b> <span class="mute small">originally ${esc(oName(k.from))}'s</span></li>`).join('') +
+    (s.faab?`<li><b>$${s.faab}</b> waiver budget</li>`:'') + (s.players.length+s.picks.length||s.faab ? '' : '<li class="mute">Nothing on Sleeper</li>') + `</ul></div>`;
+  const blogPost = (p, label) => `<article class="card post"><div class="mute small">${label} · ${fmtDate(p.written)}</div><h3>${esc(p.title)}</h3>
+    <div class="grades">${p.grades.map(g=>`<span><span class="${gradeCls(g.grade)}">${esc(g.grade)}</span> ${esc(oName(g.uid))}</span>`).join('')}</div>
+    ${md(p.body)}<p class="verdict">${esc(p.verdict)}</p></article>`;
+  let o = `<a class="back" href="#trades">‹ All trades</a><h2>Trade · ${fmtDate(t.date)}</h2><p class="mute small" style="margin-top:-6px">${t.season} season, week ${t.week}</p>`;
+  o += t.sides.map(side).join('');
+  o += post.initial ? blogPost(post.initial, 'Initial reaction') : '<p class="empty">The initial reaction hasn\'t been written yet.</p>';
+  o += post.review ? blogPost(post.review, '1 year later') : `<div class="card mute">The 1 year later review is due ${fmtDate(t.reviewDue)}.</div>`;
+  o += `<p class="mute small">Posts are written by AI from the league's Sleeper data. "After" counts the next 52 weeks of league play, only while the player stayed on that roster.</p>`;
+  return o;
+}
+
 /* ---------- router ---------- */
-const routes = { home:vHome, matchups:vMatchups, standings:vStandings, cap:vCap, moves:vMoves, rules:vRules, commish:vCommish };
+const routes = { home:vHome, matchups:vMatchups, standings:vStandings, cap:vCap, moves:vMoves, rules:vRules, commish:vCommish, history:vHistory, trades:vTrades };
+// Pages that sit under a tab: team-<rid> under Cap, owner-<uid> and trade-<id> under History.
+const sub = h => h.startsWith('team-') ? ['cap', ()=>vTeam(h.slice(5))] : h.startsWith('owner-') ? ['history', ()=>vOwner(h.slice(6))]
+  : h.startsWith('trade-') ? ['history', ()=>vTrade(h.slice(6))] : null;
 async function render(){
-  const h = location.hash.slice(1) || 'home';
-  const tab = h.startsWith('team-') ? 'cap' : (routes[h] ? h : 'home');
-  document.querySelectorAll('#tabs a').forEach(a=>a.toggleAttribute('aria-current', a.dataset.t===({moves:'home',commish:'cap'}[tab]||tab)));
+  const h = location.hash.slice(1) || 'home', sp = sub(h);
+  const tab = sp ? sp[0] : (routes[h] ? h : 'home');
+  document.querySelectorAll('#tabs a').forEach(a=>a.toggleAttribute('aria-current', a.dataset.t===({moves:'home',commish:'cap',trades:'history'}[tab]||tab)));
   if (tab === 'rules'){ view.innerHTML = vRules(); drawRules(); return; }
   if (!S.league){ view.innerHTML = vSetup(S.err); return; }
-  if (tab === 'cap' || tab === 'commish' || h.startsWith('team-')) view.innerHTML = '<p class="empty">Working out the cap…</p>';
+  if (tab === 'cap' || tab === 'commish') view.innerHTML = '<p class="empty">Working out the cap…</p>';
+  if (tab === 'history' && !HIST) view.innerHTML = '<p class="empty">Loading league history…</p>';
   try {
-    const html = h.startsWith('team-') ? await vTeam(h.slice(5)) : await routes[tab]();
+    const html = sp ? await sp[1]() : await routes[tab]();
     if ((location.hash.slice(1) || 'home') === h) view.innerHTML = html;
   } catch(e) {
     view.innerHTML = `<p class="err">Couldn't load this: ${esc(e.message)}. Tap ↻ to try again.</p>`;
@@ -445,6 +605,7 @@ view.addEventListener('click', e=>{
     Cap.writeLedger(S.cfg.cap, store.get('pass'), {action:'delete', id:b.dataset.del}).then(()=>{ S.cap = null; render(); })
       .catch(err=>{ b.disabled = false; alert(err.message); }); return; }
   if (b.id==='lock'){ store.set('pass', null); try{localStorage.removeItem('pass')}catch{} render(); return; }
+  if (b.dataset.who !== undefined){ tradeWho = b.dataset.who; render(); return; }
   if (b.dataset.cat){ ruleCat = b.dataset.cat; view.querySelectorAll('[data-cat]').forEach(x=>x.setAttribute('aria-pressed', x===b)); drawRules(); }
 });
 view.addEventListener('input', e=>{ if (e.target.id==='q'){ ruleQ = e.target.value; drawRules(); } });
@@ -466,6 +627,7 @@ $('#refresh').addEventListener('click', ()=>boot(true));
 async function boot(force){
   const btn = $('#refresh'); btn.classList.add('spin');
   if (!S.cfg || force) await loadConfig();
+  if (force) HIST = null;
   document.title = $('#lgName').textContent = S.cfg.appName || 'League HQ';
   S.err = null;
   if (leagueId()){

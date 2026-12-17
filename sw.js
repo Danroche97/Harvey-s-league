@@ -1,6 +1,6 @@
 // Offline support. Bump VERSION when you change app files so phones pick up the update.
-const VERSION = 'v5';
-const SHELL = ['./', 'index.html', 'styles.css', 'app.js', 'cap.js', 'contracts.json', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png'];
+const VERSION = 'v6';
+const SHELL = ['./', 'index.html', 'styles.css', 'app.js', 'cap.js', 'contracts.json', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'data/history.json', 'data/trade-blog.json'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));

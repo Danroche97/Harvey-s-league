@@ -1,0 +1,27 @@
+name: Update league history
+on:
+  schedule:
+    - cron: '17 11 * * *'   # every morning
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install
+      - run: node tools/build-history.mjs
+      - name: Write trade blog posts
+        if: env.ANTHROPIC_API_KEY != ''
+        run: node tools/write-trade-blog.mjs
+      - name: Commit changes
+        run: |
+          git config user.name "league-bot"
+          git config user.email "league-bot@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet || (git commit -m "Update league history" && git push)

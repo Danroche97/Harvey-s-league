@@ -1,0 +1,12 @@
+{
+  "name": "harveys-league-app",
+  "private": true,
+  "scripts": {
+    "history": "node tools/build-history.mjs",
+    "blog": "node tools/write-trade-blog.mjs",
+    "test": "node tests/cap.test.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "latest"
+  }
+}

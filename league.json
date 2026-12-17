@@ -225,5 +225,9 @@
       "details": "- **Expansion:** the top 4 teams protect 2 QB, 2 RB, 2 WR and 1 TE. Other teams protect 2 QB, 3 RB, 3 WR and 1 TE. The last-place team is exempt. The new team takes at most 1 player from each team and picks last in its first draft.\n- **Owner leaves mid-season:** the commish runs the team with no trades or adds, unless it can't field a lineup. After the season, its contracts void."
     }
   ],
-  "rulings": []
+  "rulings": [],
+  "formerOwners": {
+    "472492064177647616": "Mike B.",
+    "741829262113611776": "Mike I."
+  }
 }
