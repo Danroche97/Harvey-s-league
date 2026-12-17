@@ -325,6 +325,14 @@ for (const L of chain){
   }
 }
 
+// trades the commish made by hand (commissioner roster moves), which Sleeper doesn't list as trades
+try { const man = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'manual-trades.json'), 'utf8')).trades || [];
+  for (const m of man) if (!trades.some(t => t.id === m.id)) trades.push({id:m.id, season:m.season, week:m.week, created:m.created, manual:true, note:m.note || null,
+    sides:m.sides.map(s => ({rid:seasons.find(x => x.season === m.season)?.teams.find(t => t.uid === (s.outcomeUid || s.uid))?.rid ?? null,
+      uid:s.uid, ...(s.outcomeUid ? {outcomeUid:s.outcomeUid} : {}), players:[...s.players], picks:s.picks.map(k => ({...k})), faab:0}))});
+  trades.sort((a, b) => a.created - b.created);
+} catch (e) { if (e.code !== 'ENOENT') throw e; }
+
 /* ---------- trade outcomes ---------- */
 // what each piece did for its new team over the next 52 weeks, and how the player was doing before the trade
 const weekList = seasons.flatMap(s => Array.from({length:s.weeksDone}, (_, i) => [s.season, i + 1]));
@@ -351,7 +359,7 @@ for (const t of trades){
   t.date = new Date(t.created).toISOString().slice(0, 10);
   t.reviewDue = new Date(t.created + 365 * 864e5).toISOString().slice(0, 10);
   for (const s of t.sides){
-    s.players = s.players.map(pid => { const p = P(pid); return {pid, name:p.name, pos:p.pos, nflTeamNow:p.team, age:ageAt(p.born, t.created), ...outlook(pid, s.uid, t.created, t.season, t.week || 1)}; });
+    s.players = s.players.map(pid => { const p = P(pid); return {pid, name:p.name, pos:p.pos, nflTeamNow:p.team, age:ageAt(p.born, t.created), ...outlook(pid, s.outcomeUid || s.uid, t.created, t.season, t.week || 1)}; });
   }
 }
 

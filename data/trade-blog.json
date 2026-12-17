@@ -502,8 +502,8 @@
     "by": "seed"
    },
    "review": {
-    "title": "Miller Got Pickens; Mike I.'s Picks Became Barkley and Davante",
-    "body": "Miller's side aged well. 3.04 became George Pickens, who has given Miller 236 started points over 37 weeks. 3.02 Skyy Moore never started, and A.J. Dillon mostly sat (22.3 started points), but Pickens alone makes this worth it.\n\nMike I. waited, as advertised, and then sold before the payoff. Miller's 2024 1st became 1.02 Saquon Barkley, taken by DS, who got 105.4 started points out of him in 6 weeks. The 2024 3rd went to Ryan and became 3.09 Davante Adams, worth 373.3 started points. Real players, just not on Mike I.'s roster.\n\nThe original take said Mike I. wins by waiting. The 1.02 turned out to be a six-week Barkley rental, so the trade goes to the guy who actually kept his pick.",
+    "title": "Miller Got Pickens; Mike I. Turned the 1st Into Josh Allen",
+    "body": "Miller's side aged well. 3.04 became George Pickens, who has given Miller 236 started points over 37 weeks. 3.02 Skyy Moore never started, and A.J. Dillon mostly sat (22.3 started points), but Pickens alone makes this worth it.\n\nMike I. didn't wait for the picks to hatch. Miller's 2024 1st went to DS in the summer 2023 Josh Allen trade, where DS used it at 1.02 on Saquon Barkley (105.4 started points in 6 weeks). The 2024 3rd went to Ryan and became 3.09 Davante Adams, worth 373.3 started points.\n\nThe original take said Mike I. wins by waiting. He didn't wait. He used the 1st as part of the price for Josh Allen, which is a fine use of a pick. That makes it closer to even than a win for either side.",
     "grades": [
      {
       "uid": "740995002905288704",
@@ -513,10 +513,10 @@
      {
       "uid": "741829262113611776",
       "team": "Mike I.",
-      "grade": "B-"
+      "grade": "B+"
      }
     ],
-    "verdict": "Miller edges it: Pickens stayed and produced, Mike I.'s picks became short stays elsewhere.",
+    "verdict": "Even: Pickens for Miller, and part of the price for Josh Allen for Mike I.",
     "written": "2026-12-17",
     "by": "claude-code"
    }
@@ -2369,6 +2369,46 @@
     "verdict": "Even: youth for now.",
     "written": "2026-11-02",
     "by": "seed"
+   }
+  },
+  "manual-2023-josh-allen": {
+   "initial": {
+    "title": "DS Sells Josh Allen for a Warehouse",
+    "body": "Mike I. gets Josh Allen, 27 years old and the quarterback every superflex owner dreams about. DS gets the volume play: Trevor Lawrence (24), Chris Olave (23), Deshaun Watson (28), Ryan's 2023 1st and Miller's 2024 1st.\n\nThat's two young starters, a veteran QB and two firsts for one player. In superflex DS walks away with two starting quarterbacks instead of one, which matters. But only one of these players is Josh Allen.\n\nMike I. consolidates into the best piece in the deal. DS gets depth and lottery tickets.",
+    "grades": [
+     {
+      "uid": "741829262113611776",
+      "team": "Mike I.",
+      "grade": "A-"
+     },
+     {
+      "uid": "741831358837862400",
+      "team": "DS",
+      "grade": "B+"
+     }
+    ],
+    "verdict": "Mike I. gets the star; DS gets the pile.",
+    "written": "2023-08-01",
+    "by": "claude-code"
+   },
+   "review": {
+    "title": "Allen Delivered, Just Not for Mike I.",
+    "body": "Josh Allen did exactly what you buy Josh Allen for: 369.58 starting-lineup points in the first year. Mike I. handed the team to Shelly before the season, so Shelly cashed it, and Allen has now given that roster 1,408.78 started points over 65 weeks.\n\nDS's pile held up better than piles usually do. Trevor Lawrence started for 244.24 in year one (924.96 over 65 weeks) and Chris Olave for 216.7 (718.7). Deshaun Watson managed 82.8. Ryan's 2023 1st became 1.06 Aaron Jones Sr. (115.8 started points in 17 weeks), and Miller's 2024 1st became 1.02 Saquon Barkley, worth 105.4 in 6 weeks before he left.\n\nThe original take had the star side winning, and it did: Allen outscored any two pieces DS got. But DS turned one QB into two long-term starters, so it wasn't a fleecing.",
+    "grades": [
+     {
+      "uid": "741829262113611776",
+      "team": "Mike I.",
+      "grade": "A"
+     },
+     {
+      "uid": "741831358837862400",
+      "team": "DS",
+      "grade": "B"
+     }
+    ],
+    "verdict": "The Allen side wins; DS got real starters back.",
+    "written": "2026-12-17",
+    "by": "claude-code"
    }
   }
  },
