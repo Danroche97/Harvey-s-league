@@ -8,11 +8,57 @@
    "created": 1690851964582,
    "note": "Josh Allen to Mike I. for Watson, Lawrence, Olave and two firsts. Entered by the commish as roster moves on 2023-07-31; Mike I.'s team became Shelly's for the 2023 season.",
    "sides": [
-    {"uid": "741829262113611776", "outcomeUid": "793537340185374720", "players": ["4984"], "picks": []},
-    {"uid": "741831358837862400", "players": ["4017", "7523", "8144"], "picks": [
-     {"season": 2023, "round": 1, "from": "741830308315795456", "fromRid": 6},
-     {"season": 2024, "round": 1, "from": "740995002905288704", "fromRid": 2}
-    ]}
+    {
+     "uid": "741829262113611776",
+     "outcomeUid": "793537340185374720",
+     "players": [
+      "4984"
+     ],
+     "picks": []
+    },
+    {
+     "uid": "741831358837862400",
+     "players": [
+      "4017",
+      "7523",
+      "8144"
+     ],
+     "picks": [
+      {
+       "season": 2023,
+       "round": 1,
+       "from": "741830308315795456",
+       "fromRid": 6
+      },
+      {
+       "season": 2024,
+       "round": 1,
+       "from": "740995002905288704",
+       "fromRid": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "manual-2024-pickens",
+   "season": 2024,
+   "week": 4,
+   "created": 1727129093049,
+   "note": "Entered by the commish as a roster move on 2024-09-23 (Miller to Ryan). Sleeper records only Pickens; anything Miller got back is not recorded.",
+   "sides": [
+    {
+     "uid": "741830308315795456",
+     "players": [
+      "8137"
+     ],
+     "picks": []
+    },
+    {
+     "uid": "740995002905288704",
+     "players": [],
+     "picks": []
+    }
    ]
   }
  ]

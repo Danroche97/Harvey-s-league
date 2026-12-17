@@ -2410,6 +2410,46 @@
     "written": "2026-12-17",
     "by": "claude-code"
    }
+  },
+  "manual-2024-pickens": {
+   "initial": {
+    "title": "Pickens Leaves Miller, Return Unknown",
+    "body": "George Pickens moves from Miller to Ryan three weeks into 2024. He's 24 and was scoring 9.7 a game. The commish made this one by hand, and Sleeper only shows Pickens going one way, so whatever Miller got back is off the books.\n\nA 24-year-old starting receiver is a real asset in dynasty. On what we can see, Ryan gets the only piece.",
+    "grades": [
+     {
+      "uid": "741830308315795456",
+      "team": "Ryan",
+      "grade": "B+"
+     },
+     {
+      "uid": "740995002905288704",
+      "team": "Miller",
+      "grade": "C"
+     }
+    ],
+    "verdict": "Ryan, on what Sleeper shows.",
+    "written": "2024-09-23",
+    "by": "claude-code"
+   },
+   "review": {
+    "title": "Ryan Flipped Pickens in Ten Days",
+    "body": "Ryan didn't keep him long. Pickens sat on Ryan's bench for one week (16.3 points, none started), and on October 2 Ryan traded him to Paul for J.K. Dobbins. Dobbins went on to start for 138.8 points as Ryan won the 2024 title.\n\nSo Ryan turned this pickup into a starting running back for a championship team. Miller's side is still a blank, since Sleeper never recorded what came back.\n\nThe original take had Ryan winning on what we could see. It held up.",
+    "grades": [
+     {
+      "uid": "741830308315795456",
+      "team": "Ryan",
+      "grade": "A-"
+     },
+     {
+      "uid": "740995002905288704",
+      "team": "Miller",
+      "grade": "C"
+     }
+    ],
+    "verdict": "Ryan: Pickens became Dobbins and a title.",
+    "written": "2026-12-17",
+    "by": "claude-code"
+   }
   }
  },
  "updated": "2026-12-17T04:31:21.049161+00:00"
