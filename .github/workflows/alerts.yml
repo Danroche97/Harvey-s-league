@@ -1,0 +1,42 @@
+name: Game-day alerts
+# Every 15 minutes from September through January, check for NFL kickoffs in the next ~90 minutes
+# and send lineup and cap alerts to the phones that signed up in the app. Exits quickly otherwise.
+on:
+  schedule:
+    - cron: '*/15 * * 9-12,1 *'
+  workflow_dispatch:
+    inputs:
+      setup:
+        description: 'Publish the public key the app needs (run once after setting ALERTS_KEY)'
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency: { group: game-day-alerts, cancel-in-progress: false }
+jobs:
+  alerts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      ALERTS_KEY: ${{ secrets.ALERTS_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Stop if alerts aren't set up yet
+        id: ready
+        run: |
+          if [ -z "$ALERTS_KEY" ]; then echo "ALERTS_KEY secret isn't set; nothing to do."; echo "go=no" >> "$GITHUB_OUTPUT"; else echo "go=yes" >> "$GITHUB_OUTPUT"; fi
+      - name: Publish the public key
+        if: steps.ready.outputs.go == 'yes'
+        run: |
+          node tools/alerts.mjs --public-key
+          git config user.name "league-bot"
+          git config user.email "league-bot@users.noreply.github.com"
+          git add data/alerts-key.json
+          git diff --cached --quiet || (git commit -m "Publish the alerts public key" && git pull --rebase && git push)
+      - run: npm install --no-audit --no-fund
+        if: steps.ready.outputs.go == 'yes' && !inputs.setup
+      - name: Check lineups and send alerts
+        if: steps.ready.outputs.go == 'yes' && !inputs.setup
+        run: node tools/alerts.mjs

@@ -8,6 +8,7 @@
   },
   "dependencies": {
     "@anthropic-ai/sdk": "latest",
-    "nodemailer": "^6.10.1"
+    "nodemailer": "^6.10.1",
+    "web-push": "^3.6.7"
   }
 }

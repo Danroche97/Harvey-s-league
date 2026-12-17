@@ -13,8 +13,16 @@
  * Anyone can READ the log (the app shows it to everyone). Only someone with
  * the passcode can add or delete rows from the app. You can always type rows
  * straight into the App Ledger tab too.
+ *
+ * Game-day alerts: phones that sign up for alerts in the app are saved in this
+ * script's private storage (Project Settings → Script properties), never in the
+ * sheet, since the sheet is viewable by anyone with the link. Set ALERTS_KEY
+ * below to the same phrase as the ALERTS_KEY secret in the GitHub repo: the
+ * alerts Action uses it to read the sign-ups.
  */
 const PASSCODE = 'change-me';
+const ALERTS_KEY = 'change-me-too';
+const MAX_PHONES = 150;
 const TAB = 'App Ledger';
 const HEAD = ['When', 'Type', 'Team', 'Player', 'Years', 'Season', 'Note', 'Id'];
 
@@ -39,13 +47,70 @@ function out_(o) {
   return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
 }
 
-function doGet() {
+function doGet(e) {
+  if (e && e.parameter && e.parameter.alerts === 'summary') return out_({ ok: true, phones: alertSummary_() });
   return out_({ ok: true, rows: rows_() });
+}
+
+/* ---------- game-day alerts ---------- */
+function props_() { return PropertiesService.getScriptProperties(); }
+function phones_() {
+  const all = props_().getProperties(), out = [];
+  for (const k in all) if (k.indexOf('phone:') === 0) { try { out.push(JSON.parse(all[k])); } catch (err) {} }
+  return out;
+}
+function phoneId_(endpoint) {
+  return Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, endpoint)).slice(0, 16);
+}
+// what the Commish page shows: who signed up for what, no addresses
+function alertSummary_() {
+  return phones_().map(p => ({ id: p.id, team: p.team, lineup: p.lineup, cap: p.cap, since: p.since }));
+}
+function alerts_(b) {
+  const P = props_();
+  if (b.action === 'alertsSave') {
+    const s = b.sub || {}, ep = String(s.endpoint || '');
+    if (!/^https:\/\//.test(ep) || ep.length > 1000 || !s.keys || !s.keys.p256dh || !s.keys.auth) return out_({ ok: false, error: 'That phone did not give a usable alert address' });
+    if (!/^\d{5,25}$/.test(String(b.team || ''))) return out_({ ok: false, error: 'Pick a team' });
+    const id = phoneId_(ep), was = P.getProperty('phone:' + id);
+    if (!was && phones_().length >= MAX_PHONES) return out_({ ok: false, error: 'Too many phones signed up. Ask the commish.' });
+    const old = was ? JSON.parse(was) : {};
+    P.setProperty('phone:' + id, JSON.stringify({ id, team: String(b.team), lineup: !!b.lineup, cap: !!b.cap,
+      sub: { endpoint: ep, keys: { p256dh: String(s.keys.p256dh), auth: String(s.keys.auth) } },
+      since: old.since || new Date().toISOString(), sent: old.sent || {} }));
+    return out_({ ok: true, id });
+  }
+  if (b.action === 'alertsRemove') {
+    const id = b.id || (b.endpoint ? phoneId_(String(b.endpoint)) : '');
+    if (b.id && b.key !== ALERTS_KEY) return out_({ ok: false, error: 'Wrong key' });   // removing by id is for the commish/Action
+    P.deleteProperty('phone:' + id);
+    return out_({ ok: true });
+  }
+  // the rest is for the alerts Action only
+  if (ALERTS_KEY === 'change-me-too' || b.key !== ALERTS_KEY) return out_({ ok: false, error: 'Wrong key' });
+  if (b.action === 'alertsList') return out_({ ok: true, phones: phones_() });
+  if (b.action === 'alertsSent') {
+    // b.sent: {phoneId: {issueKey: isoTime}}; b.gone: phone ids the push service says no longer exist
+    const lock = LockService.getScriptLock(); lock.waitLock(10000);
+    try {
+      const cutoff = Date.now() - 3 * 864e5;
+      for (const id in (b.sent || {})) {
+        const raw = P.getProperty('phone:' + id); if (!raw) continue;
+        const p = JSON.parse(raw), sent = Object.assign(p.sent || {}, b.sent[id]);
+        for (const k in sent) if (Date.parse(sent[k]) < cutoff) delete sent[k];
+        p.sent = sent; P.setProperty('phone:' + id, JSON.stringify(p));
+      }
+      (b.gone || []).forEach(id => P.deleteProperty('phone:' + id));
+    } finally { lock.releaseLock(); }
+    return out_({ ok: true });
+  }
+  return out_({ ok: false, error: 'Unknown action' });
 }
 
 function doPost(e) {
   let b;
   try { b = JSON.parse(e.postData.contents); } catch (err) { return out_({ ok: false, error: 'Bad request' }); }
+  if (String(b.action || '').indexOf('alerts') === 0) return alerts_(b);
   if (b.pass !== PASSCODE || PASSCODE === 'change-me') return out_({ ok: false, error: 'Wrong passcode' });
   const lock = LockService.getScriptLock(); lock.waitLock(10000);
   try {

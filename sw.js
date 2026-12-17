@@ -1,5 +1,5 @@
 // Offline support. Bump VERSION when you change app files so phones pick up the update.
-const VERSION = 'v20';
+const VERSION = 'v21';
 const SHELL = ['./', 'index.html', 'styles.css', 'app.js', 'cap.js', 'winprob.js', 'contracts.json', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'data/history.json', 'data/trade-blog.json'];
 
 self.addEventListener('install', e => {
@@ -23,4 +23,19 @@ self.addEventListener('fetch', e => {
       return r;
     }).catch(() => caches.match(e.request, { ignoreSearch: u.origin === location.origin }))
   );
+});
+
+// Game-day alerts (sent by tools/alerts.mjs). Tapping one opens the app on that matchup.
+self.addEventListener('push', e => {
+  let d = {}; try { d = e.data ? e.data.json() : {}; } catch { d = {body: e.data && e.data.text()}; }
+  e.waitUntil(self.registration.showNotification(d.title || "Harvey's League", {
+    body: d.body || '', tag: d.tag, renotify: true, icon: 'icons/icon-192.png', badge: 'icons/icon-192.png', data: {url: d.url || '#matchups'}}));
+});
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  const url = new URL('./' + (e.notification.data?.url || ''), self.registration.scope).href;
+  e.waitUntil(self.clients.matchAll({type: 'window', includeUncontrolled: true}).then(list => {
+    const c = list.find(w => w.url.startsWith(self.registration.scope));
+    return c ? c.navigate(url).then(w => (w || c).focus()) : self.clients.openWindow(url);
+  }));
 });

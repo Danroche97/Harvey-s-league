@@ -359,3 +359,8 @@ svg.wp .hit{fill:transparent;cursor:crosshair}
 .sq{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:0}
 .sq.up{background:var(--tA)} .sq.dn{background:var(--tB)}
 .side.lead .wpp{color:var(--mute)}
+
+/* game-day alerts */
+.alertf .recsel{margin-bottom:4px}
+.chk{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);cursor:pointer}
+.chk input{width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:var(--turf)}

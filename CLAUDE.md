@@ -60,3 +60,11 @@ Pre-draft and post-draft emails:
 - `node tests/cap.test.js` runs the cap engine tests.
 - Draft pick order comes from the commish's draft board sheet, saved in `data/draft-boards.json`. Re-import it with `NODE_USE_ENV_PROXY=1 node tools/import-draft-boards.mjs` when the commish updates the sheet (e.g. after a new draft), then rebuild the history.
 - Commish settings, rules and payouts live in `league.json`. The starting contracts are in `contracts.json`.
+
+## Game-day alerts
+
+Owners sign up on their phone at `#alerts` (a link on Home): one team each, with lineup and/or cap alerts. Phones that pick a team in `league.json` → `alerts.allTeams` (DR and Ryan) hear about every team. Sign-ups are stored in the Apps Script's Script properties, not in the sheet (which anyone with the link can view). The Commish page lists them.
+
+- `tools/alerts.mjs` runs every 15 minutes from September to January (`.github/workflows/alerts.yml`). About 90 and again 45 minutes before each NFL kickoff, it flags empty starting spots, starters on bye or not on an NFL team, starters who are Out, Doubtful, on IR, PUP or suspended (with the best bench swap), and teams over the cap. Warnings about players in the game that's about to start go out at both checks; anything else at most once every 20 hours.
+- One secret, `ALERTS_KEY`, is in both the GitHub repo secrets and `apps-script.gs`. The notification signing key is worked out from it. Run the "Game-day alerts" Action by hand with "setup" ticked to publish `data/alerts-key.json`, which the app needs.
+- Test the wording without sending: `NODE_USE_ENV_PROXY=1 node tools/alerts.mjs --dry-run --force --team all --pretend "Gibbs=Out,Purdy=bye"`.

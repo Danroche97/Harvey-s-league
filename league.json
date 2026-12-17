@@ -245,5 +245,12 @@
     "2024": {
       "2": "DS"
     }
+  },
+  "alerts": {
+    "allTeams": [
+      "735771372873240576",
+      "741830308315795456"
+    ],
+    "note": "Phones that pick one of these teams (DR, Ryan) get alerts for every team."
   }
 }

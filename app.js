@@ -232,6 +232,8 @@ async function vHome(){
   if (postseason()) h += await bracket(S.lb, 'Toilet Bowl', 'Winning this gets you the best lottery odds.');
   else h += `<h2>Week ${S.week} matchups</h2>` + (pairUp(list).map(p=>matchupCard(p,false,weekRanks(list))).join('') || '<p class="empty">No matchups this week.</p>');
   h += `<a class="card link" href="#moves">This week's moves <span>›</span></a>`;
+  const al = store.get('alerts');
+  h += `<a class="card link" href="#alerts">${al ? `Game-day alerts are on for ${esc(alertTeamLabel(al.team))}` : 'Get game-day alerts on this phone'} <span>›</span></a>`;
   const rl = (c.rulings||[]).slice(0,3);
   if (rl.length) h += '<h2>Latest rulings</h2>' + rl.map(r=>`<div class="card"><div class="mute small">${fmtDate(r.date)}</div><h3>${esc(r.title)}</h3>${md(r.body)}</div>`).join('');
   return h;
@@ -411,6 +413,7 @@ async function vCommish(){
          <button class="btn" type="submit">Unlock editing</button></form>`}
       <p class="mute small">${esc(via)}</p></div>
     ${pass?`<div class="btns"><button class="btn ghost" data-new="contract">Set a contract</button><button class="btn ghost" data-new="dead">Add dead cap</button></div>`:''}
+    ${await alertSignups()}
     <h3 style="margin:18px 0 6px">Edit log</h3><div class="card"><ul class="log">${led || '<li class="mute">No edits yet.</li>'}</ul></div>
     <div class="card"><h3>What edits do</h3><ul class="small">
       <li><b>Contract:</b> sets a player's years left, starting in a season. Use it to sign rookies, fix a deal, or handle anything odd.</li>
@@ -801,6 +804,88 @@ async function vDrafts(){
 const approx_note = d => d.picks.some(p=>p.no && !p.exact && p.round > 1);
 
 
+
+/* ----- game-day alerts: sign-up (the sender is tools/alerts.mjs, run by a GitHub Action) ----- */
+const ownerLabel = uid => S.cfg.cap?.owners?.[uid]?.tab;
+const alertTeamLabel = uid => { const t = Object.values(S.teams).find(t=>t.uid===uid); return t ? `${t.name}${ownerLabel(uid)?' ('+ownerLabel(uid)+')':''}` : 'your team'; };
+const allTeamsUid = uid => (S.cfg.alerts?.allTeams || []).includes(uid);
+let alertKey = null, alertMsg = '';
+const b64ToBytes = s => { s = s.replace(/-/g,'+').replace(/_/g,'/'); s += '='.repeat((4 - s.length % 4) % 4);
+  return Uint8Array.from(atob(s), c=>c.charCodeAt(0)); };
+async function scriptCall(body){
+  const r = await fetch(S.cfg.cap.appsScriptUrl, {method:'POST', headers:{'Content-Type':'text/plain'}, body:JSON.stringify(body)});
+  const j = await r.json(); if (!j.ok) throw new Error(j.error || 'The sheet said no'); return j;
+}
+
+async function vAlerts(){
+  alertKey ??= await fetch('data/alerts-key.json', {cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null);
+  const on = store.get('alerts');
+  const head = `<a class="back" href="#home">‹ Home</a><h2>Game-day alerts</h2>
+    <p class="mute small" style="margin:-4px 0 12px">About 90 minutes and again 45 minutes before each NFL game, this phone gets a notification if your team needs fixing. No problems, no notification.</p>`;
+  const ready = S.cfg.cap?.appsScriptUrl && alertKey?.publicKey;
+  if (!ready) return head + `<div class="card"><p>Alerts aren't switched on yet. The commish still has to finish setting them up.</p></div>`;
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent), standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window))
+    return head + `<div class="card"><p>${ios && !standalone
+      ? `On iPhone, alerts only work from the app on your home screen. In Safari, tap <b>Share</b>, then <b>Add to Home Screen</b>. Open the app from there and come back to this page.`
+      : `This browser can't get notifications. Try Chrome on Android, or Safari on iPhone after adding the app to your home screen.`}</p></div>`;
+  if (Notification.permission === 'denied')
+    return head + `<div class="card"><p>Notifications are blocked for this app. Turn them on in your phone's settings (Settings → Notifications on iPhone, or the site settings in Chrome), then come back here.</p></div>`;
+  const pick = on?.team || '';
+  const teams = S.seeds.slice().sort((a,b)=>(ownerLabel(a.uid)||a.name).localeCompare(ownerLabel(b.uid)||b.name));
+  return head + `<form class="card alertf" id="alertForm">
+      <label for="alTeam" class="small mute">Your team</label>
+      <select id="alTeam" class="recsel" required><option value="" ${pick?'':'selected'} disabled>Pick your team</option>${teams.map(t=>
+        `<option value="${esc(t.uid)}" ${t.uid===pick?'selected':''}>${esc(t.name)}${ownerLabel(t.uid)?' · '+esc(ownerLabel(t.uid)):''}</option>`).join('')}</select>
+      <p class="mute small" id="alAll" ${allTeamsUid(pick)?'':'hidden'}>The commish and assistant get alerts for every team.</p>
+      <p class="small mute" style="margin:10px 0 4px">Tell me about</p>
+      <label class="chk"><input type="checkbox" id="alLineup" ${on ? (on.lineup?'checked':'') : 'checked'}><span><b>Lineup problems</b><br><span class="mute small">An empty spot, a starter on bye, or a starter who's Out, Doubtful, on IR or suspended, with the best bench player to start instead.</span></span></label>
+      <label class="chk"><input type="checkbox" id="alCap" ${on ? (on.cap?'checked':'') : 'checked'}><span><b>Salary cap</b><br><span class="mute small">When the team is over the cap.</span></span></label>
+      <div class="btns"><button class="btn" type="submit">${on ? 'Save changes' : 'Turn on alerts'}</button>${on ? '<button class="btn ghost" type="button" id="alOff">Turn off</button>' : ''}</div>
+      ${alertMsg ? `<p class="small" role="status">${esc(alertMsg)}</p>` : ''}
+    </form>
+    ${on ? `<p class="mute small">Alerts are on for <b>${esc(alertTeamLabel(on.team))}</b>${allTeamsUid(on.team)?' and every other team':''}. <button class="mini" type="button" id="alTest">Show a test alert</button></p>` : ''}
+    <p class="mute small">Each phone signs up on its own. ${ios ? 'If you delete the app from your home screen and add it back, turn alerts on again.' : ''}</p>`;
+}
+
+async function saveAlerts(){
+  const team = $('#alTeam').value, lineup = $('#alLineup').checked, cap = $('#alCap').checked;
+  if (!team){ alertMsg = 'Pick your team first.'; return render(); }
+  if (!lineup && !cap){ alertMsg = 'Pick at least one thing to hear about, or tap Turn off.'; return render(); }
+  try {
+    if (await Notification.requestPermission() !== 'granted'){ alertMsg = 'Notifications weren\'t allowed, so alerts are off.'; return render(); }
+    const reg = await navigator.serviceWorker.ready;
+    const sub = await reg.pushManager.getSubscription() || await reg.pushManager.subscribe({userVisibleOnly:true, applicationServerKey:b64ToBytes(alertKey.publicKey)});
+    await scriptCall({action:'alertsSave', sub:sub.toJSON(), team, lineup, cap});
+    store.set('alerts', {team, lineup, cap}); alertMsg = 'Saved. You\'re all set.';
+  } catch(e){ alertMsg = 'Couldn\'t turn alerts on: ' + e.message; }
+  render();
+}
+async function alertsOff(){
+  try {
+    const reg = await navigator.serviceWorker.ready, sub = await reg.pushManager.getSubscription();
+    if (sub){ await scriptCall({action:'alertsRemove', endpoint:sub.endpoint}).catch(()=>{}); await sub.unsubscribe(); }
+    store.set('alerts', null); alertMsg = 'Alerts are off on this phone.';
+  } catch(e){ alertMsg = 'Couldn\'t turn alerts off: ' + e.message; }
+  render();
+}
+async function alertTest(){
+  const reg = await navigator.serviceWorker.ready, on = store.get('alerts');
+  reg.showNotification('Lineup alert · test', {body:`This is what an alert for ${alertTeamLabel(on?.team)} will look like.`, icon:'icons/icon-192.png', tag:'alerts-test'});
+}
+
+// the Commish page: who has signed up (no phone details are ever sent to the app)
+async function alertSignups(){
+  if (!S.cfg.cap?.appsScriptUrl) return '';
+  try {
+    const j = await fetch(S.cfg.cap.appsScriptUrl + '?alerts=summary').then(r=>r.json());
+    const rows = (j.phones || []).map(p=>`<li>${esc(alertTeamLabel(p.team))}${allTeamsUid(p.team)?' <span class="pill">every team</span>':''}<br>
+      <span class="mute small">${[p.lineup&&'Lineup', p.cap&&'Cap'].filter(Boolean).join(' + ') || 'Nothing'} · since ${esc(fmtDate(String(p.since).slice(0,10)))}</span></li>`).join('');
+    return `<h3 style="margin:18px 0 6px">Game-day alert sign-ups</h3><div class="card"><ul class="log">${rows || '<li class="mute">No phones yet.</li>'}</ul>
+      <p class="mute small">One line per phone. To remove one, ask that owner to tap Turn off, or delete it in the Apps Script's Script properties.</p></div>`;
+  } catch { return ''; }
+}
+
 /* ----- win probability, play by play (engine in winprob.js) ----- */
 const WPC = {};                       // `${week}-${mid}` → {t, r}
 let wpSort = 'time', wpTimer = null, wpMore = false;
@@ -886,14 +971,16 @@ function wpRead(q, sw, A, B){
 }
 
 /* ---------- router ---------- */
-const routes = { home:vHome, matchups:vMatchups, standings:vStandings, cap:vCap, moves:vMoves, rules:vRules, commish:vCommish, history:vHistory, trades:vTrades, drafts:vDrafts, caphistory:vCapHistory };
+const routes = { alerts:vAlerts, home:vHome, matchups:vMatchups, standings:vStandings, cap:vCap, moves:vMoves, rules:vRules, commish:vCommish, history:vHistory, trades:vTrades, drafts:vDrafts, caphistory:vCapHistory };
 // Pages that sit under a tab: team-<rid> under Cap, owner-<uid> and trade-<id> under History.
 const sub = h => h.startsWith('team-') ? ['cap', ()=>vTeam(h.slice(5))] : h.startsWith('owner-') ? ['history', ()=>vOwner(h.slice(6))]
-  : h.startsWith('trade-') ? ['history', ()=>vTrade(h.slice(6))] : h.startsWith('wp-') ? ['matchups', ()=>{ location.replace('#matchups'); return vMatchups(); }] : null;
+  : h.startsWith('trade-') ? ['history', ()=>vTrade(h.slice(6))] : h.startsWith('wp-') ? ['matchups', ()=>{ location.replace('#matchups'); return vMatchups(); }]
+  : h.startsWith('mu-') ? ['matchups', ()=>{ muTeam = +h.slice(3); store.set('muTeam', muTeam); S.week = Math.max(1, Math.min(lastWeek(), S.state?.display_week || S.week));
+      location.replace('#matchups'); return vMatchups(); }] : null;
 async function render(){
   const h = location.hash.slice(1) || 'home', sp = sub(h);
   const tab = sp ? sp[0] : (routes[h] ? h : 'home');
-  document.querySelectorAll('#tabs a').forEach(a=>a.toggleAttribute('aria-current', a.dataset.t===({moves:'home',commish:'cap',caphistory:'cap',trades:'history',drafts:'history'}[tab]||tab)));
+  document.querySelectorAll('#tabs a').forEach(a=>a.toggleAttribute('aria-current', a.dataset.t===({alerts:'home',moves:'home',commish:'cap',caphistory:'cap',trades:'history',drafts:'history'}[tab]||tab)));
   if (tab === 'rules'){ view.innerHTML = vRules(); drawRules(); return; }
   if (!S.league){ view.innerHTML = vSetup(S.err); return; }
   if (tab === 'cap' || tab === 'commish') view.innerHTML = '<p class="empty">Working out the cap…</p>';
@@ -917,6 +1004,8 @@ view.addEventListener('click', e=>{
   if (b.dataset.del){ if (!confirm('Delete this edit?')) return; b.disabled = true;
     Cap.writeLedger(S.cfg.cap, store.get('pass'), {action:'delete', id:b.dataset.del}).then(()=>{ S.cap = null; render(); })
       .catch(err=>{ b.disabled = false; alert(err.message); }); return; }
+  if (b.id==='alOff'){ alertsOff(); return; }
+  if (b.id==='alTest'){ alertTest(); return; }
   if (b.id==='lock'){ store.set('pass', null); try{localStorage.removeItem('pass')}catch{} render(); return; }
   if (b.dataset.who !== undefined){ tradeWho = b.dataset.who; render(); return; }
   if (b.dataset.dyear){ draftYear = +b.dataset.dyear; render(); return; }
@@ -935,9 +1024,11 @@ view.addEventListener('click', e=>{ const li = e.target.closest('.wpl li[data-x]
   s.scrollIntoView({block:'nearest', behavior:'smooth'}); });
 view.addEventListener('input', e=>{ if (e.target.id==='q'){ ruleQ = e.target.value; drawRules(); } });
 view.addEventListener('change', e=>{ if (e.target.id==='recCat'){ recCat = e.target.value; render(); }
+  if (e.target.id==='alTeam'){ $('#alAll').hidden = !allTeamsUid(e.target.value); }
   if (e.target.id==='muPick'){ wpMore = false; muTeam = +e.target.value; store.set('muTeam', muTeam); render(); }
   if (e.target.id==='capPhase'){ capPhase = e.target.value; render(); } });
 view.addEventListener('submit', async e=>{
+  if (e.target.id==='alertForm'){ e.preventDefault(); saveAlerts(); return; }
   if (e.target.id==='passForm'){
     e.preventDefault(); const pw = $('#pass').value; if (!pw) return;
     if (canWrite()){ try { await Cap.writeLedger(S.cfg.cap, pw, {action:'check'}); } catch(err){ alert(err.message); return; } }
