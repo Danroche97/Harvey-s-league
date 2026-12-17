@@ -1,0 +1,29 @@
+name: Send league emails
+on:
+  push:
+    branches: [main]
+    paths: ['emails/*.json', '!emails/sent.json']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: league-emails, cancel-in-progress: false }
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install --no-audit --no-fund
+      - name: Send
+        env:
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          LEAGUE_EMAILS: ${{ secrets.LEAGUE_EMAILS }}
+        run: node tools/send-emails.mjs
+      - name: Record what was sent
+        run: |
+          git config user.name "league-bot"
+          git config user.email "league-bot@users.noreply.github.com"
+          git add emails/sent.json
+          git diff --cached --quiet || (git commit -m "Record sent league emails" && git pull --rebase && git push)
