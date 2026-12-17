@@ -113,8 +113,8 @@ const loserTeam = () => S.seeds[S.seeds.length-1];
 
 function matchupCard(pair, open){
   const [a,b] = pair, lead = (b && b.points > a.points) ? b : a;
-  const side = m => m ? `<div class="side ${m===lead && m.points>0 ? 'lead':''}">${av(S.teams[m.roster_id])}
-      <span class="nm">${tName(m.roster_id)}</span><span class="pts">${pts(m.points)}</span></div>` : '<div class="side mute">Bye</div>';
+  const side = m => m ? `<div class="side ${m===lead && m.points>0 ? 'lead':''}"><div class="who">${av(S.teams[m.roster_id])}
+      <span class="nm">${tName(m.roster_id)}</span></div><span class="pts">${pts(m.points)}</span></div>` : '<div class="side mute"><div class="who"><span class="nm">Bye</span></div></div>';
   const pos = S.league?.roster_positions || [];
   const lineup = m => !m ? '<ol></ol>' : '<ol>'+(m.starters||[]).map((id,i)=>{
       const p = player(id), slot = (pos[i]||'').replace('SUPER_FLEX','SF').replace('REC_FLEX','RF').replace('WRRB_FLEX','W/R');

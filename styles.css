@@ -61,9 +61,14 @@ nav#tabs a[aria-current]{color:var(--pylon)}
 .mu{padding:0;overflow:hidden}
 .mu summary{list-style:none;cursor:pointer;padding:12px 16px}
 .mu summary::-webkit-details-marker{display:none}
-.side{display:flex;align-items:center;gap:10px;padding:4px 0}
-.side .nm{flex:1;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.side .pts{font:800 26px/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}
+/* teams side by side, each above its own lineup column */
+.mu summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.side{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:4px 0}
+.side + .side{align-items:flex-end;text-align:right}
+.side .who{display:flex;align-items:center;gap:8px;width:100%}
+.side + .side .who{flex-direction:row-reverse}
+.side .nm{flex:1;font-weight:600;font-size:15px;line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:break-word}
+.side .pts{font:800 30px/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}
 .side.lead .pts{color:var(--win)}
 .av{width:34px;height:34px;border-radius:50%;background:var(--line);flex:none;object-fit:cover}
 .lineups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px;padding:4px 16px 14px;border-top:1px solid var(--line);font-size:14px}
@@ -118,7 +123,7 @@ tr.cut td{border-bottom:2px dashed var(--pylon)}
 .btn{min-height:44px;padding:0 18px;border-radius:12px;border:0;background:var(--pylon);color:#fff;font-weight:600;cursor:pointer}
 .err{color:var(--pylon)}
 
-@media(max-width:420px){.lineups{font-size:13px}.side .pts{font-size:22px}}
+@media(max-width:420px){.lineups{font-size:13px}.side .pts{font-size:26px}}
 td{white-space:nowrap}
 td.tm{white-space:normal}
 .lineups li span:nth-child(2){flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -252,3 +257,5 @@ table.money td.tm{white-space:normal;font-weight:600}
 table.money td.up{color:var(--win);font-weight:700}
 table.money td.down{color:var(--mute)}
 table.money tfoot td{border-bottom:0;font-weight:600}
+.mu .side{justify-content:space-between}
+.mu .side .av{width:28px;height:28px}
