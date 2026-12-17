@@ -153,7 +153,9 @@ function fromBoard(L, S, board, real, late, ordered, mk, uidOf, burst){
     const own = ridOf[sheetLabel(s.team)];
     for (const c of cands) if (!used.has(c)){ const f = nameFit(s.player, c.pid); if (f > fit && f >= (c.rid === own ? 0.4 : 0.55)){ fit = f; best = c; } }
     if (best){ if (s.team && best.rid !== own) warn.push(`${S} #${s.no} ${s.player}: board says ${s.team}, Sleeper roster says ${boardLabel(uidOf[best.rid])}`); place(best, s); continue; }
-    const pid = findPlayer(s.player), rid = ridOf[sheetLabel(s.team)];
+    // not added on Sleeper on draft day: the board's team, else whoever had him in week 1
+    const pid = findPlayer(s.player);
+    const rid = ridOf[sheetLabel(s.team)] ?? (pid && +Object.keys(uidOf).find(r => [1, 2].some(w => (rosterAt[`${S}-${w}-${r}`] || []).includes(pid))));
     if (pid && rid) place({pid, rid, exp:null}, s); else warn.push(`${S} #${s.no} ${s.player} (${s.team}): no matching player`);
   }
   // 2. board cells with only the team. Picks entered as the draft happened: line up the whole
