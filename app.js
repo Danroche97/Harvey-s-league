@@ -818,6 +818,9 @@ const approx_note = d => d.picks.some(p=>p.no && !p.exact && p.round > 1);
 // Players on deals that end this season go into the next draft unless their team extends them (one per team).
 // The "likely" tags guess each team's extension from this season's points, position and age.
 let poolMode = 'pool', poolPos = '', poolMore = false;
+// "By team" shows one team, picked from a dropdown: your matchup team to start with
+let poolTeam = null;
+const poolTeamRid = () => S.teams[poolTeam] ? +poolTeam : S.teams[muTeam] ? +muTeam : S.seeds[0]?.rid;
 const POOL_POS = ['QB','RB','WR','TE','K','DEF'];
 const REPL = {QB:20, RB:30, WR:40, TE:12, K:10, DEF:10};      // about how many start each week, league-wide
 const POOL_TAGS = {ext:['Likely extended','ok'], toss:['Toss-up','warn'], likely:['Likely in draft',''], out:['In the draft','hot'], fa:['Free agent',''], rookie:['Rookie','']};
@@ -889,13 +892,14 @@ async function vPool(){
     <div class="card poolsum"><div><b>${exp.length}</b><span class="mute small">expiring deals</span></div><div><b>${n('out')+n('likely')}</b><span class="mute small">in the draft or likely</span></div>
       <div><b>${n('toss')}</b><span class="mute small">toss-ups</span></div><div><b>${n('ext')}</b><span class="mute small">likely extended</span></div></div>
     <div class="chips wrap" role="group" aria-label="View">${[['pool','Whole pool'],['team','By team'],['fa','Free agents'],['rookie','Rookies']].map(([k,l])=>`<button data-poolmode="${k}" aria-pressed="${poolMode===k}">${l}</button>`).join('')}</div>
-    <div class="chips wrap poschips" role="group" aria-label="Position"><button data-poolpos="" aria-pressed="${!poolPos}">All</button>${POOL_POS.map(p=>`<button data-poolpos="${p}" aria-pressed="${poolPos===p}">${p}</button>`).join('')}</div>`;
+    ${poolMode==='team' ? `<select id="poolTeam" class="recsel" aria-label="Team">${S.seeds.map(t=>`<option value="${t.rid}" ${t.rid===poolTeamRid()?'selected':''}>${esc(t.name)} (${esc(cap.teams[t.rid].tab)})</option>`).join('')}</select>` :
+    `<div class="chips wrap poschips" role="group" aria-label="Position"><button data-poolpos="" aria-pressed="${!poolPos}">All</button>${POOL_POS.map(p=>`<button data-poolpos="${p}" aria-pressed="${poolPos===p}">${p}</button>`).join('')}</div>`}`;
   const cap100 = (list, team) => { const show = poolMore ? list : list.slice(0, 60);
     return `<ol class="plist">${show.map(r=>line(r, team)).join('') || '<li class="mute">No one here.</li>'}</ol>${list.length > show.length ? `<button class="btn ghost wpmore" data-poolmore="1">Show all ${list.length}</button>` : ''}`; };
   const rookieNote = `<p class="mute small">Sleeper adds the ${next} rookie class after the NFL draft in late April, so they'll show up here then.</p>`;
   if (poolMode === 'team'){
-    o += teams.map(({t, T, used, rows})=>`<div class="card"><h3>${esc(t.name)} <span class="mute small">${esc(T.tab)} · ${es} extension ${used.length?'used on '+esc(player(used[0])[0]):'<span class="ok">available</span>'} · ${T.used[next]} committed for ${next}</span></h3>
-      <ol class="plist">${rows.filter(byPos).map(r=>line(r)).join('') || '<li class="mute">No expiring deals.</li>'}</ol></div>`).join('');
+    o += teams.filter(x=>x.t.rid===poolTeamRid()).map(({t, T, used, rows})=>`<div class="card"><h3>${esc(t.name)} <span class="mute small">${esc(T.tab)} · ${es} extension ${used.length?'used on '+esc(player(used[0])[0]):'<span class="ok">available</span>'} · ${T.used[next]} committed for ${next}</span></h3>
+      <ol class="plist">${rows.map(r=>line(r)).join('') || '<li class="mute">No expiring deals.</li>'}</ol></div>`).join('');
   } else if (poolMode === 'fa'){
     o += `<p class="mute small">Not on any team today. Unclaimed free agents go into the draft, but waivers stay open through the last week, so this list will change.</p>` + cap100(fas.filter(byPos), false);
   } else if (poolMode === 'rookie'){
@@ -1130,6 +1134,7 @@ view.addEventListener('click', e=>{ const li = e.target.closest('.wpl li[data-x]
 view.addEventListener('input', e=>{ if (e.target.id==='q'){ ruleQ = e.target.value; drawRules(); } });
 view.addEventListener('change', e=>{ if (e.target.id==='recCat'){ recCat = e.target.value; render(); }
   if (e.target.id==='alTeam'){ $('#alAll').hidden = !allTeamsUid(e.target.value); }
+  if (e.target.id==='poolTeam'){ poolTeam = +e.target.value; render(); }
   if (e.target.id==='muPick'){ wpMore = false; muTeam = +e.target.value; store.set('muTeam', muTeam); render(); }
   if (e.target.id==='capPhase'){ capPhase = e.target.value; render(); } });
 view.addEventListener('submit', async e=>{
