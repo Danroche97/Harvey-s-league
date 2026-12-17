@@ -967,5 +967,10 @@ async function boot(force){
 }
 
 boot();
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').then(reg => {
+  // when a new version takes over, reload once so the page runs the new code
+  let had = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (had) location.reload(); had = true; });
+  reg.update().catch(()=>{});
+}).catch(()=>{});
 }
