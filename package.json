@@ -7,6 +7,7 @@
     "test": "node tests/cap.test.js"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "latest"
+    "@anthropic-ai/sdk": "latest",
+    "nodemailer": "^6.10.1"
   }
 }

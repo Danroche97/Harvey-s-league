@@ -1,0 +1,217 @@
+{
+ "id": "2026-w14-sample-2",
+ "season": 2026,
+ "week": 14,
+ "kind": "weekly",
+ "test": true,
+ "testTo": "DR",
+ "subject": "Week 14: Shelly cashes the $20, DS finds the basement",
+ "written": "2026-12-17",
+ "by": "claude-code",
+ "league": {
+  "title": "Week 14: Fireworks, rain delays of the soul, and one very expensive bench",
+  "intro": "Final week of the regular season, and the league went out the way it lived: a couple of you were genuinely brilliant, and a couple of you started a guy who wasn't playing. Let's review the tape.",
+  "sections": [
+   {
+    "heading": "💰 Weekly high: Shelly, 216.1",
+    "body": "Running Up That Hill ran up the scoreboard instead. **Jaxon Smith-Njigba** caught 7 balls for 171 yards and **three touchdowns** against the Giants (42.1), tying Doug Baldwin's Seahawks record with 14 TD catches on the season. **Josh Allen** threw four touchdowns and ran in the winner himself, a 1-yard sneak with 21 seconds left to beat Green Bay 40-37 (35.1). **Jameson Williams** dropped a perfect deep ball and then apologized with 132 yards and two scores against Tennessee, the softest WR defense in football (31.5). That's $20 to Shelly, and the scariest team in the Toilet Bowl just announced itself. Whoever draws her next is in trouble."
+   },
+   {
+    "heading": "🪦 Weekly low: DS, 111.8",
+    "body": "Drake's Mayo Bowl lost to Alec by 62, which isn't a loss so much as a public records request. **Trevor Lawrence** managed 175 yards, a TD, an INT and a lost fumble against Pittsburgh's 4th-toughest QB defense (7.2) in a game the Jaguars won 27-9 by running the ball in a steady rain, so even his own team didn't need him. DS also started **Ollie Gordon II**, who did not play, for a crisp 0.0. The good news: the bench couldn't have saved it either. The best possible lineup was 136.9. Alec put up 173.8. Sometimes the lineup isn't the problem. Sometimes the roster is."
+   },
+   {
+    "heading": "The scoreboard",
+    "body": "- **Alec** 173.8 def. **DS** 111.8 (by 62)\n- **Nick** 167.8 def. **Paul** 123.0 (by 44.8)\n- **Miller** 173.8 def. **Ryan** 130.5 (by 43.3)\n- **Shelly** 216.1 def. **Billy** 174.9 (by 41.2)\n- **Zack** 138.1 def. **DR** 127.5 (by 10.6)"
+   },
+   {
+    "heading": "Studs",
+    "body": "- **Chuba Hubbard** (Miller), 39.5: 31 carries, 174 yards, 3 TDs as Carolina hung 52 on the Saints, the 2nd-softest run defense in the league. Bryce Young admitted he just stands there and watches him after the handoff. Same, Bryce.\n- **Justin Herbert** (Billy's bench), 32.6: four touchdowns in a 41-18 win over Vegas. On the bench. We'll get to it.\n- **Baker Mayfield** (Nick), 28.2: sacked **six times** by Baltimore (Nnamdi Madubuike and Trenton Simpson had two each) and still threw four TDs, including the game-winner to Cade Otton on the final play, 33-32."
+   },
+   {
+    "heading": "Duds",
+    "body": "- **DeVonta Smith** (Paul), 0.0: four targets, zero catches, as the Colts handed the Eagles their first shutout in nine years, 27-0. Anthony Richardson threw three TDs in Philly. Let that sink in.\n- **Matthew Stafford** (DR), 5.0: 2 INTs and 4 sacks as the 49ers clinched the NFC West. Nick Bosa had a sack and three QB hits and seemed to enjoy every one of them.\n- **Kirk Cousins** (Ryan), 4.5: 2 INTs, a lost fumble and two sacks in a 10-9 game where New England's kicker scored all nine of their points.\n- **Tyler Bass** (Ryan), 2.0: missed two extra points. The Bills won by three. Josh Allen should send him an invoice."
+   },
+   {
+    "heading": "Injury ward",
+    "body": "Statuses as of Thursday:\n\n- **Jahmyr Gibbs** (Billy): questionable, ankle. Billy has a playoff game this week. Pray.\n- **Puka Nacua** (Alec): IR, knee (MCL)\n- **Lamar Jackson** (Ryan): IR, thumb\n- **Jalen Hurts** (Miller): IR, calf\n- **Drake Maye** (DS): out, ankle. The team is literally named after him.\n- **Davante Adams** (Billy): IR, hamstring\n- **Tyler Shough** (Alec): out, shoulder\n- **Parker Washington** (DR): questionable, shoulder"
+   },
+   {
+    "heading": "Playoff picture",
+    "body": "**Round 1 (week 15):** Billy vs Zack, Nick vs Miller. **Alec and DR** have earned byes.\n\n**Toilet Bowl:** Shelly vs DS, Ryan vs Paul. This one's for real money in the draft: the Toilet Bowl champ gets the best lottery odds (23 of 75 balls) and the 4th-place finisher just 10. Every game counts."
+   }
+  ]
+ },
+ "teams": {
+  "DR": {
+   "headline": "You lost by 10.6. Jacoby Brissett scored 21.5. On your bench.",
+   "sections": [
+    {
+     "heading": "The autopsy",
+     "body": "Commish, we need to talk. You started **Matthew Stafford** (5.0: two picks, four sacks, Nick Bosa living in his backfield) while **Jacoby Brissett** dropped 21.5 on your bench. You also started **Treylon Burks**, who gave you a goose egg, while **Romeo Doubs** (9.4) and **Kyle Pitts** (7.8) watched from the pine. Your best possible lineup was **154.0**. Zack scored 138.1. You lost by 10.6. Nobody can overrule the commissioner except the commissioner's own bench, and it did."
+    },
+    {
+     "heading": "Who showed up",
+     "body": "**James Cook** (26.7) scored on the ground and through the air against Green Bay's 5th-softest run defense, and **Tony Pollard** (24.8) found the end zone twice against Detroit. **Keenan Allen** (5.9) caught three balls for 29 yards against the Rams, and the **Broncos D/ST** gave up 22 to the Jets for 4.5 points. They still won, on a last-second Wil Lutz kick, which was more than you managed."
+    },
+    {
+     "heading": "What's next",
+     "body": "A first-round bye, which is great news: for one week, nobody can make you set a lineup. Keep an eye on Pollard's ankle and Parker Washington's shoulder, both questionable."
+    }
+   ]
+  },
+  "Miller": {
+   "headline": "Chuba Hubbard carried your team, literally, 31 times.",
+   "sections": [
+    {
+     "heading": "How you won",
+     "body": "You beat Ryan 173.8 to 130.5, mostly on the back of **Chuba Hubbard**: 174 rushing yards and three touchdowns against the Saints' 2nd-softest run defense (39.5). **Jordan Love** added 29.3 with three passing TDs and one on the ground against Buffalo, though the Packers blew a 17-point lead and lost 40-37, so he's having a worse week than you."
+    },
+    {
+     "heading": "Small notes",
+     "body": "You started **Quinshon Judkins** (concussion, didn't play, 0.0) while **Jonathon Brooks** scored 14.9 on the bench, and **Chase McLaughlin** missed an extra point. A 43-point win covers a lot, though."
+    },
+    {
+     "heading": "What's next",
+     "body": "Round 1 against **Nick**, who got six sacks' worth of Baker Mayfield and somehow 28 points out of it. **Jalen Hurts** is still on IR, so the quarterback room is what it is."
+    }
+   ]
+  },
+  "Paul": {
+   "headline": "Sam Darnold threw five touchdowns. On your bench.",
+   "sections": [
+    {
+     "heading": "The crime scene",
+     "body": "Paul. You lost to Nick by 44.8, and your bench would have won. **Sam Darnold** threw five TD passes against the Giants and scored 29.4 while sitting. **Chase Brown** posted 21.0, also sitting. Meanwhile you started **DeVonta Smith**: four targets, zero catches, 0.0, in a 27-0 shutout by the Colts. Your best possible lineup was **169.3**. Nick had 167.8. You lost a game you'd have won by 1.5, which is either heartbreaking or hilarious depending on whether you're Paul."
+    },
+    {
+     "heading": "Bright spots, technically",
+     "body": "**Cam Ward** scored 21.5 despite being sacked four times by Detroit (DJ Wonnum got him twice), and **DJ Moore** caught 7 balls for 98 and a TD (20.0). **Patrick Mahomes** gave you 13.9 in a 30-20 loss to Cincinnati, which is the kind of number you start a Darnold over."
+    },
+    {
+     "heading": "What's next",
+     "body": "Toilet Bowl against **Ryan**, with lottery odds on the line: win it all and you get 23 of 75 balls. Start the guy who threw five touchdowns."
+    }
+   ]
+  },
+  "Shelly": {
+   "headline": "216.1 points. The best week anyone has had in a while.",
+   "sections": [
+    {
+     "heading": "Take a bow",
+     "body": "You beat Billy by 41.2 and took the **$20 weekly high** with 216.1, and it wasn't luck. **Jaxon Smith-Njigba** went 7 for 171 and three touchdowns (42.1), tying Doug Baldwin's Seahawks record with 14 TD catches. **Josh Allen** threw four TDs and won the game himself on a 1-yard sneak with 21 seconds left (35.1). **Jameson Williams** dropped one deep ball and then scored twice anyway (31.5). Three players over 30 points in the same week is a flex."
+    },
+    {
+     "heading": "Room to be even better",
+     "body": "**Jakobi Meyers** scored 23.8 on your bench while **Rashee Rice** gave you 5.5, so the ceiling was 234. The **Bears D/ST** gave up 405 yards to Miami (5.5) but still won the game."
+    },
+    {
+     "heading": "What's next",
+     "body": "Toilet Bowl against **DS**, and you're the favorite to win the whole thing. That means the best lottery odds: 23 of 75 balls. Play like this again and you'll have a real shot at the top pick."
+    }
+   ]
+  },
+  "Zack": {
+   "headline": "You won despite your bench outscoring half your starters.",
+   "sections": [
+    {
+     "heading": "How you survived",
+     "body": "You beat the commish by 10.6, which is a great way to get audited. **Drake London** carried it with 8 catches, 126 yards and a TD against Cleveland's 8th-toughest WR defense (26.6), and **Caleb Williams** (16.9) threw the deflected, evidently unintentional, 58-yard bomb to Luther Burden III while escaping a sure sack. Skill is skill."
+    },
+    {
+     "heading": "The bench you ignored",
+     "body": "**Pat Bryant** (17.9), **Bo Nix** (17.2, who led Denver's last-second comeback over the Jets) and **Deebo Samuel** (14.2) all sat. They'd have replaced **Kenneth Walker III** (10.5 on 19 carries for 59 yards against Cincinnati, well under his 23.9 average), **Tee Higgins** (7.6 against KC, the toughest WR defense in football) and **Josh Downs** (3.7). That was 27.5 points left on the bench, and you won anyway. DR would like a word."
+    },
+    {
+     "heading": "What's next",
+     "body": "Round 1 against **Billy**. Gibbs is questionable with an ankle, so the gods may be on your side."
+    }
+   ]
+  },
+  "Ryan": {
+   "headline": "Your kicker missed two extra points. That's the headline.",
+   "sections": [
+    {
+     "heading": "The damage",
+     "body": "You lost to Miller by 43.3. **Kirk Cousins** threw two picks, lost a fumble and took two sacks for 4.5. **Tyler Bass** missed two extra points for 2.0, in a game the Bills won by three. **Rhamondre Stevenson** ran into Minnesota's 2nd-toughest run defense and got 34 yards on 13 carries (7.5). Your bench couldn't have saved this one: the best possible lineup was 140.6."
+    },
+    {
+     "heading": "The good stuff",
+     "body": "**Travis Kelce** turned back the clock with 7 catches, 100 yards and a TD (24.8), **Isaiah Likely** added 21.4, and your **Bengals D/ST** did a bit of everything against the Chiefs: two sacks, two picks, a fumble recovery and a touchdown (17.0)."
+    },
+    {
+     "heading": "What's next",
+     "body": "Toilet Bowl vs **Paul**. **Lamar Jackson** is still on IR with the thumb. Winning out gets you the best lottery odds, so pick a quarterback who doesn't throw to the other team."
+    }
+   ]
+  },
+  "Billy": {
+   "headline": "Justin Herbert scored four touchdowns. You know where.",
+   "sections": [
+    {
+     "heading": "What happened",
+     "body": "You lost to Shelly by 41.2, and before anyone blames the bench: even the best possible lineup (198.1) falls short of 216.1. Still. **Justin Herbert** accounted for four TDs in Shane Day's play-calling debut (32.6) and watched from your bench while **Geno Smith** got the start (13.4). **Bhayshul Tuten** (13.9) also sat while **Bucky Irving** gave you 9.8."
+    },
+    {
+     "heading": "Who showed up",
+     "body": "**Matthew Golden** caught two touchdowns against Buffalo (25.4), **Carnell Tate** went 6 for 112 and a score (23.2), and the team's namesake **Brock Purdy** threw two TDs as the 49ers clinched the NFC West (19.5). **Brock Bowers** was quiet at 9.3, half his average."
+    },
+    {
+     "heading": "What's next",
+     "body": "Round 1 against **Zack**. **Jahmyr Gibbs** is questionable with an ankle and **Davante Adams** is on IR. Set the lineup like you mean it this time."
+    }
+   ]
+  },
+  "Alec": {
+   "headline": "62-point win. This team looks like a champion.",
+   "sections": [
+    {
+     "heading": "Dominant",
+     "body": "You beat DS by 62, the biggest margin of the week, and you did it the right way. **Jared Goff** (25.8) and **Amon-Ra St. Brown** (25.2: 10 catches, 92 yards, a TD) feasted on Tennessee, the softest pass defense in the league. **Cade Otton** caught all 9 of his targets plus the game-winning TD on the final play in Baltimore (23.8), and his own coach gave the game ball to the wrong guy. You saw him even if Todd Bowles didn't."
+    },
+    {
+     "heading": "Nitpicks",
+     "body": "**RJ Harvey** (15.1) and **Jacory Croskey-Merritt** (14.4) sat on your bench while **Omarion Hampton** (12.9) and **Jaylen Warren** (9.4) started. Hardly a crime. Just worth a look before the playoffs."
+    },
+    {
+     "heading": "What's next",
+     "body": "A first-round bye. **Puka Nacua** is on IR (MCL) and **Tyler Shough** is out with a shoulder, so use the week to sort out the depth chart."
+    }
+   ]
+  },
+  "Nick": {
+   "headline": "Two quarterbacks, 28.2 each. That's how you do superflex.",
+   "sections": [
+    {
+     "heading": "How you won",
+     "body": "You beat Paul by 44.8, though Paul's bench would have beaten you by 1.5, so maybe don't gloat. **Bryce Young** threw for 312 and four TDs against the Saints (28.2). **Baker Mayfield** matched it to the decimal, 28.2, with four touchdowns despite being sacked **six times** by Baltimore: Madubuike twice, Trenton Simpson twice, Calais Campbell once. **Jonathan Taylor** carried 31 times and scored through the air (23.5)."
+    },
+    {
+     "heading": "The dead weight",
+     "body": "**Derrick Henry** got 26 yards on 15 carries against Tampa's 6th-toughest run defense, saved by a TD (8.6). **Mike Evans** caught one ball for 18 yards (2.8) and is questionable with an Achilles. Meanwhile **Josh Jacobs** scored 18.1 on your bench."
+    },
+    {
+     "heading": "What's next",
+     "body": "Round 1 against **Miller**, whose RB just ran for 174. Start Jacobs."
+    }
+   ]
+  },
+  "DS": {
+   "headline": "Week's low, 62-point loss, and your starting RB didn't play.",
+   "sections": [
+    {
+     "heading": "The bad news",
+     "body": "111.8 points, the week's lowest, and a 62-point loss to Alec. **Trevor Lawrence** scored 7.2 against Pittsburgh's 4th-toughest QB defense, in a steady rain, while Jacksonville ran the ball and didn't need him. **Ollie Gordon II** started and didn't play (0.0). The **Chiefs D/ST** allowed 24 to Cincinnati (5.0)."
+    },
+    {
+     "heading": "The less bad news",
+     "body": "**Chris Olave** caught 7 balls for 146 yards and a TD (27.6), **Khalil Shakir** caught all 9 of his targets (21.3), and **Evan McPherson** went 3 for 3 on field goals, including a 56-yarder (18.0). Your kicker outscored your quarterback by 10.8. That's not ideal."
+    },
+    {
+     "heading": "What's next",
+     "body": "Toilet Bowl against **Shelly**, who just scored 216. **Drake Maye** is out with an ankle, which, given the team name, feels personal. Win and you climb the lottery odds. Lose and you're staring at 10 balls out of 75."
+    }
+   ]
+  }
+ }
+}

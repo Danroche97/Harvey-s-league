@@ -26,6 +26,22 @@ When the commish asks to update the trade blog or the history, write the posts y
 4. Check that the grades' team names match the sides, then serve the folder (`python3 -m http.server`) and open `#trades` to confirm the posts show.
 5. Bump `VERSION` in `sw.js` only if app code changed (data files don't need it). Commit and push to `main`.
 
+## "Send the weekly email"
+
+A tailored email goes to every owner on Tuesdays at 9 AM ET during the season (stop after the championship), on August 1 (pre-draft), and the morning after the draft. A scheduled session does it; the commish can also ask.
+
+1. `NODE_USE_ENV_PROXY=1 node tools/weekly-facts.mjs --out <scratch>/facts.json` builds the week's facts: scores, the weekly high and low, every team's starters and bench with opponent defense ranks, who sacked each QB, best possible lineups, injuries, brackets and ESPN game recaps. Read it. Use web search for news on the biggest storylines (injuries, why a star flopped, weather), and only use what a source actually says.
+2. Write `emails/<season>-w<week>.json` (see `tools/render-email.mjs` for the shape and `emails/2026-w14-sample.json` for an example): a league-wide part that everyone gets, plus `teams[<owner label>]` with a headline and 2 to 3 short sections just for that owner. Set `written` to today's date and `by:"claude-code"`. Leave out `test`, unless the commish asked for a test, which goes only to the address under DR.
+3. Preview with `node tools/send-emails.mjs --preview <scratch>/preview` and check one copy at phone width.
+4. Commit and push to `main`. The "Send league emails" Action sends anything in `emails/` that isn't in `emails/sent.json`, then records it there. A bundle more than 4 days old is never sent.
+
+Tone:
+- Match the tone to the week. Roast the teams that earned it: a terrible score, a blowout loss, a bench that would have won, a lost season. Praise the teams that played well and mean it. Don't roast a team that had a good week just for the bit.
+- The weekly high always gets the glory and the $20 (weeks 1 to 14). The weekly low gets the spotlight, including whether their bench would have won.
+- Every number and every claim comes from the facts or a cited news story. Never invent injuries, weather, quotes or stats.
+- Toilet Bowl teams are trying to **win**: the Toilet Bowl champion gets the best lottery odds (23 of 75), then 18, 14 and 10. Never say they're tanking.
+- Remember superflex (QBs matter most), dynasty (age and picks) and the cap.
+
 ## Other notes
 
 - `node tests/cap.test.js` runs the cap engine tests.
