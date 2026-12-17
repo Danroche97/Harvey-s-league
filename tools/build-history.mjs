@@ -58,6 +58,10 @@ const NOW_SEASON = +chain.at(-1).season;
    final word on pick numbers. Where a board cell names the player, the pick is matched by name;
    otherwise each team's picks above fill that team's board slots in order. */
 const BOARDS = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'draft-boards.json'), 'utf8')).seasons || {}; } catch { return {}; } })();
+// commish corrections (league.json draftBoardFixes): picks the sheet's team columns leave out
+for (const [S, fx] of Object.entries(cfg.draftBoardFixes || {})) if (BOARDS[S]) for (const [no, team] of Object.entries(fx)) if (+no){
+  const b = BOARDS[S]; b.slots = b.slots.filter(x => x.no !== +no);
+  b.slots.push({no:+no, round:Math.ceil(no / 10), slot:(no - 1) % 10 + 1, team, player:null}); b.slots.sort((x, y) => x.no - y.no); }
 const norm = s => (s || '').toLowerCase().replace(/\b(jr|sr|ii|iii|iv)\b\.?/g, '').replace(/[^a-z0-9 ]/g, '').replace(/\s+/g, ' ').trim();
 const grams = s => { const t = norm(s).replace(/ /g, ''), m = new Map(); for (let i = 0; i < t.length - 1; i++){ const g = t.slice(i, i + 2); m.set(g, (m.get(g) || 0) + 1); } return m; };
 const dice = (a, b) => { const A = grams(a), B = grams(b); let n = 0, t = 0; for (const v of A.values()) t += v; for (const v of B.values()) t += v;
@@ -161,6 +165,12 @@ function fromBoard(L, S, board, real, late, ordered, mk, uidOf, burst){
   // 2. board cells with only the team. Picks entered as the draft happened: line up the whole
   //    entry order with the board order, team by team, keeping both in order.
   let open = board.slots.filter(s => !s.player && ridOf[sheetLabel(s.team)] != null);
+  // players drafted on Sleeper came first: each takes its team's earliest open pick, in Sleeper order
+  for (const c of cands.slice(0, real.length)) if (!used.has(c)){
+    const s = open.find(x => ridOf[sheetLabel(x.team)] === c.rid && !out.some(p => p.no === x.no));
+    if (s) place(c, s);
+  }
+  open = open.filter(s => !out.some(p => p.no === s.no));
   if (ordered){
     const A = cands.filter(c => !used.has(c)), B = open, n = A.length, m = B.length;
     const D = Array.from({length:n + 1}, () => new Float64Array(m + 1));

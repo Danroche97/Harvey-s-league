@@ -614,7 +614,7 @@ function pickBecame(k, uid){
   const at = b.no ? `${b.round}.${String(b.slot).padStart(2,'0')}` : '';
   if (b.status === 'player') return `<div class="small">Became <b>${esc(b.name)}</b> <span class="ppos p-${esc(b.pos)}">${esc(b.pos)}</span>${b.rookie?' <span class="pill rk">Rookie</span>':''} at ${at}${b.by!==uid?`, drafted by ${esc(oName(b.by))} (traded again before the draft)`:''}</div>
     <div class="small mute">${pts(b.firstSeason.started)} started pts in ${k.season} · ${pts(b.startedSince)} for that team through now</div>`;
-  if (b.status === 'skipped') return `<div class="small mute">Pick ${at} was skipped: the roster was already full</div>`;
+  if (b.status === 'skipped') return `<div class="small mute">Pick ${at} wasn't used: the draft board shows no player for it</div>`;
   if (b.status === 'not drafted yet') return `<div class="small mute">Not drafted yet</div>`;
   return '';
 }

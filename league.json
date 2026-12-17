@@ -239,5 +239,11 @@
     "weeklyFrom": 1,
     "weeklyTo": 14
   },
-  "draftBoardSheet": "1I4DXgxiGnvdw9L7xoCL--5r9WiO_nHqYfTkseOf10Fk"
+  "draftBoardSheet": "1I4DXgxiGnvdw9L7xoCL--5r9WiO_nHqYfTkseOf10Fk",
+  "draftBoardFixes": {
+    "_note": "Picks the draft board sheet leaves out of its team columns: season -> {pick number: team}",
+    "2024": {
+      "2": "DS"
+    }
+  }
 }

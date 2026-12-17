@@ -62,7 +62,7 @@ function became(k, uid){
     const who = b.by === uid ? 'they' : `${label(b.by)} (the pick was traded on before the draft)`;
     return `; used${at}: ${who} drafted ${b.name} (${b.pos}${b.rookie ? ', rookie' : ''}). ${b.name} scored ${b.firstSeason.started} starting-lineup points for that team in ${k.season}, and ${b.startedSince} in total for them through now (${b.weeksSince} weeks rostered)`;
   }
-  if (b.status === 'skipped') return `; never used${at}: the team's roster was already full, so the pick was skipped`;
+  if (b.status === 'skipped') return `; never used${at}: the draft board shows no player for it`;
   if (b.status === 'not drafted yet') return '; that draft has not happened yet';
   return '';
 }
