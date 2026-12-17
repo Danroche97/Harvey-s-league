@@ -507,30 +507,70 @@ function allTime(h){
     .sort((a,b)=>b.all - a.all);
 }
 
+let histTab = 'trophies', recCat = 'weeks';
+const HTABS = [['trophies','Trophies'],['standings','Standings'],['records','Records'],['startsit','Start/sit'],['more','Trades & drafts']];
 async function vHistory(){
   const h = await loadHistory(), rows = allTime(h);
   const done = h.seasons.filter(s=>s.status==='complete').reverse();
   const cur = h.seasons.find(s=>s.status!=='complete');
-  let o = `<h2>League history</h2><p class="mute small" style="margin-top:-6px">${h.seasons[0].season}–${h.seasons.at(-1).season} · ${h.games.length} games · ${h.trades.length} trades</p>`;
+  let o = `<h2>League history</h2><p class="mute small" style="margin-top:-6px">${h.seasons[0].season}–${h.seasons.at(-1).season} · ${h.games.length} games · ${h.trades.length} trades</p>
+    <div class="chips" role="group" aria-label="History section">${HTABS.map(([k,l])=>`<button data-htab="${k}" aria-pressed="${k===histTab}">${l}</button>`).join('')}</div>`;
 
-  o += `<h2>Trophy case</h2>` + done.map(s=>`<div class="card troph"><div class="yr">${s.season}</div><div>
+  if (histTab === 'trophies') o += done.map(s=>`<div class="card troph"><div class="yr">${s.season}</div><div>
       <div class="champ">🏆 ${oLink(s.champion)}</div>
       <div class="small">Runner-up ${oLink(s.runnerUp)}${s.third?` · 3rd ${oLink(s.third)}`:''}</div>
       <div class="small mute">Top seed ${oLink(s.topSeed)} · League loser ${oLink(s.lowestSeed)}${s.toiletWinner?` · Toilet Bowl ${oLink(s.toiletWinner)}`:''}</div>
     </div></div>`).join('') + (cur ? `<p class="mute small">${cur.season} is still being played.</p>` : '');
 
-  o += `<h2>All-time standings</h2><div class="scroll"><table class="std hist"><thead><tr><th>Owner</th><th>Win %</th><th>H2H</th><th>Median</th><th>Playoffs</th><th>🏆</th></tr></thead><tbody>` +
+  if (histTab === 'standings') o += `<div class="scroll"><table class="std hist"><thead><tr><th>Owner</th><th>Win %</th><th>H2H</th><th>Median</th><th>Playoffs</th><th>🏆</th></tr></thead><tbody>` +
     rows.map(r=>`<tr><td class="tm">${oLink(r.uid)} <span class="mute small">${r.seasons}y</span></td>
       <td><b>${(r.all*100).toFixed(1)}%</b></td><td>${r.w}-${r.l}${r.t?'-'+r.t:''}</td><td>${r.mw+r.ml ? r.mw+'-'+r.ml : '–'}</td>
       <td>${r.pw+r.pl ? r.pw+'-'+r.pl : '–'}</td><td>${r.titles || ''}</td></tr>`).join('') +
     `</tbody></table></div><p class="mute small">Win % counts regular-season games, both head-to-head and against the league median (played since 2023). Playoff games are shown separately. Tap an owner for their head-to-head records.</p>`;
 
-  o += startSit(h);
-  const recent = h.trades.slice(-3).reverse();
-  o += `<h2>Trades</h2>` + recent.map(t=>tradeCard(h, t)).join('') + `<a class="card link" href="#trades">All ${h.trades.length} trades, with grades <span>›</span></a>`
-  const dn = (h.drafts||[]).filter(d=>d.picks.length);
-  if (dn.length) o += `<h2>Drafts</h2><a class="card link" href="#drafts">Every draft since ${dn[0].season}: ${dn.reduce((n,d)=>n+d.picks.length,0)} picks <span>›</span></a>`;
+  if (histTab === 'records') o += recordsView(h);
+  if (histTab === 'startsit') o += startSit(h);
+  if (histTab === 'more'){
+    const recent = h.trades.slice(-3).reverse();
+    o += `<h3>Recent trades</h3>` + recent.map(t=>tradeCard(h, t)).join('') + `<a class="card link" href="#trades">All ${h.trades.length} trades, with grades <span>›</span></a>`;
+    const dn = (h.drafts||[]).filter(d=>d.picks.length);
+    if (dn.length) o += `<h3>Drafts</h3><a class="card link" href="#drafts">Every draft since ${dn[0].season}: ${dn.reduce((n,d)=>n+d.picks.length,0)} picks <span>›</span></a>`;
+  }
   return o;
+}
+
+// Records: top 3s, built by tools/build-history.mjs. A {pts, count} entry is a score many shared (usually 0).
+const REC_CATS = [['weeks','Team weeks'],['seasons','Seasons'],['best','Best starts by position'],['worst','Worst starts by position'],['bench','Wasted on the bench']];
+function recordsView(h){
+  const R = h.records;
+  if (!R) return '<p class="empty">Records will show after the next history update.</p>';
+  const MEDAL = ['🥇','🥈','🥉'];
+  const when = x => `Wk ${x.week} '${String(x.season).slice(2)}${x.po ? ' <span class="pill rk">playoffs</span>' : ''}`;
+  const pts = v => Number(v).toFixed(2).replace(/\.?0+$/, '') || '0';
+  const tally = w => { const n = {}; for (const u of w) n[u] = (n[u]||0) + 1;
+    return Object.entries(n).sort((a,b)=>b[1]-a[1]).map(([u,c])=>oLink(u) + (c>1?` ×${c}`:'')).join(', '); };
+  const row = (x, i, who, low) => { const r = low ? `<span class="mute">${i+1}</span>` : MEDAL[i]||'';
+    return x.count
+    ? `<tr><td>${r}</td><td><b>${pts(x.pts)}</b></td><td colspan="2"><span class="mute">happened <b>${x.count}</b> times</span>${x.who ? `<div class="small">${tally(x.who)}</div>` : ''}</td></tr>`
+    : `<tr><td>${r}</td><td><b>${pts(x.pts)}</b></td><td>${who(x)}</td><td class="mute small" style="white-space:nowrap">${when(x)}</td></tr>`; };
+  const table = (title, list, who, low=false) => `<div class="card rec"><h3>${title}</h3>${list.length
+    ? `<table class="std hist rec"><tbody>${list.map((x,i)=>row(x,i,who,low)).join('')}</tbody></table>` : '<p class="mute small">None yet.</p>'}</div>`;
+  const team = x => oLink(x.uid);
+  const player = x => `${esc(x.name)}<div class="small mute">${oLink(x.uid)}</div>`;
+  const POS = ['QB','RB','WR','TE','K','DEF'];
+  const season = (title, list, k, low=false) => `<div class="card rec"><h3>${title}</h3><table class="std hist rec"><tbody>${list.map((x,i)=>
+    `<tr><td>${low ? `<span class="mute">${i+1}</span>` : MEDAL[i]}</td><td><b>${pts(x[k])}</b></td><td>${oLink(x.uid)}</td><td class="mute small">${x.season} · ${x.w}-${x.l}</td></tr>`).join('')}</tbody></table></div>`;
+  let o = `<label class="small mute" for="recCat">Show</label>
+    <select id="recCat" class="recsel">${REC_CATS.map(([k,l])=>`<option value="${k}"${k===recCat?' selected':''}>${l}</option>`).join('')}</select>`;
+  if (recCat === 'weeks') o += table('Most points in a week', R.weekHigh, team) + table('Fewest points in a week', R.weekLow, team, true);
+  if (recCat === 'seasons') o += season('Most points for', R.mostPF, 'pf') + season('Fewest points for', R.fewestPF, 'pf', true)
+    + season('Most points against', R.mostPA, 'pa') + season('Fewest points against', R.fewestPA, 'pa')
+    + '<p class="mute small">Regular season only. A season counts once its regular season is over.</p>';
+  if (recCat === 'best') o += POS.map(p=>table(`${p}`, R.posHigh[p]||[], player)).join('');
+  if (recCat === 'worst') o += POS.map(p=>table(`${p}`, R.posLow[p]||[], player, true)).join('')
+    + '<p class="mute small">When more than two starts share a score, they show as one line with a count. Zeros (usually a player who sat out) are just counted.</p>';
+  if (recCat === 'bench') o += '<p class="mute small">The most points a player scored while sitting on the bench, by position. Ouch.</p>' + POS.map(p=>table(`${p}`, R.benchHigh[p]||[], player)).join('');
+  return o + '<p class="mute small">Team weeks and player records include playoff and Toilet Bowl games.</p>';
 }
 
 // Start/sit: share of lineup slots filled by a player who belonged in the best possible lineup.
@@ -734,9 +774,11 @@ view.addEventListener('click', e=>{
   if (b.dataset.who !== undefined){ tradeWho = b.dataset.who; render(); return; }
   if (b.dataset.dyear){ draftYear = +b.dataset.dyear; render(); return; }
   if (b.dataset.dmode){ draftMode = b.dataset.dmode; render(); return; }
+  if (b.dataset.htab){ histTab = b.dataset.htab; render(); return; }
   if (b.dataset.cat){ ruleCat = b.dataset.cat; view.querySelectorAll('[data-cat]').forEach(x=>x.setAttribute('aria-pressed', x===b)); drawRules(); }
 });
 view.addEventListener('input', e=>{ if (e.target.id==='q'){ ruleQ = e.target.value; drawRules(); } });
+view.addEventListener('change', e=>{ if (e.target.id==='recCat'){ recCat = e.target.value; render(); } });
 view.addEventListener('submit', async e=>{
   if (e.target.id==='passForm'){
     e.preventDefault(); const pw = $('#pass').value; if (!pw) return;
