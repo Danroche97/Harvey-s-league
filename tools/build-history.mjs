@@ -266,7 +266,7 @@ for (const L of chain){
   mups.forEach((list, i) => {
     const wk = i + 1; if (!list?.length) return;
     const reg = wk < poStart;
-    weekly[`${S}-${wk}`] = list.map(m => ({rid:m.roster_id, uid:uidOf[m.roster_id], players:m.players || [], pp:m.players_points || {}, starters:m.starters || [], sp:m.starters_points || [], pts:m.points || 0}));
+    weekly[`${S}-${wk}`] = list.map(m => ({rid:m.roster_id, uid:uidOf[m.roster_id], players:m.players || [], pp:m.players_points || {}, starters:m.starters || [], sp:m.starters_points || [], pts:m.points || 0, mid:m.matchup_id ?? null, reserve:m.reserve || [], po:!reg}));
     for (const m of list) rosterAt[`${S}-${wk}-${m.roster_id}`] = m.players || [];
     const by = {}; for (const m of list) if (m.matchup_id != null) (by[m.matchup_id] ??= []).push(m);
     for (const [a, b] of Object.values(by)){
@@ -412,8 +412,49 @@ function pickBecame(k){
 }
 for (const t of trades) for (const s of t.sides) for (const k of s.picks) Object.assign(k, pickBecame(k));
 
+/* ---------- records: top 3s for team weeks, seasons, positions and the bench ---------- */
+// Counts every week a team had a matchup (regular season and playoffs, Toilet Bowl included).
+// Ties at the same score (lots of 0s) collapse into one line with a count, so a list never fills up with zeros.
+function records(){
+  const POS = ['QB','RB','WR','TE','K','DEF'];
+  const weeks = [], starts = [], bench = [];
+  for (const [key, list] of Object.entries(weekly)){
+    const [S, wk] = key.split('-').map(Number);
+    for (const m of list){
+      if (m.mid == null || !m.uid) continue;
+      weeks.push({uid:m.uid, season:S, week:wk, pts:r2(m.pts), po:m.po});
+      const on = new Set();
+      m.starters.forEach((pid, k) => { if (!pid || pid === '0') return; on.add(pid);
+        const pos = P(pid).pos; if (POS.includes(pos)) starts.push({uid:m.uid, pid, name:P(pid).name, pos, season:S, week:wk, pts:r2(m.sp[k] || 0), po:m.po}); });
+      for (const pid of m.players){ if (on.has(pid) || m.reserve.includes(pid)) continue;
+        const pos = P(pid).pos; if (POS.includes(pos)) bench.push({uid:m.uid, pid, name:P(pid).name, pos, season:S, week:wk, pts:r2(m.pp[pid] || 0), po:m.po}); }
+    }
+  }
+  // top n, where a score shared by more than two entries becomes one {pts, count} line
+  const top = (list, dir, n = 3) => {
+    const sorted = [...list].sort((a, b) => dir * (b.pts - a.pts)), out = [];
+    for (let i = 0; i < sorted.length && out.length < n; ){
+      let j = i; while (j < sorted.length && sorted[j].pts === sorted[i].pts) j++;
+      if (j - i > 2) out.push({pts:sorted[i].pts, count:j - i, ...(sorted[i].pts !== 0 ? {who:sorted.slice(i, j).map(x => x.uid)} : {})});
+      else out.push(...sorted.slice(i, j).slice(0, n - out.length));
+      i = j;
+    }
+    return out;
+  };
+  const byPos = (list, dir) => Object.fromEntries(POS.map(p => [p, top(list.filter(x => x.pos === p), dir)]));
+  // seasons count once the regular season is over
+  const full = seasons.filter(x => x.weeksDone >= x.playoffStart - 1)
+    .flatMap(x => x.teams.map(t => ({uid:t.uid, season:x.season, pf:r2(t.pf), pa:r2(t.pa), w:t.w, l:t.l})));
+  const seasonTop = (k, dir) => [...full].sort((a, b) => dir * (b[k] - a[k])).slice(0, 3);
+  return {
+    weekHigh:top(weeks, 1), weekLow:top(weeks, -1),
+    posHigh:byPos(starts, 1), posLow:byPos(starts, -1), benchHigh:byPos(bench, 1),
+    mostPF:seasonTop('pf', 1), fewestPF:seasonTop('pf', -1), mostPA:seasonTop('pa', 1), fewestPA:seasonTop('pa', -1),
+  };
+}
+
 /* ---------- write ---------- */
-const out = {generated:new Date().toISOString(), leagueId:cfg.leagueId, seasons, owners, games, trades, drafts,
+const out = {generated:new Date().toISOString(), leagueId:cfg.leagueId, seasons, owners, games, trades, drafts, records:records(),
   draftOrder:Object.fromEntries(Object.entries(ORDER).map(([S, o]) => [S, {r12:o.A.map(r => seasons.find(x => x.season === +S).teams.find(t => t.rid === r)?.uid), r3:o.C.map(r => seasons.find(x => x.season === +S).teams.find(t => t.rid === r)?.uid)}]))};
 fs.mkdirSync(path.join(ROOT, 'data'), {recursive:true});
 fs.writeFileSync(path.join(ROOT, 'data', 'history.json'), JSON.stringify(out));
