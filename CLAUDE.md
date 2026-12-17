@@ -42,6 +42,11 @@ Tone:
 - Toilet Bowl teams are trying to **win**: the Toilet Bowl champion gets the best lottery odds (23 of 75), then 18, 14 and 10. Never say they're tanking.
 - Remember superflex (QBs matter most), dynasty (age and picks) and the cap.
 
+Pre-draft and post-draft emails:
+- **Pre-draft** (`emails/<season>-predraft.json`, `kind:"predraft"`, August 1): the draft date and order, who holds which picks (including traded ones), last season's lottery and Toilet Bowl results, rule reminders (rookies must be signed by Week 1, a full roster skips its remaining picks). Each owner's part covers their picks, open roster spots, expiring contracts and cap room.
+- **Post-draft** (`emails/<season>-postdraft.json`, `kind:"postdraft"`, the morning after the draft): every team's haul, the steals and the reaches, the trades made during the draft, and a grade for each team's class. Run `tools/build-history.mjs` first so the picks are in `data/history.json`.
+- The Aug 1 scheduled session books the post-draft send for the morning after the draft, using the draft time in Sleeper. The Tuesday session (August to January) writes a missed post-draft email as a backup.
+
 ## Other notes
 
 - `node tests/cap.test.js` runs the cap engine tests.
