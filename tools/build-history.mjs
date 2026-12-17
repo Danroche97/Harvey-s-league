@@ -124,10 +124,18 @@ async function buildDraft(L, S, txs, uidOf){
   if (burst.length){ const end = burst.at(-1).t + 7 * 864e5;
     for (const t of txs.filter(t => t.type === 'commissioner' && t.adds && t.drops && t.created >= burst[0].t && t.created <= end).sort((a, b) => a.created - b.created))
       for (const [pid, rid] of Object.entries(t.adds)) if (t.drops[pid] != null) for (const a of [...burst, ...real]) if (a.pid === pid) a.rid = rid; }
+  // The commish's rule: a player he added to a team, still on that team in week 1, was drafted
+  // by that team. So the last commissioner add (from the draft on) wins, if he was there in week 1.
+  if (burst.length){ const last = {};
+    for (const t of txs.filter(t => t.type === 'commissioner' && t.adds && t.created >= burst[0].t).sort((a, b) => a.created - b.created))
+      for (const [pid, rid] of Object.entries(t.adds)) last[pid] = rid;
+    for (const a of [...burst, ...real]) if (last[a.pid] != null && last[a.pid] !== a.rid && (rosterAt[`${S}-1-${last[a.pid]}`] || []).includes(a.pid)){ a.rid = last[a.pid]; a.moved = true; } }
   const seen = new Set(real.map(p => p.pid)), late = burst.length >= teams ? burst.filter(a => !seen.has(a.pid) && seen.add(a.pid)) : [];
   // entered team by team? (the average run of one team in a row is long)
   const runs = late.reduce((n, a, i) => n + (i && late[i - 1].rid === a.rid ? 0 : 1), 0);
   const ordered = late.length < 2 || late.length / runs < 2;
+  // entered team by team: a player moved to another team afterwards goes after that team's own picks
+  if (!ordered) late.sort((a, b) => !!a.moved - !!b.moved);
 
   const firstPts = (pid, uid) => { let pts = 0, started = 0, weeks = 0;
     for (let w = 1; w <= 18; w++){ const m = (weekly[`${S}-${w}`] || []).find(x => x.uid === uid && x.players.includes(pid)); if (!m) continue;
