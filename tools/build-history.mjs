@@ -44,7 +44,49 @@ const state = await get('/state/nfl');
 const chain = []; for (let id = cfg.leagueId; id && id !== '0';){ const L = await get('/league/' + id); chain.push(L); id = L.previous_league_id; }
 chain.reverse();                                    // oldest first
 
-const owners = {}, seasons = [], games = [], weekly = {}, rosterAt = {}, trades = [];
+const owners = {}, seasons = [], games = [], weekly = {}, rosterAt = {}, trades = [], drafts = [];
+const NOW_SEASON = +chain.at(-1).season;
+
+/* ---------- drafts ----------
+   The league drafts rookies and free agents, mostly off Sleeper. Each year is rebuilt from:
+   1. Sleeper's draft picks, but only if they're real: most drafted players must be on the
+      drafting team in week 1. (Some years Sleeper holds a 1-round placeholder of backup QBs.)
+   2. The commish's draft-day roster adds: the biggest burst of commissioner adds before week 1.
+      These were entered as the draft happened, so their order is the pick order. If they were
+      entered team by team instead (long runs of one team), there are no pick numbers for them. */
+async function buildDraft(L, S, txs, uidOf){
+  const teams = L.settings.num_teams || 10;
+  const real = [];
+  for (const d of (await get(`/league/${L.league_id}/drafts`)) || []){
+    const picks = ((await get(`/draft/${d.draft_id}/picks`)) || []).sort((a, b) => a.pick_no - b.pick_no);
+    const kept = picks.filter(p => (rosterAt[`${S}-1-${p.roster_id}`] || []).includes(p.player_id)).length;
+    if (picks.length && kept / picks.length >= 0.5) real.push(...picks.map(p => ({pid:p.player_id, rid:p.roster_id, t:d.start_time || 0, exp:p.metadata?.years_exp, round:p.round, slot:((p.pick_no - 1) % teams) + 1})));   // pick within the round (snake rounds reverse the team order)
+  }
+  // draft-day burst: commissioner adds in week 0/1, split where entries are more than 2 days apart
+  const adds = txs.filter(t => t.type === 'commissioner' && (t.leg || 0) <= 1 && t.adds && !t.drops)
+    .sort((a, b) => a.created - b.created).flatMap(t => Object.entries(t.adds).map(([pid, rid]) => ({pid, rid, t:t.created})));
+  const bursts = []; for (const a of adds){ const b = bursts.at(-1); if (b && a.t - b.at(-1).t < 2 * 864e5) b.push(a); else bursts.push([a]); }
+  const burst = bursts.sort((a, b) => b.length - a.length)[0] || [];
+  const seen = new Set(real.map(p => p.pid)), late = burst.length >= teams ? burst.filter(a => !seen.has(a.pid) && seen.add(a.pid)) : [];
+  // entered team by team? (the average run of one team in a row is long)
+  const runs = late.reduce((n, a, i) => n + (i && late[i - 1].rid === a.rid ? 0 : 1), 0);
+  const ordered = late.length < 2 || late.length / runs < 2;
+
+  const firstPts = (pid, uid) => { let pts = 0, started = 0, weeks = 0;
+    for (let w = 1; w <= 18; w++){ const m = (weekly[`${S}-${w}`] || []).find(x => x.uid === uid && x.players.includes(pid)); if (!m) continue;
+      weeks++; pts += m.pp[pid] || 0; const k = m.starters.indexOf(pid); if (k >= 0) started += m.sp[k] || 0; }
+    return {pts:r2(pts), started:r2(started), weeks}; };
+  const mk = (p, no) => { const pl = P(p.pid), uid = uidOf[p.rid];
+    const exp = p.exp != null && p.exp !== '' ? +p.exp : (playersRaw[p.pid]?.years_exp != null ? playersRaw[p.pid].years_exp - (NOW_SEASON - S) : null);
+    // Sleeper picks keep Sleeper's own round and slot (exact); entered picks get an estimate from the order
+    return {no, exact: !!p.round, round: p.round || (no ? Math.ceil(no / teams) : null), slot: p.slot || (no ? ((no - 1) % teams) + 1 : null), rid:p.rid, uid, pid:p.pid,
+      name:pl.name, pos:pl.pos, rookie: exp === 0, ...firstPts(p.pid, uid)}; };
+  const picks = [...real.map((p, i) => mk(p, i + 1)), ...late.map((p, i) => mk(p, ordered ? real.length + i + 1 : null))];
+  const source = !picks.length ? 'none' : !late.length ? 'sleeper' : !real.length ? (ordered ? 'entered' : 'entered-by-team')
+    : (ordered ? 'sleeper+entered' : 'sleeper+entered-by-team');
+  const when = (real[0]?.t || burst[0]?.t) || null;
+  return {season:S, date: when ? new Date(when).toISOString().slice(0, 10) : null, teams, source, sleeperRounds: Math.max(0, ...real.map(p => p.round)), numbered: picks.filter(p => p.no).length, picks};
+}
 for (const L of chain){
   const S = +L.season, st = L.settings, id = L.league_id, poStart = st.playoff_week_start || 15;
   const [users, rosters, wb, lb] = await Promise.all([get(`/league/${id}/users`), get(`/league/${id}/rosters`),
@@ -110,6 +152,8 @@ for (const L of chain){
     teams: seeds.map(t => ({uid:t.uid, rid:t.rid, seed:t.seed, w:t.w, l:t.l, t:t.t, mw:t.mw, ml:t.ml, pf:r2(t.pf), pa:r2(t.pa),
       ss: t.ss.slots ? {pct: r2(t.ss.correct / t.ss.slots * 100), correct:t.ss.correct, slots:t.ss.slots, lostPerWeek: r2(t.ss.lost / t.ss.weeks), weeks:t.ss.weeks} : null}))});
 
+  drafts.push(await buildDraft(L, S, txs, uidOf));
+
   // trades
   for (const t of txs.filter(t => t.type === 'trade' && t.status === 'complete')){
     const side = {}; const S0 = rid => side[rid] ??= {uid:uidOf[rid], players:[], picks:[], faab:0};
@@ -153,7 +197,7 @@ for (const t of trades){
 }
 
 /* ---------- write ---------- */
-const out = {generated:new Date().toISOString(), leagueId:cfg.leagueId, seasons, owners, games, trades};
+const out = {generated:new Date().toISOString(), leagueId:cfg.leagueId, seasons, owners, games, trades, drafts};
 fs.mkdirSync(path.join(ROOT, 'data'), {recursive:true});
 fs.writeFileSync(path.join(ROOT, 'data', 'history.json'), JSON.stringify(out));
-console.log(`history.json: ${seasons.length} seasons, ${games.length} games, ${trades.length} trades, ${(JSON.stringify(out).length / 1024).toFixed(0)} KB`);
+console.log(`history.json: ${seasons.length} seasons, ${games.length} games, ${trades.length} trades, ${drafts.reduce((n, d) => n + d.picks.length, 0)} draft picks, ${(JSON.stringify(out).length / 1024).toFixed(0)} KB`);

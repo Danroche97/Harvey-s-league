@@ -43,7 +43,7 @@ The examples in `league.json` are placeholders, so replace them with your real r
 - **Matchups:** any week, with both starting lineups and player points
 - **Standings:** seeds with playoff, Toilet Bowl and league loser tags, both brackets, draft lottery odds, and payouts (1st, 2nd, each week's $20 high score, and money won so far). Tap a team to see its contracts.
 - **Cap:** every team's cap use against the 34-year limit, plus a **Sheet check** for the commish
-- **History:** the trophy case, all-time standings (head-to-head, median and playoff records), start/sit accuracy for every owner and season, owner pages with head-to-head records against everyone, and the trade archive with graded blog posts
+- **History:** the trophy case, all-time standings (head-to-head, median and playoff records), start/sit accuracy for every owner and season, owner pages with head-to-head records against everyone, every draft since 2021 (by round or by team, with rookies, steals and each pick's first-season points), and the trade archive with graded blog posts
 - **Rules:** the by-laws as a searchable rulebook
 - **Moves** (linked from Home): trades, waivers and free-agent pickups by week
 
@@ -102,7 +102,7 @@ Data comes from Sleeper's public read-only API, which needs no login. Player nam
 
 Past seasons don't change, so the History tab reads two files instead of making hundreds of Sleeper requests:
 
-- `data/history.json`: every season, game, start/sit grade and trade. Rebuild it with `node tools/build-history.mjs` (it follows `previous_league_id` back to the league's first season).
+- `data/history.json`: every season, game, start/sit grade, draft and trade. Drafts come from Sleeper where the draft ran there, and from the commish's draft-day roster adds where picks were entered by hand (those rounds are approximate, so the app labels them). Rebuild it with `node tools/build-history.mjs` (it follows `previous_league_id` back to the league's first season).
 - `data/trade-blog.json`: one post per trade. Every trade gets an **initial reaction** with a letter grade for each side, written only from what was known that day. A year later it gets a **1 year later review** written from how the players actually scored on their new teams.
 
 **Start/sit accuracy** is the share of starting spots, in regular-season weeks, filled by a player who was in that week's best possible lineup. The best lineup fills the fixed slots first, then the flex spots from narrowest to widest. Ties count as correct.

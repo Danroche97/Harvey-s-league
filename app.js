@@ -527,7 +527,9 @@ async function vHistory(){
 
   o += startSit(h);
   const recent = h.trades.slice(-3).reverse();
-  o += `<h2>Trades</h2>` + recent.map(t=>tradeCard(h, t)).join('') + `<a class="card link" href="#trades">All ${h.trades.length} trades, with grades <span>›</span></a>`;
+  o += `<h2>Trades</h2>` + recent.map(t=>tradeCard(h, t)).join('') + `<a class="card link" href="#trades">All ${h.trades.length} trades, with grades <span>›</span></a>`
+  const dn = (h.drafts||[]).filter(d=>d.picks.length);
+  if (dn.length) o += `<h2>Drafts</h2><a class="card link" href="#drafts">Every draft since ${dn[0].season}: ${dn.reduce((n,d)=>n+d.picks.length,0)} picks <span>›</span></a>`;
   return o;
 }
 
@@ -627,15 +629,69 @@ async function vTrade(id){
   return o;
 }
 
+
+/* ----- drafts ----- */
+let draftYear = null, draftMode = 'round';
+const SOURCE_NOTE = {
+  'sleeper': 'Drafted on Sleeper.',
+  'entered': 'Drafted off Sleeper. Picks are in the order the commish entered them on draft day.',
+  'sleeper+entered': 'The first {R} on Sleeper; the rest in the order the commish entered them on draft day.',
+  'sleeper+entered-by-team': 'The first {R} on Sleeper. The later rounds were entered team by team, so their pick order is unknown.',
+  'entered-by-team': 'Entered team by team after the draft, so the pick order is unknown.',
+};
+// Exact round.pick only where Sleeper recorded it; entered drafts show the overall pick number.
+const pickLabel = (d, p) => !p.no ? '–' : p.exact ? `${p.round}.${String(p.slot).padStart(2,'0')}` : '#' + p.no;
+
+function draftRow(d, p, steals){
+  return `<li class="dpick"><span class="dno">${pickLabel(d, p)}</span>
+    <span class="dpl"><b>${esc(p.name)}</b> <span class="ppos p-${esc(p.pos)}">${esc(p.pos||'?')}</span>${p.rookie?' <span class="pill rk">Rookie</span>':''}${steals.has(p)?' <span class="pill steal">Steal</span>':''}
+      <span class="mute small">${esc(oName(p.uid))}</span></span>
+    <span class="dpts">${p.started ? pts(p.started) : '<span class="mute">0</span>'}</span></li>`;
+}
+
+async function vDrafts(){
+  const h = await loadHistory(), ds = (h.drafts||[]).filter(d=>d.picks.length);
+  if (!ds.length) return '<a class="back" href="#history">‹ History</a><p class="empty">No drafts found.</p>';
+  if (!ds.some(d=>d.season===draftYear)) draftYear = ds.at(-1).season;
+  const d = ds.find(x=>x.season===draftYear), live = h.byYear[d.season]?.status !== 'complete';
+  // Steals: picks after round 3 whose first-season started points rank in the draft's top 10.
+  const top = [...d.picks].sort((a,b)=>b.started-a.started).slice(0,10).filter(p=>p.started>0);
+  const steals = new Set(top.filter(p=>p.no ? p.no > d.teams*3 : true).filter(p=>p.no || d.source.includes('by-team')));
+  let o = `<a class="back" href="#history">‹ History</a><h2>Drafts</h2>
+    <div class="chips" role="group" aria-label="Year">${ds.map(x=>`<button data-dyear="${x.season}" aria-pressed="${x.season===d.season}">${x.season}</button>`).join('')}</div>
+    <p class="mute small">${d.date?fmtDate(d.date)+' · ':''}${d.picks.length} picks · ${d.picks.filter(p=>p.rookie).length} rookies. ${esc((SOURCE_NOTE[d.source]||'').replace('{R}', d.sleeperRounds > 1 ? d.sleeperRounds+' rounds were' : 'round was'))}
+    Points are what each pick scored in the starting lineup for the team that drafted him, that season${live?' (so far)':''}.</p>
+    <div class="chips" role="group" aria-label="Group by"><button data-dmode="round" aria-pressed="${draftMode==='round'}">By round</button><button data-dmode="team" aria-pressed="${draftMode==='team'}">By team</button></div>`;
+  if (draftMode === 'team'){
+    const by = {}; for (const p of d.picks) (by[p.uid] ??= []).push(p);
+    o += Object.entries(by).sort((a,b)=>oName(a[0]).localeCompare(oName(b[0]))).map(([uid, ps])=>{
+      const tot = ps.reduce((s,p)=>s+p.started,0);
+      return `<div class="card"><h3>${oLink(uid)} <span class="mute small">${ps.length} picks · ${pts(tot)} pts</span></h3><ol class="dlist">${ps.map(p=>draftRow(d,p,steals)).join('')}</ol></div>`;
+    }).join('');
+  } else {
+    const numbered = d.picks.filter(p=>p.no), rest = d.picks.filter(p=>!p.no);
+    const rounds = {}; for (const p of numbered) (rounds[p.round] ??= []).push(p);
+    o += Object.entries(rounds).map(([r, ps])=>`<div class="card"><h3>Round ${r}${ps.some(p=>!p.exact) && +r > 1 ? ' <span class="mute small">(about)</span>' : ''}</h3><ol class="dlist">${ps.map(p=>draftRow(d,p,steals)).join('')}</ol></div>`).join('');
+    if (rest.length){
+      const by = {}; for (const p of rest) (by[p.uid] ??= []).push(p);
+      o += `<h2>Later rounds</h2><p class="mute small" style="margin-top:-6px">Entered team by team, so the order is unknown.</p>` +
+        Object.entries(by).map(([uid, ps])=>`<div class="card"><h3>${oLink(uid)}</h3><ol class="dlist">${ps.map(p=>draftRow(d,p,steals)).join('')}</ol></div>`).join('');
+    }
+  }
+  if (approx_note(d)) o += `<p class="mute small">Rounds marked "about" assume 10 picks a round. Teams sometimes passed or had extra picks, so they're approximate.</p>`;
+  return o;
+}
+const approx_note = d => d.picks.some(p=>p.no && !p.exact && p.round > 1);
+
 /* ---------- router ---------- */
-const routes = { home:vHome, matchups:vMatchups, standings:vStandings, cap:vCap, moves:vMoves, rules:vRules, commish:vCommish, history:vHistory, trades:vTrades };
+const routes = { home:vHome, matchups:vMatchups, standings:vStandings, cap:vCap, moves:vMoves, rules:vRules, commish:vCommish, history:vHistory, trades:vTrades, drafts:vDrafts };
 // Pages that sit under a tab: team-<rid> under Cap, owner-<uid> and trade-<id> under History.
 const sub = h => h.startsWith('team-') ? ['cap', ()=>vTeam(h.slice(5))] : h.startsWith('owner-') ? ['history', ()=>vOwner(h.slice(6))]
   : h.startsWith('trade-') ? ['history', ()=>vTrade(h.slice(6))] : null;
 async function render(){
   const h = location.hash.slice(1) || 'home', sp = sub(h);
   const tab = sp ? sp[0] : (routes[h] ? h : 'home');
-  document.querySelectorAll('#tabs a').forEach(a=>a.toggleAttribute('aria-current', a.dataset.t===({moves:'home',commish:'cap',trades:'history'}[tab]||tab)));
+  document.querySelectorAll('#tabs a').forEach(a=>a.toggleAttribute('aria-current', a.dataset.t===({moves:'home',commish:'cap',trades:'history',drafts:'history'}[tab]||tab)));
   if (tab === 'rules'){ view.innerHTML = vRules(); drawRules(); return; }
   if (!S.league){ view.innerHTML = vSetup(S.err); return; }
   if (tab === 'cap' || tab === 'commish') view.innerHTML = '<p class="empty">Working out the cap…</p>';
@@ -660,6 +716,8 @@ view.addEventListener('click', e=>{
       .catch(err=>{ b.disabled = false; alert(err.message); }); return; }
   if (b.id==='lock'){ store.set('pass', null); try{localStorage.removeItem('pass')}catch{} render(); return; }
   if (b.dataset.who !== undefined){ tradeWho = b.dataset.who; render(); return; }
+  if (b.dataset.dyear){ draftYear = +b.dataset.dyear; render(); return; }
+  if (b.dataset.dmode){ draftMode = b.dataset.dmode; render(); return; }
   if (b.dataset.cat){ ruleCat = b.dataset.cat; view.querySelectorAll('[data-cat]').forEach(x=>x.setAttribute('aria-pressed', x===b)); drawRules(); }
 });
 view.addEventListener('input', e=>{ if (e.target.id==='q'){ ruleQ = e.target.value; drawRules(); } });
