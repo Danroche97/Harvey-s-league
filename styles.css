@@ -8,6 +8,7 @@
   --mute:light-dark(#5b6a61,#97a89d);
   --line:light-dark(#e2e5df,#22342a);
   --win:light-dark(#0f7a4a,#5fd39a);
+  --tA:light-dark(#2563d9,#4a90f5); --tB:light-dark(#d23f3f,#f05a5a);   /* win probability: blue = first team, red = second */
   --safe-b:env(safe-area-inset-bottom,0px);
 }
 *{box-sizing:border-box;min-width:0}
@@ -322,19 +323,20 @@ table.caphp td:nth-child(3){text-align:right;width:36px}
 svg.wp{display:block;width:100%;height:auto;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 svg.wp .g{stroke:var(--line);stroke-width:1}
 svg.wp .mid{stroke:var(--mute);stroke-width:1;stroke-dasharray:4 4}
-svg.wp .ln{fill:none;stroke:var(--win);stroke-width:2;stroke-linejoin:round}
-svg.wp .dot{fill:var(--win);stroke:var(--card);stroke-width:2}
+svg.wp .ln{fill:none;stroke-width:2;stroke-linejoin:round}
+svg.wp .ln.up{stroke:var(--tA)} svg.wp .ln.dn{stroke:var(--tB)}
+svg.wp .dot{stroke:var(--card);stroke-width:2}
+svg.wp .up{fill:var(--tA)} svg.wp .dn{fill:var(--tB)} svg.wp .ln.up,svg.wp .ln.dn{fill:none}
 svg.wp .lab{fill:var(--mute);font-size:13px;font-weight:600}
 svg.wp .ax{fill:var(--mute);font-size:12px}
 svg.wp .cx{stroke:var(--ink);stroke-width:1;opacity:.5}
-svg.wp .hd{fill:var(--card);stroke:var(--win);stroke-width:2}
+svg.wp .hd{fill:var(--card) !important;stroke-width:2.5}
+svg.wp .hd.up{stroke:var(--tA)} svg.wp .hd.dn{stroke:var(--tB)}
 svg.wp .hit{fill:transparent;cursor:crosshair}
 .wpl{list-style:none;margin:6px 0 0;padding:0}
 .wpl li{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line);cursor:pointer}
 .wpl .pl{display:flex;flex-direction:column;font-size:15px;line-height:1.3}
 .wpl .sw{flex:none;min-width:58px;text-align:center;font-weight:700;font-size:13px;padding:3px 6px;border-radius:6px;border:1px solid var(--line)}
-.wpl .sw.up{background:color-mix(in srgb,var(--win) 14%,transparent)}
-.wpl .sw.dn{background:color-mix(in srgb,var(--pylon) 14%,transparent)}
 
 /* one matchup at a time, with the graph under the totals */
 .mu1 .tot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:12px 16px}
@@ -347,9 +349,13 @@ svg.wp .hit{fill:transparent;cursor:crosshair}
 .wpread .rp{display:flex;gap:10px;align-items:flex-start;margin-top:6px}
 .wpread .pl{display:flex;flex-direction:column;font-size:15px;line-height:1.3}
 .wpread .sw{flex:none;min-width:58px;text-align:center;font-weight:700;font-size:13px;padding:3px 6px;border-radius:6px;border:1px solid var(--line)}
-.wpread .sw.up{background:color-mix(in srgb,var(--win) 14%,transparent)}
-.wpread .sw.dn{background:color-mix(in srgb,var(--pylon) 14%,transparent)}
 .wpmore{display:block;width:100%;margin-top:10px;min-height:44px}
 .mu1 .lineups{border-top:1px solid var(--line);padding-top:6px}
 .wph{padding:12px 16px 6px;font-size:18px}
 .wpcard .wpchart{border-top:0}
+/* who a play is good for: blue (first team) or red (second team), with the arrow as well */
+.sw.up{background:var(--tA);border-color:var(--tA);color:light-dark(#fff,#0b1410)}
+.sw.dn{background:var(--tB);border-color:var(--tB);color:light-dark(#fff,#0b1410)}
+.sq{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:0}
+.sq.up{background:var(--tA)} .sq.dn{background:var(--tB)}
+.side.lead .wpp{color:var(--mute)}

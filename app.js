@@ -251,7 +251,8 @@ async function vMatchups(){
   if (b){ try { R = await wpFor(w, a, b); } catch(e){ err = e.message; } }
   clearTimeout(wpTimer);
   if (R?.live) wpTimer = setTimeout(()=>{ if ((location.hash.slice(1) || 'home') === 'matchups' && S.week === w){ delete S.matchups[w]; render(); } }, 30e3);
-  const odds = p => R ? `<span class="wpp">${wpPct(p)}% to win</span>` : '';
+  let side = 0;   // the first team is blue (top of the graph), the second red (bottom)
+  const odds = p => R ? `<span class="wpp"><i class="sq ${side++ ? 'dn' : 'up'}"></i>${wpPct(p)}% to win</span>` : '';
   const A = tName(a.roster_id), B = b ? tName(b.roster_id) : '';
   let graph = '';
   if (R && R.windows.length) graph = `<div class="wpchart">${wpChart(R, A, B)}</div>`;
@@ -829,17 +830,19 @@ function wpChart(R, A, B){
     <text class="ax" x="${X(w.x0)+3}" y="${T+ih+16}">${esc(dayClock(w.t0))}</text>`).join('');
   const big = R.swings.filter(s=>!s.adjust).sort((a,b)=>Math.abs(b.after-b.before)-Math.abs(a.after-a.before)).slice(0,3)
     .filter(s=>Math.abs(s.after-s.before) >= .05)
-    .map(s=>`<circle class="dot" r="4.5" cx="${X(s.x)}" cy="${Y(s.after)}"/>`).join('');
+    .map(s=>`<circle class="dot ${s.after >= .5 ? 'up' : 'dn'}" r="4.5" cx="${X(s.x)}" cy="${Y(s.after)}"/>`).join('');
   const data = JSON.stringify(R.points.map(q=>[+X(q.x).toFixed(1), +q.p.toFixed(4), q.t, q.s.map(v=>+v.toFixed(2))]));
   const mv = R.swings.filter(s=>Math.abs(s.after-s.before) >= .005).map(s=>[s.t, s.line, Math.round((s.after-s.before)*100), s.game]);
   const sw = JSON.stringify(mv);
   return `<svg class="wp" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(A)} win probability over the matchup, now ${wpPct(R.now)}%" data-pts='${esc(data)}' data-sw='${esc(sw)}' data-a="${esc(A)}" data-b="${esc(B)}" data-t="${T}" data-ih="${ih}">
     ${grid}${days}
     <line class="mid" x1="${L}" x2="${W-Rr}" y1="${Y(.5)}" y2="${Y(.5)}"/>
-    <text class="lab" x="${L}" y="${T-7}">${esc(A)} 100%</text>
+    <defs><clipPath id="wpTop"><rect x="0" y="0" width="${W}" height="${Y(.5)}"/></clipPath>
+      <clipPath id="wpBot"><rect x="0" y="${Y(.5)}" width="${W}" height="${H}"/></clipPath></defs>
+    <circle class="key up" cx="${L+5}" cy="${T-11}" r="5"/><text class="lab" x="${L+15}" y="${T-7}">${esc(A)} 100%</text>
     <text class="ax" x="${W-Rr}" y="${Y(.5)-5}" text-anchor="end">50%</text>
-    <path class="ln" d="${d}"/>${big}
-    <text class="lab" x="${L}" y="${H-5}">${esc(B)} 100%</text>
+    <path class="ln up" clip-path="url(#wpTop)" d="${d}"/><path class="ln dn" clip-path="url(#wpBot)" d="${d}"/>${big}
+    <circle class="key dn" cx="${L+5}" cy="${H-9}" r="5"/><text class="lab" x="${L+15}" y="${H-5}">${esc(B)} 100%</text>
     <g class="hov" style="display:none"><line class="cx" y1="${T}" y2="${T+ih}"/><circle class="hd" r="5"/></g>
     <rect class="hit" x="${L}" y="0" width="${iw}" height="${H}"/>
   </svg><div class="wpread" aria-live="polite">${wpRead(R.points.at(-1), mv.at(-1), A, B)}</div>`;
@@ -851,13 +854,13 @@ function wpPlays(R, A, B){
     : R.swings.filter(moved).reverse();
   const extra = wpSort === 'time' && !wpMore ? Math.max(0, sw.length - 15) : 0;
   if (extra) sw = sw.slice(0, 15);
-  const row = s => { const dp = Math.round((s.after - s.before)*100), who = dp >= 0 ? A : B;
+  const row = s => { const dp = Math.round((s.after - s.before)*100);
     return `<li data-x="${s.t}"><span class="sw ${dp===0?'z':dp>0?'up':'dn'}">${dp===0?'±0':(dp>0?'▲':'▼')+' '+Math.abs(dp)}%</span>
-      <span class="pl"><span>${esc(s.line)}</span><span class="mute small">${esc(clock(s.t))} · ${esc(s.game)}${dp?' · good for '+who:''}</span></span></li>`; };
+      <span class="pl"><span>${esc(s.line)}</span><span class="mute small">${esc(clock(s.t))} · ${esc(s.game)}</span></span></li>`; };
   return `<div class="card wpplays"><div class="chips" role="group" aria-label="Order">
       <button data-wpsort="time" aria-pressed="${wpSort==='time'}">Latest</button>
       <button data-wpsort="big" aria-pressed="${wpSort==='big'}">Big swings</button></div>
-    <p class="mute small">Plays that moved the odds by 1% or more. ▲ is good for ${A}, ▼ for ${B}.</p>
+    <p class="mute small">Plays that moved the odds by 1% or more.<br><i class="sq up"></i>▲ good for ${A} · <i class="sq dn"></i>▼ good for ${B}</p>
     <ol class="wpl">${sw.map(row).join('') || '<li class="mute">No plays have moved the odds yet.</li>'}</ol>
     ${extra ? `<button class="mini wpmore" data-wpmore="1">Show ${extra} earlier plays</button>` : ''}</div>`;
 }
@@ -870,6 +873,7 @@ function wpHover(svg, clientX){
   const g = svg.querySelector('.hov'); g.style.display = '';
   g.querySelector('.cx').setAttribute('x1', q[0]); g.querySelector('.cx').setAttribute('x2', q[0]);
   g.querySelector('.hd').setAttribute('cx', q[0]); g.querySelector('.hd').setAttribute('cy', y);
+  g.querySelector('.hd').setAttribute('class', 'hd ' + (q[1] >= .5 ? 'up' : 'dn'));
   const S2 = JSON.parse(svg.dataset.sw), last = S2.filter(x=>x[0] <= q[2]).at(-1);
   svg.nextElementSibling.innerHTML = wpRead(q, last, svg.dataset.a, svg.dataset.b);
 }
