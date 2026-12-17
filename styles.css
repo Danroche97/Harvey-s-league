@@ -342,7 +342,6 @@ svg.wp .hit{fill:transparent;cursor:crosshair}
 .side.lead .wpp{color:var(--win)}
 .mu1 .wpchart{padding:4px 8px 0;border-top:1px solid var(--line)}
 .wpnote{margin:0;padding:8px 16px 12px}
-.mu .lineups{border-top:0}
 .mu summary.small{display:block;padding:10px 16px 2px;font-weight:600}
 .wpread{margin:2px 8px 8px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);min-height:76px}
 .wpread .rp{display:flex;gap:10px;align-items:flex-start;margin-top:6px}
@@ -351,3 +350,6 @@ svg.wp .hit{fill:transparent;cursor:crosshair}
 .wpread .sw.up{background:color-mix(in srgb,var(--win) 14%,transparent)}
 .wpread .sw.dn{background:color-mix(in srgb,var(--pylon) 14%,transparent)}
 .wpmore{display:block;width:100%;margin-top:10px;min-height:44px}
+.mu1 .lineups{border-top:1px solid var(--line);padding-top:6px}
+.wph{padding:12px 16px 6px;font-size:18px}
+.wpcard .wpchart{border-top:0}

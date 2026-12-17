@@ -257,10 +257,12 @@ async function vMatchups(){
   if (R && R.windows.length) graph = `<div class="wpchart">${wpChart(R, A, B)}</div>`;
   else if (R) graph = `<p class="mute small wpnote">No games have started yet, so the odds come from Sleeper's projections (${pts(R.projected[0])} to ${pts(R.projected[1])}). The graph starts at the first kickoff.</p>`;
   else if (err) graph = `<p class="mute small wpnote">Couldn't load the play-by-play for the win probability graph (${esc(err)}). Tap ↻ to try again.</p>`;
-  return weekBar('Matchups') + pick +
-    `<div class="card mu mu1"><div class="tot">${muSide(a,lead,b?odds(R?.now):'')}${muSide(b,lead,odds(1-(R?.now ?? .5)))}</div>${graph}
-      ${R && R.windows.length ? `<p class="mute small wpnote">${R.live ? '<span class="pill hot">Live</span> Updates every 30 seconds. ' : ''}Odds come from points scored plus Sleeper's projections for what's left of each player's game.</p>` : ''}</div>` +
-    rankLegend() + `<details class="card mu" open><summary class="mute small">Lineups</summary><div class="lineups">${muLineup(a,rank)}${muLineup(b,rank)}</div></details>` +
+  // totals with the lineups under them, then the graph, then the plays
+  const note = R && R.windows.length ? `<p class="mute small wpnote">${R.live ? '<span class="pill hot">Live</span> Updates every 30 seconds. ' : ''}Odds come from points scored plus Sleeper's projections for what's left of each player's game.</p>` : '';
+  return weekBar('Matchups') + pick + rankLegend() +
+    `<div class="card mu mu1"><div class="tot">${muSide(a,lead,b?odds(R?.now):'')}${muSide(b,lead,odds(1-(R?.now ?? .5)))}</div>
+      <div class="lineups">${muLineup(a,rank)}${muLineup(b,rank)}</div></div>` +
+    (graph ? `<div class="card mu mu1 wpcard"><h3 class="wph">Win probability</h3>${graph}${note}</div>` : '') +
     (R && R.windows.length ? wpPlays(R, A, B) : '');
 }
 
