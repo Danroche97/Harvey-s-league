@@ -212,6 +212,17 @@ function fromBoard(L, S, board, real, late, ordered, mk, uidOf, burst){
       for (const [i, j] of align(cs, ss, fit, 30)) place(cs[i], ss[j]);
     }
   }
+  // 2c. Picks traded during the draft: a player still without a pick, added right when another
+  //     team's pick came up that has no player, was drafted with that pick.
+  if (ordered){
+    const lateC = cands.slice(real.length), noOf = c => out.find(p => p.pid === c.pid)?.no;
+    for (const [i, c] of lateC.entries()){ if (used.has(c)) continue;
+      const lo = Math.max(0, ...lateC.slice(0, i).map(noOf).filter(Boolean)), hi = Math.min(1e9, ...lateC.slice(i + 1).map(noOf).filter(Boolean).filter(n => n > lo));
+      const s = board.slots.filter(x => !x.player && x.no > lo - EARLY && x.no < hi && !out.some(p => p.no === x.no))
+        .sort((a, b) => Math.abs(a.no - lo) - Math.abs(b.no - lo))[0];
+      if (s) place(c, s);
+    }
+  }
   // 3. draft-day adds the board doesn't have: kept, without a number
   for (const c of cands) if (!used.has(c)) out.push(mk({...c, round:null, slot:null}, null));
   for (const w of warn) console.warn('  draft board: ' + w);
