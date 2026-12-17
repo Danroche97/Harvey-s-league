@@ -68,7 +68,3 @@ Owners sign up on their phone at `#alerts` (a link on Home): one team each, with
 - `tools/alerts.mjs` runs every 15 minutes from September to January (`.github/workflows/alerts.yml`). About 90 and again 45 minutes before each NFL kickoff, it flags empty starting spots, starters on bye or not on an NFL team, starters who are Out, Doubtful, on IR, PUP or suspended (with the best bench swap), and teams over the cap. Warnings about players in the game that's about to start go out at both checks; anything else at most once every 20 hours.
 - One secret, `ALERTS_KEY`, is in both the GitHub repo secrets and `apps-script.gs`. The notification signing key is worked out from it. Run the "Game-day alerts" Action by hand with "setup" ticked to publish `data/alerts-key.json`, which the app needs.
 - Test the wording without sending: `NODE_USE_ENV_PROXY=1 node tools/alerts.mjs --dry-run --force --team all --pretend "Gibbs=Out,Purdy=bye"`.
-
-## Pick 'Em app (`pickem/`)
-
-A separate PWA for the NFL pick 'em pool, served at `/pickem/`. See `pickem/README.md`. Its own `sw.js` (bump `VERSION` there when its code changes) and `config.json`. The pick 'em Google Sheet is the record. `pickem/apps-script.gs` reads and writes it. `node pickem/tests/scoring.test.js` runs its tests, and `node pickem/tools/audit.mjs` checks the sheet's hand scoring.
