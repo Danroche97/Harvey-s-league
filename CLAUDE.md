@@ -2,6 +2,14 @@
 
 A PWA (plain HTML/JS, no build step) for a 10-team dynasty superflex league on Sleeper, with a salary cap in contract years and homebrew rules. Hosted on GitHub Pages from `main`. See README.md for the full picture.
 
+## Branches
+
+`main` is the stable branch, and GitHub Pages serves the live app from it, so anything pushed to `main` goes live for the whole league.
+
+- Build new features and tweaks on a feature branch (`feature/<short-name>`) cut from the latest `main`. Push the branch and open a pull request. Merge into `main` only when the commish says so.
+- Exception: trade blog and history updates (below) are data-only and may go straight to `main`. So do the daily GitHub Action's commits to `data/`.
+- Before merging, run `node tests/cap.test.js` and check the changed screens at phone size, in light and dark mode. Bump `VERSION` in `sw.js` whenever app code changes.
+
 ## "Update the trade blog"
 
 When the commish asks to update the trade blog or the history, write the posts yourself (no API key needed):
