@@ -1,7 +1,7 @@
 name: Send league emails
 on:
   push:
-    branches: [main, feature/weekly-email]   # the feature branch is only for the test send
+    branches: [main]
     paths: ['emails/*.json', '!emails/sent.json']
   workflow_dispatch:
 permissions:
