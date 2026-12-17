@@ -157,6 +157,34 @@ function lottery(){
     `<p class="mute small">Top 3 picks of rounds 1 and 2 are drawn. The grudge match is between the two teams that lose in round 1 of the playoffs.</p></div>`;
 }
 
+/* ----- payouts: 1st, 2nd, and the weekly high score ----- */
+async function payouts(){
+  const M = S.cfg.money; if (!M || String(M.season) !== String(S.league.season)) return '';
+  const done = w => ['post_season','complete'].includes(S.league.status) || S.state.season_type === 'post' || w < (+S.state.week || 0);
+  const weeks = [];
+  for (let w = M.weeklyFrom; w <= M.weeklyTo; w++){
+    const ms = (await matchups(w).catch(()=>[])) || [], top = Math.max(0, ...ms.map(m=>m.points||0));
+    if (!top) continue;
+    weeks.push({w, top, rids: ms.filter(m=>m.points===top).map(m=>m.roster_id), final: done(w)});
+  }
+  const won = {};
+  const add = (rid, amt) => won[rid] = (won[rid]||0) + amt;
+  for (const x of weeks) if (x.final) x.rids.forEach(r=>add(r, M.weeklyHigh / x.rids.length));
+  const wb = S.wb || [], fin = wb.find(m=>m.p===1 && m.r===Math.max(...wb.map(g=>g.r)));
+  if (fin?.w){ add(fin.w, M.first); add(fin.l, M.second); }
+  const usd = n => '$' + (Math.round(n*100)/100).toLocaleString();
+  const totals = Object.entries(won).sort((a,b)=>b[1]-a[1]);
+  const tbd = '<span class="mute">To be decided</span>';
+  return `<h2>Payouts</h2><div class="card pay">
+    <div class="prow"><span>1st place</span><span>${fin?.w ? tName(fin.w) : tbd}</span><b>${usd(M.first)}</b></div>
+    <div class="prow"><span>2nd place</span><span>${fin?.l ? tName(fin.l) : tbd}</span><b>${usd(M.second)}</b></div>
+    <details><summary class="prow"><span>Weekly high</span><span>Weeks ${M.weeklyFrom}–${M.weeklyTo}</span><b>${usd(M.weeklyHigh)}/wk</b></summary>
+      ${weeks.map(x=>`<div class="prow small"><span>Week ${x.w}</span><span>${x.rids.map(tName).join(' &amp; ')} · ${pts(x.top)}${x.final?'':' <span class="pill">leading</span>'}</span><b>${x.final?usd(M.weeklyHigh/x.rids.length):''}</b></div>`).join('') || '<p class="mute small">No games yet.</p>'}
+    </details></div>
+    ${totals.length ? `<div class="card pay"><h3>Money won so far</h3>${totals.map(([r,v])=>`<div class="prow"><span>${tName(r)}</span><span></span><b>${usd(v)}</b></div>`).join('')}</div>` : ''}
+    <p class="mute small">${usd(M.buyIn)} buy-in from each team. Tap Weekly high to see every week's winner. Teams that tie for a week split the ${usd(M.weeklyHigh)}.</p>`;
+}
+
 /* ---------- views ---------- */
 async function vHome(){
   const c = S.cfg, ann = c.announcements || [];
@@ -207,6 +235,7 @@ async function vStandings(){
     h += await bracket(S.lb, 'Toilet Bowl', 'Winning this gets you the best lottery odds.');
     h += lottery();
   }
+  h += await payouts();
   return h;
 }
 

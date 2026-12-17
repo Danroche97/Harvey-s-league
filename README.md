@@ -41,7 +41,7 @@ The examples in `league.json` are placeholders, so replace them with your real r
 
 - **Home:** announcements, the league loser, this week's high and low score, the Toilet Bowl bracket, latest rulings
 - **Matchups:** any week, with both starting lineups and player points
-- **Standings:** seeds with playoff, Toilet Bowl and league loser tags, both brackets, and draft lottery odds. Tap a team to see its contracts.
+- **Standings:** seeds with playoff, Toilet Bowl and league loser tags, both brackets, draft lottery odds, and payouts (1st, 2nd, each week's $20 high score, and money won so far). Tap a team to see its contracts.
 - **Cap:** every team's cap use against the 34-year limit, plus a **Sheet check** for the commish
 - **History:** the trophy case, all-time standings (head-to-head, median and playoff records), start/sit accuracy for every owner and season, owner pages with head-to-head records against everyone, and the trade archive with graded blog posts
 - **Rules:** the by-laws as a searchable rulebook

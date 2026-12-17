@@ -207,8 +207,8 @@
       "id": "money",
       "category": "Money",
       "title": "Buy-in and payouts",
-      "summary": "The buy-in is $100 this season. Payouts and the punishment are agreed before each draft, and paying late costs you draft picks.",
-      "details": "- **Buy-in:** **$100** for 2026, due by the end of the regular season.\n- **Payouts** (2024 numbers, may be out of date): 1st place $500, 2nd place $155, highest score each week $17.50.\n- **Late payment:** lose your 3rd if you're late into the new year, upgraded to your 1st after March. After that comes a warning letter, then removal from the league."
+      "summary": "The buy-in is $100 this season. 1st place wins $520, 2nd wins $200, and the week's top scorer wins $20 in weeks 1–14. Paying late costs you draft picks.",
+      "details": "- **Buy-in:** **$100** for 2026, due by the end of the regular season. 10 teams make a $1,000 pot.\n- **1st place:** $520\n- **2nd place:** $200\n- **Weekly high score:** $20 to the team with the most points each week, weeks 1–14 (14 weeks, $280 in all). If two teams tie, they split it.\n- **Late payment:** lose your 3rd if you're late into the new year, upgraded to your 1st after March. After that comes a warning letter, then removal from the league."
     },
     {
       "id": "changes",
@@ -229,5 +229,14 @@
   "formerOwners": {
     "472492064177647616": "Mike B.",
     "741829262113611776": "Mike I."
+  },
+  "money": {
+    "season": "2026",
+    "buyIn": 100,
+    "first": 520,
+    "second": 200,
+    "weeklyHigh": 20,
+    "weeklyFrom": 1,
+    "weeklyTo": 14
   }
 }

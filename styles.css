@@ -239,3 +239,11 @@ table.hist td.tm{white-space:nowrap}
 table.hist td:first-child,table.hist th:first-child{color:inherit;width:auto}
 table.hist td:nth-child(2),table.hist th:nth-child(2){text-align:right}
 table.ss td:nth-child(n+2),table.ss th:nth-child(n+2){text-align:center}
+
+/* ----- payouts ----- */
+.pay .prow{display:grid;grid-template-columns:7.5em 1fr auto;gap:10px;align-items:baseline;padding:7px 0;border-top:1px solid var(--line)}
+.pay>.prow:first-child,.pay h3+.prow{border-top:0}
+.pay summary{list-style:none;cursor:pointer}
+.pay summary::-webkit-details-marker{display:none}
+.pay summary span:first-child::after{content:" ›";color:var(--mute)}
+.pay h3{margin-bottom:4px}
