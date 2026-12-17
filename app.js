@@ -139,8 +139,9 @@ function matchupCard(pair, open, rank){
       const cls = r ? ` class="hl p-${r.pos}${r.fire?' fire':''}" title="${r.fire?'Best':'#'+r.rank} ${r.pos} this week"` : '';
       return `<li${cls}><span class="pos">${esc(slot)}</span><span>${esc(p[0])}</span><span>${pts(v)}</span></li>`;
     }).join('')+'</ol>';
+  const wp = b && a.matchup_id != null ? `<a class="wplink" href="#wp-${S.week}-${a.matchup_id}">Win probability, play by play <span>›</span></a>` : '';
   return `<details class="card mu" ${open?'open':''}><summary>${side(a)}${side(b)}</summary>
-    <div class="lineups">${lineup(a)}${lineup(b)}</div></details>`;
+    <div class="lineups">${lineup(a)}${lineup(b)}</div>${wp}</details>`;
 }
 
 /* Sleeper bracket → rounds of games with that week's scores */
@@ -774,11 +775,106 @@ async function vDrafts(){
 }
 const approx_note = d => d.picks.some(p=>p.no && !p.exact && p.round > 1);
 
+
+/* ----- win probability, play by play (engine in winprob.js) ----- */
+const WPC = {};                       // `${week}-${mid}` → {t, r}
+let wpSort = 'time', wpTimer = null;
+const clock = t => new Date(t).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'});
+const dayClock = t => new Date(t).toLocaleDateString(undefined,{weekday:'short'})+' '+clock(t);
+const wpPct = p => Math.round(p*100);
+
+async function vWP(key){
+  const [w, mid] = key.split('-').map(Number);
+  const list = await matchups(w), pair = (list||[]).filter(m=>m.matchup_id===mid);
+  if (pair.length < 2) return `<p class="empty">No matchup ${esc(key)}.</p>`;
+  const [a, b] = pair;
+  let c = WPC[key];
+  if (!c || Date.now() - c.t > 25e3){
+    const actual = Object.assign({}, a.players_points, b.players_points);
+    const r = await WP.build({season:+S.league.season, week:w, sides:[{pids:a.starters||[]},{pids:b.starters||[]}],
+      info:player, scoring:S.league.scoring_settings||{}, actual});
+    c = WPC[key] = {t:Date.now(), r};
+  }
+  const R = c.r, A = tName(a.roster_id), B = tName(b.roster_id);
+  clearTimeout(wpTimer);
+  if (R.live) wpTimer = setTimeout(()=>{ if (location.hash === '#wp-'+key){ delete S.matchups[w]; render(); } }, 30e3);
+  const pA = R.now, last = R.points.at(-1);
+  const head = `<a class="back" href="#matchups">‹ Matchups</a>
+    <h2>Week ${w} · win probability</h2>
+    <div class="card wphead">
+      <div class="wpt"><span class="nm">${A}</span><b>${wpPct(pA)}%</b><span class="mute small">${pts(a.points)}</span></div>
+      <div class="wpt r"><span class="nm">${B}</span><b>${wpPct(1-pA)}%</b><span class="mute small">${pts(b.points)}</span></div>
+      <p class="mute small">${R.live ? '<span class="pill hot">Live</span> Updates every 30 seconds. ' : ''}${R.windows.length ? '' : 'No games have started yet, so this is from projections: '+pts(R.projected[0])+' to '+pts(R.projected[1])+'. '}
+      Odds come from points scored plus Sleeper's projections for what's left of each player's game.</p>
+    </div>`;
+  if (!R.windows.length) return head;
+  return head + `<div class="wpgrid"><div class="card wpchart">${wpChart(R, A, B)}</div>${wpPlays(R, A, B)}</div>`;
+}
+
+function wpChart(R, A, B){
+  const cw = view.clientWidth || 640, W = Math.round(Math.max(320, Math.min(720, (cw >= 760 ? cw*.6 : cw) - 50)));
+  const H = W < 500 ? 250 : 300, L = 8, Rr = 8, T = 22, Bt = 44, iw = W-L-Rr, ih = H-T-Bt;
+  const X = x => L + x/R.xmax*iw, Y = p => T + (1-p)*ih;
+  // step line: the odds hold until the next point
+  let d = '', prev = null;
+  for (const q of R.points){ const x = X(q.x).toFixed(1), y = Y(q.p).toFixed(1);
+    d += prev == null ? `M${x},${y}` : `H${x}V${y}`; prev = y; }
+  const grid = [0.25,0.75].map(p=>`<line class="g" x1="${L}" x2="${W-Rr}" y1="${Y(p)}" y2="${Y(p)}"/>`).join('');
+  const days = R.windows.map(w=>`<line class="g" x1="${X(w.x0)}" x2="${X(w.x0)}" y1="${T}" y2="${T+ih}"/>
+    <text class="ax" x="${X(w.x0)+3}" y="${T+ih+16}">${esc(dayClock(w.t0))}</text>`).join('');
+  const big = R.swings.filter(s=>!s.adjust).sort((a,b)=>Math.abs(b.after-b.before)-Math.abs(a.after-a.before)).slice(0,3)
+    .filter(s=>Math.abs(s.after-s.before) >= .05)
+    .map(s=>`<circle class="dot" r="4.5" cx="${X(s.x)}" cy="${Y(s.after)}"/>`).join('');
+  const data = JSON.stringify(R.points.map(q=>[+X(q.x).toFixed(1), +q.p.toFixed(4), q.t, q.s.map(v=>+v.toFixed(2))]));
+  return `<svg class="wp" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(A)} win probability over the matchup, now ${wpPct(R.now)}%" data-pts='${esc(data)}' data-t="${T}" data-ih="${ih}">
+    ${grid}${days}
+    <line class="mid" x1="${L}" x2="${W-Rr}" y1="${Y(.5)}" y2="${Y(.5)}"/>
+    <text class="lab" x="${L}" y="${T-7}">${esc(A)} 100%</text>
+    <text class="ax" x="${W-Rr}" y="${Y(.5)-5}" text-anchor="end">50%</text>
+    <path class="ln" d="${d}"/>${big}
+    <text class="lab" x="${L}" y="${H-5}">${esc(B)} 100%</text>
+    <g class="hov" style="display:none"><line class="cx" y1="${T}" y2="${T+ih}"/><circle class="hd" r="5"/></g>
+    <rect class="hit" x="${L}" y="0" width="${iw}" height="${H}"/>
+  </svg><div class="wptip" hidden></div>`;
+}
+
+function wpPlays(R, A, B){
+  const moved = s => Math.abs(s.after-s.before) >= .005;
+  let sw = wpSort === 'all' ? R.swings.slice().reverse()
+    : wpSort === 'big' ? R.swings.filter(moved).sort((a,b)=>Math.abs(b.after-b.before)-Math.abs(a.after-a.before)).slice(0,20)
+    : R.swings.filter(moved).reverse();
+  const hidden = wpSort === 'time' ? R.swings.length - sw.length : 0;
+  const row = s => { const dp = Math.round((s.after - s.before)*100), who = dp >= 0 ? A : B;
+    return `<li data-x="${s.t}"><span class="sw ${dp===0?'z':dp>0?'up':'dn'}">${dp===0?'±0':(dp>0?'▲':'▼')+' '+Math.abs(dp)}%</span>
+      <span class="pl"><span>${esc(s.line)}</span><span class="mute small">${esc(clock(s.t))} · ${esc(s.game)}${dp?' · good for '+who:''}</span></span></li>`; };
+  return `<div class="card wpplays"><div class="chips" role="group" aria-label="Order">
+      <button data-wpsort="time" aria-pressed="${wpSort==='time'}">Latest</button>
+      <button data-wpsort="big" aria-pressed="${wpSort==='big'}">Big swings</button>
+      <button data-wpsort="all" aria-pressed="${wpSort==='all'}">All plays</button></div>
+    <p class="mute small">▲ is good for ${A}, ▼ for ${B}.${hidden ? ` ${hidden} scoring plays that moved the odds less than 1% are under All plays.` : ''}</p>
+    <ol class="wpl">${sw.map(row).join('') || '<li class="mute">No plays have moved the odds yet.</li>'}</ol></div>`;
+}
+
+function wpHover(svg, clientX){
+  const P = JSON.parse(svg.dataset.pts), box = svg.getBoundingClientRect(), vb = svg.viewBox.baseVal;
+  const x = (clientX - box.left) / box.width * vb.width;
+  let k = 0; for (let i = 0; i < P.length; i++) if (P[i][0] <= x) k = i;
+  const q = P[k], T = +svg.dataset.t, ih = +svg.dataset.ih, y = T + (1-q[1])*ih;
+  const g = svg.querySelector('.hov'); g.style.display = '';
+  g.querySelector('.cx').setAttribute('x1', q[0]); g.querySelector('.cx').setAttribute('x2', q[0]);
+  g.querySelector('.hd').setAttribute('cx', q[0]); g.querySelector('.hd').setAttribute('cy', y);
+  const tip = svg.nextElementSibling, nm = [...view.querySelectorAll('.wphead .nm')].map(n=>n.textContent);
+  tip.hidden = false;
+  tip.innerHTML = `<b>${esc(dayClock(q[2]))}</b><br>${esc(nm[0])} ${wpPct(q[1])}% · ${pts(q[3][0])}<br>${esc(nm[1])} ${wpPct(1-q[1])}% · ${pts(q[3][1])}`;
+  const left = q[0]/vb.width*box.width;
+  tip.style.left = Math.max(0, Math.min(box.width - tip.offsetWidth, left - tip.offsetWidth/2)) + 'px';
+}
+
 /* ---------- router ---------- */
 const routes = { home:vHome, matchups:vMatchups, standings:vStandings, cap:vCap, moves:vMoves, rules:vRules, commish:vCommish, history:vHistory, trades:vTrades, drafts:vDrafts, caphistory:vCapHistory };
 // Pages that sit under a tab: team-<rid> under Cap, owner-<uid> and trade-<id> under History.
 const sub = h => h.startsWith('team-') ? ['cap', ()=>vTeam(h.slice(5))] : h.startsWith('owner-') ? ['history', ()=>vOwner(h.slice(6))]
-  : h.startsWith('trade-') ? ['history', ()=>vTrade(h.slice(6))] : null;
+  : h.startsWith('trade-') ? ['history', ()=>vTrade(h.slice(6))] : h.startsWith('wp-') ? ['matchups', ()=>vWP(h.slice(3))] : null;
 async function render(){
   const h = location.hash.slice(1) || 'home', sp = sub(h);
   const tab = sp ? sp[0] : (routes[h] ? h : 'home');
@@ -787,6 +883,8 @@ async function render(){
   if (!S.league){ view.innerHTML = vSetup(S.err); return; }
   if (tab === 'cap' || tab === 'commish') view.innerHTML = '<p class="empty">Working out the cap…</p>';
   if (tab === 'history' && !HIST) view.innerHTML = '<p class="empty">Loading league history…</p>';
+  if (h.startsWith('wp-') && !WPC[h.slice(3)]) view.innerHTML = '<p class="empty">Replaying the games, play by play…</p>';
+  if (!h.startsWith('wp-')) clearTimeout(wpTimer);
   try {
     const html = sp ? await sp[1]() : await routes[tab]();
     if ((location.hash.slice(1) || 'home') === h) view.innerHTML = html;
@@ -811,8 +909,15 @@ view.addEventListener('click', e=>{
   if (b.dataset.dmode){ draftMode = b.dataset.dmode; render(); return; }
   if (b.dataset.htab){ histTab = b.dataset.htab; render(); return; }
   if (b.dataset.capyear){ capYear = +b.dataset.capyear; render(); return; }
+  if (b.dataset.wpsort){ wpSort = b.dataset.wpsort; render(); return; }
   if (b.dataset.cat){ ruleCat = b.dataset.cat; view.querySelectorAll('[data-cat]').forEach(x=>x.setAttribute('aria-pressed', x===b)); drawRules(); }
 });
+view.addEventListener('pointermove', e=>{ const s = e.target.closest('svg.wp'); if (s) wpHover(s, e.clientX); });
+view.addEventListener('pointerdown', e=>{ const s = e.target.closest('svg.wp'); if (s) wpHover(s, e.clientX); });
+view.addEventListener('click', e=>{ const li = e.target.closest('.wpl li[data-x]'), s = view.querySelector('svg.wp'); if (!li || !s) return;
+  const P = JSON.parse(s.dataset.pts), t = +li.dataset.x, q = P.filter(p=>p[2] <= t).at(-1) || P[0];
+  const box = s.getBoundingClientRect(); wpHover(s, box.left + q[0]/s.viewBox.baseVal.width*box.width + 0.01);
+  s.scrollIntoView({block:'nearest', behavior:'smooth'}); });
 view.addEventListener('input', e=>{ if (e.target.id==='q'){ ruleQ = e.target.value; drawRules(); } });
 view.addEventListener('change', e=>{ if (e.target.id==='recCat'){ recCat = e.target.value; render(); }
   if (e.target.id==='capPhase'){ capPhase = e.target.value; render(); } });

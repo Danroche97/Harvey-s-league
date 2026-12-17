@@ -310,3 +310,33 @@ details.caph[open] summary{margin-bottom:8px}
 table.caphp{width:100%}
 table.caphp td:first-child{text-align:left}
 table.caphp td:nth-child(3){text-align:right;width:36px}
+
+/* win probability */
+.wplink{display:flex;justify-content:space-between;padding:12px 16px;border-top:1px solid var(--line);text-decoration:none;font-weight:600}
+.wphead{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}
+.wphead p{grid-column:1/-1;margin:4px 0 0}
+.wpt{display:flex;flex-direction:column}
+.wpt.r{text-align:right}
+.wpt .nm{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wpt b{font:800 36px/1 "Barlow Condensed",Barlow,sans-serif}
+.wpgrid{display:grid;gap:0 14px}
+@media(min-width:760px){.wpgrid{grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-items:start}
+  .wpplays{max-height:520px;overflow:auto}}
+.wpchart{position:relative;padding:10px 8px}
+svg.wp{display:block;width:100%;height:auto;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+svg.wp .g{stroke:var(--line);stroke-width:1}
+svg.wp .mid{stroke:var(--mute);stroke-width:1;stroke-dasharray:4 4}
+svg.wp .ln{fill:none;stroke:var(--win);stroke-width:2;stroke-linejoin:round}
+svg.wp .dot{fill:var(--win);stroke:var(--card);stroke-width:2}
+svg.wp .lab{fill:var(--mute);font-size:13px;font-weight:600}
+svg.wp .ax{fill:var(--mute);font-size:12px}
+svg.wp .cx{stroke:var(--ink);stroke-width:1;opacity:.5}
+svg.wp .hd{fill:var(--card);stroke:var(--win);stroke-width:2}
+svg.wp .hit{fill:transparent;cursor:crosshair}
+.wptip{position:absolute;top:4px;background:var(--ink);color:var(--card);font-size:13px;line-height:1.35;padding:6px 9px;border-radius:8px;pointer-events:none;white-space:nowrap;margin-left:8px}
+.wpl{list-style:none;margin:6px 0 0;padding:0}
+.wpl li{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line);cursor:pointer}
+.wpl .pl{display:flex;flex-direction:column;font-size:15px;line-height:1.3}
+.wpl .sw{flex:none;min-width:58px;text-align:center;font-weight:700;font-size:13px;padding:3px 6px;border-radius:6px;border:1px solid var(--line)}
+.wpl .sw.up{background:color-mix(in srgb,var(--win) 14%,transparent)}
+.wpl .sw.dn{background:color-mix(in srgb,var(--pylon) 14%,transparent)}
