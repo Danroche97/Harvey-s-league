@@ -463,7 +463,7 @@
    },
    "review": {
     "title": "Jalen Hurts Ended This Trade Early",
-    "body": "Miller asked whether Hurts would hold the job. He did: 327.6 started points in the following year, at QB in superflex. That's a franchise piece.\n\nPaul got Carson Wentz (61.94 started points) and two picks. The 2022 4th became 4.07 Chase Edmonds, good for 10.5 points. The 2024 2nd came good, though: 2.02 DK Metcalf has given Paul 248.7 started points, so Paul's patience got a starting WR out of it.\n\nThe original take had Miller winning if Hurts held the job. He held it.",
+    "body": "Miller asked whether Hurts would hold the job. He did: 327.6 started points in the following year, at QB in superflex. That's a franchise piece.\n\nPaul got Carson Wentz (61.94 started points) and two picks. The 2022 4th became 4.07 Chase Edmonds, good for 10.5 points. The 2024 2nd came good, though: 2.02 Derrick Henry gave Paul 306.3 started points in 2024. Patience bought Paul one big Henry season.\n\nThe original take had Miller winning if Hurts held the job. He held it. Henry just made Paul's side less sad.",
     "grades": [
      {
       "uid": "740995002905288704",
@@ -473,10 +473,10 @@
      {
       "uid": "422072208043540480",
       "team": "Paul",
-      "grade": "C+"
+      "grade": "B-"
      }
     ],
-    "verdict": "Miller wins: Hurts beats Wentz and a late DK Metcalf.",
+    "verdict": "Miller wins: Hurts beats Wentz plus a year of Derrick Henry.",
     "written": "2026-12-17",
     "by": "claude-code"
    }
@@ -502,21 +502,21 @@
     "by": "seed"
    },
    "review": {
-    "title": "Miller Got Pickens; Mike I.'s Future Picks Became MHJ and Davante",
-    "body": "Miller's side aged well. 3.04 became George Pickens, who has given Miller 236 started points over 37 weeks. 3.02 Skyy Moore never started, and A.J. Dillon mostly sat (22.3 started points), but Pickens alone makes this worth it.\n\nMike I. waited, as advertised, and the waiting paid. Miller's 2024 1st became 1.02 Marvin Harrison Jr. after DS got the pick, and he's given DS 288.2 started points. The 2024 3rd went to Ryan and became 3.09 Davante Adams, worth 373.3 started points. Both picks became real players, just not on Mike I.'s roster.\n\nThe original take said Mike I. wins by waiting. The picks proved it right, even if Mike I. sold them before they hatched.",
+    "title": "Miller Got Pickens; Mike I.'s Picks Became Barkley and Davante",
+    "body": "Miller's side aged well. 3.04 became George Pickens, who has given Miller 236 started points over 37 weeks. 3.02 Skyy Moore never started, and A.J. Dillon mostly sat (22.3 started points), but Pickens alone makes this worth it.\n\nMike I. waited, as advertised, and then sold before the payoff. Miller's 2024 1st became 1.02 Saquon Barkley, taken by DS, who got 105.4 started points out of him in 6 weeks. The 2024 3rd went to Ryan and became 3.09 Davante Adams, worth 373.3 started points. Real players, just not on Mike I.'s roster.\n\nThe original take said Mike I. wins by waiting. The 1.02 turned out to be a six-week Barkley rental, so the trade goes to the guy who actually kept his pick.",
     "grades": [
      {
       "uid": "740995002905288704",
       "team": "Miller",
-      "grade": "B"
+      "grade": "B+"
      },
      {
       "uid": "741829262113611776",
       "team": "Mike I.",
-      "grade": "B+"
+      "grade": "B-"
      }
     ],
-    "verdict": "Slight edge Mike I.: Pickens is a hit, but a top-2 pick plus a 3rd that became Davante is more.",
+    "verdict": "Miller edges it: Pickens stayed and produced, Mike I.'s picks became short stays elsewhere.",
     "written": "2026-12-17",
     "by": "claude-code"
    }
@@ -1302,8 +1302,8 @@
     "by": "seed"
    },
    "review": {
-    "title": "Ryan Got Three Picks He Never Used; DS Got Three Starters",
-    "body": "Ryan got DS's 4th and 5th and Miller's 4th in the 2023 draft. The draft board shows no player for any of them.\n\nDS got three Ryan picks that all became starters: 2024 6.04 David Njoku (119.65 started points), 2025 4.10 Jauan Jennings (87.4) and 2025 5.01 Zach Charbonnet (17.3).\n\nThe original take called it even. It wasn't.",
+    "title": "Ryan Got Three Picks He Never Used; DS Got a Starting QB",
+    "body": "Ryan got DS's 4th and 5th and Miller's 4th in the 2023 draft. The draft board shows no player for any of them.\n\nDS got three Ryan picks, and one of them hit big: 2024 6.04 became Drake Maye, who has given DS 653.5 started points over 48 weeks. A sixth-round quarterback in superflex. The 2025 picks added 4.10 Jauan Jennings (87.4) and 5.01 Zach Charbonnet (17.3).\n\nThe original take called it even. A starting QB out of the 6th round says otherwise.",
     "grades": [
      {
       "uid": "741830308315795456",
@@ -1313,10 +1313,10 @@
      {
       "uid": "741831358837862400",
       "team": "DS",
-      "grade": "A-"
+      "grade": "A"
      }
     ],
-    "verdict": "DS wins clearly.",
+    "verdict": "DS wins clearly: Drake Maye in the 6th round.",
     "written": "2026-12-17",
     "by": "claude-code"
    }
@@ -1342,8 +1342,8 @@
     "by": "seed"
    },
    "review": {
-    "title": "Lamar and Kelce vs. Deebo and Achane",
-    "body": "DR got the two best players and they played like it. Lamar Jackson started for 334.58 points over 17 weeks; in superflex that's a cornerstone. Travis Kelce added 193.9 in 13 weeks.\n\nMiller got Deebo Samuel (226.3 started points) and two DR picks. The 2024 1st became 1.09 De'Von Achane, who has given Miller 405.3 started points in 23 weeks: an elite back. The 2025 3rd became 3.02 James Conner, who never started.\n\nThe original take: DR gets the two best players. True, but Achane made this a real two-sided trade.",
+    "title": "Lamar and Kelce vs. Deebo and a Pick That Moved On",
+    "body": "DR got the two best players and they played like it. Lamar Jackson started for 334.58 points over 17 weeks; in superflex that's a cornerstone. Travis Kelce added 193.9 in 13 weeks.\n\nMiller got Deebo Samuel (226.3 started points) and two DR picks. The 2024 1st was used at 1.09 on Jayden Daniels, who ended up on Ryan's roster and has given Ryan 566.52 started points in 42 weeks. That pick changed hands on draft day, so whatever Miller got for it isn't on this ledger. The 2025 3rd became 3.02 James Conner, who never started.\n\nThe original take: DR gets the two best players. True, and the best player the pick produced plays for someone else.",
     "grades": [
      {
       "uid": "735771372873240576",
@@ -1353,10 +1353,10 @@
      {
       "uid": "740995002905288704",
       "team": "Miller",
-      "grade": "A-"
+      "grade": "B"
      }
     ],
-    "verdict": "Both won; DR's QB edges Miller's Achane, just.",
+    "verdict": "DR wins: Lamar and Kelce, while the 1.09 became Ryan's quarterback.",
     "written": "2026-12-17",
     "by": "claude-code"
    }
@@ -1502,8 +1502,8 @@
     "by": "seed"
    },
    "review": {
-    "title": "Zay Flowers and Malik Nabers for DK Metcalf",
-    "body": "Miller got Zay Flowers (226.5 started points in the next year) and two Shelly 2024 picks. 1.07 Jonathon Brooks never started. 2.07 Malik Nabers has given Miller 465.6 started points over 48 weeks.\n\nShelly got DK Metcalf, who started for 166.6 points in 12 weeks.\n\nThe original take: Miller wins. By more than anyone guessed.",
+    "title": "Zay Flowers and De'Von Achane for DK Metcalf",
+    "body": "Miller got Zay Flowers (226.5 started points in the next year) and two Shelly 2024 picks. 1.07 became De'Von Achane, who has given Miller 405.3 started points in 23 weeks. 2.07 Jonathon Brooks never started.\n\nShelly got DK Metcalf, who started for 166.6 points in 12 weeks.\n\nThe original take: Miller wins. By more than anyone guessed.",
     "grades": [
      {
       "uid": "740995002905288704",
@@ -1622,13 +1622,13 @@
     "by": "seed"
    },
    "review": {
-    "title": "Jayden Daniels and Baker Mayfield Came Out of the Same Trade",
-    "body": "Ryan got K.J. Osborn, who never played for him, and Nick's 2024 2nd. That pick became 2.06 Jayden Daniels: 566.52 started points in 42 weeks.\n\nNick got Jonathan Taylor (164.5 started points) and Ryan's 2024 5th, which became 5.07 Baker Mayfield: 663.34 started points in 48 weeks. A 5th-round QB outscoring almost everyone.\n\nThe original take: Nick wins. Both teams won big here; both picks became starting QBs in superflex.",
+    "title": "Nick Got Taylor and a 5th-Round QB; Ryan Got a Pick That Left",
+    "body": "Ryan got K.J. Osborn, who never played for him, and Nick's 2024 2nd. That pick was used at 2.06 on Rome Odunze, who ended up on Billy's roster (117.9 started points in 27 weeks). Whatever Ryan did with it happened on draft day, off this ledger.\n\nNick got Jonathan Taylor (164.5 started points) and Ryan's 2024 5th, which became 5.07 Baker Mayfield: 663.34 started points in 48 weeks.\n\nThe original take: Nick wins. It held up, and then some.",
     "grades": [
      {
       "uid": "741830308315795456",
       "team": "Ryan",
-      "grade": "A"
+      "grade": "D+"
      },
      {
       "uid": "741830222634450944",
@@ -1636,7 +1636,7 @@
       "grade": "A"
      }
     ],
-    "verdict": "A rare double win: Daniels for Ryan, Taylor and Mayfield for Nick.",
+    "verdict": "Nick wins: Taylor and Mayfield against Osborn and a pick that went elsewhere.",
     "written": "2026-12-17",
     "by": "claude-code"
    }
