@@ -47,6 +47,14 @@ Pre-draft and post-draft emails:
 - **Post-draft** (`emails/<season>-postdraft.json`, `kind:"postdraft"`, the morning after the draft): every team's haul, the steals and the reaches, the trades made during the draft, and a grade for each team's class. Run `tools/build-history.mjs` first so the picks are in `data/history.json`.
 - The Aug 1 scheduled session books the post-draft send for the morning after the draft, using the draft time in Sleeper. The Tuesday session (August to January) writes a missed post-draft email as a backup.
 
+## Cap history
+
+`data/cap-history/<season>.json` holds a copy of every team's cap for each phase of the year: `predraft`, `postdraft`, `w1` to `w17`. The app shows them at `#caphistory` (a link at the bottom of the Cap tab).
+
+- Going forward: the daily history Action runs `tools/cap-snapshot.mjs`, which saves the current cap under today's phase. It overwrites that phase daily until the next one starts, so each copy shows the end of its phase. It never overwrites an earlier phase or an imported copy.
+- Past seasons come from copies of the cap sheet that the commish makes from its version history: `NODE_USE_ENV_PROXY=1 node tools/import-cap-sheet.mjs --sheet <link> --season <year> --phase <phase> [--asof YYYY-MM-DD] [--alias "Tab=uid"] --dry-run`. Check the output first: every team tab is matched to an owner (use `--alias` for old tab names like "Mike"), names matched by spelling are right, and totals look sane. Then run it again without `--dry-run`. Pick the phase from the version's date: before the draft is `predraft`, between the draft and week 1 is `postdraft`, during week N is `wN`.
+- Data-only, so imports may go straight to `main`.
+
 ## Other notes
 
 - `node tests/cap.test.js` runs the cap engine tests.

@@ -16,6 +16,8 @@ jobs:
         with: { node-version: 22 }
       - run: npm install
       - run: node tools/build-history.mjs
+      - name: Save today's copy of the salary cap
+        run: node tools/cap-snapshot.mjs
       - name: Write trade blog posts
         if: env.ANTHROPIC_API_KEY != ''
         run: node tools/write-trade-blog.mjs

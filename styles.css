@@ -300,3 +300,13 @@ table.rec td:nth-child(2){width:64px}
 table.rec td:nth-child(3){text-align:left}
 table.rec td:nth-child(4){text-align:right}
 table.rec td:nth-child(4) .pill{display:table;margin:3px 0 0 auto}
+/* cap history */
+details.caph summary{display:flex;align-items:center;gap:10px;flex-wrap:wrap;list-style:none;cursor:pointer}
+details.caph summary::-webkit-details-marker{display:none}
+details.caph summary .nm{flex:1}
+details.caph summary .num{text-align:right}
+details.caph summary > :last-child{flex-basis:100%}
+details.caph[open] summary{margin-bottom:8px}
+table.caphp{width:100%}
+table.caphp td:first-child{text-align:left}
+table.caphp td:nth-child(3){text-align:right;width:36px}
