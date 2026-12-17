@@ -346,7 +346,8 @@ for (const t of trades){
    the board's "(via X)" notes, last season's playoff finish (picks 7-10), and which team used that
    spot in most rounds (most picks are never traded). Draft order by the by-laws: rounds 1-2 go
    lottery winners, the other lottery teams by odds, 3rd place winner, 3rd place loser, runner-up,
-   champion. From round 3 it snakes on lottery odds: round 3 runs backwards, round 4 forwards... */
+   champion. From round 3 it snakes on lottery odds: round 3 runs backwards, round 4 forwards...
+   The playoff teams' order in rounds 3+ is read from the board, since it hasn't always matched. */
 const labelsFor = S => { const se = seasons.find(x => x.season === S); const m = {};
   for (const t of se?.teams || []) m[boardLabel(t.uid)] = t.rid; return m; };
 const lev = (a, b) => { const d = Array.from({length:a.length + 1}, (_, i) => [i, ...Array(b.length).fill(0)]); for (let j = 1; j <= b.length; j++) d[0][j] = j;
@@ -369,7 +370,9 @@ for (const [S, b] of Object.entries(BOARDS).map(([k, v]) => [+k, v])){
     vote(c.no, ridOfName(via.length ? via.at(-1) : t.split('(')[0].trim()), via.length ? 3 : 2);
   }
   const prev = seasons.find(x => x.season === S - 1), rid = uid => seasons.find(x => x.season === S)?.teams.find(t => t.uid === uid)?.rid;
-  if (prev) [prev.third, prev.fourth, prev.runnerUp, prev.champion].forEach((u, i) => { const r = rid(u); if (r != null) for (const set of ['A', 'C']) votes[set][6 + i][r] = (votes[set][6 + i][r] || 0) + 20; });
+  // picks 7-10 of rounds 1-2 follow last season's playoff finish. Later rounds go by the board
+  // alone: in some years (2026) the playoff teams' order changes after round 2.
+  const playoff = prev ? [prev.third, prev.fourth, prev.runnerUp, prev.champion].map(rid) : [];
   const assign = (v, allowed) => { const cells = []; v.forEach((x, l) => Object.entries(x).forEach(([r, c]) => (!allowed || allowed.includes(+r)) && cells.push([c, l, +r])));
     cells.sort((a, b) => b[0] - a[0]); const O = Array(10).fill(null), taken = new Set();
     for (const [, l, r] of cells) if (O[l] == null && !taken.has(r)){ O[l] = r; taken.add(r); } return O; };
@@ -377,7 +380,9 @@ for (const [S, b] of Object.entries(BOARDS).map(([k, v]) => [+k, v])){
   const all = [...new Set(Object.values(lab))];
   const C = fill(assign(votes.C), all);
   // rounds 1-2: picks 7-10 are the same playoff teams; 1-6 are the lottery teams in drawn order
-  const A = [...fill(assign(votes.A.slice(0, 6), C.slice(0, 6)).slice(0, 6), C.slice(0, 6)), ...C.slice(6)];
+  const top4 = playoff.length === 4 && playoff.every(r => r != null) ? playoff : C.slice(6);
+  const lottery = all.filter(r => !top4.includes(r));
+  const A = [...fill(assign(votes.A.slice(0, 6), lottery).slice(0, 6), lottery), ...top4];
   ORDER[S] = {A, C};
 }
 const pickNo = (S, round, origRid) => { const o = ORDER[S]; if (!o) return null;
