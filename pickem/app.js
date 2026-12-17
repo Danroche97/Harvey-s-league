@@ -365,7 +365,7 @@ function sheetCheck(){
     }
   }
   return `<details class="card check"><summary><b>Sheet check</b> <span class="mute small">${items.length ? `${items.length} difference${items.length > 1 ? 's' : ''}` : 'all weeks match'}</span></summary>
-    <p class="small mute">The app scores every pick from ESPN's final scores and the rules. This lists every finished week where the sheet's total doesn't match. The commish settles each one (see <code>adjustments</code> in config.json).</p><ul class="small">${items.join('') || '<li>Every week matches.</li>'}</ul></details>`;
+    <p class="small mute">The app scores every pick from ESPN's final scores and the rules, and the app's score is the one that counts. This lists every finished week where the sheet's hand-typed total doesn't match, so the sheet can be fixed. To keep a different score for a week, the commish adds it under <code>adjustments</code> in config.json.</p><ul class="small">${items.join('') || '<li>Every week matches.</li>'}</ul></details>`;
 }
 
 // Preseason picks: division winners and wild cards, with the
@@ -420,15 +420,19 @@ function viewSurvivor(){
     winOf[w.week] = winOf[w.week] || {};
     winOf[w.week][g.away] = g.awayScore > g.homeScore; winOf[w.week][g.home] = g.homeScore > g.awayScore;
   }
-  // Lose (or skip a week) and you're out, unless everyone still alive loses that week: then nobody is.
-  const ns = names(), out = {}, cells = {};
+  // Lose (or skip a week) and you're out, unless everyone still alive loses that week: then the week is skipped
+  // and nobody is. Each team can only be used once, including teams picked in a skipped week.
+  const ns = names(), out = {}, cells = {}, used = Object.fromEntries(ns.map(n => [n, new Set()]));
   for (const row of sv.weeks){
     const alive = ns.filter(n => !out[n]), lost = [];
     cells[row.week] = {};
     for (const n of ns){
       const txt = row.picks[n] || '', t = Sc.team(txt.split(/[\s(]/)[0]), won = winOf[row.week]?.[t];
       if (out[n]){ cells[row.week][n] = ['dead', txt]; continue; }
-      if (!txt || won === false){ lost.push(n); cells[row.week][n] = ['o-miss b', txt ? txt + ' ✗' : '—']; }
+      const again = t && used[n].has(t);
+      if (t) used[n].add(t);
+      if (again){ lost.push(n); cells[row.week][n] = ['o-miss b', txt + ' (used) ✗']; }
+      else if (!txt || won === false){ lost.push(n); cells[row.week][n] = ['o-miss b', txt ? txt + ' ✗' : '—']; }
       else cells[row.week][n] = [won ? 'o-ats' : '', txt];
     }
     if (lost.length && lost.length === alive.length) lost.forEach(n => cells[row.week][n] = ['o-fav', (row.picks[n] || '—') + ' ✗']);
@@ -441,7 +445,7 @@ function viewSurvivor(){
   h += `<div class="gridwrap" tabindex="0" role="region" aria-label="Survivor picks"><table class="grid"><thead><tr><th>Wk</th>${ns.map(n => `<th>${esc(n)}</th>`).join('')}</tr></thead><tbody>`;
   for (const row of sv.weeks)
     h += `<tr><th>${row.week}</th>${ns.map(n => { const [c, t] = cells[row.week][n]; return `<td class="${c}">${esc(t)}</td>`; }).join('')}</tr>`;
-  h += `</tbody></table></div><p class="small mute">Blue = survived the week. ✗ = knocked out. Yellow ✗ = everyone left lost that week, so everyone stayed alive. Faded picks came after being knocked out (for the love of the game).</p>`;
+  h += `</tbody></table></div><p class="small mute">Blue = survived the week. ✗ = knocked out. Yellow ✗ = everyone left lost that week, so the week was skipped (those teams are still used up). Faded picks came after being knocked out (for the love of the game).</p>`;
   return h;
 }
 
@@ -459,7 +463,14 @@ function viewRules(){
   <tr><td><span class="dot o-fav"></span>Favorite wins straight up</td><td>${P.reg.fav}</td><td>${P.lock.fav}</td></tr>
   <tr><td><span class="dot o-miss"></span>Wrong</td><td>${P.reg.miss}</td><td>${P.lock.miss}</td></tr></tbody></table></div>
   <div class="card"><h3>Mortal lock</h3><p>One per week (one per round in the playoffs). It doubles the points if you're right and costs 3 if you're wrong. In the sheet it's the <b>bold</b> pick. You can move it until the game it's on kicks off.</p></div>
-  <div class="card"><h3>Season</h3><p>Points add up all season. The standings also split the season into thirds (weeks ${S.cfg.segments.map(s => s.join('–')).join(', ')}). Preseason playoff picks: 3 points for the right team in the right spot, 1 for a playoff team in the wrong spot.</p></div>
+  <div class="card"><h3>Season</h3><p>Points add up all season. The standings also split the season into thirds (weeks ${S.cfg.segments.map(s => s.join('–')).join(', ')}). </p></div>
+  <div class="card"><h3>Preseason picks</h3><p>Before Week 1, everyone picks each division winner and three wild cards per conference. They can't be changed once the season starts.</p>
+  <ul><li><b>3 points</b> for each correct division winner, and for each correct wild card (any of the three wild-card slots).</li>
+  <li><b>1 point</b> if you picked a team as a wild card and it won its division instead, or picked it to win the division and it got a wild card.</li></ul>
+  <p>The points count once Week 18 is over. Until then, the Preseason tab shows each pick's chances.</p></div>
+  <div class="card"><h3>Playoffs</h3><p>Same picks and points, one round at a time. One mortal lock per round.</p></div>
+  <div class="card"><h3>Survivor</h3><p>Pick one team to win each week. Lose, or miss a week, and you're out. You can use each team only once.</p>
+  <p>If everyone still alive loses in the same week, that week is skipped and nobody's out. The teams picked that week are still used up.</p></div>
   <div class="card"><h3>The sheet</h3><p>The Google Sheet is still the official record. The app saves your picks into your column there.${S.cfg.sheetId ? ` <a href="https://docs.google.com/spreadsheets/d/${esc(S.cfg.sheetId)}/edit" target="_blank" rel="noopener">Open the sheet</a>.` : ''}</p></div>`;
 }
 

@@ -8,7 +8,7 @@ The Google Sheet stays the official record. The commish still types the lines in
 
 - **Picks:** this week's games. Make or change your pick and your mortal lock until each game kicks off. Once a game starts you see everyone's pick on it, with points live.
 - **Weeks:** any week as a grid, coloured like the sheet (red = underdog won, blue = covered, yellow = favorite won, 🔒 = lock), with totals.
-- **Standings:** the leaderboard, the season in thirds, week by week, bragging rights, the preseason playoff picks (scored live from ESPN's seeds), and a **Sheet check** listing every week where the sheet's total differs from the app's.
+- **Standings:** the leaderboard, the season in thirds, week by week, bragging rights, the preseason playoff picks (scored live from ESPN's seeds), and a **Sheet check** listing every week where the sheet's hand-typed total differs from the app's. The app's score is official (decided Dec 2026).
 - **Preseason:** everyone's division-winner and wild-card picks (from the Standings tab), each with its live chance from ESPN's Football Power Index, plus each person's expected bonus points.
 - **Survivor:** the survivor pool, worked out from ESPN results.
 - **Rules:** scoring and how picks work.
