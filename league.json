@@ -1,0 +1,56 @@
+{
+  "appName": "League HQ",
+  "leagueId": "",
+  "commissioner": "Commish",
+  "announcements": [
+    {
+      "date": "2026-12-15",
+      "title": "Playoff seeding is locked",
+      "body": "Top 6 make it. Seeds 1 and 2 get the bye. The **Toilet Bowl** starts Week 15 for everyone else, so read rule 4 before you check out."
+    }
+  ],
+  "rules": [
+    {
+      "id": "last-place",
+      "category": "Punishments",
+      "title": "Last place punishment",
+      "summary": "The loser of the Toilet Bowl does the league-voted punishment before the next draft.",
+      "details": "The punishment is voted on in the group chat before Week 1.\n\n- It must be done **before the next draft**, with proof posted to the chat.\n- If it isn't done, that manager drafts last in every round."
+    },
+    {
+      "id": "low-score",
+      "category": "Weekly",
+      "title": "Weekly low scorer",
+      "summary": "The lowest scorer of the week has to start a D/ST in their FLEX the next week.",
+      "details": "The week's lowest scorer must start a **second D/ST in their FLEX** the following week.\n\n- The app shows each week's low scorer on the Home tab.\n- Ties: both managers do it."
+    },
+    {
+      "id": "trade-review",
+      "category": "Trades",
+      "title": "Trade review",
+      "summary": "The commish reviews every trade within 24 hours. A trade is vetoed only for collusion.",
+      "details": "- Trades process after **24 hours** unless the commish blocks them.\n- Anyone can flag a trade in the group chat during that window.\n- The commish's ruling goes in the Rulings log below and is final."
+    },
+    {
+      "id": "toilet-bowl",
+      "category": "Playoffs",
+      "title": "Toilet Bowl",
+      "summary": "Non-playoff teams play a losers' bracket. You must set a full legal lineup every week.",
+      "details": "Benching on purpose or leaving empty slots counts as an **automatic loss** in the Toilet Bowl, plus one extra week of the low scorer rule next season."
+    },
+    {
+      "id": "bounty",
+      "category": "Weekly",
+      "title": "High scorer bounty",
+      "summary": "The week's top scorer earns $5 of FAAB.",
+      "details": "The commish adds it by hand on Tuesday morning. It shows up in Sleeper as a FAAB adjustment."
+    }
+  ],
+  "rulings": [
+    {
+      "date": "2026-10-08",
+      "title": "Tie on low score, Week 5",
+      "body": "Two teams tied for the week's low score. Both play two D/STs in Week 6, per the low scorer rule."
+    }
+  ]
+}
