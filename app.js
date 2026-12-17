@@ -300,7 +300,42 @@ async function vCap(){
     <p class="mute small" style="margin:-4px 0 12px">${cap.limit}-year cap, kept automatically from Sleeper: pickups get 1-year deals, drops void the deal and leave dead cap for guaranteed years, trades move the deal. IR counts.</p>
     ${overList(cap)}${attention(cap)}${rows}
     <h2>Latest cap moves</h2><div class="card"><ul class="log">${recent || '<li class="mute">Nothing since the contracts were frozen on '+esc(new Date(cap.asOf).toLocaleDateString())+'.</li>'}</ul></div>
+    <a class="card link" href="#caphistory">Cap history: every team, pre-draft to week 17 <span>›</span></a>
     <a class="card link" href="#commish">${isCommish()?'Commish tools':'Commish? Unlock editing'} <span>›</span></a>`;
+}
+
+/* ---------- cap history: saved copies of the cap (data/cap-history, from tools/cap-snapshot.mjs) ---------- */
+const CAP_PHASES = ['predraft','postdraft',...Array.from({length:17},(_,i)=>'w'+(i+1))];
+const phaseName = p => p==='predraft' ? 'Pre-draft' : p==='postdraft' ? 'Post-draft' : 'Week '+p.slice(1);
+let capYear = null, capPhase = null; const capHist = {};
+async function vCapHistory(){
+  const get = f => fetch(f, {cache:'no-cache'}).then(r=>{ if (!r.ok) throw new Error(f+' is missing'); return r.json(); });
+  const idx = await get('data/cap-history/index.json').catch(()=>({seasons:{}}));
+  const years = Object.keys(idx.seasons).map(Number).sort((a,b)=>b-a);
+  let o = `<a class="back" href="#cap">‹ Cap</a><h2>Cap history</h2>`;
+  if (!years.length) return o + '<p class="empty">No saved copies yet. One is saved every day from now on.</p>';
+  if (!years.includes(capYear)) capYear = years[0];
+  const have = idx.seasons[capYear];
+  if (!have.includes(capPhase)) capPhase = have.at(-1);
+  const doc = capHist[capYear] ??= await get(`data/cap-history/${capYear}.json`);
+  const snap = doc.snapshots[capPhase];
+  const prevKey = have[have.indexOf(capPhase)-1], prev = prevKey && doc.snapshots[prevKey];
+  const was = Object.fromEntries((prev?.teams||[]).map(t=>[t.uid, t.used]));
+  o += `<div class="chips" role="group" aria-label="Season">${years.map(y=>`<button data-capyear="${y}" aria-pressed="${y===capYear}">${y}</button>`).join('')}</div>
+    <label class="small mute" for="capPhase">When</label>
+    <select id="capPhase" class="recsel">${CAP_PHASES.map(p=>`<option value="${p}"${p===capPhase?' selected':''}${have.includes(p)?'':' disabled'}>${phaseName(p)}${have.includes(p)?'':' (not saved)'}</option>`).join('')}</select>
+    <p class="mute small" style="margin:-4px 0 10px">${snap.source==='sheet' ? 'From a saved copy of the cap sheet' : 'Saved from the app'}${snap.asOf ? ' · '+esc(new Date(snap.asOf).toLocaleDateString()) : ''}${prev ? ` · change vs ${phaseName(prevKey).toLowerCase()}` : ''}</p>`;
+  const lim = snap.limit;
+  o += snap.teams.slice().sort((a,b)=>b.used-a.used).map(t=>{
+    const d = was[t.uid] == null ? '' : t.used - was[t.uid];
+    const delta = d === '' || d === 0 ? '' : `<span class="small ${d>0?'over':'mute'}"> ${d>0?'+':''}${d}</span>`;
+    const dead = (t.dead||[]).reduce((a,x)=>a+x[2],0);
+    return `<details class="card caph"><summary><span class="nm"><b>${esc(t.tab)}</b><br><span class="mute small">${t.players.length} players${dead?` · <span class="over">${dead} dead</span>`:''}</span></span>
+      <span class="num"><b class="${t.used>lim?'over':''}">${t.used}</b><span class="mute small">/${lim}</span>${delta}<br><span class="small ${t.used>lim?'over':'mute'}">${t.used>lim?'Over by '+(t.used-lim):(lim-t.used)+' left'}</span></span>${capBar(t.used,lim)}</summary>
+      <table class="std hist caphp"><tbody>${t.players.map(([pid,name,pos,yrs,ext,ir])=>`<tr><td>${esc(name)}${ext?' <span class="pill rk">ext</span>':''}${ir?' <span class="pill rk">IR</span>':''}</td><td class="mute small">${esc(pos)}</td><td><b>${yrs}</b></td></tr>`).join('')}
+      ${(t.dead||[]).map(([pid,name,yrs])=>`<tr><td class="over">${esc(name)} <span class="small">dead cap</span></td><td></td><td><b>${yrs}</b></td></tr>`).join('')}</tbody></table></details>`;
+  }).join('');
+  return o + `<p class="mute small">A copy is saved every day and kept for each phase: pre-draft, post-draft, then weeks 1 to 17. Each one shows the cap at the end of that phase. Tap a team for its contracts.</p>`;
 }
 
 async function vTeam(rid){
@@ -740,14 +775,14 @@ async function vDrafts(){
 const approx_note = d => d.picks.some(p=>p.no && !p.exact && p.round > 1);
 
 /* ---------- router ---------- */
-const routes = { home:vHome, matchups:vMatchups, standings:vStandings, cap:vCap, moves:vMoves, rules:vRules, commish:vCommish, history:vHistory, trades:vTrades, drafts:vDrafts };
+const routes = { home:vHome, matchups:vMatchups, standings:vStandings, cap:vCap, moves:vMoves, rules:vRules, commish:vCommish, history:vHistory, trades:vTrades, drafts:vDrafts, caphistory:vCapHistory };
 // Pages that sit under a tab: team-<rid> under Cap, owner-<uid> and trade-<id> under History.
 const sub = h => h.startsWith('team-') ? ['cap', ()=>vTeam(h.slice(5))] : h.startsWith('owner-') ? ['history', ()=>vOwner(h.slice(6))]
   : h.startsWith('trade-') ? ['history', ()=>vTrade(h.slice(6))] : null;
 async function render(){
   const h = location.hash.slice(1) || 'home', sp = sub(h);
   const tab = sp ? sp[0] : (routes[h] ? h : 'home');
-  document.querySelectorAll('#tabs a').forEach(a=>a.toggleAttribute('aria-current', a.dataset.t===({moves:'home',commish:'cap',trades:'history',drafts:'history'}[tab]||tab)));
+  document.querySelectorAll('#tabs a').forEach(a=>a.toggleAttribute('aria-current', a.dataset.t===({moves:'home',commish:'cap',caphistory:'cap',trades:'history',drafts:'history'}[tab]||tab)));
   if (tab === 'rules'){ view.innerHTML = vRules(); drawRules(); return; }
   if (!S.league){ view.innerHTML = vSetup(S.err); return; }
   if (tab === 'cap' || tab === 'commish') view.innerHTML = '<p class="empty">Working out the cap…</p>';
@@ -775,10 +810,12 @@ view.addEventListener('click', e=>{
   if (b.dataset.dyear){ draftYear = +b.dataset.dyear; render(); return; }
   if (b.dataset.dmode){ draftMode = b.dataset.dmode; render(); return; }
   if (b.dataset.htab){ histTab = b.dataset.htab; render(); return; }
+  if (b.dataset.capyear){ capYear = +b.dataset.capyear; render(); return; }
   if (b.dataset.cat){ ruleCat = b.dataset.cat; view.querySelectorAll('[data-cat]').forEach(x=>x.setAttribute('aria-pressed', x===b)); drawRules(); }
 });
 view.addEventListener('input', e=>{ if (e.target.id==='q'){ ruleQ = e.target.value; drawRules(); } });
-view.addEventListener('change', e=>{ if (e.target.id==='recCat'){ recCat = e.target.value; render(); } });
+view.addEventListener('change', e=>{ if (e.target.id==='recCat'){ recCat = e.target.value; render(); }
+  if (e.target.id==='capPhase'){ capPhase = e.target.value; render(); } });
 view.addEventListener('submit', async e=>{
   if (e.target.id==='passForm'){
     e.preventDefault(); const pw = $('#pass').value; if (!pw) return;
