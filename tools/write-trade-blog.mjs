@@ -8,6 +8,7 @@
 //   node tools/build-history.mjs && node tools/write-trade-blog.mjs
 //
 // Options:  --dry-run (print the prompts, call nothing)   --limit N   --redo <tradeId>
+//           --redo-reviews (rewrite the 1-year reviews of trades whose picks have since been drafted)
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -20,7 +21,8 @@ const MODEL = 'claude-opus-5-5';
 const args = process.argv.slice(2);
 const flag = f => args.includes(f);
 const opt = f => { const i = args.indexOf(f); return i >= 0 ? args[i + 1] : null; };
-const DRY = flag('--dry-run'), LIMIT = Number(opt('--limit') || Infinity), REDO = opt('--redo');
+const DRY = flag('--dry-run'), LIMIT = Number(opt('--limit') || Infinity), REDO = opt('--redo'), REDO_REVIEWS = flag('--redo-reviews');
+const picksResolved = t => t.sides.some(s => s.picks.some(k => ['player', 'skipped'].includes(k.became?.status)));
 
 const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, 'league.json'), 'utf8'));
 const hist = JSON.parse(fs.readFileSync(HIST, 'utf8'));
@@ -53,13 +55,25 @@ League facts that change how trades should be judged:
 Write like a sharp, funny fantasy columnist who knows these owners: confident takes, specific numbers, no hedging filler.
 Use the owners' names as given. Do not invent injuries, stats or events that are not in the facts below; general knowledge of the NFL up to the trade date is fine.`;
 
+// what a pick turned into, from the draft board (reviews only: the initial take can't know this)
+function became(k, uid){
+  const b = k.became || {}, at = b.no ? ` at pick ${b.round}.${String(b.slot).padStart(2, '0')}` : '';
+  if (b.status === 'player'){
+    const who = b.by === uid ? 'they' : `${label(b.by)} (the pick was traded on before the draft)`;
+    return `; used${at}: ${who} drafted ${b.name} (${b.pos}${b.rookie ? ', rookie' : ''}). ${b.name} scored ${b.firstSeason.started} starting-lineup points for that team in ${k.season}, and ${b.startedSince} in total for them through now (${b.weeksSince} weeks rostered)`;
+  }
+  if (b.status === 'skipped') return `; never used${at}: the team's roster was already full, so the pick was skipped`;
+  if (b.status === 'not drafted yet') return '; that draft has not happened yet';
+  return '';
+}
+
 function side(s, season, after){
   const lines = s.players.map(p => {
     let t = `${p.name} (${p.pos}${p.age ? `, age ${Math.round(p.age)}` : ''}): ${p.before.ppg} points per game in ${p.before.games} games this season before the trade`;
     if (after) t += `; over the next year on the new team: ${p.after.pts} points (${p.after.startedPts} in the starting lineup) across ${p.after.weeksOnTeam} weeks rostered`;
     return t;
   });
-  for (const k of s.picks) lines.push(`${k.season} round ${k.round} draft pick (originally ${label(k.from)}'s)`);
+  for (const k of s.picks) lines.push(`${k.season} round ${k.round} draft pick (originally ${label(k.from)}'s)` + (after ? became(k, s.uid) : ''));
   if (s.faab) lines.push(`$${s.faab} of waiver budget`);
   return `${label(s.uid)} receives:\n${lines.length ? lines.map(l => '  - ' + l).join('\n') : '  - nothing'}`;
 }
@@ -81,7 +95,7 @@ Write the 1 YEAR LATER REVIEW of this trade from ${t.date} (${t.season} season, 
 
 ${facts}
 
-Draft picks are listed as picks: say what they could have become, but do not name a player picked with them unless the facts above do.
+Where the facts say who a draft pick became, judge the pick by that player. Otherwise say what it could still become, and do not name a player picked with it.
 Grade each side with hindsight. Give the grades in this order: ${order}.`;
 }
 
@@ -114,6 +128,7 @@ const jobs = [];
 for (const t of hist.trades){
   const p = blog.posts[t.id] || {};
   if (REDO === t.id){ delete p.initial; delete p.review; }
+  if (REDO_REVIEWS && picksResolved(t)) delete p.review;
   if (!p.initial) jobs.push([t, 'initial']);
   if (!p.review && t.reviewDue <= today) jobs.push([t, 'review']);
 }

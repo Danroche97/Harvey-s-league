@@ -580,7 +580,7 @@ async function vOwner(uid){
 }
 
 /* ----- trades ----- */
-const got = s => [...s.players.map(p=>esc(p.name)), ...s.picks.map(k=>`${k.season} R${k.round}`), ...(s.faab?['$'+s.faab+' FAAB']:[])].join(', ') || 'nothing';
+const got = s => [...s.players.map(p=>esc(p.name)), ...s.picks.map(k=>`${k.season} R${k.round}${k.became?.status==='player'?' ('+esc(k.became.name)+')':''}`), ...(s.faab?['$'+s.faab+' FAAB']:[])].join(', ') || 'nothing';
 const gradeFor = (post, uid) => post?.grades?.find(g=>g.uid===uid)?.grade;
 function tradeCard(h, t, focus){
   const post = h.blog[t.id] || {}, P = post.review || post.initial;
@@ -608,6 +608,17 @@ async function vTrades(){
   return o;
 }
 
+// what a traded pick turned into, from the draft board
+function pickBecame(k, uid){
+  const b = k.became; if (!b) return '';
+  const at = b.no ? `${b.round}.${String(b.slot).padStart(2,'0')}` : '';
+  if (b.status === 'player') return `<div class="small">Became <b>${esc(b.name)}</b> <span class="ppos p-${esc(b.pos)}">${esc(b.pos)}</span>${b.rookie?' <span class="pill rk">Rookie</span>':''} at ${at}${b.by!==uid?`, drafted by ${esc(oName(b.by))} (traded again before the draft)`:''}</div>
+    <div class="small mute">${pts(b.firstSeason.started)} started pts in ${k.season} · ${pts(b.startedSince)} for that team through now</div>`;
+  if (b.status === 'skipped') return `<div class="small mute">Pick ${at} was skipped: the roster was already full</div>`;
+  if (b.status === 'not drafted yet') return `<div class="small mute">Not drafted yet</div>`;
+  return '';
+}
+
 async function vTrade(id){
   const h = await loadHistory(), t = h.trades.find(x=>x.id===id);
   if (!t) return '<p class="empty">No trade with that ID.</p>';
@@ -616,7 +627,7 @@ async function vTrade(id){
     s.players.map(p=>`<li><b>${esc(p.name)}</b> <span class="mute small">${esc(p.pos)}${p.age?' · age '+Math.round(p.age):''}</span>
       <div class="small mute">Before: ${p.before.games ? p.before.ppg+' pts/game in '+p.before.games+' games' : 'had not played yet that season'}</div>
       <div class="small">After: ${pts(p.after.pts)} pts (${pts(p.after.startedPts)} started) over ${p.after.weeksOnTeam} week${p.after.weeksOnTeam===1?'':'s'} on the roster${t.reviewDue > today ? ' so far' : ''}</div></li>`).join('') +
-    s.picks.map(k=>`<li><b>${k.season} round ${k.round} pick</b> <span class="mute small">originally ${esc(oName(k.from))}'s</span></li>`).join('') +
+    s.picks.map(k=>`<li><b>${k.season} round ${k.round} pick</b> <span class="mute small">originally ${esc(oName(k.from))}'s</span>${pickBecame(k, s.uid)}</li>`).join('') +
     (s.faab?`<li><b>$${s.faab}</b> waiver budget</li>`:'') + (s.players.length+s.picks.length||s.faab ? '' : '<li class="mute">Nothing on Sleeper</li>') + `</ul></div>`;
   const blogPost = (p, label) => `<article class="card post"><div class="mute small">${label} · ${fmtDate(p.written)}</div><h3>${esc(p.title)}</h3>
     <div class="grades">${p.grades.map(g=>`<span><span class="${gradeCls(g.grade)}">${esc(g.grade)}</span> ${esc(oName(g.uid))}</span>`).join('')}</div>

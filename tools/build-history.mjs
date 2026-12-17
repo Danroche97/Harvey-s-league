@@ -266,7 +266,7 @@ for (const L of chain){
   const fin = (wb || []).find(m => m.p === 1), third = (wb || []).find(m => m.p === 3), tb = (lb || []).find(m => m.p === 1);
   const done = L.status === 'complete';
   seasons.push({season:S, leagueId:id, status:L.status, median:!!st.league_average_match, playoffStart:poStart, weeksDone:lastDone,
-    champion: done && fin?.w ? uidOf[fin.w] : null, runnerUp: done && fin?.l ? uidOf[fin.l] : null, third: done && third?.w ? uidOf[third.w] : null,
+    champion: done && fin?.w ? uidOf[fin.w] : null, runnerUp: done && fin?.l ? uidOf[fin.l] : null, third: done && third?.w ? uidOf[third.w] : null, fourth: done && third?.l ? uidOf[third.l] : null,
     toiletWinner: done && tb?.w ? uidOf[tb.w] : null, toiletLoser: done && tb?.l ? uidOf[tb.l] : null,
     topSeed: seeds[0]?.uid, lowestSeed: lastDone >= poStart - 1 ? seeds.at(-1)?.uid : null,
     teams: seeds.map(t => ({uid:t.uid, rid:t.rid, seed:t.seed, w:t.w, l:t.l, t:t.t, mw:t.mw, ml:t.ml, pf:r2(t.pf), pa:r2(t.pa),
@@ -312,12 +312,70 @@ for (const t of trades){
   t.reviewDue = new Date(t.created + 365 * 864e5).toISOString().slice(0, 10);
   for (const s of t.sides){
     s.players = s.players.map(pid => { const p = P(pid); return {pid, name:p.name, pos:p.pos, nflTeamNow:p.team, age:ageAt(p.born, t.created), ...outlook(pid, s.uid, t.created, t.season, t.week || 1)}; });
-    // Sleeper doesn't hold the league's real (offline) drafts, so picks stay as picks
   }
 }
 
+/* ---------- what traded picks became ----------
+   The board (the commish's sheet) is the record. Each pick's original owner comes from, in order:
+   the board's "(via X)" notes, last season's playoff finish (picks 7-10), and which team used that
+   spot in most rounds (most picks are never traded). Draft order by the by-laws: rounds 1-2 go
+   lottery winners, the other lottery teams by odds, 3rd place winner, 3rd place loser, runner-up,
+   champion. From round 3 it snakes on lottery odds: round 3 runs backwards, round 4 forwards... */
+const labelsFor = S => { const se = seasons.find(x => x.season === S); const m = {};
+  for (const t of se?.teams || []) m[boardLabel(t.uid)] = t.rid; return m; };
+const lev = (a, b) => { const d = Array.from({length:a.length + 1}, (_, i) => [i, ...Array(b.length).fill(0)]); for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] !== b[j - 1])); return d[a.length][b.length]; };
+const laneOf = (no) => { const r = Math.ceil(no / 10), k = (no - 1) % 10; return r <= 2 ? ['A', k] : ['C', r % 2 ? 9 - k : k]; };
+const ORDER = {};
+for (const [S, b] of Object.entries(BOARDS).map(([k, v]) => [+k, v])){
+  const lab = labelsFor(S); if (!Object.keys(lab).length) continue;
+  const sheetTeams = [...new Set(b.teams.map(sheetLabel))];
+  const lostS = sheetTeams.filter(l => lab[l] == null), lostR = Object.keys(lab).filter(l => !sheetTeams.includes(l));
+  if (lostS.length === 1 && lostR.length === 1) lab[lostS[0]] = lab[lostR[0]];
+  const ridOfName = n => { const l = sheetLabel(n); if (lab[l] != null) return lab[l];
+    const near = Object.keys(lab).filter(k => lev(k, l) <= 1); return near.length === 1 ? lab[near[0]] : null; };
+  const votes = {A:Array.from({length:10}, () => ({})), C:Array.from({length:10}, () => ({}))};
+  const vote = (no, rid, w) => { if (rid == null) return; const [set, l] = laneOf(no); votes[set][l][rid] = (votes[set][l][rid] || 0) + w; };
+  for (const c of b.cells || []){
+    const slot = b.slots.find(x => x.no === c.no);
+    if (slot?.player){ vote(c.no, ridOfName(slot.team), 1); continue; }
+    const t = c.text.replace(/<[^>]*>/g, ''), via = [...t.matchAll(/via\s+([A-Za-z]+(?:\s+I\b)?)/g)].map(m => m[1]);
+    vote(c.no, ridOfName(via.length ? via.at(-1) : t.split('(')[0].trim()), via.length ? 3 : 2);
+  }
+  const prev = seasons.find(x => x.season === S - 1), rid = uid => seasons.find(x => x.season === S)?.teams.find(t => t.uid === uid)?.rid;
+  if (prev) [prev.third, prev.fourth, prev.runnerUp, prev.champion].forEach((u, i) => { const r = rid(u); if (r != null) for (const set of ['A', 'C']) votes[set][6 + i][r] = (votes[set][6 + i][r] || 0) + 20; });
+  const assign = (v, allowed) => { const cells = []; v.forEach((x, l) => Object.entries(x).forEach(([r, c]) => (!allowed || allowed.includes(+r)) && cells.push([c, l, +r])));
+    cells.sort((a, b) => b[0] - a[0]); const O = Array(10).fill(null), taken = new Set();
+    for (const [, l, r] of cells) if (O[l] == null && !taken.has(r)){ O[l] = r; taken.add(r); } return O; };
+  const fill = (O, pool) => { const left = pool.filter(r => !O.includes(r)); return O.map(r => r ?? left.shift() ?? null); };
+  const all = [...new Set(Object.values(lab))];
+  const C = fill(assign(votes.C), all);
+  // rounds 1-2: picks 7-10 are the same playoff teams; 1-6 are the lottery teams in drawn order
+  const A = [...fill(assign(votes.A.slice(0, 6), C.slice(0, 6)).slice(0, 6), C.slice(0, 6)), ...C.slice(6)];
+  ORDER[S] = {A, C};
+}
+const pickNo = (S, round, origRid) => { const o = ORDER[S]; if (!o) return null;
+  const O = round <= 2 ? o.A : o.C, l = O.indexOf(origRid); if (l < 0) return null;
+  const k = round <= 2 || round % 2 === 0 ? l : 9 - l; return (round - 1) * 10 + k + 1; };
+const lastDraft = Math.max(...drafts.filter(d => d.picks.length).map(d => d.season));
+function careerFor(pid, uid, fromSeason){ let started = 0, weeks = 0;
+  for (const [s, w] of weekList) if (s >= fromSeason){ const m = (weekly[`${s}-${w}`] || []).find(x => x.uid === uid && x.players.includes(pid));
+    if (!m) continue; weeks++; const k = m.starters.indexOf(pid); if (k >= 0) started += m.sp[k] || 0; }
+  return {startedSince:r2(started), weeksSince:weeks}; }
+function pickBecame(k){
+  if (k.season > lastDraft) return {became:{status:'not drafted yet'}};
+  const no = pickNo(k.season, k.round, k.fromRid); if (!no) return {became:{status:'unknown'}};
+  const at = {no, round:k.round, slot:(no - 1) % 10 + 1};
+  const p = drafts.find(d => d.season === k.season)?.picks.find(x => x.no === no);
+  if (p) return {became:{status:'player', ...at, pid:p.pid, name:p.name, pos:p.pos, rookie:p.rookie, by:p.uid, firstSeason:{started:p.started, weeks:p.weeks}, ...careerFor(p.pid, p.uid, k.season)}};
+  const cell = BOARDS[k.season]?.cells?.find(c => c.no === no);
+  return {became:{status: cell ? 'skipped' : 'unused', ...at}};   // skipped: that team's roster was already full
+}
+for (const t of trades) for (const s of t.sides) for (const k of s.picks) Object.assign(k, pickBecame(k));
+
 /* ---------- write ---------- */
-const out = {generated:new Date().toISOString(), leagueId:cfg.leagueId, seasons, owners, games, trades, drafts};
+const out = {generated:new Date().toISOString(), leagueId:cfg.leagueId, seasons, owners, games, trades, drafts,
+  draftOrder:Object.fromEntries(Object.entries(ORDER).map(([S, o]) => [S, {r12:o.A.map(r => seasons.find(x => x.season === +S).teams.find(t => t.rid === r)?.uid), r3:o.C.map(r => seasons.find(x => x.season === +S).teams.find(t => t.rid === r)?.uid)}]))};
 fs.mkdirSync(path.join(ROOT, 'data'), {recursive:true});
 fs.writeFileSync(path.join(ROOT, 'data', 'history.json'), JSON.stringify(out));
 console.log(`history.json: ${seasons.length} seasons, ${games.length} games, ${trades.length} trades, ${drafts.reduce((n, d) => n + d.picks.length, 0)} draft picks, ${(JSON.stringify(out).length / 1024).toFixed(0)} KB`);

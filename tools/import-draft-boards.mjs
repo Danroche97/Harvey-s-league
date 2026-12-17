@@ -3,6 +3,9 @@
 //   1. Round rows x 10 pick columns, in pick order. A cell is a player's name, or a team name
 //      (the pick's owner, when no player was filled in).
 //   2. One column per team, listing the overall pick numbers that team used.
+// Draft order: rounds 1-2 go lottery winners (1-3), the other lottery teams by odds (4-6), then the
+// 3rd place game winner, its loser, the runner-up and the champion (7-10). From round 3 it snakes on
+// lottery odds alone (round 3 runs backwards, so the best odds pick last in 3 and first in 4).
 // Run: NODE_USE_ENV_PROXY=1 node tools/import-draft-boards.mjs [sheetId]
 import fs from 'node:fs';
 
@@ -36,7 +39,10 @@ for (const t of tabs){
     if (!teamOf[no] && !player) return;   // pick not used
     slots.push({no, round:r + 1, slot:s + 1, team:teamOf[no] || null, player});
   }));
-  out.seasons[t.season] = {tab:t.name, teams, slots};
+  // every cell as written, for the pick's original owner: "Paul(via Nick)" was Nick's pick.
+  // A team name with no player is a pick that was skipped (the team's roster was already full).
+  const cells = board.flatMap((row, r) => row.map((c, s) => ({no:r * 10 + s + 1, text:c}))).filter(c => c.text);
+  out.seasons[t.season] = {tab:t.name, teams, slots, cells};
   console.log(`${t.name}: ${slots.length} picks, ${slots.filter(s => s.player).length} with names`);
 }
 fs.writeFileSync(new URL('../data/draft-boards.json', import.meta.url), JSON.stringify(out, null, 1) + '\n');
