@@ -29,4 +29,5 @@ When the commish asks to update the trade blog or the history, write the posts y
 ## Other notes
 
 - `node tests/cap.test.js` runs the cap engine tests.
+- Draft pick order comes from the commish's draft board sheet, saved in `data/draft-boards.json`. Re-import it with `NODE_USE_ENV_PROXY=1 node tools/import-draft-boards.mjs` when the commish updates the sheet (e.g. after a new draft), then rebuild the history.
 - Commish settings, rules and payouts live in `league.json`. The starting contracts are in `contracts.json`.

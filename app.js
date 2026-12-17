@@ -638,6 +638,9 @@ const SOURCE_NOTE = {
   'sleeper+entered': 'The first {R} on Sleeper; the rest in the order the commish entered them on draft day.',
   'sleeper+entered-by-team': 'The first {R} on Sleeper. The later rounds were entered team by team, so their pick order is unknown.',
   'entered-by-team': 'Entered team by team after the draft, so the pick order is unknown.',
+  'board': "Pick order from the commish's draft board.",
+  'board+named': "Pick order from the commish's draft board. Picks with no player on the board aren't shown.",
+  'board+entered': "Pick numbers from the commish's draft board. Players are matched to them in the order each team's picks were entered on Sleeper.",
 };
 // Exact round.pick only where Sleeper recorded it; entered drafts show the overall pick number.
 const pickLabel = (d, p) => !p.no ? '–' : p.exact ? `${p.round}.${String(p.slot).padStart(2,'0')}` : '#' + p.no;
@@ -674,7 +677,9 @@ async function vDrafts(){
     o += Object.entries(rounds).map(([r, ps])=>`<div class="card"><h3>Round ${r}${ps.some(p=>!p.exact) && +r > 1 ? ' <span class="mute small">(about)</span>' : ''}</h3><ol class="dlist">${ps.map(p=>draftRow(d,p,steals)).join('')}</ol></div>`).join('');
     if (rest.length){
       const by = {}; for (const p of rest) (by[p.uid] ??= []).push(p);
-      o += `<h2>Later rounds</h2><p class="mute small" style="margin-top:-6px">Entered team by team, so the order is unknown.</p>` +
+      o += (d.source.startsWith('board')
+        ? `<h2>Not on the draft board</h2><p class="mute small" style="margin-top:-6px">Added on draft day, but the board has no pick for them. Maybe pick-ups during the draft, or picks the board has under another team.</p>`
+        : `<h2>Later rounds</h2><p class="mute small" style="margin-top:-6px">Entered team by team, so the order is unknown.</p>`) +
         Object.entries(by).map(([uid, ps])=>`<div class="card"><h3>${oLink(uid)}</h3><ol class="dlist">${ps.map(p=>draftRow(d,p,steals)).join('')}</ol></div>`).join('');
     }
   }

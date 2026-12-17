@@ -54,6 +54,54 @@ const NOW_SEASON = +chain.at(-1).season;
    2. The commish's draft-day roster adds: the biggest burst of commissioner adds before week 1.
       These were entered as the draft happened, so their order is the pick order. If they were
       entered team by team instead (long runs of one team), there are no pick numbers for them. */
+/* The commish's draft board (data/draft-boards.json, from tools/import-draft-boards.mjs) is the
+   final word on pick numbers. Where a board cell names the player, the pick is matched by name;
+   otherwise each team's picks above fill that team's board slots in order. */
+const BOARDS = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'draft-boards.json'), 'utf8')).seasons || {}; } catch { return {}; } })();
+const norm = s => (s || '').toLowerCase().replace(/\b(jr|sr|ii|iii|iv)\b\.?/g, '').replace(/[^a-z0-9 ]/g, '').replace(/\s+/g, ' ').trim();
+const grams = s => { const t = norm(s).replace(/ /g, ''), m = new Map(); for (let i = 0; i < t.length - 1; i++){ const g = t.slice(i, i + 2); m.set(g, (m.get(g) || 0) + 1); } return m; };
+const dice = (a, b) => { const A = grams(a), B = grams(b); let n = 0, t = 0; for (const v of A.values()) t += v; for (const v of B.values()) t += v;
+  for (const [g, v] of A) n += Math.min(v, B.get(g) || 0); return t ? 2 * n / t : 0; };
+const DEF_RE = /\s*\b(d\/st|dst|def|d)\s*$/i;
+// how well a board name fits a player (1 = same name). Board names are sometimes jokes ("Scam Cattebo").
+function nameFit(boardName, pid){
+  const pl = P(pid);
+  if (DEF_RE.test(boardName) || /d\/st/i.test(boardName)){
+    if (pl.pos !== 'DEF') return 0;
+    const word = norm(boardName.replace(DEF_RE, '').replace(/d\/st/i, ''));
+    const full = norm(`${playersRaw[pid]?.first_name || ''} ${playersRaw[pid]?.last_name || ''} ${pid}`);
+    return word && full.split(' ').some(w => w === word || (word.length > 3 && w.startsWith(word))) ? 0.95 : 0;
+  }
+  if (pl.pos === 'DEF') return 0;
+  if (norm(boardName) === norm(pl.name)) return 1;
+  const w = norm(boardName).split(' '), last = norm(pl.name).split(' ').slice(1).join(' ');
+  const spoon = w.length === 2 ? w[1][0] + w[0].slice(1) + ' ' + w[0][0] + w[1].slice(1) : '';   // "Dam Cicker" -> "Cam Dicker"
+  return Math.max(dice(boardName, pl.name), spoon ? dice(spoon, pl.name) : 0, w.length === 1 && last ? 0.9 * dice(boardName, last) : 0);
+}
+const FANTASY = new Set(['QB', 'RB', 'WR', 'TE', 'K', 'DEF']);
+function findPlayer(boardName){
+  let best = null, fit = 0.75;
+  for (const pid in playersRaw){ const x = playersRaw[pid]; if (!FANTASY.has(x.position)) continue;
+    const f = nameFit(boardName, pid); if (f > fit){ fit = f; best = pid; } }
+  return best;
+}
+// pair a team's picks (in their known order) with its board slots, both in order, skipping where needed
+function align(cands, slots){
+  const n = cands.length, m = slots.length, SKIP = 12, INF = 1e9;
+  const cost = (i, j) => cands[i].est != null ? Math.abs(cands[i].est - slots[j].no) : Math.abs(i - j) * 4;
+  const D = Array.from({length:n + 1}, () => new Array(m + 1).fill(INF)); D[0][0] = 0;
+  for (let i = 0; i <= n; i++) for (let j = 0; j <= m; j++){ const d = D[i][j]; if (d >= INF) continue;
+    if (i < n && j < m) D[i + 1][j + 1] = Math.min(D[i + 1][j + 1], d + cost(i, j));
+    if (i < n) D[i + 1][j] = Math.min(D[i + 1][j], d + SKIP);
+    if (j < m) D[i][j + 1] = Math.min(D[i][j + 1], d + SKIP); }
+  const pairs = []; for (let i = n, j = m; i > 0 || j > 0;){
+    if (i && j && D[i][j] === D[i - 1][j - 1] + cost(i - 1, j - 1)){ pairs.push([i - 1, j - 1]); i--; j--; }
+    else if (i && D[i][j] === D[i - 1][j] + SKIP) i--; else j--; }
+  return pairs.reverse();
+}
+const boardLabel = uid => (cfg.cap?.owners?.[uid]?.tab || (cfg.formerOwners?.[uid] || '').split(/\s/)[0] || '').toLowerCase();
+const sheetLabel = t => (t || '').toLowerCase().replace(/\s*\(.*$/, '').split(/\s/)[0];
+
 async function buildDraft(L, S, txs, uidOf){
   const teams = L.settings.num_teams || 10;
   const real = [];
@@ -81,12 +129,62 @@ async function buildDraft(L, S, txs, uidOf){
     // Sleeper picks keep Sleeper's own round and slot (exact); entered picks get an estimate from the order
     return {no, exact: !!p.round, round: p.round || (no ? Math.ceil(no / teams) : null), slot: p.slot || (no ? ((no - 1) % teams) + 1 : null), rid:p.rid, uid, pid:p.pid,
       name:pl.name, pos:pl.pos, rookie: exp === 0, ...firstPts(p.pid, uid)}; };
+  const board = BOARDS[S];
+  if (board) return fromBoard(L, S, board, real, late, ordered, mk, uidOf, burst);
   const picks = [...real.map((p, i) => mk(p, i + 1)), ...late.map((p, i) => mk(p, ordered ? real.length + i + 1 : null))];
   const source = !picks.length ? 'none' : !late.length ? 'sleeper' : !real.length ? (ordered ? 'entered' : 'entered-by-team')
     : (ordered ? 'sleeper+entered' : 'sleeper+entered-by-team');
   const when = (real[0]?.t || burst[0]?.t) || null;
   return {season:S, date: when ? new Date(when).toISOString().slice(0, 10) : null, teams, source, sleeperRounds: Math.max(0, ...real.map(p => p.round)), numbered: picks.filter(p => p.no).length, picks};
 }
+function fromBoard(L, S, board, real, late, ordered, mk, uidOf, burst){
+  const teams = L.settings.num_teams || 10;
+  const ridOf = {}; for (const [rid, uid] of Object.entries(uidOf)) ridOf[boardLabel(uid)] = +rid;
+  // a team the board calls by an old owner's name (one left over on each side): pair them up
+  const sheetTeams = [...new Set(board.slots.filter(s => s.team).map(s => sheetLabel(s.team)))];
+  const lostS = sheetTeams.filter(l => ridOf[l] == null), lostR = Object.keys(ridOf).filter(l => !sheetTeams.includes(l));
+  if (lostS.length === 1 && lostR.length === 1) ridOf[lostS[0]] = ridOf[lostR[0]];
+  const cands = [...real.map((p, i) => ({...p, est:i + 1})), ...late.map((p, i) => ({...p, round:null, slot:null, est: ordered ? real.length + i + 1 : null}))];
+  const used = new Set(), out = [], warn = [];
+  const place = (c, s) => { used.add(c); out.push({...mk({...c, round:s.round, slot:s.slot}, s.no), exact:true, fromBoard:true}); };
+  // 1. board cells with a player's name
+  for (const s of board.slots.filter(s => s.player)){
+    let best = null, fit = 0;
+    const own = ridOf[sheetLabel(s.team)];
+    for (const c of cands) if (!used.has(c)){ const f = nameFit(s.player, c.pid); if (f > fit && f >= (c.rid === own ? 0.4 : 0.55)){ fit = f; best = c; } }
+    if (best){ if (s.team && best.rid !== own) warn.push(`${S} #${s.no} ${s.player}: board says ${s.team}, Sleeper roster says ${boardLabel(uidOf[best.rid])}`); place(best, s); continue; }
+    const pid = findPlayer(s.player), rid = ridOf[sheetLabel(s.team)];
+    if (pid && rid) place({pid, rid, exp:null}, s); else warn.push(`${S} #${s.no} ${s.player} (${s.team}): no matching player`);
+  }
+  // 2. board cells with only the team. Picks entered as the draft happened: line up the whole
+  //    entry order with the board order, team by team, keeping both in order.
+  let open = board.slots.filter(s => !s.player && ridOf[sheetLabel(s.team)] != null);
+  if (ordered){
+    const A = cands.filter(c => !used.has(c)), B = open, n = A.length, m = B.length;
+    const D = Array.from({length:n + 1}, () => new Float64Array(m + 1));
+    const hit = (i, j) => A[i].rid === ridOf[sheetLabel(B[j].team)] ? 1000 - Math.min(999, Math.abs(A[i].est - B[j].no)) : -1;
+    for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--){ const h = hit(i, j); D[i][j] = Math.max(D[i + 1][j], D[i][j + 1], h > 0 ? h + D[i + 1][j + 1] : 0); }
+    for (let i = 0, j = 0; i < n && j < m;){ const h = hit(i, j);
+      if (h > 0 && D[i][j] === h + D[i + 1][j + 1]){ place(A[i], B[j]); i++; j++; } else if (D[i][j] === D[i + 1][j]) i++; else j++; }
+    open = open.filter(s => !out.some(p => p.no === s.no));
+  }
+  //    what's left (or entered team by team): each team's picks fill its own slots in order
+  for (const [label, rid] of Object.entries(ridOf)){
+    const cs = cands.filter(c => !used.has(c) && c.rid === rid), ss = open.filter(s => sheetLabel(s.team) === label);
+    for (const [i, j] of align(cs, ss)) place(cs[i], ss[j]);
+  }
+  const unknown = sheetTeams.filter(l => ridOf[l] == null);
+  if (unknown.length) warn.push(`${S}: board teams with no Sleeper owner: ${unknown.join(', ')}`);
+  // 3. draft-day adds the board doesn't have: kept, without a number
+  for (const c of cands) if (!used.has(c)) out.push(mk({...c, round:null, slot:null}, null));
+  for (const w of warn) console.warn('  draft board: ' + w);
+  out.sort((a, b) => (a.no ?? 1e9) - (b.no ?? 1e9));
+  const named = board.slots.filter(s => s.player).length;
+  const when = (real[0]?.t || burst[0]?.t) || null;
+  return {season:S, date: when ? new Date(when).toISOString().slice(0, 10) : null, teams, source: named >= board.slots.length * 0.9 ? 'board' : named ? 'board+named' : 'board+entered',
+    sleeperRounds:0, numbered: out.filter(p => p.no).length, boardPicks: board.slots.length, picks: out};
+}
+
 for (const L of chain){
   const S = +L.season, st = L.settings, id = L.league_id, poStart = st.playoff_week_start || 15;
   const [users, rosters, wb, lb] = await Promise.all([get(`/league/${id}/users`), get(`/league/${id}/rosters`),

@@ -102,7 +102,7 @@ Data comes from Sleeper's public read-only API, which needs no login. Player nam
 
 Past seasons don't change, so the History tab reads two files instead of making hundreds of Sleeper requests:
 
-- `data/history.json`: every season, game, start/sit grade, draft and trade. Drafts come from Sleeper where the draft ran there, and from the commish's draft-day roster adds where picks were entered by hand (those rounds are approximate, so the app labels them). Rebuild it with `node tools/build-history.mjs` (it follows `previous_league_id` back to the league's first season).
+- `data/history.json`: every season, game, start/sit grade, draft and trade. Drafts come from Sleeper, the commish's draft-day roster adds, and the commish's draft board sheet (`draftBoardSheet` in `league.json`), which sets the pick numbers from 2022 on. The board is saved in `data/draft-boards.json`; after editing the sheet, run `node tools/import-draft-boards.mjs`, then rebuild the history. The rebuild prints any pick where the board and Sleeper disagree on the team. Rebuild it with `node tools/build-history.mjs` (it follows `previous_league_id` back to the league's first season).
 - `data/trade-blog.json`: one post per trade. Every trade gets an **initial reaction** with a letter grade for each side, written only from what was known that day. A year later it gets a **1 year later review** written from how the players actually scored on their new teams.
 
 **Start/sit accuracy** is the share of starting spots, in regular-season weeks, filled by a player who was in that week's best possible lineup. The best lineup fills the fixed slots first, then the flex spots from narrowest to widest. Ties count as correct.
