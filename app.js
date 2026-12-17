@@ -40,13 +40,14 @@ function leagueId(){ return (S.cfg.leagueId || store.get('leagueId') || '').trim
 
 async function loadPlayers(){
   // ~5 MB from Sleeper, so keep a slim copy and refresh once a day (Sleeper asks apps to do this)
-  const cached = store.get('players');
+  // [name, position, NFL team, injury, age, rookie year]
+  const cached = store.get('players2');
   if (cached && Date.now() - cached.t < 864e5) { S.players = cached.p; return; }
   try {
     const all = await api('/players/nfl'), p = {};
     for (const [id,x] of Object.entries(all))
-      p[id] = [x.full_name || [x.first_name,x.last_name].filter(Boolean).join(' ') || id, x.position || '', x.team || 'FA', x.injury_status || ''];
-    S.players = p; store.set('players', {t:Date.now(), p});
+      p[id] = [x.full_name || [x.first_name,x.last_name].filter(Boolean).join(' ') || id, x.position || '', x.team || 'FA', x.injury_status || '', x.age || 0, +x.metadata?.rookie_year || 0];
+    S.players = p; store.set('players2', {t:Date.now(), p}); try { localStorage.removeItem('players'); } catch {}
   } catch { if (cached) S.players = cached.p; }
 }
 const player = id => S.players[id] || (/^[A-Z]{2,3}$/.test(id) ? [id+' D/ST','DEF',id,''] : [id,'','','']);
@@ -329,6 +330,7 @@ async function vCap(){
     ${overList(cap)}${attention(cap)}${rows}
     <h2>Latest cap moves</h2><div class="card"><ul class="log">${recent || '<li class="mute">Nothing since the contracts were frozen on '+esc(new Date(cap.asOf).toLocaleDateString())+'.</li>'}</ul></div>
     <a class="card link" href="#caphistory">Cap history: every team, pre-draft to week 17 <span>›</span></a>
+    <a class="card link" href="#pool">${y+1} draft pool: expiring deals, free agents, rookies <span>›</span></a>
     <a class="card link" href="#commish">${isCommish()?'Commish tools':'Commish? Unlock editing'} <span>›</span></a>`;
 }
 
@@ -812,6 +814,99 @@ const approx_note = d => d.picks.some(p=>p.no && !p.exact && p.round > 1);
 
 
 
+/* ----- next year's draft pool: expiring deals, free agents, incoming rookies ----- */
+// Players on deals that end this season go into the next draft unless their team extends them (one per team).
+// The "likely" tags guess each team's extension from this season's points, position and age.
+let poolMode = 'pool', poolPos = '', poolMore = false;
+const POOL_POS = ['QB','RB','WR','TE','K','DEF'];
+const REPL = {QB:20, RB:30, WR:40, TE:12, K:10, DEF:10};      // about how many start each week, league-wide
+const POOL_TAGS = {ext:['Likely extended','ok'], toss:['Toss-up','warn'], likely:['Likely in draft',''], out:['In the draft','hot'], fa:['Free agent',''], rookie:['Rookie','']};
+const ageMult = (pos, a) => !a ? 1 : pos==='RB' ? (a<=24?1.2:a<=26?1:a<=28?.8:.6) : pos==='QB' ? (a<=27?1.15:a<=33?1:a<=36?.85:.7)
+  : (a<=25?1.2:a<=28?1:a<=31?.85:.7);
+async function vPool(){
+  const cap = await loadCap(), Y = cap.season, next = Y + 1, es = extSeason();
+  const sc = S.league.scoring_settings || {};
+  const stats = await (S.seasonStats ??= api('/stats/nfl/regular/'+Y).catch(()=>({})));
+  // last season too: a player who missed most of this year is judged on last year instead
+  const prevStats = await (S.prevStats ??= api('/stats/nfl/regular/'+(Y-1)).catch(()=>({})));
+  const score = st => Object.entries(st||{}).reduce((a,[k,v])=>a+(sc[k]!=null && typeof v==='number' ? v*sc[k] : 0),0);
+  const ptsOf = id => score(stats[id]);
+  const gpOf = id => stats[id]?.gp || 0;
+  const played = Math.max(...Object.values(stats).map(x=>x?.gp||0), 1);       // games each team has played so far
+  // replacement level: the per-game scoring of about the last weekly starter at each position
+  const repl = {}, rank = {};
+  for (const pos of POOL_POS){
+    const ids = Object.keys(stats).filter(id=>player(id)[1]===pos);
+    const per = ids.filter(id=>gpOf(id)>=3).map(id=>ptsOf(id)/gpOf(id)).sort((a,b)=>b-a);
+    repl[pos] = per[REPL[pos]-1] ?? 0;
+    ids.map(id=>[id,ptsOf(id)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).forEach(([id],i)=>rank[id]=pos+(i+1));
+  }
+  const info = id => { const p = player(id), tot = ptsOf(id), gp = gpOf(id), pos = p[1];
+    let per = tot/Math.max(gp,6), prev = null;
+    if (gp < played/2){                                         // missed most of the year: use last season if it was better
+      const pg = prevStats[id]?.gp || 0, pp = pg >= 6 ? score(prevStats[id])/pg : 0;
+      if (pp > per){ per = pp; prev = {ppg:pp, gp:pg}; }
+    }
+    const value = Math.max(0, per - (repl[pos]||0)) * ageMult(pos, p[4]) * (pos==='K'||pos==='DEF' ? .2 : 1);
+    return {pid:id, name:p[0], pos, nfl:p[2], age:p[4], tot, gp, value, rank:rank[id], prev}; };
+  // when each player was last added off waivers this season: an extension after Week 6 costs a pick
+  const added = {};
+  for (const t of Object.values(S.tx)) for (const x of (await Promise.resolve(t).catch(()=>[])) || [])
+    if (x.status==='complete' && ['waiver','free_agent'].includes(x.type)) for (const [pid, rid] of Object.entries(x.adds||{}))
+      if (!added[pid+'-'+rid] || added[pid+'-'+rid] < x.leg) added[pid+'-'+rid] = x.leg;
+
+  // expiring deals, team by team
+  const teams = S.seeds.map(t=>{
+    const T = cap.teams[t.rid], used = T.extUsed[es] || [];
+    const rows = T.rows.filter(x=>x.y[Y]===1 && !x.y[next]).map(x=>({...info(x.pid), rid:t.rid, again:x.ext, late:(added[x.pid+'-'+t.rid]||0) > 6}));
+    for (const r of rows) if (r.late) r.value *= .6;              // a late pickup costs a pick to extend, so less likely
+    const can = rows.filter(r=>!used.length && !r.again).sort((a,b)=>b.value-a.value);
+    for (const r of rows) r.tag = 'out';
+    if (can.length){
+      for (const r of can) r.tag = 'likely';
+      const [a, b] = can;
+      if (a.value > 0){ if (b && b.value >= a.value*.7){ a.tag = b.tag = 'toss'; } else a.tag = 'ext'; }
+    }
+    rows.sort((a,b)=>b.value-a.value || b.tot-a.tot);
+    return {t, T, used, rows};
+  });
+  const rostered = new Set(S.rosters.flatMap(r=>r.players||[]));
+  const fas = Object.keys(stats).filter(id=>!rostered.has(id) && POOL_POS.includes(player(id)[1]) && ptsOf(id)>0)
+    .map(id=>({...info(id), tag:'fa'})).sort((a,b)=>b.value-a.value || b.tot-a.tot);
+  const rookies = Object.entries(S.players).filter(([,p])=>p[5]===next && POOL_POS.includes(p[1])).map(([id])=>({...info(id), tag:'rookie'}));
+
+  const pill = r => { const [l, c] = POOL_TAGS[r.tag]; return `<span class="pill ${c}">${l}</span>`; };
+  const extra = r => [r.again?`<span class="pill">Already extended by this team</span>`:'', r.late&&(r.tag==='ext'||r.tag==='toss')?`<span class="pill">Extending costs a pick</span>`:''].join(' ');
+  const line = (r, team) => `<li><b>${esc(r.name)}</b> <span class="mute small">${esc(r.pos)} · ${esc(r.nfl)}${r.age?' · '+r.age:''}</span> ${pill(r)} ${extra(r)}
+    <div class="mute small">${r.tot ? `${Y}: ${pts(r.tot)} pts in ${r.gp} games${r.rank?' · '+r.rank:''}` : `No ${Y} points`}${r.prev ? ` · judged on ${Y-1}: ${r.prev.ppg.toFixed(1)} a game in ${r.prev.gp}` : ''}${team && r.rid ? ' · '+tName(r.rid)+' ('+esc(cap.teams[r.rid].tab)+')' : ''}</div></li>`;
+  const byPos = r => !poolPos || r.pos===poolPos;
+  const exp = teams.flatMap(x=>x.rows);
+  const n = k => exp.filter(r=>r.tag===k).length;
+
+  let o = `<a class="back" href="#cap">‹ Cap</a><h2>${next} draft pool</h2>
+    <p class="mute small" style="margin:-4px 0 10px">Who's expected to be available in the ${next} draft: players whose deals end after ${Y}, free agents and the incoming rookies.
+    Each team gets one extension, so some expiring players will stay put. The tags are a guess at each team's pick, based on ${Y} points per game against a typical starter at his position, and age. Players who missed most of ${Y} are judged on ${Y-1} instead.</p>
+    <div class="card poolsum"><div><b>${exp.length}</b><span class="mute small">expiring deals</span></div><div><b>${n('out')+n('likely')}</b><span class="mute small">in the draft or likely</span></div>
+      <div><b>${n('toss')}</b><span class="mute small">toss-ups</span></div><div><b>${n('ext')}</b><span class="mute small">likely extended</span></div></div>
+    <div class="chips wrap" role="group" aria-label="View">${[['pool','Whole pool'],['team','By team'],['fa','Free agents'],['rookie','Rookies']].map(([k,l])=>`<button data-poolmode="${k}" aria-pressed="${poolMode===k}">${l}</button>`).join('')}</div>
+    <div class="chips wrap poschips" role="group" aria-label="Position"><button data-poolpos="" aria-pressed="${!poolPos}">All</button>${POOL_POS.map(p=>`<button data-poolpos="${p}" aria-pressed="${poolPos===p}">${p}</button>`).join('')}</div>`;
+  const cap100 = (list, team) => { const show = poolMore ? list : list.slice(0, 60);
+    return `<ol class="plist">${show.map(r=>line(r, team)).join('') || '<li class="mute">No one here.</li>'}</ol>${list.length > show.length ? `<button class="btn ghost wpmore" data-poolmore="1">Show all ${list.length}</button>` : ''}`; };
+  const rookieNote = `<p class="mute small">Sleeper adds the ${next} rookie class after the NFL draft in late April, so they'll show up here then.</p>`;
+  if (poolMode === 'team'){
+    o += teams.map(({t, T, used, rows})=>`<div class="card"><h3>${esc(t.name)} <span class="mute small">${esc(T.tab)} · ${es} extension ${used.length?'used on '+esc(player(used[0])[0]):'<span class="ok">available</span>'} · ${T.used[next]} committed for ${next}</span></h3>
+      <ol class="plist">${rows.filter(byPos).map(r=>line(r)).join('') || '<li class="mute">No expiring deals.</li>'}</ol></div>`).join('');
+  } else if (poolMode === 'fa'){
+    o += `<p class="mute small">Not on any team today. Unclaimed free agents go into the draft, but waivers stay open through the last week, so this list will change.</p>` + cap100(fas.filter(byPos), false);
+  } else if (poolMode === 'rookie'){
+    o += rookies.length ? cap100(rookies.filter(byPos), false) : rookieNote;
+  } else {
+    const all = [...exp, ...fas.filter(r=>r.value>0 || r.tot > 0)].filter(byPos).sort((a,b)=>b.value-a.value || b.tot-a.tot);
+    o += `<p class="mute small">Expiring deals and free agents together, best first. ${rookies.length ? 'Rookies are on their own tab.' : `The ${next} rookies join after the NFL draft.`}</p>` + cap100(all, true);
+  }
+  return o + `<p class="mute small">Players about to hit the draft can't be traded in the offseason. Extending a waiver pickup added after Week 6 costs a pick (2nd–4th, by length). Over-the-cap teams may not be able to extend anyone.</p>`;
+}
+
 /* ----- game-day alerts: sign-up (the sender is tools/alerts.mjs, run by a GitHub Action) ----- */
 const ownerLabel = uid => S.cfg.cap?.owners?.[uid]?.tab;
 const alertTeamLabel = uid => { const t = Object.values(S.teams).find(t=>t.uid===uid); return t ? `${t.name}${ownerLabel(uid)?' ('+ownerLabel(uid)+')':''}` : 'your team'; };
@@ -978,7 +1073,7 @@ function wpRead(q, sw, A, B){
 }
 
 /* ---------- router ---------- */
-const routes = { alerts:vAlerts, home:vHome, matchups:vMatchups, standings:vStandings, cap:vCap, moves:vMoves, rules:vRules, commish:vCommish, history:vHistory, trades:vTrades, drafts:vDrafts, caphistory:vCapHistory };
+const routes = { alerts:vAlerts, home:vHome, matchups:vMatchups, standings:vStandings, cap:vCap, moves:vMoves, rules:vRules, commish:vCommish, history:vHistory, trades:vTrades, drafts:vDrafts, caphistory:vCapHistory, pool:vPool };
 // Pages that sit under a tab: team-<rid> under Cap, owner-<uid> and trade-<id> under History.
 const sub = h => h.startsWith('team-') ? ['cap', ()=>vTeam(h.slice(5))] : h.startsWith('owner-') ? ['history', ()=>vOwner(h.slice(6))]
   : h.startsWith('trade-') ? ['history', ()=>vTrade(h.slice(6))] : h.startsWith('wp-') ? ['matchups', ()=>{ location.replace('#matchups'); return vMatchups(); }]
@@ -987,7 +1082,7 @@ const sub = h => h.startsWith('team-') ? ['cap', ()=>vTeam(h.slice(5))] : h.star
 async function render(){
   const h = location.hash.slice(1) || 'home', sp = sub(h);
   const tab = sp ? sp[0] : (routes[h] ? h : 'home');
-  document.querySelectorAll('#tabs a').forEach(a=>a.toggleAttribute('aria-current', a.dataset.t===({alerts:'home',moves:'home',commish:'cap',caphistory:'cap',trades:'history',drafts:'history'}[tab]||tab)));
+  document.querySelectorAll('#tabs a').forEach(a=>a.toggleAttribute('aria-current', a.dataset.t===({alerts:'home',moves:'home',commish:'cap',caphistory:'cap',pool:'cap',trades:'history',drafts:'history'}[tab]||tab)));
   if (tab === 'rules'){ view.innerHTML = vRules(); drawRules(); return; }
   if (!S.league){ view.innerHTML = vSetup(S.err); return; }
   if (tab === 'cap' || tab === 'commish') view.innerHTML = '<p class="empty">Working out the cap…</p>';
@@ -1021,6 +1116,9 @@ view.addEventListener('click', e=>{
   if (b.dataset.capyear){ capYear = +b.dataset.capyear; render(); return; }
   if (b.dataset.wpsort){ wpSort = b.dataset.wpsort; wpMore = false; render(); return; }
   if (b.dataset.wpmore){ wpMore = true; render(); return; }
+  if (b.dataset.poolmode){ poolMode = b.dataset.poolmode; poolMore = false; render(); return; }
+  if (b.dataset.poolpos !== undefined){ poolPos = b.dataset.poolpos; poolMore = false; render(); return; }
+  if (b.dataset.poolmore){ poolMore = true; render(); return; }
   if (b.dataset.cat){ ruleCat = b.dataset.cat; view.querySelectorAll('[data-cat]').forEach(x=>x.setAttribute('aria-pressed', x===b)); drawRules(); }
 });
 view.addEventListener('pointermove', e=>{ const s = e.target.closest('svg.wp'); if (s) wpHover(s, e.clientX); });
