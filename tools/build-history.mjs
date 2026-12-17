@@ -119,6 +119,11 @@ async function buildDraft(L, S, txs, uidOf){
     .sort((a, b) => a.created - b.created).flatMap(t => Object.entries(t.adds).map(([pid, rid]) => ({pid, rid, t:t.created})));
   const bursts = []; for (const a of adds){ const b = bursts.at(-1); if (b && a.t - b.at(-1).t < 2 * 864e5) b.push(a); else bursts.push([a]); }
   const burst = bursts.sort((a, b) => b.length - a.length)[0] || [];
+  // the commish sometimes moved a drafted player to another team afterwards (a pick traded
+  // during the draft): within a week of the draft, follow those moves to the team he ended on
+  if (burst.length){ const end = burst.at(-1).t + 7 * 864e5;
+    for (const t of txs.filter(t => t.type === 'commissioner' && t.adds && t.drops && t.created >= burst[0].t && t.created <= end).sort((a, b) => a.created - b.created))
+      for (const [pid, rid] of Object.entries(t.adds)) if (t.drops[pid] != null) for (const a of [...burst, ...real]) if (a.pid === pid) a.rid = rid; }
   const seen = new Set(real.map(p => p.pid)), late = burst.length >= teams ? burst.filter(a => !seen.has(a.pid) && seen.add(a.pid)) : [];
   // entered team by team? (the average run of one team in a row is long)
   const runs = late.reduce((n, a, i) => n + (i && late[i - 1].rid === a.rid ? 0 : 1), 0);
