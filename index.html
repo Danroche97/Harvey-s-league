@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>League HQ</title>
-<meta name="description" content="Our fantasy league: live Sleeper scores, standings, rosters and moves, plus the league's homebrew rulebook.">
+<title>Harvey's League</title>
+<meta name="description" content="Our fantasy league: live Sleeper scores, standings, rosters and moves, salary cap from the contract sheet, and the league's homebrew rulebook.">
 <meta name="theme-color" content="#0f3d2e">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="League HQ">
+<meta name="apple-mobile-web-app-title" content="Harvey's League">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -21,7 +21,7 @@
 <header id="top">
   <div class="bar">
     <div>
-      <h1 id="lgName">League HQ</h1>
+      <h1 id="lgName">Harvey's League</h1>
       <p id="lgSub">Loading…</p>
     </div>
     <button id="refresh" class="icon" aria-label="Refresh">
@@ -36,10 +36,11 @@
   <a href="#home" data-t="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
   <a href="#matchups" data-t="matchups"><svg viewBox="0 0 24 24"><path d="M4 6h7v12H4zM13 6h7v12h-7z"/></svg>Matchups</a>
   <a href="#standings" data-t="standings"><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Standings</a>
-  <a href="#moves" data-t="moves"><svg viewBox="0 0 24 24"><path d="M4 8h14l-4-4M20 16H6l4 4"/></svg>Moves</a>
+  <a href="#cap" data-t="cap"><svg viewBox="0 0 24 24"><path d="M4 17a8 8 0 1 1 16 0M12 17l4-5"/></svg>Cap</a>
   <a href="#rules" data-t="rules"><svg viewBox="0 0 24 24"><path d="M6 3h10l3 3v15H6zM9 9h7M9 13h7M9 17h4"/></svg>Rules</a>
 </nav>
 
+<script src="cap.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

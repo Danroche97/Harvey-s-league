@@ -1,4 +1,4 @@
-# League HQ
+# Harvey's League app
 
 A phone app for our Sleeper league: live scores, standings, rosters and moves from Sleeper, plus our homebrew rules. It's a web app that installs to the home screen on iPhone and Android, so there's no App Store and nothing to pay for.
 
@@ -37,20 +37,39 @@ In `details` and `body` text you can use `**bold**`, start lines with `- ` for b
 
 The examples in `league.json` are placeholders, so replace them with your real rules. If the app stops loading after an edit, there's usually a missing comma or quote. Paste the file into jsonlint.com to find it.
 
-## What the app shows from Sleeper
+## What's in the app
 
-- **Home:** announcements, this week's high and low scorer (handy for weekly-punishment rules), matchups, latest rulings
+- **Home:** announcements, the league loser, this week's high and low score, the Toilet Bowl bracket, latest rulings
 - **Matchups:** any week, with both starting lineups and player points
-- **Standings:** record, points for and against, the playoff cut line; tap a team to see its roster
-- **Moves:** trades, waivers (with FAAB bids) and free-agent pickups by week
-- **Rules:** search plus category filters
+- **Standings:** seeds with playoff, Toilet Bowl and league loser tags, both brackets, and draft lottery odds. Tap a team to see its contracts.
+- **Cap:** every team's cap use against the 34-year limit, plus a **Sheet check** for the commish
+- **Rules:** the by-laws as a searchable rulebook
+- **Moves** (linked from Home): trades, waivers and free-agent pickups by week
+
+## How the salary cap works in the app
+
+The app reads the **contract sheet live**, one tab per owner. You keep managing contracts in Google Sheets exactly as before, and the app picks up changes when anyone opens it or taps refresh.
+
+- It matches each sheet row to the player on that owner's Sleeper roster, and catches typos like "Bucky Irivng".
+- **IR players count** against the cap.
+- A waiver or free-agent pickup that isn't on the sheet yet counts as a **1-year deal**.
+- A player who is on another owner's tab (traded, sheet not updated yet) still counts, and gets flagged.
+- A player with no contract anywhere is flagged **No contract yet**.
+- The app adds up the rows itself and doesn't rely on the sheet's **Total** cells.
+
+**Sheet check** (bottom of the Cap tab) lists everything to tidy: pickups to add, dropped players to remove (flagging guaranteed years that would create a cap penalty), rows on the wrong tab, and spelling differences.
+
+The sheet must stay shared as **"Anyone with the link can view"**, or the app can't read it.
+
+**Settings in `league.json` → `cap`:**
+- `limit`: 34
+- `freeAgentYears`: default deal for pickups (1)
+- `owners`: which sheet tab belongs to which Sleeper user (by user id), with the tab's `gid` (the number after `gid=` in the tab's URL). Update this if an owner changes or you add a tab.
+- `contracts`: contracts for players who aren't on the sheet, e.g. `{ "player": "Isiah Pacheco", "years": { "2026": 2, "2027": 1 } }`
+- `penalties`: dead cap from cutting guaranteed years, e.g. `{ "tab": "Shelly", "season": 2027, "years": 1, "note": "Cut X" }`
 
 Data comes from Sleeper's public read-only API, which needs no login. Player names are cached on each phone for a day.
 
-## Preview with sample data
-
-Add `?demo` to the address (for example `.../index.html?demo`) to see the app filled with a made-up league.
-
 ## Updating the app's code
 
-If you change `app.js`, `styles.css` or `index.html`, bump `VERSION` in `sw.js` (`v1` → `v2`) so phones pick up the new version. Edits to `league.json` alone don't need this.
+If you change `app.js`, `styles.css` or `index.html`, bump `VERSION` in `sw.js` (for example `v2` → `v3`) so phones pick up the new version. Edits to `league.json` alone don't need this.

@@ -1,56 +1,200 @@
 {
-  "appName": "League HQ",
-  "leagueId": "",
-  "commissioner": "Commish",
+  "appName": "Harvey's League",
+  "leagueId": "1385774392843177984",
+  "commissioner": "Dan (DR)",
+  "bylawsUrl": "https://docs.google.com/document/d/13-JTEJuUPNGXerKZa3ppugd8RJc-0iFwTic0texPdjg/edit",
+
+  "cap": {
+    "limit": 34,
+    "freeAgentYears": 1,
+    "sheetId": "1MYpUbmA1HFSZh3hfHm3PZCD3W9gED9xQ__FrxGDJPP8",
+    "owners": {
+      "735771372873240576": { "tab": "DR", "gid": "0" },
+      "740995002905288704": { "tab": "Miller", "gid": "1657043630" },
+      "422072208043540480": { "tab": "Paul", "gid": "1808326061" },
+      "793537340185374720": { "tab": "Shelly", "gid": "1824259022" },
+      "496100358313996288": { "tab": "Zack", "gid": "980925072" },
+      "741830308315795456": { "tab": "Ryan", "gid": "357993448" },
+      "741830504143601664": { "tab": "Billy", "gid": "1238179617" },
+      "807685850866503680": { "tab": "Alec", "gid": "1813500925" },
+      "741830222634450944": { "tab": "Nick", "gid": "664594388" },
+      "741831358837862400": { "tab": "DS", "gid": "412610640" }
+    },
+    "contracts": [],
+    "penalties": []
+  },
+
+  "lottery": [
+    { "place": "Toilet Bowl champion", "chances": 23 },
+    { "place": "Toilet Bowl runner-up", "chances": 18 },
+    { "place": "Toilet Bowl 3rd place", "chances": 14 },
+    { "place": "Toilet Bowl 4th place", "chances": 10 }
+  ],
+
   "announcements": [
     {
-      "date": "2026-12-15",
-      "title": "Playoff seeding is locked",
-      "body": "Top 6 make it. Seeds 1 and 2 get the bye. The **Toilet Bowl** starts Week 15 for everyone else, so read rule 4 before you check out."
+      "date": "2026-12-17",
+      "title": "Toilet Bowl: play to win",
+      "body": "The Toilet Bowl **rewards winners**. Whoever wins it gets the best odds in the draft lottery, so set your lineup. The league loser was already decided: it's the **lowest seed at the end of the regular season**."
     }
   ],
+
   "rules": [
     {
-      "id": "last-place",
-      "category": "Punishments",
-      "title": "Last place punishment",
-      "summary": "The loser of the Toilet Bowl does the league-voted punishment before the next draft.",
-      "details": "The punishment is voted on in the group chat before Week 1.\n\n- It must be done **before the next draft**, with proof posted to the chat.\n- If it isn't done, that manager drafts last in every round."
+      "id": "cap",
+      "category": "Salary cap",
+      "title": "The cap is 34 years",
+      "summary": "Each player's contract length counts against your cap. All your contracts together can't go over 34 years.",
+      "details": "- A player on a 3-year deal costs **3** this season, then 2 next season, then 1.\n- The Cap tab shows each team's total live, from the contract sheet and the Sleeper rosters.\n- Players on **IR count against the cap** while they're hurt. This keeps people from stashing injured players for free, so leave yourself room to sign a replacement off waivers."
     },
     {
-      "id": "low-score",
-      "category": "Weekly",
-      "title": "Weekly low scorer",
-      "summary": "The lowest scorer of the week has to start a D/ST in their FLEX the next week.",
-      "details": "The week's lowest scorer must start a **second D/ST in their FLEX** the following week.\n\n- The app shows each week's low scorer on the Home tab.\n- Ties: both managers do it."
+      "id": "fa-deals",
+      "category": "Salary cap",
+      "title": "Pickups get 1-year deals",
+      "summary": "Anyone you add from waivers or free agency is signed to a 1-year deal.",
+      "details": "Waiver adds can still be your offseason extension, but extending a pickup added **after Week 6** costs a draft pick (see Waiver extension penalty)."
     },
     {
-      "id": "trade-review",
-      "category": "Trades",
-      "title": "Trade review",
-      "summary": "The commish reviews every trade within 24 hours. A trade is vetoed only for collusion.",
-      "details": "- Trades process after **24 hours** unless the commish blocks them.\n- Anyone can flag a trade in the group chat during that window.\n- The commish's ruling goes in the Rulings log below and is final."
+      "id": "offseason",
+      "category": "Salary cap",
+      "title": "Contracts tick down each offseason",
+      "summary": "At the start of every offseason, every contract drops by 1 year. Players whose deals hit zero go into the draft.",
+      "details": "Players on 1-year deals become draft-eligible on the day of the extension deadline, which gives owners time to decide who to extend. Players about to become draft-eligible can't be traded."
+    },
+    {
+      "id": "extension",
+      "category": "Salary cap",
+      "title": "One extension per offseason",
+      "summary": "Each offseason you can extend one player to a new deal of up to 5 years, as long as you stay under the cap.",
+      "details": "- An extension **replaces** the old contract. It isn't added on top. A player with 2 years left who signs a 5-year extension has 5 years, not 7.\n- You can't extend a player you've already extended. A **+** after a name on the cap sheet marks an extended player.\n- If you trade for a player, you can extend him the next offseason, even if his old team already did.\n- There's an extension deadline each offseason. Once you announce an extension, it can't change before that deadline."
+    },
+    {
+      "id": "guaranteed",
+      "category": "Salary cap",
+      "title": "Guaranteed years and cutting players",
+      "summary": "On any deal longer than 2 years, every year except the last two is guaranteed. Cutting the player leaves a 1-year cap penalty for each guaranteed year.",
+      "details": "Releasing a player voids his non-guaranteed years.\n\nExample: you cut a player with 5 years left. The last 2 years void, and you take a **1-year cap penalty in each of the next 3 seasons**.\n\nThe team page shows what cutting each player would cost. A player who retires with guaranteed years left leaves no penalty."
+    },
+    {
+      "id": "draft-contracts",
+      "category": "Salary cap",
+      "title": "Signing your draft class",
+      "summary": "After the draft, sign every player in your draft class to a contract by Week 1.",
+      "details": "Suspended players still need a normal contract. If a player retires, his team keeps his rights. If he comes back, you can keep him on his existing contract or let him go to the draft or waivers."
+    },
+
+    {
+      "id": "league-loser",
+      "category": "Loser & Toilet Bowl",
+      "title": "The league loser is the lowest seed",
+      "summary": "Whoever is the lowest seed after the regular season is the league loser and does the punishment.",
+      "details": "The punishment is agreed on before the season's draft. If the league loser doesn't do it, they **forfeit their next 1st-round pick**."
     },
     {
       "id": "toilet-bowl",
-      "category": "Playoffs",
-      "title": "Toilet Bowl",
-      "summary": "Non-playoff teams play a losers' bracket. You must set a full legal lineup every week.",
-      "details": "Benching on purpose or leaving empty slots counts as an **automatic loss** in the Toilet Bowl, plus one extra week of the low scorer rule next season."
+      "category": "Loser & Toilet Bowl",
+      "title": "The Toilet Bowl rewards winners",
+      "summary": "Teams that miss the playoffs play the Toilet Bowl. Winning it gets you the best odds in the draft lottery.",
+      "details": "This is how the league stops tanking: losing doesn't improve your draft position, winning does. Every game still matters."
     },
     {
-      "id": "bounty",
-      "category": "Weekly",
-      "title": "High scorer bounty",
-      "summary": "The week's top scorer earns $5 of FAAB.",
-      "details": "The commish adds it by hand on Tuesday morning. It shows up in Sleeper as a FAAB adjustment."
+      "id": "lottery",
+      "category": "Draft",
+      "title": "Draft lottery",
+      "summary": "A lottery decides the top 3 picks of rounds 1 and 2. Toilet Bowl finish sets the odds.",
+      "details": "- Odds are out of 75: **23, 18, 14, 10**, then 7 and 3.\n- A team that wins a pick is removed from the draw for the next one.\n- Round 1 doesn't snake into round 2. Round 2 does snake into round 3.\n- The rest of rounds 1 and 2 go to unselected teams in order of their odds, then by playoff results.\n- From round 3 on, the lottery doesn't matter.\n- You get one pick for each open roster spot you have at the start of the draft."
+    },
+    {
+      "id": "draft-penalties",
+      "category": "Draft",
+      "title": "Draft penalties",
+      "summary": "You lose picks for skipping the punishment, paying late, extending late-season pickups or colluding.",
+      "details": "- **Skipping the punishment:** lose your next 1st.\n- **Late buy-in:** see Buy-in.\n- **Collusion:** at the commissioner's mercy.\n- **Stacked penalties:** if you don't own the pick you'd lose, the penalty moves to a later season, or the commish decides."
+    },
+    {
+      "id": "ww-extension",
+      "category": "Draft",
+      "title": "Waiver extension penalty",
+      "summary": "Extending a waiver pickup who was added after Week 6 costs you a draft pick.",
+      "details": "- Extend for 1 year: lose your **4th**.\n- Extend for 2 years: lose your **3rd**.\n- Extend for 3+ years: lose your **2nd**.\n\nThis keeps the draft class strong and stops losing teams from dumping veterans for hurt young players late in the season."
+    },
+
+    {
+      "id": "roster",
+      "category": "Roster",
+      "title": "Roster: 17 spots plus 3 IR",
+      "summary": "11 starters, 6 bench spots and 3 IR spots. There are no position limits.",
+      "details": "Starting lineup: QB, 2 RB, 3 WR, TE, FLEX (RB/WR/TE), **Superflex** (any position), K, DEF.\n\nPlayers listed as IR, Out or COVID-19 can go on IR. Moving a player to IR frees a roster spot. Bringing him back means you need an open spot or have to drop someone."
+    },
+    {
+      "id": "inactive",
+      "category": "Roster",
+      "title": "$5 fine for starting an inactive player",
+      "summary": "Starting a player who was ruled inactive at least 24 hours before kickoff costs $5.",
+      "details": "Game-time decisions are exempt, and the commish uses discretion for odd schedules. Fine money gets added to the payouts."
+    },
+    {
+      "id": "lineup-help",
+      "category": "Roster",
+      "title": "Lineup help",
+      "summary": "Can't set your lineup? Message the commish before kickoff with the changes you want, and they'll be made, even after the game starts.",
+      "details": "Players lock at kickoff, wherever they are, including the bench. The commish will tell your opponent about any changes made for you."
+    },
+
+    {
+      "id": "waivers",
+      "category": "Waivers & trades",
+      "title": "Waiver order",
+      "summary": "The team with the fewest points scored against it last week claims first.",
+      "details": "Ties go to the worse overall record, then a random draw by the commish.\n\nIn the playoffs, last week's winners are grouped first, then the losers, and each group is ordered by points against.\n\nWaivers close after the last week of the season. Unclaimed free agents go into the draft. You can still cut players on deals longer than 1 year in the offseason, which frees roster space and earns an extra draft pick."
+    },
+    {
+      "id": "trades",
+      "category": "Waivers & trades",
+      "title": "Trades",
+      "summary": "The trade deadline is the end of Week 11. You can trade players and picks from the next 3 drafts.",
+      "details": "- Trading a future pick commits you to the league through that season.\n- An offseason trade can't include players on expiring deals.\n- **Vetoes:** 75% of owners, not counting the two in the trade, can cancel it.\n- The commish processes trades as soon as they can. Ask if you need one done faster."
+    },
+
+    {
+      "id": "playoffs",
+      "category": "Playoffs",
+      "title": "Playoffs",
+      "summary": "6 teams make it, and the top 2 seeds get a bye. The bracket reseeds every round.",
+      "details": "Seeding tiebreakers, in order: **points for**, then head to head, then a contest the commish picks (bowling, axe throwing, etc.)."
+    },
+
+    {
+      "id": "scoring",
+      "category": "Scoring",
+      "title": "Scoring: full PPR",
+      "summary": "1 point per catch, 4 points per passing TD, 6 per rushing or receiving TD. Every yard counts.",
+      "details": "- **Passing:** 0.04 per yard (1 per 25 yards), 4 per TD, −2 per interception, 2 per 2-point conversion.\n- **Rushing and receiving:** 0.1 per yard, 6 per TD, 1 per reception, 2 per 2-point conversion.\n- **Fumbles:** −1, and another −1 if it's lost.\n- **Kickers:** 3 per field goal, plus 0.1 per yard beyond 30. 1 per extra point. −1 for a missed field goal or PAT.\n- **Defense:** 2 per interception, 1 per sack, 2 per safety, 2 per blocked kick, 6 per TD, 1 per forced fumble, 1 per fumble recovery.\n- **Points allowed:** 0 = 10, 1–6 = 8, 7–13 = 5, 14–20 = 3, 21–27 = 1, 28–34 = −2, 35+ = −4.\n\nThe league also plays the **league median** every week, so each week counts as two results. Sleeper's records include those."
+    },
+
+    {
+      "id": "money",
+      "category": "Money",
+      "title": "Buy-in and payouts",
+      "summary": "The buy-in, payouts and punishment are agreed before each draft. Paying late costs you draft picks.",
+      "details": "These are the numbers in the 2024 by-laws, which may be out of date:\n\n- **Buy-in:** $80, due by the end of the regular season.\n- **Payouts:** 1st place $500, 2nd place $155, highest score each week $17.50.\n- **Late payment:** lose your 3rd if you're late into the new year, upgraded to your 1st after March. After that comes a warning letter, then removal from the league."
+    },
+
+    {
+      "id": "changes",
+      "category": "League",
+      "title": "Changing the rules",
+      "summary": "The commish can issue an executive order, which a 2/3 vote of the other owners can veto. Owners can also pass a rule with a 2/3 vote.",
+      "details": "A 2/3 vote means 7 yes votes in a 10-team league. At the offseason owners' meeting, 2/3 is counted from the owners who attend.\n\nIf the commish needs replacing, owners nominate candidates and vote. A tie gets settled by asking a B-list celebrity on Cameo, with no context."
+    },
+    {
+      "id": "teams",
+      "category": "League",
+      "title": "Adding or removing teams",
+      "summary": "New teams are stocked with an NHL-style expansion draft. If an owner leaves, the league finds a replacement first.",
+      "details": "- **Expansion:** the top 4 teams protect 2 QB, 2 RB, 2 WR and 1 TE. Other teams protect 2 QB, 3 RB, 3 WR and 1 TE. The last-place team is exempt. The new team takes at most 1 player from each team and picks last in its first draft.\n- **Owner leaves mid-season:** the commish runs the team with no trades or adds, unless it can't field a lineup. After the season, its contracts void."
     }
   ],
-  "rulings": [
-    {
-      "date": "2026-10-08",
-      "title": "Tie on low score, Week 5",
-      "body": "Two teams tied for the week's low score. Both play two D/STs in Week 6, per the low scorer rule."
-    }
-  ]
+
+  "rulings": []
 }

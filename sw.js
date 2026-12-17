@@ -1,6 +1,6 @@
 // Offline support. Bump VERSION when you change app files so phones pick up the update.
-const VERSION = 'v1';
-const SHELL = ['./', 'index.html', 'styles.css', 'app.js', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png'];
+const VERSION = 'v2';
+const SHELL = ['./', 'index.html', 'styles.css', 'app.js', 'cap.js', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -14,7 +14,7 @@ self.addEventListener('fetch', e => {
   const u = new URL(e.request.url);
   if (e.request.method !== 'GET') return;
   if (u.pathname.endsWith('/players/nfl')) return; // big file; the app caches a slim copy itself
-  const ok = u.origin === location.origin || u.hostname === 'api.sleeper.app' || u.hostname.endsWith('sleepercdn.com') || u.hostname.includes('fonts.g');
+  const ok = u.origin === location.origin || u.hostname === 'api.sleeper.app' || u.hostname.endsWith('sleepercdn.com') || u.hostname.includes('fonts.g') || u.hostname === 'docs.google.com';
   if (!ok) return;
   e.respondWith(
     fetch(e.request).then(r => {

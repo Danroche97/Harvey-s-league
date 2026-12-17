@@ -123,3 +123,60 @@ td{white-space:nowrap}
 td.tm{white-space:normal}
 .lineups li span:nth-child(2){flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lineups li span:first-child{flex:none}
+
+/* links, loser */
+.link{display:flex;justify-content:space-between;align-items:center;min-height:52px;text-decoration:none;font-weight:600;margin-top:16px}
+.link span{color:var(--pylon);font-size:22px}
+.loser{display:flex;gap:12px;align-items:center;border-color:var(--pylon)}
+.loser .av{width:44px;height:44px}
+.loser h3{font-size:24px;margin:2px 0}
+.over{color:var(--pylon)!important}
+
+/* brackets */
+.bracket{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,1fr);gap:12px;overflow-x:auto;padding-bottom:6px}
+.round h3{font-size:16px;color:var(--mute);margin:0 0 8px}
+.game{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin-bottom:10px}
+.bt{display:flex;gap:8px;align-items:center;padding:6px 0;font-variant-numeric:tabular-nums}
+.bt+.bt{border-top:1px solid var(--line)}
+.bt .sd{width:18px;color:var(--mute);font-size:13px;flex:none}
+.bt .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bt .sc{font-weight:600}
+.bt.won .nm{font-weight:600;color:var(--win)}
+.bt.lost{opacity:.55}
+
+/* lottery */
+.odds{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.odds b{font:800 22px/1 "Barlow Condensed",sans-serif}
+.obar{height:10px;background:var(--line);border-radius:5px;overflow:hidden}
+.obar i{display:block;height:100%;background:var(--pylon)}
+
+/* cap */
+.capt{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:center;text-decoration:none}
+.capt .num{text-align:right;line-height:1.15}
+.capt .num b{font:800 28px/1 "Barlow Condensed",sans-serif}
+.capt .cbar{grid-column:1/-1}
+.cbar{display:block;height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.cbar i{display:block;height:100%;background:var(--turf2)}
+:root:where([data-theme=dark]) .cbar i{background:#3fae7d}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .cbar i{background:#3fae7d}}
+.cbar.over i{background:var(--pylon)}
+.capsum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 12px;margin-top:10px}
+.capsum b{display:block;font:800 30px/1.05 "Barlow Condensed",sans-serif}
+.capsum b .mute{font-size:18px}
+.capsum .cbar{grid-column:1/-1}
+.ctab td,.ctab th{padding:9px 6px;text-align:center;width:44px}
+.ctab td.pl,.ctab th:first-child{text-align:left;width:auto;white-space:normal;color:var(--ink)}
+.ctab th:nth-child(2),.ctab td:nth-child(2){text-align:center}
+.ctab td:first-child{color:var(--ink)}
+.ctab .pill{font-size:12px;padding:1px 8px}
+.ctab tr.tot td{font-weight:600;border-top:2px solid var(--line)}
+.check summary{cursor:pointer;list-style:none}
+.check summary::-webkit-details-marker{display:none}
+.check h3{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:14px 0 4px}
+.check summary h3{margin-top:0}
+.check ul{margin:4px 0;padding-left:20px}
+.check li{margin:3px 0}
+.check{margin-top:20px}
+.bracket{grid-auto-columns:minmax(175px,1fr)}
+.av{display:inline-block}
+@media(max-width:480px){.std th:nth-child(5),.std td:nth-child(5){display:none}}

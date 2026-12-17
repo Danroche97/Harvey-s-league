@@ -1,7 +1,7 @@
 {
-  "name": "League HQ",
-  "short_name": "League HQ",
-  "description": "Live Sleeper scores plus our house rules.",
+  "name": "Harvey's League",
+  "short_name": "Harvey's",
+  "description": "Live Sleeper scores, the salary cap and our house rules.",
   "start_url": "./#home",
   "scope": "./",
   "display": "standalone",
