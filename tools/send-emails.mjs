@@ -29,7 +29,10 @@ let transport = null, emails = {};
 if (!preview){
   const {GMAIL_USER, GMAIL_APP_PASSWORD, LEAGUE_EMAILS} = process.env;
   if (!GMAIL_USER || !GMAIL_APP_PASSWORD || !LEAGUE_EMAILS){ console.error('Missing GMAIL_USER, GMAIL_APP_PASSWORD or LEAGUE_EMAILS secret.'); process.exit(1); }
-  emails = JSON.parse(LEAGUE_EMAILS);
+  // phones turn " into curly quotes; accept either
+  try { emails = JSON.parse(LEAGUE_EMAILS.replace(/[\u201C\u201D\u201E\u201F\u2033]/g, '"').replace(/[\u2018\u2019]/g, "'")); }
+  catch { console.error('LEAGUE_EMAILS is not valid JSON. It should look like {"DR":"you@example.com"}.'); process.exit(1); }
+  console.log(`Addresses on file for: ${Object.keys(emails).filter(k => /@/.test(emails[k] || '')).join(', ') || 'nobody'}`);
   const nodemailer = (await import('nodemailer')).default;
   transport = nodemailer.createTransport({host: 'smtp.gmail.com', port: 465, secure: true, auth: {user: GMAIL_USER, pass: GMAIL_APP_PASSWORD.replace(/\s/g, '')}});
 }
