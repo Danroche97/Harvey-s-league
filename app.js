@@ -827,8 +827,12 @@ async function vPool(){
   const cap = await loadCap(), Y = cap.season, next = Y + 1, es = extSeason();
   const sc = S.league.scoring_settings || {};
   const stats = await (S.seasonStats ??= api('/stats/nfl/regular/'+Y).catch(()=>({})));
-  const ptsOf = id => Object.entries(stats[id]||{}).reduce((a,[k,v])=>a+(sc[k]!=null && typeof v==='number' ? v*sc[k] : 0),0);
+  // last season too: a player who missed most of this year is judged on last year instead
+  const prevStats = await (S.prevStats ??= api('/stats/nfl/regular/'+(Y-1)).catch(()=>({})));
+  const score = st => Object.entries(st||{}).reduce((a,[k,v])=>a+(sc[k]!=null && typeof v==='number' ? v*sc[k] : 0),0);
+  const ptsOf = id => score(stats[id]);
   const gpOf = id => stats[id]?.gp || 0;
+  const played = Math.max(...Object.values(stats).map(x=>x?.gp||0), 1);       // games each team has played so far
   // replacement level: the per-game scoring of about the last weekly starter at each position
   const repl = {}, rank = {};
   for (const pos of POOL_POS){
@@ -838,8 +842,13 @@ async function vPool(){
     ids.map(id=>[id,ptsOf(id)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).forEach(([id],i)=>rank[id]=pos+(i+1));
   }
   const info = id => { const p = player(id), tot = ptsOf(id), gp = gpOf(id), pos = p[1];
-    const value = Math.max(0, tot/Math.max(gp,6) - (repl[pos]||0)) * ageMult(pos, p[4]) * (pos==='K'||pos==='DEF' ? .2 : 1);
-    return {pid:id, name:p[0], pos, nfl:p[2], age:p[4], tot, gp, value, rank:rank[id]}; };
+    let per = tot/Math.max(gp,6), prev = null;
+    if (gp < played/2){                                         // missed most of the year: use last season if it was better
+      const pg = prevStats[id]?.gp || 0, pp = pg >= 6 ? score(prevStats[id])/pg : 0;
+      if (pp > per){ per = pp; prev = {ppg:pp, gp:pg}; }
+    }
+    const value = Math.max(0, per - (repl[pos]||0)) * ageMult(pos, p[4]) * (pos==='K'||pos==='DEF' ? .2 : 1);
+    return {pid:id, name:p[0], pos, nfl:p[2], age:p[4], tot, gp, value, rank:rank[id], prev}; };
   // when each player was last added off waivers this season: an extension after Week 6 costs a pick
   const added = {};
   for (const t of Object.values(S.tx)) for (const x of (await Promise.resolve(t).catch(()=>[])) || [])
@@ -869,14 +878,14 @@ async function vPool(){
   const pill = r => { const [l, c] = POOL_TAGS[r.tag]; return `<span class="pill ${c}">${l}</span>`; };
   const extra = r => [r.again?`<span class="pill">Already extended by this team</span>`:'', r.late&&(r.tag==='ext'||r.tag==='toss')?`<span class="pill">Extending costs a pick</span>`:''].join(' ');
   const line = (r, team) => `<li><b>${esc(r.name)}</b> <span class="mute small">${esc(r.pos)} · ${esc(r.nfl)}${r.age?' · '+r.age:''}</span> ${pill(r)} ${extra(r)}
-    <div class="mute small">${r.tot ? `${Y}: ${pts(r.tot)} pts in ${r.gp} games${r.rank?' · '+r.rank:''}` : `No ${Y} points`}${team && r.rid ? ' · '+tName(r.rid)+' ('+esc(cap.teams[r.rid].tab)+')' : ''}</div></li>`;
+    <div class="mute small">${r.tot ? `${Y}: ${pts(r.tot)} pts in ${r.gp} games${r.rank?' · '+r.rank:''}` : `No ${Y} points`}${r.prev ? ` · judged on ${Y-1}: ${r.prev.ppg.toFixed(1)} a game in ${r.prev.gp}` : ''}${team && r.rid ? ' · '+tName(r.rid)+' ('+esc(cap.teams[r.rid].tab)+')' : ''}</div></li>`;
   const byPos = r => !poolPos || r.pos===poolPos;
   const exp = teams.flatMap(x=>x.rows);
   const n = k => exp.filter(r=>r.tag===k).length;
 
   let o = `<a class="back" href="#cap">‹ Cap</a><h2>${next} draft pool</h2>
     <p class="mute small" style="margin:-4px 0 10px">Who's expected to be available in the ${next} draft: players whose deals end after ${Y}, free agents and the incoming rookies.
-    Each team gets one extension, so some expiring players will stay put. The tags are a guess at each team's pick, based on ${Y} points per game against a typical starter at his position, and age.</p>
+    Each team gets one extension, so some expiring players will stay put. The tags are a guess at each team's pick, based on ${Y} points per game against a typical starter at his position, and age. Players who missed most of ${Y} are judged on ${Y-1} instead.</p>
     <div class="card poolsum"><div><b>${exp.length}</b><span class="mute small">expiring deals</span></div><div><b>${n('out')+n('likely')}</b><span class="mute small">in the draft or likely</span></div>
       <div><b>${n('toss')}</b><span class="mute small">toss-ups</span></div><div><b>${n('ext')}</b><span class="mute small">likely extended</span></div></div>
     <div class="chips wrap" role="group" aria-label="View">${[['pool','Whole pool'],['team','By team'],['fa','Free agents'],['rookie','Rookies']].map(([k,l])=>`<button data-poolmode="${k}" aria-pressed="${poolMode===k}">${l}</button>`).join('')}</div>
