@@ -127,21 +127,22 @@ function weekRanks(list){
 }
 const rankLegend = () => `<p class="legend mute" title="Ranked against every rostered player that week, in league scoring"><span class="hl">Top 5 QB/TE/K/DEF · top 10 RB/WR</span><span class="hl fire">#1 at position</span></p>`;
 
-function matchupCard(pair, open, rank){
-  const [a,b] = pair, lead = (b && b.points > a.points) ? b : a;
-  const side = m => m ? `<div class="side ${m===lead && m.points>0 ? 'lead':''}"><div class="who">${av(S.teams[m.roster_id])}
-      <span class="nm">${tName(m.roster_id)}</span></div><span class="pts">${pts(m.points)}</span></div>` : '<div class="side mute"><div class="who"><span class="nm">Bye</span></div></div>';
+const muSide = (m, lead, extra='') => m ? `<div class="side ${m===lead && m.points>0 ? 'lead':''}"><div class="who">${av(S.teams[m.roster_id])}
+      <span class="nm">${tName(m.roster_id)}</span></div><span class="pts">${pts(m.points)}</span>${extra}</div>` : '<div class="side mute"><div class="who"><span class="nm">Bye</span></div></div>';
+function muLineup(m, rank){
   const pos = S.league?.roster_positions || [];
-  const lineup = m => !m ? '<ol></ol>' : '<ol>'+(m.starters||[]).map((id,i)=>{
+  return !m ? '<ol></ol>' : '<ol>'+(m.starters||[]).map((id,i)=>{
       const p = player(id), slot = (pos[i]||'').replace('SUPER_FLEX','SF').replace('REC_FLEX','RF').replace('WRRB_FLEX','W/R');
       if (id==='0') return `<li><span class="pos">${esc(slot)}</span><span class="mute">Empty</span></li>`;
       const v = m.starters_points?.[i], r = rank && rank(id, v);
       const cls = r ? ` class="hl p-${r.pos}${r.fire?' fire':''}" title="${r.fire?'Best':'#'+r.rank} ${r.pos} this week"` : '';
       return `<li${cls}><span class="pos">${esc(slot)}</span><span>${esc(p[0])}</span><span>${pts(v)}</span></li>`;
     }).join('')+'</ol>';
-  const wp = b && a.matchup_id != null ? `<a class="wplink" href="#wp-${S.week}-${a.matchup_id}">Win probability, play by play <span>›</span></a>` : '';
-  return `<details class="card mu" ${open?'open':''}><summary>${side(a)}${side(b)}</summary>
-    <div class="lineups">${lineup(a)}${lineup(b)}</div>${wp}</details>`;
+}
+function matchupCard(pair, open, rank){
+  const [a,b] = pair, lead = (b && b.points > a.points) ? b : a;
+  return `<details class="card mu" ${open?'open':''}><summary>${muSide(a,lead)}${muSide(b,lead)}</summary>
+    <div class="lineups">${muLineup(a,rank)}${muLineup(b,rank)}</div></details>`;
 }
 
 /* Sleeper bracket → rounds of games with that week's scores */
@@ -236,10 +237,31 @@ async function vHome(){
   return h;
 }
 
+// The Matchups tab shows one matchup at a time, picked from a list. It follows the team you picked
+// from week to week (muTeam is a roster id), and shows the win probability graph under the totals.
+let muTeam = store.get('muTeam');
 async function vMatchups(){
-  const list = await matchups(S.week);
-  const rank = weekRanks(list);
-  return weekBar('Matchups') + (list?.length ? rankLegend() : '') + (pairUp(list).map(p=>matchupCard(p,true,rank)).join('') || '<p class="empty">No matchups for this week.</p>');
+  const w = S.week, list = await matchups(w), pairs = pairUp(list);
+  if (!pairs.length) return weekBar('Matchups') + '<p class="empty">No matchups for this week.</p>';
+  const pair = pairs.find(p=>p.some(m=>m.roster_id===muTeam)) || pairs[0], [a, b] = pair;
+  const pick = `<select id="muPick" class="recsel" aria-label="Matchup">${pairs.map(p=>`<option value="${p[0].roster_id}" ${p===pair?'selected':''}>${
+    p.map(m=>tName(m.roster_id)).join(' vs ')}</option>`).join('')}</select>`;
+  const rank = weekRanks(list), lead = (b && b.points > a.points) ? b : a;
+  let R = null, err = '';
+  if (b){ try { R = await wpFor(w, a, b); } catch(e){ err = e.message; } }
+  clearTimeout(wpTimer);
+  if (R?.live) wpTimer = setTimeout(()=>{ if ((location.hash.slice(1) || 'home') === 'matchups' && S.week === w){ delete S.matchups[w]; render(); } }, 30e3);
+  const odds = p => R ? `<span class="wpp">${wpPct(p)}% to win</span>` : '';
+  const A = tName(a.roster_id), B = b ? tName(b.roster_id) : '';
+  let graph = '';
+  if (R && R.windows.length) graph = `<div class="wpchart">${wpChart(R, A, B)}</div>`;
+  else if (R) graph = `<p class="mute small wpnote">No games have started yet, so the odds come from Sleeper's projections (${pts(R.projected[0])} to ${pts(R.projected[1])}). The graph starts at the first kickoff.</p>`;
+  else if (err) graph = `<p class="mute small wpnote">Couldn't load the play-by-play for the win probability graph (${esc(err)}). Tap ↻ to try again.</p>`;
+  return weekBar('Matchups') + pick +
+    `<div class="card mu mu1"><div class="tot">${muSide(a,lead,b?odds(R?.now):'')}${muSide(b,lead,odds(1-(R?.now ?? .5)))}</div>${graph}
+      ${R && R.windows.length ? `<p class="mute small wpnote">${R.live ? '<span class="pill hot">Live</span> Updates every 30 seconds. ' : ''}Odds come from points scored plus Sleeper's projections for what's left of each player's game.</p>` : ''}</div>` +
+    rankLegend() + `<details class="card mu" open><summary class="mute small">Lineups</summary><div class="lineups">${muLineup(a,rank)}${muLineup(b,rank)}</div></details>` +
+    (R && R.windows.length ? wpPlays(R, A, B) : '');
 }
 
 function weekBar(label){
@@ -778,41 +800,22 @@ const approx_note = d => d.picks.some(p=>p.no && !p.exact && p.round > 1);
 
 /* ----- win probability, play by play (engine in winprob.js) ----- */
 const WPC = {};                       // `${week}-${mid}` → {t, r}
-let wpSort = 'time', wpTimer = null;
+let wpSort = 'time', wpTimer = null, wpMore = false;
 const clock = t => new Date(t).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'});
 const dayClock = t => new Date(t).toLocaleDateString(undefined,{weekday:'short'})+' '+clock(t);
 const wpPct = p => Math.round(p*100);
 
-async function vWP(key){
-  const [w, mid] = key.split('-').map(Number);
-  const list = await matchups(w), pair = (list||[]).filter(m=>m.matchup_id===mid);
-  if (pair.length < 2) return `<p class="empty">No matchup ${esc(key)}.</p>`;
-  const [a, b] = pair;
-  let c = WPC[key];
-  if (!c || Date.now() - c.t > 25e3){
-    const actual = Object.assign({}, a.players_points, b.players_points);
-    const r = await WP.build({season:+S.league.season, week:w, sides:[{pids:a.starters||[]},{pids:b.starters||[]}],
-      info:player, scoring:S.league.scoring_settings||{}, actual});
-    c = WPC[key] = {t:Date.now(), r};
-  }
-  const R = c.r, A = tName(a.roster_id), B = tName(b.roster_id);
-  clearTimeout(wpTimer);
-  if (R.live) wpTimer = setTimeout(()=>{ if (location.hash === '#wp-'+key){ delete S.matchups[w]; render(); } }, 30e3);
-  const pA = R.now, last = R.points.at(-1);
-  const head = `<a class="back" href="#matchups">‹ Matchups</a>
-    <h2>Week ${w} · win probability</h2>
-    <div class="card wphead">
-      <div class="wpt"><span class="nm">${A}</span><b>${wpPct(pA)}%</b><span class="mute small">${pts(a.points)}</span></div>
-      <div class="wpt r"><span class="nm">${B}</span><b>${wpPct(1-pA)}%</b><span class="mute small">${pts(b.points)}</span></div>
-      <p class="mute small">${R.live ? '<span class="pill hot">Live</span> Updates every 30 seconds. ' : ''}${R.windows.length ? '' : 'No games have started yet, so this is from projections: '+pts(R.projected[0])+' to '+pts(R.projected[1])+'. '}
-      Odds come from points scored plus Sleeper's projections for what's left of each player's game.</p>
-    </div>`;
-  if (!R.windows.length) return head;
-  return head + `<div class="wpgrid"><div class="card wpchart">${wpChart(R, A, B)}</div>${wpPlays(R, A, B)}</div>`;
+async function wpFor(w, a, b){
+  const key = `${w}-${a.roster_id}-${b.roster_id}`, c = WPC[key];
+  if (c && Date.now() - c.t < 25e3) return c.r;
+  const r = await WP.build({season:+S.league.season, week:w, sides:[{pids:a.starters||[]},{pids:b.starters||[]}],
+    info:player, scoring:S.league.scoring_settings||{}, actual:Object.assign({}, a.players_points, b.players_points)});
+  WPC[key] = {t:Date.now(), r};
+  return r;
 }
 
 function wpChart(R, A, B){
-  const cw = view.clientWidth || 640, W = Math.round(Math.max(320, Math.min(720, (cw >= 760 ? cw*.6 : cw) - 50)));
+  const cw = view.clientWidth || 640, W = Math.round(Math.max(320, Math.min(720, cw - 40)));
   const H = W < 500 ? 250 : 300, L = 8, Rr = 8, T = 22, Bt = 44, iw = W-L-Rr, ih = H-T-Bt;
   const X = x => L + x/R.xmax*iw, Y = p => T + (1-p)*ih;
   // step line: the odds hold until the next point
@@ -826,7 +829,9 @@ function wpChart(R, A, B){
     .filter(s=>Math.abs(s.after-s.before) >= .05)
     .map(s=>`<circle class="dot" r="4.5" cx="${X(s.x)}" cy="${Y(s.after)}"/>`).join('');
   const data = JSON.stringify(R.points.map(q=>[+X(q.x).toFixed(1), +q.p.toFixed(4), q.t, q.s.map(v=>+v.toFixed(2))]));
-  return `<svg class="wp" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(A)} win probability over the matchup, now ${wpPct(R.now)}%" data-pts='${esc(data)}' data-t="${T}" data-ih="${ih}">
+  const mv = R.swings.filter(s=>Math.abs(s.after-s.before) >= .005).map(s=>[s.t, s.line, Math.round((s.after-s.before)*100), s.game]);
+  const sw = JSON.stringify(mv);
+  return `<svg class="wp" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(A)} win probability over the matchup, now ${wpPct(R.now)}%" data-pts='${esc(data)}' data-sw='${esc(sw)}' data-a="${esc(A)}" data-b="${esc(B)}" data-t="${T}" data-ih="${ih}">
     ${grid}${days}
     <line class="mid" x1="${L}" x2="${W-Rr}" y1="${Y(.5)}" y2="${Y(.5)}"/>
     <text class="lab" x="${L}" y="${T-7}">${esc(A)} 100%</text>
@@ -835,24 +840,24 @@ function wpChart(R, A, B){
     <text class="lab" x="${L}" y="${H-5}">${esc(B)} 100%</text>
     <g class="hov" style="display:none"><line class="cx" y1="${T}" y2="${T+ih}"/><circle class="hd" r="5"/></g>
     <rect class="hit" x="${L}" y="0" width="${iw}" height="${H}"/>
-  </svg><div class="wptip" hidden></div>`;
+  </svg><div class="wpread" aria-live="polite">${wpRead(R.points.at(-1), mv.at(-1), A, B)}</div>`;
 }
 
 function wpPlays(R, A, B){
   const moved = s => Math.abs(s.after-s.before) >= .005;
-  let sw = wpSort === 'all' ? R.swings.slice().reverse()
-    : wpSort === 'big' ? R.swings.filter(moved).sort((a,b)=>Math.abs(b.after-b.before)-Math.abs(a.after-a.before)).slice(0,20)
+  let sw = wpSort === 'big' ? R.swings.filter(moved).sort((a,b)=>Math.abs(b.after-b.before)-Math.abs(a.after-a.before)).slice(0,20)
     : R.swings.filter(moved).reverse();
-  const hidden = wpSort === 'time' ? R.swings.length - sw.length : 0;
+  const extra = wpSort === 'time' && !wpMore ? Math.max(0, sw.length - 15) : 0;
+  if (extra) sw = sw.slice(0, 15);
   const row = s => { const dp = Math.round((s.after - s.before)*100), who = dp >= 0 ? A : B;
     return `<li data-x="${s.t}"><span class="sw ${dp===0?'z':dp>0?'up':'dn'}">${dp===0?'±0':(dp>0?'▲':'▼')+' '+Math.abs(dp)}%</span>
       <span class="pl"><span>${esc(s.line)}</span><span class="mute small">${esc(clock(s.t))} · ${esc(s.game)}${dp?' · good for '+who:''}</span></span></li>`; };
   return `<div class="card wpplays"><div class="chips" role="group" aria-label="Order">
       <button data-wpsort="time" aria-pressed="${wpSort==='time'}">Latest</button>
-      <button data-wpsort="big" aria-pressed="${wpSort==='big'}">Big swings</button>
-      <button data-wpsort="all" aria-pressed="${wpSort==='all'}">All plays</button></div>
-    <p class="mute small">▲ is good for ${A}, ▼ for ${B}.${hidden ? ` ${hidden} scoring plays that moved the odds less than 1% are under All plays.` : ''}</p>
-    <ol class="wpl">${sw.map(row).join('') || '<li class="mute">No plays have moved the odds yet.</li>'}</ol></div>`;
+      <button data-wpsort="big" aria-pressed="${wpSort==='big'}">Big swings</button></div>
+    <p class="mute small">Plays that moved the odds by 1% or more. ▲ is good for ${A}, ▼ for ${B}.</p>
+    <ol class="wpl">${sw.map(row).join('') || '<li class="mute">No plays have moved the odds yet.</li>'}</ol>
+    ${extra ? `<button class="mini wpmore" data-wpmore="1">Show ${extra} earlier plays</button>` : ''}</div>`;
 }
 
 function wpHover(svg, clientX){
@@ -863,18 +868,22 @@ function wpHover(svg, clientX){
   const g = svg.querySelector('.hov'); g.style.display = '';
   g.querySelector('.cx').setAttribute('x1', q[0]); g.querySelector('.cx').setAttribute('x2', q[0]);
   g.querySelector('.hd').setAttribute('cx', q[0]); g.querySelector('.hd').setAttribute('cy', y);
-  const tip = svg.nextElementSibling, nm = [...view.querySelectorAll('.wphead .nm')].map(n=>n.textContent);
-  tip.hidden = false;
-  tip.innerHTML = `<b>${esc(dayClock(q[2]))}</b><br>${esc(nm[0])} ${wpPct(q[1])}% · ${pts(q[3][0])}<br>${esc(nm[1])} ${wpPct(1-q[1])}% · ${pts(q[3][1])}`;
-  const left = q[0]/vb.width*box.width;
-  tip.style.left = Math.max(0, Math.min(box.width - tip.offsetWidth, left - tip.offsetWidth/2)) + 'px';
+  const S2 = JSON.parse(svg.dataset.sw), last = S2.filter(x=>x[0] <= q[2]).at(-1);
+  svg.nextElementSibling.innerHTML = wpRead(q, last, svg.dataset.a, svg.dataset.b);
+}
+// the box under the plot: when, the odds and score then, and the play that last moved them
+function wpRead(q, sw, A, B){
+  const t = q.t ?? q[2], p = q.p ?? q[1], sc = q.s ?? q[3];
+  const play = sw ? `<span class="sw ${sw[2]===0?'z':sw[2]>0?'up':'dn'}">${sw[2]===0?'±0':(sw[2]>0?'▲':'▼')+' '+Math.abs(sw[2])}%</span>
+    <span class="pl"><span>${esc(sw[1])}</span><span class="mute small">${esc(clock(sw[0]))} · ${esc(sw[3])}</span></span>` : '<span class="mute">No plays yet.</span>';
+  return `<div class="mute small"><b>${esc(dayClock(t))}</b> · ${esc(A)} ${wpPct(p)}% (${pts(sc[0])}) · ${esc(B)} ${wpPct(1-p)}% (${pts(sc[1])})</div><div class="rp">${play}</div>`;
 }
 
 /* ---------- router ---------- */
 const routes = { home:vHome, matchups:vMatchups, standings:vStandings, cap:vCap, moves:vMoves, rules:vRules, commish:vCommish, history:vHistory, trades:vTrades, drafts:vDrafts, caphistory:vCapHistory };
 // Pages that sit under a tab: team-<rid> under Cap, owner-<uid> and trade-<id> under History.
 const sub = h => h.startsWith('team-') ? ['cap', ()=>vTeam(h.slice(5))] : h.startsWith('owner-') ? ['history', ()=>vOwner(h.slice(6))]
-  : h.startsWith('trade-') ? ['history', ()=>vTrade(h.slice(6))] : h.startsWith('wp-') ? ['matchups', ()=>vWP(h.slice(3))] : null;
+  : h.startsWith('trade-') ? ['history', ()=>vTrade(h.slice(6))] : h.startsWith('wp-') ? ['matchups', ()=>{ location.replace('#matchups'); return vMatchups(); }] : null;
 async function render(){
   const h = location.hash.slice(1) || 'home', sp = sub(h);
   const tab = sp ? sp[0] : (routes[h] ? h : 'home');
@@ -883,8 +892,7 @@ async function render(){
   if (!S.league){ view.innerHTML = vSetup(S.err); return; }
   if (tab === 'cap' || tab === 'commish') view.innerHTML = '<p class="empty">Working out the cap…</p>';
   if (tab === 'history' && !HIST) view.innerHTML = '<p class="empty">Loading league history…</p>';
-  if (h.startsWith('wp-') && !WPC[h.slice(3)]) view.innerHTML = '<p class="empty">Replaying the games, play by play…</p>';
-  if (!h.startsWith('wp-')) clearTimeout(wpTimer);
+  if (tab !== 'matchups') clearTimeout(wpTimer);
   try {
     const html = sp ? await sp[1]() : await routes[tab]();
     if ((location.hash.slice(1) || 'home') === h) view.innerHTML = html;
@@ -909,7 +917,8 @@ view.addEventListener('click', e=>{
   if (b.dataset.dmode){ draftMode = b.dataset.dmode; render(); return; }
   if (b.dataset.htab){ histTab = b.dataset.htab; render(); return; }
   if (b.dataset.capyear){ capYear = +b.dataset.capyear; render(); return; }
-  if (b.dataset.wpsort){ wpSort = b.dataset.wpsort; render(); return; }
+  if (b.dataset.wpsort){ wpSort = b.dataset.wpsort; wpMore = false; render(); return; }
+  if (b.dataset.wpmore){ wpMore = true; render(); return; }
   if (b.dataset.cat){ ruleCat = b.dataset.cat; view.querySelectorAll('[data-cat]').forEach(x=>x.setAttribute('aria-pressed', x===b)); drawRules(); }
 });
 view.addEventListener('pointermove', e=>{ const s = e.target.closest('svg.wp'); if (s) wpHover(s, e.clientX); });
@@ -920,6 +929,7 @@ view.addEventListener('click', e=>{ const li = e.target.closest('.wpl li[data-x]
   s.scrollIntoView({block:'nearest', behavior:'smooth'}); });
 view.addEventListener('input', e=>{ if (e.target.id==='q'){ ruleQ = e.target.value; drawRules(); } });
 view.addEventListener('change', e=>{ if (e.target.id==='recCat'){ recCat = e.target.value; render(); }
+  if (e.target.id==='muPick'){ wpMore = false; muTeam = +e.target.value; store.set('muTeam', muTeam); render(); }
   if (e.target.id==='capPhase'){ capPhase = e.target.value; render(); } });
 view.addEventListener('submit', async e=>{
   if (e.target.id==='passForm'){
