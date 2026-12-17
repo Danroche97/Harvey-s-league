@@ -180,3 +180,24 @@ td.tm{white-space:normal}
 .bracket{grid-auto-columns:minmax(175px,1fr)}
 .av{display:inline-block}
 @media(max-width:480px){.std th:nth-child(5),.std td:nth-child(5){display:none}}
+
+/* automatic cap + commish */
+.warn{border-color:var(--pylon)}
+.warn h3{margin-bottom:4px}
+.warn ul,.log{margin:4px 0;padding-left:18px}
+.log{list-style:none;padding:0}
+.log li{padding:8px 0;border-bottom:1px solid var(--line)}
+.log li:last-child{border:0}
+.mini{min-height:32px;padding:0 12px;margin:4px 0 0;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:14px;font-weight:600;cursor:pointer}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.deadrow td{background:light-dark(#fff1eb,#2a1712)}
+.capfx{border-top:1px solid var(--line);padding-top:8px;color:var(--mute)}
+dialog{border:0;border-radius:18px;padding:0;width:min(520px,calc(100vw - 24px));background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+dialog form{padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px))}
+dialog h2{margin:0 0 12px}
+dialog label{display:block;font-size:14px;color:var(--mute);margin-bottom:10px}
+dialog input,dialog select{display:block;width:100%;margin-top:4px;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+dialog .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#edMsg{overflow-wrap:anywhere}

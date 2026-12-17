@@ -87,9 +87,17 @@ async function moves(w){ return S.tx[w] ??= api('/league/'+leagueId()+'/transact
 
 async function loadCap(){
   if (S.cap) return S.cap;
-  const weeks = Array.from({length:lastWeek()+1}, (_,i)=>i);
-  const all = (await Promise.all(weeks.map(w=>moves(w).catch(()=>[])))).flat();
-  return S.cap = await Cap.build({cfg:S.cfg, league:S.league, rosters:S.rosters, users:S.users, player, allMoves:all});
+  const base = S.base ??= await fetch('contracts.json', {cache:'no-cache'}).then(r=>r.json());
+  // this season's league, plus earlier seasons back to the snapshot (Sleeper starts a new league id each year)
+  const leagues = [{id:leagueId(), league:S.league}];
+  while (leagues.at(-1).league.previous_league_id && +leagues.at(-1).league.season > base.season){
+    const id = leagues.at(-1).league.previous_league_id; leagues.push({id, league: await api('/league/'+id)});
+  }
+  const weeks = Array.from({length:19}, (_,i)=>i);
+  for (const L of leagues) L.txs = (await Promise.all(weeks.map(w => (L.id===leagueId() ? moves(w) : api(`/league/${L.id}/transactions/${w}`)).catch(()=>[])))).flat();
+  const led = await Cap.readLedger(S.cfg.cap).catch(()=>({rows:[], via:'none'}));
+  S.ledgerVia = led.via;
+  return S.cap = Cap.build({cfg:S.cfg, base, leagues, rosters:S.rosters, users:S.users, player, ledger:led.rows, allIds:Object.keys(S.players)});
 }
 
 function pairUp(list){
@@ -201,66 +209,128 @@ async function vStandings(){
 /* ----- cap ----- */
 const capBar = (used, limit) => { const pct = Math.min(100, used/limit*100);
   return `<span class="cbar ${used>limit?'over':''}"><i style="width:${pct}%"></i></span>`; };
+const when = t => t ? new Date(t).toLocaleDateString(undefined,{month:'short',day:'numeric'}) : 'Commish';
+const isCommish = () => !!store.get('pass');
+const canWrite = () => !!S.cfg.cap?.appsScriptUrl;
+
+function attention(cap){
+  const items = [
+    ...cap.unsigned.map(u=>`<b>${esc(player(u.pid)[0])}</b> · ${tName(u.r)}: ${u.expired?'contract has run out':'no contract yet'}${isCommish()?` <button class="mini" data-edit="${esc(u.pid)}" data-rid="${u.r}">Sign</button>`:''}`),
+    ...cap.misplaced.map(u=>`<b>${esc(player(u.pid)[0])}</b> is on ${tName(u.r)} but his contract says ${tName(u.was)}`),
+    ...cap.problems.map(p=>`Edit log row “${esc([p.row.Type,p.row.Team,p.row.Player].filter(Boolean).join(' · '))}”: ${esc(p.msg)}`)];
+  return items.length ? `<div class="card warn"><h3>Needs the commish</h3><ul>${items.map(i=>`<li>${i}</li>`).join('')}</ul>
+    <p class="mute small">Rookies from the draft show up here until they're signed.</p></div>` : '';
+}
 
 async function vCap(){
   const cap = await loadCap(), y = cap.season;
   const rows = S.seeds.slice().sort((a,b)=>cap.teams[b.rid].used[y]-cap.teams[a.rid].used[y]).map(t=>{
-    const T = cap.teams[t.rid], u = T.used[y];
-    return `<a class="card capt" href="#team-${t.rid}">${av(t)}<span class="nm">${esc(t.name)}<br><span class="mute small">${esc(T.tab||t.owner)} · ${T.used[y+1]} committed for ${y+1}</span></span>
+    const T = cap.teams[t.rid], u = T.used[y], d = T.dead.reduce((a,x)=>a+x.y[y],0);
+    return `<a class="card capt" href="#team-${t.rid}">${av(t)}<span class="nm">${esc(t.name)}<br><span class="mute small">${esc(T.tab)} · ${T.used[y+1]} committed for ${y+1}${d?` · <span class="over">${d} dead</span>`:''}</span></span>
       <span class="num"><b class="${u>cap.limit?'over':''}">${u}</b><span class="mute small">/${cap.limit}</span><br>
       <span class="small ${T.room<0?'over':'mute'}">${T.room<0?'Over by '+(-T.room):T.room+' left'}</span></span>${capBar(u,cap.limit)}</a>`;
   }).join('');
+  const recent = cap.log.slice(0,12).map(l=>`<li><span class="mute small">${when(l.when)} · ${tName(l.r)}</span><br>${esc(l.text)}</li>`).join('');
   return `<h2>Salary cap · ${y}</h2>
-    <p class="mute small" style="margin:-4px 0 12px">${cap.limit}-year cap. Contract lengths come live from the contract sheet. IR players count. Pickups not on the sheet are counted as 1-year deals.</p>
-    ${cap.failed.length?`<p class="err">Couldn't read these sheet tabs: ${esc(cap.failed.join(', '))}. Is the sheet still shared by link?</p>`:''}
-    ${rows}${sheetCheck(cap)}`;
-}
-
-function sheetCheck(cap){
-  const N = cap.notes, li = a => a.map(x=>`<li>${x}</li>`).join('');
-  const parts = [];
-  if (N.unknown.length) parts.push(`<h3>Need a contract from the commish</h3><ul>${li(N.unknown.map(x=>`<b>${esc(x.name)}</b> ${esc(x.pos)} · ${tName(x.rid)}`))}</ul>`);
-  if (N.wrongTab.length) parts.push(`<h3>On another owner's tab</h3><p class="mute small">Probably traded. Move these rows to the new owner's tab.</p><ul>${li(N.wrongTab.map(x=>`<b>${esc(x.name)}</b>: on ${esc(x.tab)}'s tab, now on ${esc(x.own)}'s team`))}</ul>`);
-  if (N.pickups.length) parts.push(`<h3>Pickups to add to the sheet (1 year)</h3><ul>${li(N.pickups.map(x=>`<b>${esc(x.name)}</b> ${esc(x.pos)} → ${esc(x.tab)} <span class="mute small">(${x.add.type==='waiver'?'waivers':'free agent'}, week ${esc(x.add.week)})</span>`))}</ul>`);
-  if (N.gone.length) parts.push(`<h3>On the sheet but no longer rostered</h3><p class="mute small">Dropped players. Remove them from the sheet${N.gone.some(g=>g.guaranteed)?', and log a cap penalty for any guaranteed years':''}.</p><ul>${li(N.gone.map(x=>`<b>${esc(x.name)}</b> · ${esc(x.tab)} · ${x.left} yr left${x.guaranteed?` <span class="over">· ${x.guaranteed} guaranteed yr → penalty</span>`:''}`))}</ul>`);
-  if (N.typos.length) parts.push(`<h3>Spelling differences (matched automatically)</h3><ul>${li(N.typos.map(x=>`${esc(x.tab)}: “${esc(x.sheet)}” = ${esc(x.sleeper)}`))}</ul>`);
-  return `<details class="card check"${N.unknown.length?' open':''}><summary><h3>Sheet check <span class="pill ${N.unknown.length?'hot':''}">${N.unknown.length+N.wrongTab.length+N.pickups.length+N.gone.length} to tidy</span></h3>
-    <span class="mute small">For the commish: where the contract sheet and Sleeper disagree.</span></summary>
-    ${parts.join('') || '<p>The sheet matches Sleeper.</p>'}</details>`;
+    <p class="mute small" style="margin:-4px 0 12px">${cap.limit}-year cap, kept automatically from Sleeper: pickups get 1-year deals, drops void the deal and leave dead cap for guaranteed years, trades move the deal. IR counts.</p>
+    ${attention(cap)}${rows}
+    <h2>Latest cap moves</h2><div class="card"><ul class="log">${recent || '<li class="mute">Nothing since the contracts were frozen on '+esc(new Date(cap.asOf).toLocaleDateString())+'.</li>'}</ul></div>
+    <a class="card link" href="#commish">${isCommish()?'Commish tools':'Commish? Unlock editing'} <span>›</span></a>`;
 }
 
 async function vTeam(rid){
   const t = S.teams[rid]; if (!t) return '<p class="empty">Team not found.</p>';
-  let cap = null; try { cap = await loadCap(); } catch {}
-  const head = `<a class="back" href="#standings">‹ Standings</a>
+  const head = `<a class="back" href="#cap">‹ Cap</a>
     <div class="card" style="display:flex;gap:12px;align-items:center;margin-top:6px">${av(t)}<div><h2 style="margin:0">${esc(t.name)}</h2>
     <span class="mute">${esc(t.owner)} · seed ${t.seed} · ${t.wins}-${t.losses}${t.ties?'-'+t.ties:''} · ${pts(t.pf)} PF</span></div></div>`;
-  const r = t.roster, ir = new Set(r.reserve||[]), starters = new Set(r.starters||[]);
-  if (!cap){
-    return head + '<p class="err">The contract sheet didn\'t load, so contracts are hidden.</p>';
-  }
-  const T = cap.teams[rid], Y = cap.years.slice(0,4), y = cap.season;
-  const ids = (r.players||[]).slice().sort((a,b)=>(T.res[b].years[y]||0)-(T.res[a].years[y]||0) || player(a)[0].localeCompare(player(b)[0]));
-  const row = id => {
-    const p = player(id), c = T.res[id], yrs = c.years[y]||0, g = Math.max(0, yrs-2);
-    const tags = [ir.has(id)?'<span class="pill hot">IR</span>':'', c.ext?'<span class="pill">Extended</span>':'',
-      c.src==='pickup'?`<span class="pill">Pickup · 1 yr</span>`:'', c.src==='other'?`<span class="pill">On ${esc(c.tab)}'s tab</span>`:'',
-      c.src==='unknown'?'<span class="pill hot">No contract yet</span>':''].join(' ');
+  let cap; try { cap = await loadCap(); } catch(e) { return head + `<p class="err">Contracts didn't load: ${esc(e.message)}</p>`; }
+  const T = cap.teams[rid], Y = cap.years.slice(0,4), y = cap.season, C = isCommish();
+  const rows = T.rows.slice().sort((a,b)=>b.y[y]-a.y[y] || player(a.pid)[0].localeCompare(player(b.pid)[0]));
+  const row = x => {
+    const p = player(x.pid), c = x.c, g = Cap.deadFor(x.y[y]);
+    const tags = [x.ir?'<span class="pill hot">IR</span>':'', c?.ext?'<span class="pill">Extended</span>':'',
+      c?.from==='pickup'?'<span class="pill">Pickup</span>':'', !x.y[y]?'<span class="pill hot">Unsigned</span>':''].join(' ');
     return `<tr><td class="pl"><b>${esc(p[0])}</b> <span class="mute small">${esc(p[1])} ${esc(p[2])}</span> ${tags}
-      ${g?`<div class="mute small">Cutting him: 1-yr penalty for ${y}${g>1?'–'+(y+g-1):''}</div>`:''}</td>
-      ${Y.map(yy=>`<td>${c.years[yy]||'<span class="mute">–</span>'}</td>`).join('')}</tr>`;
+      ${g?`<div class="mute small">Cutting him: ${g}-yr dead cap</div>`:''}
+      ${C?`<button class="mini" data-edit="${esc(x.pid)}" data-rid="${rid}">Edit</button>`:''}</td>
+      ${Y.map(yy=>`<td>${x.y[yy]||'<span class="mute">–</span>'}</td>`).join('')}</tr>`;
   };
-  const penRow = Y.some(yy=>T.penalty[yy]) ? `<tr><td class="pl">Cap penalties</td>${Y.map(yy=>`<td>${T.penalty[yy]||''}</td>`).join('')}</tr>` : '';
+  const dead = T.dead.map(d=>`<tr class="deadrow"><td class="pl"><b>Dead cap</b>${d.pid?' · '+esc(player(d.pid)[0]):''}<div class="mute small">${esc(d.why)}</div></td>
+    ${Y.map(yy=>`<td>${d.y[yy]||'<span class="mute">–</span>'}</td>`).join('')}</tr>`).join('');
+  const log = T.log.map(l=>`<li><span class="mute small">${when(l.when)}</span> ${esc(l.text)}${C&&l.kind==='edit'&&canWrite()&&l.ref?` <button class="mini" data-del="${esc(l.ref)}">Undo</button>`:''}</li>`).join('');
   return head + `<div class="card capsum"><div><span class="mute small">${y} cap used</span><b class="${T.room<0?'over':''}">${T.used[y]}<span class="mute">/${cap.limit}</span></b></div>
       <div><span class="mute small">Room</span><b class="${T.room<0?'over':''}">${T.room}</b></div>
       <div><span class="mute small">${y+1} committed</span><b>${T.used[y+1]}</b></div>${capBar(T.used[y],cap.limit)}</div>
+    ${C?`<div class="btns"><button class="btn ghost" data-new="contract" data-rid="${rid}">Set a contract</button><button class="btn ghost" data-new="dead" data-rid="${rid}">Add dead cap</button></div>`:''}
     <h3 style="margin:18px 0 6px">Contracts</h3>
     <div class="scroll"><table class="ctab"><thead><tr><th>Player</th>${Y.map(yy=>`<th>${yy}</th>`).join('')}</tr></thead><tbody>
-    ${ids.map(row).join('')}${penRow}<tr class="tot"><td class="pl">Total</td>${Y.map(yy=>`<td>${T.used[yy]}</td>`).join('')}</tr></tbody></table></div>
-    <p class="mute small">From the ${esc(T.tab||'')} tab of the contract sheet. Years shown are what's left on each deal in that season.</p>`;
+    ${rows.map(row).join('')}${dead}<tr class="tot"><td class="pl">Total</td>${Y.map(yy=>`<td>${T.used[yy]}</td>`).join('')}</tr></tbody></table></div>
+    <p class="mute small">Years left on each deal in that season. IR players count.</p>
+    <h3 style="margin:18px 0 6px">Cap history</h3><div class="card"><ul class="log">${log || '<li class="mute">No changes since the contracts were frozen.</li>'}</ul></div>`;
+}
+
+async function vCommish(){
+  const C = S.cfg.cap || {}, pass = store.get('pass');
+  let cap = null; try { cap = await loadCap(); } catch {}
+  const via = {script:'Connected to the edit log (in-app editing works).', sheet:'Reading the App Ledger tab. In-app editing needs the Apps Script set up.',
+    missing:'The App Ledger tab doesn\'t exist yet.', none:'The edit log isn\'t connected.'}[S.ledgerVia] || '';
+  const led = (cap?.ledger || []).slice().reverse().map(r=>`<li><span class="mute small">${esc(r.When||'no date')}</span><br><b>${esc(r.Type)}</b> · ${esc(r.Team)}${r.Player?' · '+esc(r.Player):''}${r.Years!==''?' · '+esc(r.Years)+' yrs':''}${r.Season?' from '+esc(r.Season):''}${r.Note?' · '+esc(r.Note):''}
+    ${pass&&canWrite()&&r.Id?` <button class="mini" data-del="${esc(r.Id)}">Delete</button>`:''}</li>`).join('');
+  return `<a class="back" href="#cap">‹ Cap</a><h2>Commish tools</h2>
+    <div class="card">${pass ? `<p>Editing is unlocked on this phone.</p><button class="btn ghost" id="lock">Lock</button>`
+      : `<form id="passForm"><label for="pass" class="small mute">Commish passcode</label><input id="pass" type="password" autocomplete="current-password" class="search" style="margin:6px 0 10px">
+         <button class="btn" type="submit">Unlock editing</button></form>`}
+      <p class="mute small">${esc(via)}</p></div>
+    ${pass?`<div class="btns"><button class="btn ghost" data-new="contract">Set a contract</button><button class="btn ghost" data-new="dead">Add dead cap</button></div>`:''}
+    <h3 style="margin:18px 0 6px">Edit log</h3><div class="card"><ul class="log">${led || '<li class="mute">No edits yet.</li>'}</ul></div>
+    <div class="card"><h3>What edits do</h3><ul class="small">
+      <li><b>Contract:</b> sets a player's years left, starting in a season. Use it to sign rookies, fix a deal, or handle anything odd.</li>
+      <li><b>Extension:</b> same as Contract, and marks him Extended.</li>
+      <li><b>Dead cap:</b> adds a penalty that counts down each season like a contract.</li>
+      <li><b>Clear dead cap:</b> removes a team's dead cap for a player, for example when he retires.</li>
+      <li><b>Void:</b> wipes a contract with no dead cap.</li></ul>
+      <p class="mute small">Edits apply in date order alongside Sleeper's moves. You can also type rows straight into the App Ledger tab of the sheet.</p></div>`;
+}
+
+/* ----- commish edit dialog ----- */
+function openEditor(opt){
+  const C = S.cfg.cap, cap = S.cap, y = cap?.season || +S.league.season;
+  const tabs = S.seeds.map(t=>[t.rid, cap?.teams[t.rid]?.tab || t.tab]);
+  const rid = +opt.rid || S.seeds[0].rid, pid = opt.pid, cur = pid && cap ? cap.left(cap.teams[rid]?.rows.find(r=>r.pid===pid)?.c, y) : '';
+  const dead = opt.type === 'dead';
+  const d = document.createElement('dialog'); d.id = 'dlg';
+  d.innerHTML = `<form method="dialog" id="edForm"><h2>${dead?'Add dead cap':pid?'Edit '+esc(player(pid)[0]):'Set a contract'}</h2>
+    <label>Type<select id="edType">${(dead?['Dead cap']:['Contract','Extension','Void','Clear dead cap']).map(o=>`<option>${o}</option>`).join('')}</select></label>
+    <label>Team<select id="edTeam">${tabs.map(([r,tb])=>`<option value="${esc(tb)}" ${r===rid?'selected':''}>${esc(tb)} · ${tName(r)}</option>`).join('')}</select></label>
+    <label>Player${dead?' (optional)':''}<input id="edPlayer" list="edList" value="${pid?esc(player(pid)[0]):''}" autocomplete="off"></label>
+    <datalist id="edList">${(S.teams[rid]?.roster.players||[]).map(p=>`<option value="${esc(player(p)[0])}">`).join('')}</datalist>
+    <div class="two"><label>Years<input id="edYears" type="number" min="0" max="10" inputmode="numeric" value="${dead?'1':esc(cur||'')}"></label>
+    <label>Starting season<input id="edSeason" type="number" inputmode="numeric" value="${y}"></label></div>
+    <label>Note<input id="edNote" placeholder="${dead?'Why':'Optional'}"></label>
+    <p id="edMsg" class="small mute">${canWrite()?'':'In-app saving isn\'t set up yet, so add this row to the App Ledger tab yourself.'}</p>
+    <div class="btns"><button class="btn" id="edSave" value="save">${canWrite()?'Save':'Show the row'}</button><button class="btn ghost" value="cancel" formnovalidate>Cancel</button></div></form>`;
+  document.body.append(d); d.showModal();
+  d.addEventListener('close', ()=>d.remove());
+  d.querySelector('#edForm').addEventListener('submit', async e=>{
+    if (e.submitter?.value !== 'save') return;
+    e.preventDefault();
+    const v = id => d.querySelector(id).value.trim();
+    const row = {type:v('#edType'), team:v('#edTeam'), player:v('#edPlayer'), years:v('#edYears'), season:v('#edSeason'), note:v('#edNote')};
+    const msg = d.querySelector('#edMsg');
+    if (!canWrite()){ msg.textContent = [new Date().toISOString(), row.type, row.team, row.player, row.years, row.season, row.note].join(' | '); return; }
+    msg.textContent = 'Saving…'; d.querySelector('#edSave').disabled = true;
+    try { await Cap.writeLedger(S.cfg.cap, store.get('pass'), {action:'add', ...row}); d.close(); S.cap = null; render(); }
+    catch(err){ msg.textContent = err.message; d.querySelector('#edSave').disabled = false; }
+  });
+  d.querySelector('#edTeam').addEventListener('change', e=>{
+    const r = S.seeds.find(t=>(cap?.teams[t.rid]?.tab||t.tab)===e.target.value)?.rid;
+    d.querySelector('#edList').innerHTML = (S.teams[r]?.roster.players||[]).map(p=>`<option value="${esc(player(p)[0])}">`).join('');
+  });
 }
 
 async function vMoves(){
+  const cap = await loadCap().catch(()=>null);
+  const fx = id => (cap?.log || []).filter(l=>l.ref===id && l.kind!=='trade');
   const list = (await moves(S.week) || []).filter(x=>x.status==='complete').sort((a,b)=>b.created-a.created);
   const item = x => {
     const by = {};
@@ -269,14 +339,15 @@ async function vMoves(){
     for (const pk of x.draft_picks||[]) (by[pk.owner_id] ??= {a:[],d:[],pk:[]}, by[pk.owner_id].pk ??= []).push(`${pk.season} round ${pk.round} pick`);
     const label = {trade:'Trade', waiver:'Waiver', free_agent:'Free agent'}[x.type] || x.type;
     const bid = x.settings?.waiver_bid != null ? ` · $${esc(x.settings.waiver_bid)} FAAB` : '';
-    const deal = x.type !== 'trade' && x.adds ? ' · 1-yr deal' : '';
+    const deal = '';
     return `<div class="card tx"><div class="mute small"><span class="pill ${x.type==='trade'?'hot':''}">${esc(label)}</span>
       ${new Date(x.created).toLocaleString(undefined,{weekday:'short',hour:'numeric',minute:'2-digit'})}${bid}${deal}</div>`+
       Object.entries(by).map(([rid,v])=>`<p><span class="who">${tName(rid)}</span><br>`+
         v.a.map(p=>`<span class="add">+ ${esc(player(p)[0])}</span> <span class="mute small">${esc(player(p)[1])}</span>`).join('<br>')+
         (v.a.length&&v.d.length?'<br>':'')+
         v.d.map(p=>`<span class="drop">− ${esc(player(p)[0])}</span> <span class="mute small">${esc(player(p)[1])}</span>`).join('<br>')+
-        (v.pk||[]).map(s=>`<br><span class="add">+ ${esc(s)}</span>`).join('')+'</p>').join('')+'</div>';
+        (v.pk||[]).map(s=>`<br><span class="add">+ ${esc(s)}</span>`).join('')+'</p>').join('')+
+      (fx(x.transaction_id).length ? `<p class="capfx small">${fx(x.transaction_id).map(l=>esc(l.text)).join('<br>')}</p>` : '')+'</div>';
   };
   return weekBar('Moves') + (list.map(item).join('') || '<p class="empty">No completed moves this week.</p>');
 }
@@ -285,7 +356,7 @@ let ruleCat = 'All', ruleQ = '';
 function vRules(){
   const rules = S.cfg.rules || [], cats = ['All', ...new Set(rules.map(r=>r.category).filter(Boolean)), ...(S.cfg.rulings?.length?['Rulings']:[])];
   const links = [S.cfg.bylawsUrl && `<a href="${esc(S.cfg.bylawsUrl)}" target="_blank" rel="noopener">Full by-laws</a>`,
-    S.cfg.cap?.sheetId && `<a href="https://docs.google.com/spreadsheets/d/${esc(S.cfg.cap.sheetId)}/edit" target="_blank" rel="noopener">Contract sheet</a>`].filter(Boolean).join(' · ');
+    S.cfg.cap?.sheetId && `<a href="https://docs.google.com/spreadsheets/d/${esc(S.cfg.cap.sheetId)}/edit" target="_blank" rel="noopener">League sheet</a>`].filter(Boolean).join(' · ');
   return `<h2>House rules</h2><p class="mute small" style="margin:0">Our homebrew rules, kept by ${esc(S.cfg.commissioner||'the commish')}. Sleeper doesn't enforce these. ${links}</p>
     <input id="q" class="search" type="search" placeholder="Search the rules" value="${esc(ruleQ)}" aria-label="Search the rules">
     <div class="chips" role="group" aria-label="Category">${cats.map(c=>`<button data-cat="${esc(c)}" aria-pressed="${c===ruleCat}">${esc(c)}</button>`).join('')}</div>
@@ -318,14 +389,14 @@ function vSetup(err){
 }
 
 /* ---------- router ---------- */
-const routes = { home:vHome, matchups:vMatchups, standings:vStandings, cap:vCap, moves:vMoves, rules:vRules };
+const routes = { home:vHome, matchups:vMatchups, standings:vStandings, cap:vCap, moves:vMoves, rules:vRules, commish:vCommish };
 async function render(){
   const h = location.hash.slice(1) || 'home';
-  const tab = h.startsWith('team-') ? 'standings' : (routes[h] ? h : 'home');
-  document.querySelectorAll('#tabs a').forEach(a=>a.toggleAttribute('aria-current', a.dataset.t===(tab==='moves'?'home':tab)));
+  const tab = h.startsWith('team-') ? 'cap' : (routes[h] ? h : 'home');
+  document.querySelectorAll('#tabs a').forEach(a=>a.toggleAttribute('aria-current', a.dataset.t===({moves:'home',commish:'cap'}[tab]||tab)));
   if (tab === 'rules'){ view.innerHTML = vRules(); drawRules(); return; }
   if (!S.league){ view.innerHTML = vSetup(S.err); return; }
-  if (tab === 'cap' || h.startsWith('team-')) view.innerHTML = '<p class="empty">Reading the contract sheet…</p>';
+  if (tab === 'cap' || tab === 'commish' || h.startsWith('team-')) view.innerHTML = '<p class="empty">Working out the cap…</p>';
   try {
     const html = h.startsWith('team-') ? await vTeam(h.slice(5)) : await routes[tab]();
     if ((location.hash.slice(1) || 'home') === h) view.innerHTML = html;
@@ -339,10 +410,21 @@ view.addEventListener('click', e=>{
   if (b.id==='prev' || b.id==='next'){
     S.week = Math.max(1, Math.min(lastWeek(), S.week + (b.id==='next'?1:-1))); render();
   }
+  if (b.dataset.edit){ openEditor({pid:b.dataset.edit, rid:b.dataset.rid}); return; }
+  if (b.dataset.new){ openEditor({type:b.dataset.new, rid:b.dataset.rid}); return; }
+  if (b.dataset.del){ if (!confirm('Delete this edit?')) return; b.disabled = true;
+    Cap.writeLedger(S.cfg.cap, store.get('pass'), {action:'delete', id:b.dataset.del}).then(()=>{ S.cap = null; render(); })
+      .catch(err=>{ b.disabled = false; alert(err.message); }); return; }
+  if (b.id==='lock'){ store.set('pass', null); try{localStorage.removeItem('pass')}catch{} render(); return; }
   if (b.dataset.cat){ ruleCat = b.dataset.cat; view.querySelectorAll('[data-cat]').forEach(x=>x.setAttribute('aria-pressed', x===b)); drawRules(); }
 });
 view.addEventListener('input', e=>{ if (e.target.id==='q'){ ruleQ = e.target.value; drawRules(); } });
 view.addEventListener('submit', async e=>{
+  if (e.target.id==='passForm'){
+    e.preventDefault(); const pw = $('#pass').value; if (!pw) return;
+    if (canWrite()){ try { await Cap.writeLedger(S.cfg.cap, pw, {action:'check'}); } catch(err){ alert(err.message); return; } }
+    store.set('pass', pw); render(); return;
+  }
   if (e.target.id!=='setupForm') return;
   e.preventDefault();
   const v = $('#lid').value.replace(/\D/g,'');

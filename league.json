@@ -3,34 +3,64 @@
   "leagueId": "1385774392843177984",
   "commissioner": "Dan (DR)",
   "bylawsUrl": "https://docs.google.com/document/d/13-JTEJuUPNGXerKZa3ppugd8RJc-0iFwTic0texPdjg/edit",
-
   "cap": {
     "limit": 34,
     "freeAgentYears": 1,
+    "snapshot": "contracts.json",
     "sheetId": "1MYpUbmA1HFSZh3hfHm3PZCD3W9gED9xQ__FrxGDJPP8",
+    "ledgerTab": "App Ledger",
+    "appsScriptUrl": "",
     "owners": {
-      "735771372873240576": { "tab": "DR", "gid": "0" },
-      "740995002905288704": { "tab": "Miller", "gid": "1657043630" },
-      "422072208043540480": { "tab": "Paul", "gid": "1808326061" },
-      "793537340185374720": { "tab": "Shelly", "gid": "1824259022" },
-      "496100358313996288": { "tab": "Zack", "gid": "980925072" },
-      "741830308315795456": { "tab": "Ryan", "gid": "357993448" },
-      "741830504143601664": { "tab": "Billy", "gid": "1238179617" },
-      "807685850866503680": { "tab": "Alec", "gid": "1813500925" },
-      "741830222634450944": { "tab": "Nick", "gid": "664594388" },
-      "741831358837862400": { "tab": "DS", "gid": "412610640" }
-    },
-    "contracts": [],
-    "penalties": []
+      "735771372873240576": {
+        "tab": "DR"
+      },
+      "740995002905288704": {
+        "tab": "Miller"
+      },
+      "422072208043540480": {
+        "tab": "Paul"
+      },
+      "793537340185374720": {
+        "tab": "Shelly"
+      },
+      "496100358313996288": {
+        "tab": "Zack"
+      },
+      "741830308315795456": {
+        "tab": "Ryan"
+      },
+      "741830504143601664": {
+        "tab": "Billy"
+      },
+      "807685850866503680": {
+        "tab": "Alec"
+      },
+      "741830222634450944": {
+        "tab": "Nick"
+      },
+      "741831358837862400": {
+        "tab": "DS"
+      }
+    }
   },
-
   "lottery": [
-    { "place": "Toilet Bowl champion", "chances": 23 },
-    { "place": "Toilet Bowl runner-up", "chances": 18 },
-    { "place": "Toilet Bowl 3rd place", "chances": 14 },
-    { "place": "Toilet Bowl 4th place", "chances": 10 }
+    {
+      "place": "Toilet Bowl champion",
+      "chances": 23
+    },
+    {
+      "place": "Toilet Bowl runner-up",
+      "chances": 18
+    },
+    {
+      "place": "Toilet Bowl 3rd place",
+      "chances": 14
+    },
+    {
+      "place": "Toilet Bowl 4th place",
+      "chances": 10
+    }
   ],
-
   "announcements": [
     {
       "date": "2026-12-17",
@@ -38,20 +68,19 @@
       "body": "The Toilet Bowl **rewards winners**. Whoever wins it gets the best odds in the draft lottery, so set your lineup. The league loser was already decided: it's the **lowest seed at the end of the regular season**."
     }
   ],
-
   "rules": [
     {
       "id": "cap",
       "category": "Salary cap",
       "title": "The cap is 34 years",
       "summary": "Each player's contract length counts against your cap. All your contracts together can't go over 34 years.",
-      "details": "- A player on a 3-year deal costs **3** this season, then 2 next season, then 1.\n- The Cap tab shows each team's total live, from the contract sheet and the Sleeper rosters.\n- Players on **IR count against the cap** while they're hurt. This keeps people from stashing injured players for free, so leave yourself room to sign a replacement off waivers."
+      "details": "- A player on a 3-year deal costs **3** this season, then 2 next season, then 1.\n- The app keeps the cap **automatically** from Sleeper. The Cap tab shows every team live.\n- Players on **IR count against the cap** while they're hurt. This keeps people from stashing injured players for free, so leave yourself room to sign a replacement off waivers."
     },
     {
       "id": "fa-deals",
       "category": "Salary cap",
       "title": "Pickups get 1-year deals",
-      "summary": "Anyone you add from waivers or free agency is signed to a 1-year deal.",
+      "summary": "Anyone you add from waivers or free agency gets a 1-year deal automatically.",
       "details": "Waiver adds can still be your offseason extension, but extending a pickup added **after Week 6** costs a draft pick (see Waiver extension penalty)."
     },
     {
@@ -72,8 +101,8 @@
       "id": "guaranteed",
       "category": "Salary cap",
       "title": "Guaranteed years and cutting players",
-      "summary": "On any deal longer than 2 years, every year except the last two is guaranteed. Cutting the player leaves a 1-year cap penalty for each guaranteed year.",
-      "details": "Releasing a player voids his non-guaranteed years.\n\nExample: you cut a player with 5 years left. The last 2 years void, and you take a **1-year cap penalty in each of the next 3 seasons**.\n\nThe team page shows what cutting each player would cost. A player who retires with guaranteed years left leaves no penalty."
+      "summary": "On a deal longer than 2 years, every year except the last two is guaranteed. Cut the player and the guaranteed years stay on your cap as dead cap.",
+      "details": "Dropping a player voids his contract. If he had **more than 2 years left**, the guaranteed years become dead cap, which counts down each season like a contract:\n\n- **3 years left:** 1 year of dead cap this season.\n- **4 years left:** 2 this season, then 1 next season.\n- **5 years left:** 3 this season, then 2, then 1.\n\nThe app does this automatically, and each team page shows what cutting a player would cost. A player who retires leaves no dead cap. The commish clears it."
     },
     {
       "id": "draft-contracts",
@@ -82,7 +111,6 @@
       "summary": "After the draft, sign every player in your draft class to a contract by Week 1.",
       "details": "Suspended players still need a normal contract. If a player retires, his team keeps his rights. If he comes back, you can keep him on his existing contract or let him go to the draft or waivers."
     },
-
     {
       "id": "league-loser",
       "category": "Loser & Toilet Bowl",
@@ -118,7 +146,6 @@
       "summary": "Extending a waiver pickup who was added after Week 6 costs you a draft pick.",
       "details": "- Extend for 1 year: lose your **4th**.\n- Extend for 2 years: lose your **3rd**.\n- Extend for 3+ years: lose your **2nd**.\n\nThis keeps the draft class strong and stops losing teams from dumping veterans for hurt young players late in the season."
     },
-
     {
       "id": "roster",
       "category": "Roster",
@@ -140,7 +167,6 @@
       "summary": "Can't set your lineup? Message the commish before kickoff with the changes you want, and they'll be made, even after the game starts.",
       "details": "Players lock at kickoff, wherever they are, including the bench. The commish will tell your opponent about any changes made for you."
     },
-
     {
       "id": "waivers",
       "category": "Waivers & trades",
@@ -155,7 +181,6 @@
       "summary": "The trade deadline is the end of Week 11. You can trade players and picks from the next 3 drafts.",
       "details": "- Trading a future pick commits you to the league through that season.\n- An offseason trade can't include players on expiring deals.\n- **Vetoes:** 75% of owners, not counting the two in the trade, can cancel it.\n- The commish processes trades as soon as they can. Ask if you need one done faster."
     },
-
     {
       "id": "playoffs",
       "category": "Playoffs",
@@ -163,7 +188,6 @@
       "summary": "6 teams make it, and the top 2 seeds get a bye. The bracket reseeds every round.",
       "details": "Seeding tiebreakers, in order: **points for**, then head to head, then a contest the commish picks (bowling, axe throwing, etc.)."
     },
-
     {
       "id": "scoring",
       "category": "Scoring",
@@ -171,7 +195,6 @@
       "summary": "1 point per catch, 4 points per passing TD, 6 per rushing or receiving TD. Every yard counts.",
       "details": "- **Passing:** 0.04 per yard (1 per 25 yards), 4 per TD, −2 per interception, 2 per 2-point conversion.\n- **Rushing and receiving:** 0.1 per yard, 6 per TD, 1 per reception, 2 per 2-point conversion.\n- **Fumbles:** −1, and another −1 if it's lost.\n- **Kickers:** 3 per field goal, plus 0.1 per yard beyond 30. 1 per extra point. −1 for a missed field goal or PAT.\n- **Defense:** 2 per interception, 1 per sack, 2 per safety, 2 per blocked kick, 6 per TD, 1 per forced fumble, 1 per fumble recovery.\n- **Points allowed:** 0 = 10, 1–6 = 8, 7–13 = 5, 14–20 = 3, 21–27 = 1, 28–34 = −2, 35+ = −4.\n\nThe league also plays the **league median** every week, so each week counts as two results. Sleeper's records include those."
     },
-
     {
       "id": "money",
       "category": "Money",
@@ -179,7 +202,6 @@
       "summary": "The buy-in, payouts and punishment are agreed before each draft. Paying late costs you draft picks.",
       "details": "These are the numbers in the 2024 by-laws, which may be out of date:\n\n- **Buy-in:** $80, due by the end of the regular season.\n- **Payouts:** 1st place $500, 2nd place $155, highest score each week $17.50.\n- **Late payment:** lose your 3rd if you're late into the new year, upgraded to your 1st after March. After that comes a warning letter, then removal from the league."
     },
-
     {
       "id": "changes",
       "category": "League",
@@ -195,6 +217,5 @@
       "details": "- **Expansion:** the top 4 teams protect 2 QB, 2 RB, 2 WR and 1 TE. Other teams protect 2 QB, 3 RB, 3 WR and 1 TE. The last-place team is exempt. The new team takes at most 1 player from each team and picks last in its first draft.\n- **Owner leaves mid-season:** the commish runs the team with no trades or adds, unless it can't field a lineup. After the season, its contracts void."
     }
   ],
-
   "rulings": []
 }

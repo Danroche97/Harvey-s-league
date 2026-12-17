@@ -46,27 +46,54 @@ The examples in `league.json` are placeholders, so replace them with your real r
 - **Rules:** the by-laws as a searchable rulebook
 - **Moves** (linked from Home): trades, waivers and free-agent pickups by week
 
-## How the salary cap works in the app
+## How the salary cap works
 
-The app reads the **contract sheet live**, one tab per owner. You keep managing contracts in Google Sheets exactly as before, and the app picks up changes when anyone opens it or taps refresh.
+The app keeps the cap **automatically**. You don't need to maintain per-owner contract tabs any more.
 
-- It matches each sheet row to the player on that owner's Sleeper roster, and catches typos like "Bucky Irivng".
-- **IR players count** against the cap.
-- A waiver or free-agent pickup that isn't on the sheet yet counts as a **1-year deal**.
-- A player who is on another owner's tab (traded, sheet not updated yet) still counts, and gets flagged.
-- A player with no contract anywhere is flagged **No contract yet**.
-- The app adds up the rows itself and doesn't rely on the sheet's **Total** cells.
+1. **Starting point:** `contracts.json` holds every rostered player's contract as of Dec 17, 2026. It was built from the old contract sheet, with in-season pickups at 1 year.
+2. **Sleeper moves after that are applied automatically, in order:**
+   - **Waiver or free-agent add:** a 1-year deal.
+   - **Drop:** the contract is voided. If he had more than 2 years left, the guaranteed years stay as **dead cap** and count down each season: 3 years left = 1 dead this season, 4 = 2 then 1, 5 = 3, 2, 1.
+   - **Trade:** the contract moves with the player.
+3. **Commish edits** handle everything else: rookie signings, extensions, penalties and odd cases.
 
-**Sheet check** (bottom of the Cap tab) lists everything to tidy: pickups to add, dropped players to remove (flagging guaranteed years that would create a cap penalty), rows on the wrong tab, and spelling differences.
+Contracts tick down by themselves each season. When Sleeper rolls the league over to 2027, the app follows the new league back to this one, so nothing is lost. **IR players count** against the cap.
 
-The sheet must stay shared as **"Anyone with the link can view"**, or the app can't read it.
+The Cap tab shows each team, a **Needs the commish** box (unsigned rookies, expired deals, edit rows it couldn't understand) and the latest cap moves. Each team page shows contracts by year, dead cap, what cutting each player would cost, and the team's cap history.
 
-**Settings in `league.json` → `cap`:**
-- `limit`: 34
-- `freeAgentYears`: default deal for pickups (1)
-- `owners`: which sheet tab belongs to which Sleeper user (by user id), with the tab's `gid` (the number after `gid=` in the tab's URL). Update this if an owner changes or you add a tab.
-- `contracts`: contracts for players who aren't on the sheet, e.g. `{ "player": "Isiah Pacheco", "years": { "2026": 2, "2027": 1 } }`
-- `penalties`: dead cap from cutting guaranteed years, e.g. `{ "tab": "Shelly", "season": 2027, "years": 1, "note": "Cut X" }`
+### Commish edits
+
+Edits live in an **App Ledger** tab of the league Google Sheet. Each row has these columns:
+
+| When | Type | Team | Player | Years | Season | Note | Id |
+|---|---|---|---|---|---|---|---|
+
+- **Type:** `Contract`, `Extension`, `Dead cap`, `Clear dead cap` or `Void`
+- **Team:** the owner's short name: DR, Miller, Paul, Shelly, Zack, Ryan, Billy, Alec, Nick or DS
+- **Years** are years left starting in **Season** (blank means the current season). An extension that starts next season leaves the current deal running until then.
+- Rows apply in **When** order alongside Sleeper's moves. Rows with no date apply last.
+
+**Edit from the app (recommended).** This is a one-time setup of about 5 minutes:
+1. Open the league Google Sheet → **Extensions → Apps Script**.
+2. Paste in `apps-script.gs` from this folder, and change `PASSCODE` at the top.
+3. Choose `setup` in the function menu and click **Run**. Approve the permissions. This creates the App Ledger tab.
+4. Click **Deploy → New deployment → Web app**. Set *Execute as* to **Me** and *Who has access* to **Anyone**.
+5. Put the Web app URL in `league.json` → `cap` → `appsScriptUrl`.
+6. In the app, go to **Cap → Commish? Unlock editing** and enter your passcode.
+
+After that, **Edit**, **Set a contract** and **Add dead cap** buttons appear on team pages, and **Undo** appears on your past edits. Everyone can read the edit log. Only the passcode can change it.
+
+**Or type rows straight into the App Ledger tab.** This works even without the script, though you still need to run `setup` once, or create the tab with the headers above.
+
+The sheet must stay shared as **"Anyone with the link can view."**
+
+### Re-freezing the starting point
+
+Normally you never need this. If the starting point ever has to be rebuilt, edit `contracts.json` (`L` = years left in `season`, `r` = Sleeper roster id), or ask for a fresh snapshot.
+
+### Tests
+
+`node tests/cap.test.js` checks the cap rules: pickups, the 3, 4 and 5-year dead-cap cases, trades, extensions and each edit type.
 
 Data comes from Sleeper's public read-only API, which needs no login. Player names are cached on each phone for a day.
 
