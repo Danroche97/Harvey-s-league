@@ -111,15 +111,33 @@ const av = t => t?.avatar ? `<img class="av" alt="" loading="lazy" src="${AVATAR
 const tName = rid => esc(S.teams[rid]?.name || 'Team '+rid);
 const loserTeam = () => S.seeds[S.seeds.length-1];
 
-function matchupCard(pair, open){
+/* Weekly position ranks among every rostered player (starters and bench), in league scoring.
+   Top N at each position get a tinted square; the best at each position gets the fire treatment. */
+const TOP_N = {QB:5, RB:10, WR:10, TE:5, K:5, DEF:5};
+function weekRanks(list){
+  const by = {};
+  for (const m of list||[]) for (const [id, v] of Object.entries(m.players_points||{})){
+    const pos = player(id)[1]; if (TOP_N[pos] && v > 0) (by[pos] ??= []).push(v);
+  }
+  const cut = {};
+  for (const [pos, arr] of Object.entries(by)){ arr.sort((x,y)=>y-x); cut[pos] = {best:arr[0], nth:arr[Math.min(TOP_N[pos], arr.length)-1], all:arr}; }
+  return (id, v) => { const pos = player(id)[1], c = cut[pos];
+    if (!c || !(v > 0) || v < c.nth) return null;
+    return {pos, rank: c.all.indexOf(v) + 1, fire: v === c.best}; };
+}
+const rankLegend = () => `<p class="legend mute" title="Ranked against every rostered player that week, in league scoring"><span class="hl">Top 5 QB/TE/K/DEF · top 10 RB/WR</span><span class="hl fire">#1 at position</span></p>`;
+
+function matchupCard(pair, open, rank){
   const [a,b] = pair, lead = (b && b.points > a.points) ? b : a;
   const side = m => m ? `<div class="side ${m===lead && m.points>0 ? 'lead':''}"><div class="who">${av(S.teams[m.roster_id])}
       <span class="nm">${tName(m.roster_id)}</span></div><span class="pts">${pts(m.points)}</span></div>` : '<div class="side mute"><div class="who"><span class="nm">Bye</span></div></div>';
   const pos = S.league?.roster_positions || [];
   const lineup = m => !m ? '<ol></ol>' : '<ol>'+(m.starters||[]).map((id,i)=>{
       const p = player(id), slot = (pos[i]||'').replace('SUPER_FLEX','SF').replace('REC_FLEX','RF').replace('WRRB_FLEX','W/R');
-      return id==='0' ? `<li><span class="pos">${esc(slot)}</span><span class="mute">Empty</span></li>`
-        : `<li><span class="pos">${esc(slot)}</span><span>${esc(p[0])}</span><span>${pts(m.starters_points?.[i])}</span></li>`;
+      if (id==='0') return `<li><span class="pos">${esc(slot)}</span><span class="mute">Empty</span></li>`;
+      const v = m.starters_points?.[i], r = rank && rank(id, v);
+      const cls = r ? ` class="hl p-${r.pos}${r.fire?' fire':''}" title="${r.fire?'Best':'#'+r.rank} ${r.pos} this week"` : '';
+      return `<li${cls}><span class="pos">${esc(slot)}</span><span>${esc(p[0])}</span><span>${pts(v)}</span></li>`;
     }).join('')+'</ol>';
   return `<details class="card mu" ${open?'open':''}><summary>${side(a)}${side(b)}</summary>
     <div class="lineups">${lineup(a)}${lineup(b)}</div></details>`;
@@ -210,7 +228,7 @@ async function vHome(){
       <div class="card lo"><span class="mute small">Week ${S.week} low</span><b>${pts(lo.points)}</b>${tName(lo.roster_id)}</div></div>`;
   }
   if (postseason()) h += await bracket(S.lb, 'Toilet Bowl', 'Winning this gets you the best lottery odds.');
-  else h += `<h2>Week ${S.week} matchups</h2>` + (pairUp(list).map(p=>matchupCard(p,false)).join('') || '<p class="empty">No matchups this week.</p>');
+  else h += `<h2>Week ${S.week} matchups</h2>` + (pairUp(list).map(p=>matchupCard(p,false,weekRanks(list))).join('') || '<p class="empty">No matchups this week.</p>');
   h += `<a class="card link" href="#moves">This week's moves <span>›</span></a>`;
   const rl = (c.rulings||[]).slice(0,3);
   if (rl.length) h += '<h2>Latest rulings</h2>' + rl.map(r=>`<div class="card"><div class="mute small">${fmtDate(r.date)}</div><h3>${esc(r.title)}</h3>${md(r.body)}</div>`).join('');
@@ -219,7 +237,8 @@ async function vHome(){
 
 async function vMatchups(){
   const list = await matchups(S.week);
-  return weekBar('Matchups') + (pairUp(list).map(p=>matchupCard(p,true)).join('') || '<p class="empty">No matchups for this week.</p>');
+  const rank = weekRanks(list);
+  return weekBar('Matchups') + (list?.length ? rankLegend() : '') + (pairUp(list).map(p=>matchupCard(p,true,rank)).join('') || '<p class="empty">No matchups for this week.</p>');
 }
 
 function weekBar(label){
