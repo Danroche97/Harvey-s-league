@@ -62,6 +62,12 @@ const BOARDS = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 
 for (const [S, fx] of Object.entries(cfg.draftBoardFixes || {})) if (BOARDS[S]) for (const [no, team] of Object.entries(fx)) if (+no){
   const b = BOARDS[S]; b.slots = b.slots.filter(x => x.no !== +no);
   b.slots.push({no:+no, round:Math.ceil(no / 10), slot:(no - 1) % 10 + 1, team, player:null}); b.slots.sort((x, y) => x.no - y.no); }
+// players read off photos of the physical board (data/draft-board-photos.json) name the pick in each cell
+try { const ph = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'draft-board-photos.json'), 'utf8')).seasons || {};
+  for (const [S, x] of Object.entries(ph)) if (BOARDS[S]) for (const [no, player] of Object.entries(x.picks || {})){
+    const b = BOARDS[S], s = b.slots.find(y => y.no === +no);
+    if (s) s.player = player; else b.slots.push({no:+no, round:Math.ceil(no / 10), slot:(no - 1) % 10 + 1, team:null, player});
+    b.slots.sort((p, q) => p.no - q.no); } } catch {}
 const norm = s => (s || '').toLowerCase().replace(/\b(jr|sr|ii|iii|iv)\b\.?/g, '').replace(/[^a-z0-9 ]/g, '').replace(/\s+/g, ' ').trim();
 const grams = s => { const t = norm(s).replace(/ /g, ''), m = new Map(); for (let i = 0; i < t.length - 1; i++){ const g = t.slice(i, i + 2); m.set(g, (m.get(g) || 0) + 1); } return m; };
 const dice = (a, b) => { const A = grams(a), B = grams(b); let n = 0, t = 0; for (const v of A.values()) t += v; for (const v of B.values()) t += v;
