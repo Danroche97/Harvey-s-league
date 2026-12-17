@@ -86,9 +86,9 @@ function findPlayer(boardName){
   return best;
 }
 // pair a team's picks (in their known order) with its board slots, both in order, skipping where needed
-function align(cands, slots){
-  const n = cands.length, m = slots.length, SKIP = 12, INF = 1e9;
-  const cost = (i, j) => cands[i].est != null ? Math.abs(cands[i].est - slots[j].no) : Math.abs(i - j) * 4;
+function align(cands, slots, fit, SKIP = 12){
+  const n = cands.length, m = slots.length, INF = 1e9;
+  const cost = (i, j) => fit ? fit(cands[i], slots[j]) : cands[i].est != null ? Math.abs(cands[i].est - slots[j].no) : Math.abs(i - j) * 4;
   const D = Array.from({length:n + 1}, () => new Array(m + 1).fill(INF)); D[0][0] = 0;
   for (let i = 0; i <= n; i++) for (let j = 0; j <= m; j++){ const d = D[i][j]; if (d >= INF) continue;
     if (i < n && j < m) D[i + 1][j + 1] = Math.min(D[i + 1][j + 1], d + cost(i, j));
@@ -177,6 +177,26 @@ function fromBoard(L, S, board, real, late, ordered, mk, uidOf, burst){
   }
   const unknown = sheetTeams.filter(l => ridOf[l] == null);
   if (unknown.length) warn.push(`${S}: board teams with no Sleeper owner: ${unknown.join(', ')}`);
+  // 2b. The commish sometimes added a player late, but never before he was picked. Where the draft
+  //     had got to when a player was added = the furthest pick among players added before him. If a
+  //     team has a player sitting well past that point (a pick that hadn't come up yet), re-pair
+  //     that team's entered picks with its slots: late is fine, early is not.
+  const EARLY = 6;   // picks were entered in small batches, so a few spots early is normal
+  if (ordered){
+    const lateC = cands.slice(real.length), noOf = c => out.find(p => p.pid === c.pid)?.no || 0;
+    let far = Math.max(0, ...cands.slice(0, real.length).map(noOf)); const at = new Map();
+    for (const c of lateC){ at.set(c, far); far = Math.max(far, noOf(c)); }
+    for (const rid of new Set(lateC.map(c => c.rid))){
+      const cs = lateC.filter(c => c.rid === rid && !board.slots.some(s => s.player && out.some(p => p.pid === c.pid && p.no === s.no)));
+      if (!cs.some(c => used.has(c) && noOf(c) > at.get(c) + EARLY)) continue;
+      for (const c of cs){ const k = out.findIndex(p => p.pid === c.pid); if (k >= 0) out.splice(k, 1); used.delete(c); }
+      const taken = new Set(out.map(p => p.no));
+      const ss = board.slots.filter(s => ridOf[sheetLabel(s.team)] === rid && !s.player && !taken.has(s.no));
+      // too early is the worst fit, but still better than leaving a player off the board
+      const fit = (c, s) => { const d = s.no - at.get(c); return d > EARLY ? 15 + d / 2 : d > 0 ? d : -d / 2; };
+      for (const [i, j] of align(cs, ss, fit, 30)) place(cs[i], ss[j]);
+    }
+  }
   // 3. draft-day adds the board doesn't have: kept, without a number
   for (const c of cands) if (!used.has(c)) out.push(mk({...c, round:null, slot:null}, null));
   for (const w of warn) console.warn('  draft board: ' + w);
