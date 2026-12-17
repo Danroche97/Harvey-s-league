@@ -92,7 +92,7 @@ async function loadSeeds(){
   } catch (e) { console.warn('standings', e); }
 }
 
-// ESPN's Football Power Index: each team's chance to win its division, make the playoffs, win the Super Bowl
+// ESPN's Football Power Index: each team's chance to win its division and make the playoffs
 async function loadFpi(){
   const hit = store.get('fpi', null);
   if (hit && Date.now() - hit.at < 3600e3){ S.fpi = hit.fpi; return; }
@@ -103,7 +103,7 @@ async function loadFpi(){
     for (const t of j.teams || []){
       const v = t.categories.find(c => c.name === 'projections')?.values || [], at = k => +v[keys.indexOf(k)] || 0;
       const div = at('probwindiv'), po = at('probmakeplayoffs');
-      fpi[Sc.team(t.team.abbreviation)] = {div, po, wc: Math.max(0, po - div), sb: at('probwintitle'), makeSb: at('probmaketitlegame'),
+      fpi[Sc.team(t.team.abbreviation)] = {div, po, wc: Math.max(0, po - div),
         rec: `${t.categories.find(c => c.name === 'fpi')?.values?.slice(11, 13).join('-') || ''}`};
     }
     S.fpi = fpi; store.set('fpi', {at: Date.now(), fpi});
@@ -368,7 +368,7 @@ function sheetCheck(){
     <p class="small mute">The app scores every pick from ESPN's final scores and the rules. This lists every finished week where the sheet's total doesn't match. The commish settles each one (see <code>adjustments</code> in config.json).</p><ul class="small">${items.join('') || '<li>Every week matches.</li>'}</ul></details>`;
 }
 
-// Preseason picks: division winners, wild cards (and Super Bowl winners if config.json has them), with the
+// Preseason picks: division winners and wild cards, with the
 // chance each one comes true from ESPN's FPI. A division pick hits if that team wins the division; a wild-card
 // pick hits if that team gets a wild card. A playoff team in the wrong spot still earns 1.
 function spotChance(s, t){
@@ -379,7 +379,7 @@ function spotChance(s, t){
 const pct = x => x == null ? '–' : x >= 99.95 ? '✓' : x < 0.05 ? '✗' : x < 1 ? '<1%' : x > 99 ? '>99%' : Math.round(x) + '%';
 const heat = x => x == null ? '' : x >= 99.95 ? 'o-ats' : x < 0.05 ? 'dead' : x >= 50 ? 'p-hi' : x >= 15 ? 'p-mid' : 'p-lo';
 function viewPreseason(arg){
-  const spots = S.archive?.standings?.playoffPicks || [], ns = names(), sb = S.cfg.superBowlPicks || {};
+  const spots = S.archive?.standings?.playoffPicks || [], ns = names();
   if (!spots.length) return `<h2>Preseason picks</h2><p class="empty">No preseason picks in the sheet.</p>`;
   const who = ns.includes(arg) ? arg : ns.includes(S.me) ? S.me : ns[0];
   let h = `<h2>Preseason picks</h2><p class="small mute">Made before Week 1 and locked for the season. Chances are ESPN's Football Power Index${S.fpi ? '' : ' (loading…)'}: for a division pick, the chance that team wins the division; for a wild card, the chance it gets a wild card.</p>`;
@@ -403,15 +403,12 @@ function viewPreseason(arg){
     }
     h += `</ul>`;
   }
-  if (sb[who]){ const x = S.fpi?.[Sc.team(sb[who])]?.sb; h += `<p class="small mute conf">Super Bowl</p><ul class="fut"><li><span class="spot">Champion</span><b>${esc(sb[who])}</b><span class="bar" aria-hidden="true"><i class="${heat(x)}" style="width:${x == null ? 0 : Math.max(2, x)}%"></i></span><span class="p">${pct(x)}</span></li></ul>`; }
   h += `</div>`;
   // everyone
   h += `<h2>Everyone's picks</h2><div class="gridwrap" tabindex="0" role="region" aria-label="Everyone's preseason picks"><table class="grid fgrid"><thead><tr><th>Spot</th>${ns.map(n => `<th class="${n === S.me ? 'me' : ''}">${esc(n)}</th>`).join('')}</tr></thead><tbody>`;
   for (const s of spots) h += `<tr><th>${esc(s.conf)} ${esc(s.spot.replace(/^(AFC|NFC) /, ''))}</th>${ns.map(n => {
     const x = spotChance(s, s.picks[n])?.hit; return `<td class="${heat(x)}">${esc(s.picks[n] || '')}<small>${pct(x)}</small></td>`; }).join('')}</tr>`;
-  if (Object.keys(sb).length) h += `<tr><th>Super Bowl</th>${ns.map(n => { const x = S.fpi?.[Sc.team(sb[n] || '')]?.sb; return `<td class="${heat(x)}">${esc(sb[n] || '')}<small>${sb[n] ? pct(x) : ''}</small></td>`; }).join('')}</tr>`;
   h += `</tbody></table></div><p class="small mute">✓ = locked in, ✗ = can't happen any more.</p>`;
-  if (!Object.keys(sb).length) h += `<p class="small mute">Super Bowl picks aren't in the sheet yet. Once they are, they'll show here with each team's title odds.</p>`;
   return h;
 }
 
