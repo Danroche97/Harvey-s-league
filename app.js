@@ -167,22 +167,28 @@ async function payouts(){
     if (!top) continue;
     weeks.push({w, top, rids: ms.filter(m=>m.points===top).map(m=>m.roster_id), final: done(w)});
   }
-  const won = {};
-  const add = (rid, amt) => won[rid] = (won[rid]||0) + amt;
-  for (const x of weeks) if (x.final) x.rids.forEach(r=>add(r, M.weeklyHigh / x.rids.length));
+  // Per team: weekly wins and money, place money, total, and net after the buy-in. Every team is listed.
+  const T = Object.fromEntries(S.seeds.map(t=>[t.rid, {rid:t.rid, wk:0, wkUsd:0, place:0, placeLbl:''}]));
+  for (const x of weeks) if (x.final) x.rids.forEach(r=>{ if (!T[r]) return; T[r].wk++; T[r].wkUsd += M.weeklyHigh / x.rids.length; });
   const wb = S.wb || [], fin = wb.find(m=>m.p===1 && m.r===Math.max(...wb.map(g=>g.r)));
-  if (fin?.w){ add(fin.w, M.first); add(fin.l, M.second); }
-  const usd = n => '$' + (Math.round(n*100)/100).toLocaleString();
-  const totals = Object.entries(won).sort((a,b)=>b[1]-a[1]);
+  if (fin?.w && T[fin.w]){ T[fin.w].place = M.first; T[fin.w].placeLbl = '1st'; }
+  if (fin?.l && T[fin.l]){ T[fin.l].place = M.second; T[fin.l].placeLbl = '2nd'; }
+  const usd = n => (n < 0 ? '−$' : '$') + (Math.round(Math.abs(n)*100)/100).toLocaleString();
+  const rows = Object.values(T).map(t=>({...t, total:t.wkUsd + t.place})).sort((a,b)=>b.total-a.total || b.wk-a.wk);
+  const paid = rows.reduce((s,t)=>s+t.total, 0), pot = M.buyIn * rows.length;
   const tbd = '<span class="mute">To be decided</span>';
   return `<h2>Payouts</h2><div class="card pay">
     <div class="prow"><span>1st place</span><span>${fin?.w ? tName(fin.w) : tbd}</span><b>${usd(M.first)}</b></div>
     <div class="prow"><span>2nd place</span><span>${fin?.l ? tName(fin.l) : tbd}</span><b>${usd(M.second)}</b></div>
-    <details><summary class="prow"><span>Weekly high</span><span>Weeks ${M.weeklyFrom}–${M.weeklyTo}</span><b>${usd(M.weeklyHigh)}/wk</b></summary>
+    <details open><summary class="prow"><span>Weekly high</span><span>Weeks ${M.weeklyFrom}–${M.weeklyTo}</span><b>${usd(M.weeklyHigh)}/wk</b></summary>
       ${weeks.map(x=>`<div class="prow small"><span>Week ${x.w}</span><span>${x.rids.map(tName).join(' &amp; ')} · ${pts(x.top)}${x.final?'':' <span class="pill">leading</span>'}</span><b>${x.final?usd(M.weeklyHigh/x.rids.length):''}</b></div>`).join('') || '<p class="mute small">No games yet.</p>'}
     </details></div>
-    ${totals.length ? `<div class="card pay"><h3>Money won so far</h3>${totals.map(([r,v])=>`<div class="prow"><span>${tName(r)}</span><span></span><b>${usd(v)}</b></div>`).join('')}</div>` : ''}
-    <p class="mute small">${usd(M.buyIn)} buy-in from each team. Tap Weekly high to see every week's winner. Teams that tie for a week split the ${usd(M.weeklyHigh)}.</p>`;
+    <h2>Money by team</h2><div class="scroll"><table class="std hist money"><thead><tr><th>Team</th><th>Weekly</th><th>Place</th><th>Total</th><th>Net</th></tr></thead><tbody>` +
+    rows.map(t=>`<tr><td class="tm">${tName(t.rid)}</td><td>${t.wkUsd ? usd(t.wkUsd)+`<div class="mute small">${t.wk} wk${t.wk>1?'s':''}</div>` : ''}</td>
+      <td>${t.place ? usd(t.place)+`<div class="mute small">${t.placeLbl}</div>` : ''}</td><td><b>${usd(t.total)}</b></td>
+      <td class="${t.total - M.buyIn > 0 ? 'up' : 'down'}">${t.total - M.buyIn > 0 ? '+' : ''}${usd(t.total - M.buyIn)}</td></tr>`).join('') +
+    `</tbody><tfoot><tr><td>Paid out</td><td></td><td></td><td><b>${usd(paid)}</b></td><td class="mute small">of ${usd(pot)}</td></tr></tfoot></table></div>
+    <p class="mute small">${usd(M.buyIn)} buy-in from each team, so ${usd(pot)} in all. Net is money won minus the buy-in. Teams that tie for a week split the ${usd(M.weeklyHigh)}.</p>`;
 }
 
 /* ---------- views ---------- */
