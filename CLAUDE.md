@@ -76,9 +76,10 @@ Home has a swipeable strip of the 10 newest Fake News stories (each opens with "
 1. If the newest story's `written` is less than 5 hours ago, stop.
 2. `NODE_USE_ENV_PROXY=1 node tools/news-facts.mjs --out <scratch>/hooks.json` lists the real hooks: moves in the last 72 hours, injured rostered players, bench players who outscored starters, last week's scores, standings, and the recent story titles. Use web search for the real NFL news behind a hook if you need it (a player missing practice, a benching), and only treat as real what a source says.
 3. Pick one hook nobody has covered lately (check `recentStories`) and blow it wildly out of proportion. About one story in four can be made up entirely, with no hook. Vary the kind: press conference, front office, injury report, locker room, league office, transaction, investigation.
-4. Add the story at the top of `stories`: `{id:"YYYY-MM-DD-short-slug", written:<now, ISO UTC>, kind, title, dek, body:[3 to 5 short paragraphs], tags:[owners and players named], basis, by:"claude-code"}`.
+4. Add the story at the top of `stories`: `{id:"YYYY-MM-DD-short-slug", written:<now, ISO UTC>, kind, title, dek, body:[3 to 5 short paragraphs], tags:[owners and players named], basis, photo, by:"claude-code"}`.
    - `basis` is the real part, in one or two plain sentences, and it must be accurate. For a made-up story, write "Nothing. This one is made up entirely."
    - Tags are the owner labels (the cap tab names in `league.json`) and the players' full names, so the archive search finds them.
+   - `photo` is the story's lead player: `{pid, espn, team, name}`, using the Sleeper id, ESPN id and NFL team from the hooks (`espn` can be null; for a defense, `pid` is the team code). The app shows his headshot over his team's logo. Leave `photo` out if no one player leads the story. Don't use news or game photos: they belong to the photographers.
 5. Commit and push to `main` (data-only).
 
 Tone and limits:

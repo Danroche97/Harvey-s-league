@@ -24,6 +24,7 @@ const owner = uid => CFG.cap.owners[uid]?.tab || CFG.formerOwners?.[uid] || '?';
 const ridOwner = Object.fromEntries(rosters.map(r => [r.roster_id, r.owner_id]));
 const team = rid => { const uid = ridOwner[rid], u = users.find(x => x.user_id === uid);
   return {owner:owner(uid), team:(u?.metadata?.team_name || u?.display_name || '').trim()}; };
+const ids = id => ({pid:id, espn:P[id]?.espn_id ? String(P[id].espn_id) : null, nfl:P[id]?.team || (P[id]?.position === 'DEF' ? id : null)});
 const pl = id => { const p = P[id] || {}; return p.position === 'DEF' ? `${id} D/ST` : `${p.full_name || id} (${p.position || '?'}, ${p.team || 'FA'})`; };
 
 // moves in the last N hours
@@ -32,15 +33,15 @@ const legs = [...new Set([lastLeg - 1, lastLeg, lastLeg + 1, state.leg || 0].fil
 const txs = (await Promise.all(legs.map(w => get(`${S}/league/${CFG.leagueId}/transactions/${w}`).catch(() => [])))).flat()
   .filter(t => t.status === 'complete' && t.created >= since).sort((a, b) => a.created - b.created);
 const moves = txs.map(t => ({when:new Date(t.created).toISOString(), type:t.type,
-  adds:Object.entries(t.adds || {}).map(([p, r]) => ({player:pl(p), to:team(r)})),
-  drops:Object.entries(t.drops || {}).filter(([p]) => !(t.adds || {})[p]).map(([p, r]) => ({player:pl(p), from:team(r)})),
+  adds:Object.entries(t.adds || {}).map(([p, r]) => ({player:pl(p), ...ids(p), to:team(r)})),
+  drops:Object.entries(t.drops || {}).filter(([p]) => !(t.adds || {})[p]).map(([p, r]) => ({player:pl(p), ...ids(p), from:team(r)})),
   faab:t.settings?.waiver_bid ?? null}));
 
 // rostered players who are hurt, and anyone whose news changed recently
 const hurt = [];
 for (const r of rosters) for (const id of r.players || []){
   const p = P[id]; if (!p || !p.injury_status) continue;
-  hurt.push({player:pl(id), status:p.injury_status, body:p.injury_body_part || null, notes:p.injury_notes || null,
+  hurt.push({player:pl(id), ...ids(id), status:p.injury_status, body:p.injury_body_part || null, notes:p.injury_notes || null,
     starter:(r.starters || []).includes(id), ...team(r.roster_id)});
 }
 
@@ -53,7 +54,7 @@ for (const m of mus){
   const st = new Set(m.starters || []);
   const worst = Math.min(...(m.starters_points || [0]));
   for (const [id, v] of Object.entries(m.players_points || {}))
-    if (!st.has(id) && v > Math.max(worst, 10)) rotting.push({player:pl(id), benchPts:v, worstStarter:worst, ...team(m.roster_id)});
+    if (!st.has(id) && v > Math.max(worst, 10)) rotting.push({player:pl(id), ...ids(id), benchPts:v, worstStarter:worst, ...team(m.roster_id)});
 }
 rotting.sort((a, b) => b.benchPts - a.benchPts);
 

@@ -410,3 +410,12 @@ svg.wp .hit{fill:transparent;cursor:crosshair}
 .fnrow b{font-weight:600}
 .link.fnrow>span:first-child{color:var(--ink);font-size:16px}
 .link.fnrow>span:first-child .small{color:var(--mute);font-size:13px}
+.fnph{position:relative;height:120px;margin:-14px -16px 8px;border-radius:12px 12px 0 0;overflow:hidden;
+  background:linear-gradient(160deg,var(--turf),color-mix(in srgb,var(--turf) 55%,#000))}
+.fnph.big{height:200px}
+.fncard .fnph{margin-top:-14px}
+.fnph .lg{position:absolute;right:-18px;top:50%;transform:translateY(-50%);height:150%;opacity:.22}
+.fnph .hd{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:100%;object-fit:contain}
+.fncard{border-top:0;overflow:hidden}
+.fncard .fnph{border-bottom:4px solid var(--pylon)}
+.story .fnph{border-bottom:4px solid var(--pylon);margin-bottom:12px}
