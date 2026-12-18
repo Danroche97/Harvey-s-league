@@ -463,3 +463,7 @@ table.srec td:not(.tm),table.srec th:not(:first-child){white-space:nowrap;width:
 .pname b{font-size:16px}
 .prow .phl{margin-top:2px}
 .pmain>span{display:block}
+.pproj{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.pproj>div{border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.pproj b{display:block;font:800 22px/1.1 "Barlow Condensed",sans-serif}
+.pproj span{font-size:12px;color:var(--mute)}

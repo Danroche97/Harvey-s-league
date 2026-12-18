@@ -399,7 +399,9 @@ async function vPower(uid){
   const tm = teamOfUid(uid), prev = P.teams.find(x=>x.rank===t.rank-1), next = P.teams.find(x=>x.rank===t.rank+1);
   return back + `<article class="card preport"><div class="phead"><span class="prk big">${t.rank}</span><span class="ptop">${av(tm)}<span><b>${esc(tm?.name || t.owner)}</b><br>
       <span class="mute small">${esc(t.owner)} · ${esc(t.status||'')}</span></span></span>${gradeBadge(t.grade)}</div>
-    <h2>${esc(t.headline)}</h2>${t.summary?`<p class="dek">${esc(t.summary)}</p>`:''}${t.keyPath?.length?keyPathBox(t.keyPath):''}
+    <h2>${esc(t.headline)}</h2>${t.summary?`<p class="dek">${esc(t.summary)}</p>`:''}
+    ${t.projection?`<div class="pproj"><div>${t.projection.bye?`<b>Bye</b><span>This week (a full lineup would project ${pts(t.projection.thisWeek)})</span>`:`<b>${pts(t.projection.thisWeek)}</b><span>Projected this week · ${ord(t.projection.thisWeekRank)}</span>`}</div><div><b>${pts(t.projection.rest)}</b><span>Projected weeks ${esc(t.projection.weeks)} · ${ord(t.projection.restRank)}</span></div></div>`:''}
+    ${t.keyPath?.length?keyPathBox(t.keyPath):''}
     ${(t.sections||[]).map(s=>`<h3>${esc(s.h)}</h3>${s.p.map(p=>`<p>${esc(p)}</p>`).join('')}`).join('')}</article>
     <div class="pnav">${prev?`<a href="#power-${esc(prev.uid)}">‹ ${prev.rank}. ${esc(prev.owner)}</a>`:'<span></span>'}${next?`<a href="#power-${esc(next.uid)}">${next.rank}. ${esc(next.owner)} ›</a>`:''}</div>
     <p class="mute small">Week ${P.week} · ${esc(P.basis||'')} · written by Claude ${esc(P.written||'')}</p>`;
