@@ -267,7 +267,48 @@ async function vMatchups(){
     `<div class="card mu mu1"><div class="tot">${muSide(a,lead,b?odds(R?.now):'')}${muSide(b,lead,odds(1-(R?.now ?? .5)))}</div>
       <div class="lineups">${muLineup(a,rank)}${muLineup(b,rank)}</div></div>` +
     (graph ? `<div class="card mu mu1 wpcard"><h3 class="wph">Win probability</h3>${graph}${note}</div>` : '') +
-    (R && R.windows.length ? wpPlays(R, A, B) : '');
+    (R && R.windows.length ? wpPlays(R, A, B) : '') + await muGames(w, a, b);
+}
+
+/* ----- this week's NFL games with each side's starters in them (ESPN scoreboard: logos, kickoff, weather) ----- */
+const ESPN_SB = 'https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard';
+const ESPN_AB = {WSH:'WAS'};
+const NFLB = {};
+async function nflBoard(season, week){
+  const k = season+'-'+week, c = NFLB[k];
+  if (c && Date.now() - c.t < 60e3) return c.p;
+  const p = fetch(`${ESPN_SB}?dates=${season}&seasontype=2&week=${week}`).then(r=>{ if (!r.ok) throw new Error('ESPN said '+r.status); return r.json(); });
+  NFLB[k] = {t:Date.now(), p}; p.catch(()=>delete NFLB[k]); return p;
+}
+const wxIcon = (txt, night) => { const t = (txt||'').toLowerCase();
+  return /thunder|t-storm/.test(t) ? '⛈️' : /snow|flurr|ice|sleet/.test(t) ? '🌨️' : /rain|shower|drizzle/.test(t) ? '🌧️' : /fog|haz/.test(t) ? '🌫️'
+    : /wind/.test(t) ? '💨' : /partly|intermittent|mostly sunny|mostly clear/.test(t) ? (night ? '☁️' : '⛅') : /cloud/.test(t) ? '☁️' : /sun|clear/.test(t) ? (night ? '🌙' : '☀️') : '🌡️'; };
+const headshot = (id, pos) => `<img class="hs" alt="" loading="lazy" src="${pos==='DEF' ? `https://sleepercdn.com/images/team_logos/nfl/${esc(id.toLowerCase())}.png` : `https://sleepercdn.com/content/nfl/players/thumb/${esc(id)}.jpg`}" onerror="this.style.visibility='hidden'">`;
+async function muGames(w, a, b){
+  let board; try { board = await nflBoard(S.league.season, w); }
+  catch(e){ return `<div class="card mu1"><h3 class="wph">Games</h3><p class="mute small">Couldn't load this week's NFL games (${esc(e.message)}).</p></div>`; }
+  const sides = [a, b].map(m => (m?.starters||[]).filter(id=>id && id!=='0').map(id=>({id, p:player(id)})));
+  const teamOf = x => x.p[1]==='DEF' ? x.id : x.p[2];
+  const games = (board.events||[]).map(ev=>{
+    const c = ev.competitions[0], st = c.status?.type || {};
+    const home = c.competitors.find(x=>x.homeAway==='home'), away = c.competitors.find(x=>x.homeAway==='away');
+    const ab = x => ESPN_AB[x.team.abbreviation] || x.team.abbreviation;
+    const teams = [ab(away), ab(home)];
+    return {ev, c, st, home, away, teams, kick:Date.parse(ev.date), mine: sides.map(l=>l.filter(x=>teams.includes(teamOf(x))))};
+  }).filter(g => g.st.state !== 'post' && g.mine.some(l=>l.length)).sort((x,y)=>x.kick-y.kick);
+  if (!games.length) return '';
+  const logo = x => x.team.logo ? `<img class="tl" alt="" src="${esc(x.team.logo)}" onerror="this.style.visibility='hidden'">` : '';
+  const row = x => `<li>${headshot(x.id, x.p[1])}<span><b>${esc(x.p[0])}</b><span class="mute small"> ${esc(x.p[1])}${x.p[3] ? ` · <span class="over">${esc(x.p[3])}</span>` : ''}</span></span></li>`;
+  return `<div class="card mu1 games"><h3 class="wph">Games to come</h3>` + games.map(g=>{
+    const d = new Date(g.kick), night = d.getUTCHours() >= 23 || d.getUTCHours() < 5;
+    const wx = g.ev.weather || g.c.weather;
+    const weather = g.c.venue?.indoor ? '<span title="Indoors">🏟️ Indoors</span>' : wx ? `<span title="${esc(wx.displayValue||'')}">${wxIcon(wx.displayValue, night)} ${wx.temperature}°F</span>` : '';
+    const when = g.st.state === 'in' ? `<span class="pill hot">Live</span> ${esc(g.away.score)}–${esc(g.home.score)} · ${esc(g.st.shortDetail||'')}`
+      : d.toLocaleString(undefined, {weekday:'short', hour:'numeric', minute:'2-digit'});
+    return `<div class="ngame"><div class="gh">${logo(g.away)}<b>${esc(g.teams[0])}</b><span class="mute">@</span><b>${esc(g.teams[1])}</b>${logo(g.home)}
+      <span class="gi">${when}${weather ? ' · '+weather : ''}</span></div>
+      <div class="gcols"><ol>${g.mine[0].map(row).join('')}</ol><ol>${g.mine[1].map(row).join('')}</ol></div></div>`;
+  }).join('') + `</div>`;
 }
 
 function weekBar(label){
