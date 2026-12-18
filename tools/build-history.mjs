@@ -45,6 +45,9 @@ const chain = []; for (let id = cfg.leagueId; id && id !== '0';){ const L = awai
 chain.reverse();                                    // oldest first
 
 const owners = {}, seasons = [], games = [], weekly = {}, rosterAt = {}, trades = [], drafts = [];
+// every owner each player has belonged to (drafted, traded for, signed, or on the roster in a played week): pid → uid → first time
+const held = {};
+const hold = (pid, uid, when) => { if (!pid || !uid || pid === '0') return; const h = held[pid] ??= {}; if (h[uid] == null || when < h[uid]) h[uid] = when; };
 const NOW_SEASON = +chain.at(-1).season;
 
 /* ---------- drafts ----------
@@ -269,6 +272,8 @@ for (const L of chain){
     ss:{correct:0, slots:0, lost:0, weeks:0}};
 
   // games, median games, start/sit
+  mups.forEach((list, i) => { for (const m of list || []) for (const pid of m.players || []) hold(pid, uidOf[m.roster_id], S * 100 + i + 1); });
+  for (const t of txs) if (t.status === 'complete') for (const [pid, rid] of Object.entries(t.adds || {})) hold(pid, uidOf[rid], S * 100 + (t.leg || 0) + (t.created || 0) / 1e15);
   mups.forEach((list, i) => {
     const wk = i + 1; if (!list?.length) return;
     const reg = wk < poStart;
@@ -313,6 +318,7 @@ for (const L of chain){
       ss: t.ss.slots ? {pct: r2(t.ss.correct / t.ss.slots * 100), correct:t.ss.correct, slots:t.ss.slots, lostPerWeek: r2(t.ss.lost / t.ss.weeks), weeks:t.ss.weeks} : null}))});
 
   drafts.push(await buildDraft(L, S, txs, uidOf));
+  for (const p of drafts.at(-1).picks) hold(p.pid, p.uid, S * 100);
 
   // trades
   for (const t of txs.filter(t => t.type === 'trade' && t.status === 'complete')){
@@ -511,8 +517,16 @@ function records(){
   const ws = {h2h:longest(res.h2h), median:longest(res.median), both:longest(res.both)};
   const winStreak = Object.fromEntries(Object.entries(ws).map(([k, v]) => [k, v.best]));
   const activeStreak = Object.fromEntries(Object.entries(ws).map(([k, v]) => [k, v.live]));
+  // most-traveled players: the most different owners, top 3 counts (ties included). Skill positions only:
+  // kickers and defenses get streamed every week, which would bury everyone else.
+  const travel = Object.entries(held).filter(([pid]) => ['QB','RB','WR','TE'].includes(P(pid).pos))
+    .map(([pid, h]) => ({pid, name:P(pid).name, pos:P(pid).pos, count:Object.keys(h).length,
+      owners:Object.entries(h).sort((a, b) => a[1] - b[1]).map(([uid, t]) => ({uid, season:Math.floor(t / 100)}))}))
+    .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+  // the top 3, plus anyone tied with the third
+  const journeymen = travel.length ? travel.filter(x => x.count >= travel[Math.min(2, travel.length - 1)].count) : [];
   return {
-    weekHigh:top(weeks, 1), weekLow:top(weeks, -1), winStreak, activeStreak,
+    weekHigh:top(weeks, 1), weekLow:top(weeks, -1), winStreak, activeStreak, journeymen,
     posHigh:byPos(starts, 1), posLow:byPos(starts, -1), benchHigh:byPos(bench, 1),
     playerSeason:byPos(kept, 1),
     mostPF:seasonTop('pf', 1), fewestPF:seasonTop('pf', -1), mostPA:seasonTop('pa', 1), fewestPA:seasonTop('pa', -1),

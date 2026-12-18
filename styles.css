@@ -482,3 +482,10 @@ table.srec td:not(.tm),table.srec th:not(:first-child){white-space:nowrap;width:
 .insform .recsel{margin:0 0 8px}
 .insrow{display:flex;gap:8px;align-items:flex-end}
 .insrow textarea{flex:1;resize:vertical;min-height:44px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+.travel{list-style:none;margin:0;padding:0}
+.travel li{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.travel li:first-child{border-top:0}
+.travel .hs{width:48px;height:48px;border-radius:50%;object-fit:cover;background:var(--line);flex:none}
+.travel .tv{flex:1;min-width:0;line-height:1.35}
+.travel .tn{display:flex;flex-direction:column;align-items:center;flex:none}
+.travel .tn b{font:800 26px/1 "Barlow Condensed",sans-serif;color:var(--pylon)}
