@@ -47,6 +47,17 @@ Pre-draft and post-draft emails:
 - **Post-draft** (`emails/<season>-postdraft.json`, `kind:"postdraft"`, the morning after the draft): every team's haul, the steals and the reaches, the trades made during the draft, and a grade for each team's class. Run `tools/build-history.mjs` first so the picks are in `data/history.json`.
 - The Aug 1 scheduled session books the post-draft send for the morning after the draft, using the draft time in Sleeper. The Tuesday session (August to January) writes a missed post-draft email as a backup.
 
+## Power rankings
+
+The Standings tab has a "Power rankings" view for the current season: every team in order with a grade out of 5, and a report page per team (`#power-<uid>`). They live in `data/power-rankings.json` and are rewritten each week during the season (data-only, so straight to `main`).
+
+1. `NODE_USE_ENV_PROXY=1 node tools/power-facts.mjs --out <scratch>/power.json` builds one dossier per team: record, points, every weekly score and its rank, recent form, bracket spot, the roster with each player's season numbers, positional rank, age, injury and contract years, the cap and the team's picks. Read it. Use web search for real news (injury timelines, role changes) and only use what a source says.
+2. Rank by how good the team is right now, not its record. In the offseason or for eliminated teams, weigh next season more.
+3. Replace the file: `{season, week, basis:"Through Week N", written:"YYYY-MM-DD", by:"claude-code", intro, teams:[...]}` with each team as `{rank, uid, owner, grade (0 to 5, one decimal), status (bracket or standings spot), headline, summary (one sentence for the list), keyPath:[1 or 2 things], sections:[{h, p:[paragraphs]}]}`. Three short sections work: why they're here (the praise), the brutal part, and dynasty and the cap.
+   - `keyPath` is the one or two things that matter most for this team's success. The app highlights it.
+   - Brutally honest where it's earned, generous where it's earned. Every number comes from the dossier; check each claim (weekly ranks, "since Week N") against it before saving.
+   - Remember superflex (QBs matter most), dynasty (age, picks, expiring deals and the one extension per team) and the cap. Toilet Bowl teams are playing to win.
+
 ## Cap history
 
 `data/cap-history/<season>.json` holds a copy of every team's cap for each phase of the year: `predraft`, `postdraft`, `w1` to `w17`. The app shows them at `#caphistory` (a link at the bottom of the Cap tab).

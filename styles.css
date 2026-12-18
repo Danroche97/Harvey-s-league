@@ -438,3 +438,28 @@ table.srec td.tm a{display:inline;font-weight:600;text-decoration:none}
 table.srec{width:100%;table-layout:auto}
 table.srec td.tm{width:55%;white-space:normal}
 table.srec td:not(.tm),table.srec th:not(:first-child){white-space:nowrap;width:1%}
+/* power rankings */
+.prow{display:flex;gap:12px;align-items:center;color:var(--ink);text-decoration:none}
+.prk{font:800 30px/1 "Barlow Condensed",sans-serif;color:var(--pylon);min-width:26px;text-align:center;flex:none}
+.prk.big{font-size:40px}
+.pmain{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.ptop{display:flex;gap:8px;align-items:center;min-width:0}
+.ptop b{font-size:16px}
+.phl{font-weight:700;line-height:1.25}
+.grade{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;width:54px;height:54px;border-radius:12px;background:var(--turf);color:#fff}
+.grade b{font:800 24px/1 "Barlow Condensed",sans-serif}
+.grade i{font-style:normal;font-size:11px;opacity:.8}
+.phead{display:flex;gap:12px;align-items:center}
+.phead .ptop{flex:1}
+.preport h2{margin:14px 0 4px}
+.preport h3{margin:18px 0 4px}
+.keypath{margin:12px 0;padding:10px 14px;border-radius:12px;border:2px solid var(--pylon);background:color-mix(in srgb,var(--pylon) 12%,transparent)}
+.keypath .kph{font-weight:800;color:var(--pylon);text-transform:uppercase;letter-spacing:.04em;font-size:13px}
+.keypath ol{margin:6px 0 0;padding-left:20px}
+.keypath li{margin:4px 0;font-weight:600}
+.pnav{display:flex;justify-content:space-between;margin:10px 2px}
+.pnav a{font-weight:600;text-decoration:none}
+.preport .dek{font-style:italic;color:var(--mute);margin-top:0}
+.pname b{font-size:16px}
+.prow .phl{margin-top:2px}
+.pmain>span{display:block}

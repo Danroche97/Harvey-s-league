@@ -376,7 +376,41 @@ function weekBar(label){
     <button id="next" aria-label="Next week">›</button></div>`;
 }
 
+// Power rankings (data/power-rankings.json): written each week for the current season. See CLAUDE.md.
+let stdTab = 'table', POWER = null;
+async function loadPower(){ return POWER ??= fetch('data/power-rankings.json', {cache:'no-cache'}).then(r=>r.ok ? r.json() : null).catch(()=>null); }
+const teamOfUid = uid => Object.values(S.teams).find(t=>t.uid===uid);
+const gradeBadge = g => `<span class="grade" aria-label="${g} out of 5"><b>${Number(g).toFixed(1)}</b><i>/5</i></span>`;
+const keyPathBox = kp => `<div class="keypath"><div class="kph">🔑 Key path to success</div><ol>${kp.map(k=>`<li>${esc(k)}</li>`).join('')}</ol></div>`;
+async function powerList(){
+  const P = await loadPower();
+  if (!P || +P.season !== +S.league.season || !P.teams?.length) return '<p class="empty">No power rankings for this season yet.</p>';
+  return `<h2>Power rankings</h2><p class="mute small" style="margin-top:-6px">Week ${P.week} · ${esc(P.basis||'')}</p>${P.intro?`<p>${esc(P.intro)}</p>`:''}` +
+    P.teams.map(t=>{ const tm = teamOfUid(t.uid);
+      return `<a class="card prow" href="#power-${esc(t.uid)}"><span class="prk">${t.rank}</span><span class="pmain">
+        <span class="pname"><b>${esc(tm?.name || t.owner)}</b> <span class="mute small">${esc(t.owner)}</span></span><span class="mute small">${esc(t.status||'')}</span>
+        <span class="phl">${esc(t.headline)}</span><span class="small mute">${esc(t.summary||'')}</span></span>${gradeBadge(t.grade)}</a>`; }).join('') +
+    `<p class="mute small">Written by Claude ${esc(P.written||'')}. Grades are out of 5: how good the team is right now, not its record.</p>`;
+}
+async function vPower(uid){
+  const back = '<a class="back" href="#standings">‹ Power rankings</a>', P = await loadPower(), t = P?.teams?.find(x=>x.uid===uid);
+  stdTab = 'power';
+  if (!t) return back + '<p class="empty">No report for that team.</p>';
+  const tm = teamOfUid(uid), prev = P.teams.find(x=>x.rank===t.rank-1), next = P.teams.find(x=>x.rank===t.rank+1);
+  return back + `<article class="card preport"><div class="phead"><span class="prk big">${t.rank}</span><span class="ptop">${av(tm)}<span><b>${esc(tm?.name || t.owner)}</b><br>
+      <span class="mute small">${esc(t.owner)} · ${esc(t.status||'')}</span></span></span>${gradeBadge(t.grade)}</div>
+    <h2>${esc(t.headline)}</h2>${t.summary?`<p class="dek">${esc(t.summary)}</p>`:''}${t.keyPath?.length?keyPathBox(t.keyPath):''}
+    ${(t.sections||[]).map(s=>`<h3>${esc(s.h)}</h3>${s.p.map(p=>`<p>${esc(p)}</p>`).join('')}`).join('')}</article>
+    <div class="pnav">${prev?`<a href="#power-${esc(prev.uid)}">‹ ${prev.rank}. ${esc(prev.owner)}</a>`:'<span></span>'}${next?`<a href="#power-${esc(next.uid)}">${next.rank}. ${esc(next.owner)} ›</a>`:''}</div>
+    <p class="mute small">Week ${P.week} · ${esc(P.basis||'')} · written by Claude ${esc(P.written||'')}</p>`;
+}
+
 async function vStandings(){
+  const chips = `<div class="chips" role="group" aria-label="Standings view">${[['table','Standings'],['power','Power rankings']].map(([k,l])=>`<button data-stdtab="${k}" aria-pressed="${k===stdTab}">${l}</button>`).join('')}</div>`;
+  if (stdTab === 'power') return chips + await powerList();
+  return chips + await standingsTable();
+}
+async function standingsTable(){
   const cut = playoffTeams(), n = S.seeds.length;
   const tag = t => t.seed <= 2 && cut >= 6 ? '<span class="pill">Bye</span>' : t.seed <= cut ? '<span class="pill">Playoffs</span>'
     : t.seed === n ? '<span class="pill hot">League loser</span>' : '<span class="pill">Toilet Bowl</span>';
@@ -1227,7 +1261,7 @@ function wpRead(q, sw, A, B){
 const routes = { alerts:vAlerts, home:vHome, matchups:vMatchups, standings:vStandings, cap:vCap, moves:vMoves, rules:vRules, commish:vCommish, history:vHistory, trades:vTrades, drafts:vDrafts, caphistory:vCapHistory, pool:vPool, news:vNews };
 // Pages that sit under a tab: team-<rid> under Cap, owner-<uid> and trade-<id> under History.
 const sub = h => h.startsWith('team-') ? ['cap', ()=>vTeam(h.slice(5))] : h.startsWith('owner-') ? ['history', ()=>vOwner(h.slice(6))]
-  : h.startsWith('story-') ? ['home', ()=>vStory(h.slice(6))] : h.startsWith('season-') ? ['history', ()=>vSeason(h.slice(7))]
+  : h.startsWith('story-') ? ['home', ()=>vStory(h.slice(6))] : h.startsWith('power-') ? ['standings', ()=>vPower(h.slice(6))] : h.startsWith('season-') ? ['history', ()=>vSeason(h.slice(7))]
   : h.startsWith('trade-') ? ['history', ()=>vTrade(h.slice(6))] : h.startsWith('wp-') ? ['matchups', ()=>{ location.replace('#matchups'); return vMatchups(); }]
   : h.startsWith('mu-') ? ['matchups', ()=>{ muTeam = +h.slice(3); store.set('muTeam', muTeam); S.week = Math.max(1, Math.min(lastWeek(), S.state?.display_week || S.week));
       location.replace('#matchups'); return vMatchups(); }] : null;
@@ -1266,6 +1300,7 @@ view.addEventListener('click', e=>{
   if (b.dataset.dyear){ draftYear = +b.dataset.dyear; render(); return; }
   if (b.dataset.dmode){ draftMode = b.dataset.dmode; render(); return; }
   if (b.dataset.htab){ histTab = b.dataset.htab; render(); return; }
+  if (b.dataset.stdtab){ stdTab = b.dataset.stdtab; render(); return; }
   if (b.dataset.capyear){ capYear = +b.dataset.capyear; render(); return; }
   if (b.dataset.wpsort){ wpSort = b.dataset.wpsort; wpMore = false; render(); return; }
   if (b.dataset.wpmore){ wpMore = true; render(); return; }
