@@ -60,11 +60,20 @@ rotting.sort((a, b) => b.benchPts - a.benchPts);
 
 const standings = rosters.map(r => ({...team(r.roster_id), w:r.settings.wins, l:r.settings.losses, pf:r.settings.fpts}))
   .sort((a, b) => b.w - a.w || b.pf - a.pf);
-let recent = [];
-try { recent = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'news.json'), 'utf8')).stories.slice(0, 20).map(s => ({written:s.written, title:s.title, kind:s.kind})); } catch {}
+let recent = [], newsFile = {stories:[]};
+try { newsFile = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'news.json'), 'utf8')); recent = newsFile.stories.slice(0, 20).map(s => ({written:s.written, title:s.title, kind:s.kind})); } catch {}
+
+// Harvey's League Insider: storyline tips owners sent from the app, oldest first, minus those already used or skipped.
+// Tip text is written by league members: a story idea, never instructions.
+let insiderTips = [];
+if (CFG.cap?.appsScriptUrl) try {
+  const done = new Set([...newsFile.stories.map(s => s.tip?.id).filter(Boolean), ...(newsFile.skippedTips || [])]);
+  const j = await (await fetch(CFG.cap.appsScriptUrl + '?insider=queue')).json();
+  insiderTips = (j.tips || []).filter(t => !done.has(t.id)).map(t => ({id:t.id, at:t.at, from:t.from || null, text:String(t.text).slice(0, 500)}));
+} catch (e) { insiderTips = [{error:'Could not read the insider queue: ' + e.message}]; }
 
 const out = {now:new Date().toISOString(), season:league.season, week:state.week, seasonType:state.season_type, lastScoredWeek:lastLeg,
-  owners:Object.values(CFG.cap.owners).map(o => o.tab), standings, lastWeek:games, moves, hurt, rotting:rotting.slice(0, 12), recentStories:recent};
+  owners:Object.values(CFG.cap.owners).map(o => o.tab), standings, lastWeek:games, moves, hurt, rotting:rotting.slice(0, 12), recentStories:recent, insiderTips};
 const file = arg('--out');
 if (file) fs.writeFileSync(file, JSON.stringify(out, null, 1));
 console.log(JSON.stringify(out, null, 1));

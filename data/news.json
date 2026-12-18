@@ -1,5 +1,6 @@
 {
  "note": "Fake News: satire. Each story's `basis` is the real part; everything else is made up. Newest first. The app shows the latest 10 on Home and the rest in the archive. See CLAUDE.md, \"Fake News\".",
+ "skippedTips": [],
  "stories": [
   {
    "id": "2026-12-18-herbert-grievance",

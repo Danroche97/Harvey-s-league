@@ -267,8 +267,76 @@ async function newsStrip(){
     <div class="fncar" role="list">${top.map(x=>`<a class="card fncard" role="listitem" href="#story-${esc(x.id)}">${newsPhoto(x.photo, false, x.art)}
       <span class="mute small">${esc(x.kind||'News')} · ${newsDate(x.written)}</span><h3>${esc(x.title)}</h3><p>${esc(x.dek||'')}</p>
       <span class="more">Read more ›</span></a>`).join('')}</div>
-    <p class="mute small fnnote">Swipe for more. Satire: made up for laughs, loosely based on real league events.</p>`;
+    <p class="mute small fnnote">Swipe for more. Satire: made up for laughs, loosely based on real league events.</p>
+    <a class="card link insiderlink" href="#insider"><span>🕵️ <b>Harvey's League Insider</b><br><span class="mute small">Got a storyline? Feed it to the insider.</span></span><span>›</span></a>`;
 }
+/* Harvey's League Insider (#insider): a mock chat where owners feed storylines into the Fake News queue.
+   Tips go to the Apps Script (insiderTip); the Fake News writer reads ?insider=queue and marks a story with tip:{id, from}.
+   The insider's replies are canned, picked from keywords: no AI runs in the app. The chat lives on this phone. */
+const INS_HI = "🕵️ Harvey's League Insider here. Sources say you know something. Feed me a storyline: a trade rumor, a suspicious benching, an owner losing it in the group chat. Real or ridiculous. The best ones become Fake News.";
+const pickOne = l => l[Math.floor(Math.random()*l.length)];
+function insiderReply(text){
+  const t = text.toLowerCase();
+  const owners = Object.values(S.cfg.cap?.owners||{}).map(o=>o.tab).filter(Boolean);
+  const who = owners.find(n => new RegExp('\\b'+n.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b').test(t));
+  if (/\b(commish|commissioner)\b/.test(t) || who === 'DR') return pickOne(["Going after the commissioner? Bold. I'm switching to a burner phone.", "The commish? My lawyer just felt a disturbance."]);
+  if (/injur|hurt|\bir\b|ankle|hamstring|knee|concussion|questionable|doubtful/.test(t)) return pickOne(["Medical drama. My favorite. I've got a guy in a training room who owes me a favor.", "An injury angle? I'll need a trainer, a bag of frozen peas and zero respect for HIPAA. Kidding. Mostly."]);
+  if (/trade|deal|fleece|offer|veto/.test(t)) return pickOne(["A trade angle. I can already smell the press conference.", "Trades are where the bodies are buried. Figuratively. Satirically. You know what I mean."]);
+  if (/\b(cut|drop|dropped|waiver|waivers|signed|pickup|picked up|faab)\b/.test(t)) return pickOne(["The waiver wire never sleeps, and neither do I.", "A transaction! Somebody get this man a soap opera budget."]);
+  if (/bench/.test(t)) return pickOne(["Bench drama? The benchwarmers' union is going to love this.", "A player rotting on the bench is my bread and butter."]);
+  if (/toilet|lottery|loser/.test(t)) return "The Toilet Bowl beat. Nobody wants it. I live for it.";
+  if (who) return pickOne([`Say no more. I've had my eye on ${who} for weeks.`, `${who}? Oh, I've got a whole folder on ${who}.`]);
+  return pickOne(["Oh, that's juicy.", "Noted. My sources are already making calls.", "Writing that down on a napkin as we speak.", "I can work with this. I can absolutely work with this."]);
+}
+const insChat = () => store.get('insiderChat') || [{who:'ins', text:INS_HI, at:new Date().toISOString()}];
+async function drawInsider(){
+  const el = $('#insChat'); if (!el) return;
+  let chat = insChat();
+  // tell them when one of their tips ran
+  const news = await loadNews(), mine = new Set(chat.filter(m=>m.tipId).map(m=>m.tipId)), told = new Set(chat.filter(m=>m.ran).map(m=>m.ran));
+  for (const s of (news.stories||[]).slice().reverse()) if (s.tip?.id && mine.has(s.tip.id) && !told.has(s.tip.id))
+    chat.push({who:'ins', ran:s.tip.id, story:s.id, text:`Your tip ran: "${s.title}"`, at:new Date().toISOString()});
+  store.set('insiderChat', chat);
+  el.innerHTML = chat.map(m=>`<div class="bub ${m.who==='me'?'me':'ins'}${m.err?' err':''}">${m.story?`<a href="#story-${esc(m.story)}">${esc(m.text)} ›</a>`:esc(m.text)}
+    <span class="when">${newsDate(m.at)}</span></div>`).join('');
+  el.scrollTop = el.scrollHeight;
+}
+async function vInsider(){
+  const back = '<a class="back" href="#home">‹ Home</a>';
+  const ready = !!S.cfg.cap?.appsScriptUrl, from = store.get('insiderFrom') ?? '';
+  const owners = Object.entries(S.cfg.cap?.owners||{}).map(([uid,o])=>[uid,o.tab]).filter(x=>x[1]);
+  setTimeout(drawInsider);
+  return back + `<div class="card insider"><div class="inshead"><b>🕵️ Harvey's League Insider</b><span class="mute small">Tips become Fake News. One story drops every 6 hours, oldest tip first.</span></div>
+    <div id="insChat" class="chat" aria-live="polite"></div>
+    ${ready ? `<form id="insForm" class="insform">
+      <select id="insFrom" class="recsel" aria-label="Who's the source?"><option value="">Who's talking?</option>${owners.map(([uid,n])=>`<option value="${esc(uid)}"${uid===from?' selected':''}>${esc(n)}</option>`).join('')}<option value="anon"${from==='anon'?' selected':''}>Anonymous source</option></select>
+      <div class="insrow"><textarea id="insText" rows="2" maxlength="500" placeholder="Feed the insider a storyline…" required></textarea><button class="btn" id="insSend">Send</button></div></form>`
+    : `<p class="mute small">The insider's line isn't connected yet: the commish still has to finish setting up the app's Google Apps Script.</p>`}</div>
+    <p class="mute small">Keep it to fantasy football: trades, lineups, benchings, injuries' made-up causes, owners' front-office antics. Nothing about anyone's real job, family or private life. The writer picks what runs and can skip a tip. Pick "Anonymous source" and your name isn't sent at all.</p>`;
+}
+async function sendTip(){
+  const text = $('#insText').value.trim(), from = $('#insFrom').value;
+  if (!from){ alert("Pick who's talking (or Anonymous source)."); return; }
+  if (text.length < 10){ alert('Give the insider a little more than that.'); return; }
+  store.set('insiderFrom', from);
+  const chat = insChat(); chat.push({who:'me', text, at:new Date().toISOString()}); store.set('insiderChat', chat);
+  $('#insText').value = ''; $('#insSend').disabled = true; drawInsider();
+  const name = from === 'anon' ? null : S.cfg.cap?.owners?.[from]?.tab || null;
+  let reply;
+  try {
+    const r = await fetch(S.cfg.cap.appsScriptUrl, {method:'POST', headers:{'Content-Type':'text/plain'}, body:JSON.stringify({action:'insiderTip', text, from:name})}).then(r=>r.json());
+    if (!r.ok) throw new Error(r.error || 'The line went dead');
+    const used = new Set(((await loadNews()).stories||[]).map(s=>s.tip?.id).filter(Boolean));
+    const ahead = await fetch(S.cfg.cap.appsScriptUrl + '?insider=queue').then(r=>r.json()).then(j=>(j.tips||[]).filter(t=>!used.has(t.id))).catch(()=>null);
+    const pos = Math.max(1, ahead ? (ahead.findIndex(t=>t.id===r.id) + 1 || ahead.length) : r.queued);
+    chat.at(-1).tipId = r.id;
+    reply = [{who:'ins', text:insiderReply(text)}, {who:'ins', text:`Filed. You're #${pos} in the queue. A story drops every 6 hours, and I'll tell you here when yours runs.`}];
+  } catch(err){ reply = [{who:'ins', err:true, text:`Couldn't file that one: ${err.message}. Try again in a bit.`}]; }
+  await new Promise(r=>setTimeout(r, 700));
+  for (const m of reply) chat.push({...m, at:new Date().toISOString()});
+  store.set('insiderChat', chat); $('#insSend') && ($('#insSend').disabled = false); drawInsider();
+}
+
 async function vStory(id){
   const n = await loadNews(), x = (n.stories||[]).find(s=>s.id===id);
   const back = '<a class="back" href="#home">‹ Home</a>';
@@ -276,6 +344,7 @@ async function vStory(id){
   return back + `<article class="card story">${newsPhoto(x.photo, true, x.art)}${SATIRE} <span class="mute small">${esc(x.kind||'News')} · ${newsDate(x.written)}</span>
     <h2>${esc(x.title)}</h2>${x.dek?`<p class="dek">${esc(x.dek)}</p>`:''}${(x.body||[]).map(p=>`<p>${esc(p)}</p>`).join('')}
     ${x.basis?`<div class="real"><b>The real part:</b> ${esc(x.basis)}</div>`:''}
+    ${x.tip?`<p class="mute small">🕵️ Tip from ${x.tip.from?esc(x.tip.from):'an anonymous source'} via the <a href="#insider">Insider</a>.</p>`:''}
     ${(x.tags||[]).length?`<div class="chips wrap fntags">${x.tags.map(t=>`<button data-newstag="${esc(t)}">${esc(t)}</button>`).join('')}</div>`:''}</article>
     <p class="mute small">Everything here is made up except "the real part." No player, owner or front office actually said or did any of it.</p>
     <a class="card link" href="#news">More stories in the archive <span>›</span></a>`;
@@ -553,6 +622,7 @@ async function vCommish(){
       <p class="mute small">${esc(via)}</p></div>
     ${pass?`<div class="btns"><button class="btn ghost" data-new="contract">Set a contract</button><button class="btn ghost" data-new="dead">Add dead cap</button></div>`:''}
     ${await alertSignups()}
+    ${await insiderQueue()}
     <h3 style="margin:18px 0 6px">Edit log</h3><div class="card"><ul class="log">${led || '<li class="mute">No edits yet.</li>'}</ul></div>
     <div class="card"><h3>What edits do</h3><ul class="small">
       <li><b>Contract:</b> sets a player's years left, starting in a season. Use it to sign rookies, fix a deal, or handle anything odd.</li>
@@ -1175,6 +1245,19 @@ async function alertSignups(){
   } catch { return ''; }
 }
 
+// the Insider's tip queue, for the commish to read and moderate (deleting needs the passcode)
+async function insiderQueue(){
+  if (!S.cfg.cap?.appsScriptUrl) return '';
+  try {
+    const [j, news] = await Promise.all([fetch(S.cfg.cap.appsScriptUrl + '?insider=queue').then(r=>r.json()), loadNews()]);
+    const used = new Set([...(news.stories||[]).map(s=>s.tip?.id).filter(Boolean), ...(news.skippedTips||[])]);
+    const q = (j.tips||[]).filter(t=>!used.has(t.id)), pass = store.get('pass');
+    return `<h3 style="margin:18px 0 6px">Insider tip queue</h3><div class="card"><ul class="log">${q.map(t=>`<li><span class="mute small">${esc(fmtDate(String(t.at).slice(0,10)))} · ${esc(t.from || 'Anonymous')}</span><br>${esc(t.text)}
+      ${pass?` <button class="mini" data-tipdel="${esc(t.id)}">Delete</button>`:''}</li>`).join('') || '<li class="mute">No tips waiting.</li>'}</ul>
+      <p class="mute small">Oldest first: the next Fake News story uses the top one. ${pass?'':'Unlock editing to delete a tip.'}</p></div>`;
+  } catch { return ''; }
+}
+
 /* ----- win probability, play by play (engine in winprob.js) ----- */
 const WPC = {};                       // `${week}-${mid}` → {t, r}
 let wpSort = 'time', wpTimer = null, wpMore = false;
@@ -1260,7 +1343,7 @@ function wpRead(q, sw, A, B){
 }
 
 /* ---------- router ---------- */
-const routes = { alerts:vAlerts, home:vHome, matchups:vMatchups, standings:vStandings, cap:vCap, moves:vMoves, rules:vRules, commish:vCommish, history:vHistory, trades:vTrades, drafts:vDrafts, caphistory:vCapHistory, pool:vPool, news:vNews };
+const routes = { alerts:vAlerts, home:vHome, matchups:vMatchups, standings:vStandings, cap:vCap, moves:vMoves, rules:vRules, commish:vCommish, history:vHistory, insider:vInsider, trades:vTrades, drafts:vDrafts, caphistory:vCapHistory, pool:vPool, news:vNews };
 // Pages that sit under a tab: team-<rid> under Cap, owner-<uid> and trade-<id> under History.
 const sub = h => h.startsWith('team-') ? ['cap', ()=>vTeam(h.slice(5))] : h.startsWith('owner-') ? ['history', ()=>vOwner(h.slice(6))]
   : h.startsWith('story-') ? ['home', ()=>vStory(h.slice(6))] : h.startsWith('power-') ? ['standings', ()=>vPower(h.slice(6))] : h.startsWith('season-') ? ['history', ()=>vSeason(h.slice(7))]
@@ -1270,7 +1353,7 @@ const sub = h => h.startsWith('team-') ? ['cap', ()=>vTeam(h.slice(5))] : h.star
 async function render(){
   const h = location.hash.slice(1) || 'home', sp = sub(h);
   const tab = sp ? sp[0] : (routes[h] ? h : 'home');
-  document.querySelectorAll('#tabs a').forEach(a=>a.toggleAttribute('aria-current', a.dataset.t===({alerts:'home',moves:'home',news:'home',commish:'cap',caphistory:'cap',pool:'cap',trades:'history',drafts:'history'}[tab]||tab)));
+  document.querySelectorAll('#tabs a').forEach(a=>a.toggleAttribute('aria-current', a.dataset.t===({alerts:'home',moves:'home',news:'home',insider:'home',commish:'cap',caphistory:'cap',pool:'cap',trades:'history',drafts:'history'}[tab]||tab)));
   if (tab === 'rules'){ view.innerHTML = vRules(); drawRules(); return; }
   if (!S.league){ view.innerHTML = vSetup(S.err); return; }
   if (tab === 'cap' || tab === 'commish') view.innerHTML = '<p class="empty">Working out the cap…</p>';
@@ -1292,6 +1375,9 @@ view.addEventListener('click', e=>{
   }
   if (b.dataset.edit){ openEditor({pid:b.dataset.edit, rid:b.dataset.rid}); return; }
   if (b.dataset.new){ openEditor({type:b.dataset.new, rid:b.dataset.rid}); return; }
+  if (b.dataset.tipdel){ if (!confirm('Delete this tip?')) return; b.disabled = true;
+    fetch(S.cfg.cap.appsScriptUrl, {method:'POST', headers:{'Content-Type':'text/plain'}, body:JSON.stringify({action:'insiderDelete', id:b.dataset.tipdel, pass:store.get('pass')})})
+      .then(r=>r.json()).then(r=>{ if (!r.ok) throw new Error(r.error); render(); }).catch(err=>{ alert(err.message); b.disabled = false; }); return; }
   if (b.dataset.del){ if (!confirm('Delete this edit?')) return; b.disabled = true;
     Cap.writeLedger(S.cfg.cap, store.get('pass'), {action:'delete', id:b.dataset.del}).then(()=>{ S.cap = null; render(); })
       .catch(err=>{ b.disabled = false; alert(err.message); }); return; }
@@ -1328,6 +1414,7 @@ view.addEventListener('change', e=>{ if (e.target.id==='recCat'){ recCat = e.tar
   if (e.target.id==='capPhase'){ capPhase = e.target.value; render(); } });
 view.addEventListener('submit', async e=>{
   if (e.target.id==='alertForm'){ e.preventDefault(); saveAlerts(); return; }
+  if (e.target.id==='insForm'){ e.preventDefault(); sendTip(); return; }
   if (e.target.id==='passForm'){
     e.preventDefault(); const pw = $('#pass').value; if (!pw) return;
     if (canWrite()){ try { await Cap.writeLedger(S.cfg.cap, pw, {action:'check'}); } catch(err){ alert(err.message); return; } }
