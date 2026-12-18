@@ -478,8 +478,37 @@ function records(){
       }
     }
   }
+  // longest win streaks, regular season only, carrying over from one season to the next.
+  // h2h: won the matchup; median: beat the week's median; both: won the matchup and beat the median.
+  // Median games started in 2023, so the median and both streaks count from then. A tie ends a streak.
+  const res = {h2h:[], median:[], both:[]};                // per week: {season, week, won:{uid: true|false}}
+  for (const x of seasons) for (let wk = 1; wk <= Math.min(x.weeksDone, x.playoffStart - 1); wk++){
+    const gs = games.filter(g => g[0] === x.season && g[1] === wk && !g[6]);
+    if (!gs.length) continue;
+    const h = {}; for (const [, , a, pa, b, pb] of gs){ h[a] = pa > pb; h[b] = pb > pa; }
+    res.h2h.push({season:x.season, week:wk, won:h});
+    if (!x.median) continue;
+    const sc = gs.flatMap(g => [g[3], g[5]]).sort((p, q) => q - p), half = Math.floor(sc.length / 2), cut = (sc[half - 1] + sc[half]) / 2;
+    const md = {}, bo = {};
+    for (const [, , a, pa, b, pb] of gs) for (const [u, v] of [[a, pa], [b, pb]]){ md[u] = v > cut; bo[u] = md[u] && h[u]; }
+    res.median.push({season:x.season, week:wk, won:md}); res.both.push({season:x.season, week:wk, won:bo});
+  }
+  const longest = list => {
+    const run = {}, best = [];
+    const close = (u, r) => { if (!r?.len) return; if (!best.length || r.len > best[0].len) best.splice(0, best.length, r); else if (r.len === best[0].len) best.push(r); };
+    for (const w of list){
+      for (const [u, won] of Object.entries(w.won)){
+        if (won){ const r = run[u] ??= {uid:u, len:0, from:{season:w.season, week:w.week}}; r.len++; r.to = {season:w.season, week:w.week}; }
+        else { close(u, run[u]); delete run[u]; }
+      }
+    }
+    const last = list.at(-1), cur = seasons.at(-1);
+    for (const [u, r] of Object.entries(run)){ r.active = cur.status !== 'complete' && r.to.season === last.season && r.to.week === last.week; close(u, r); }
+    return best;
+  };
+  const winStreak = {h2h:longest(res.h2h), median:longest(res.median), both:longest(res.both)};
   return {
-    weekHigh:top(weeks, 1), weekLow:top(weeks, -1),
+    weekHigh:top(weeks, 1), weekLow:top(weeks, -1), winStreak,
     posHigh:byPos(starts, 1), posLow:byPos(starts, -1), benchHigh:byPos(bench, 1),
     playerSeason:byPos(kept, 1),
     mostPF:seasonTop('pf', 1), fewestPF:seasonTop('pf', -1), mostPA:seasonTop('pa', 1), fewestPA:seasonTop('pa', -1),

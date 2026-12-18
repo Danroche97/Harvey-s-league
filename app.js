@@ -606,7 +606,7 @@ async function vHistory(){
 }
 
 // Records: top 3s, built by tools/build-history.mjs. A {pts, count} entry is a score many shared (usually 0).
-const REC_CATS = [['weeks','Team weeks'],['seasons','Seasons'],['best','Best starts by position'],['worst','Worst starts by position'],['bench','Wasted on the bench'],['pseason','Best player seasons']];
+const REC_CATS = [['weeks','Team weeks'],['seasons','Seasons'],['best','Best starts by position'],['worst','Worst starts by position'],['bench','Wasted on the bench'],['pseason','Best player seasons'],['streaks','Longest win streaks']];
 function recordsView(h){
   const R = h.records;
   if (!R) return '<p class="empty">Records will show after the next history update.</p>';
@@ -636,6 +636,15 @@ function recordsView(h){
   if (recCat === 'worst') o += POS.map(p=>table(`${p}`, R.posLow[p]||[], player, true)).join('')
     + '<p class="mute small">When more than two starts share a score, they show as one line with a count. Zeros (usually a player who sat out) are just counted.</p>';
   if (recCat === 'bench') o += '<p class="mute small">The most points a player scored while sitting on the bench, by position. Ouch.</p>' + POS.map(p=>table(`${p}`, R.benchHigh[p]||[], player)).join('');
+  if (recCat === 'streaks'){
+    const wk = x => `Wk ${x.week} '${String(x.season).slice(2)}`;
+    const card = (title, list) => `<div class="card rec"><h3>${title}</h3>${list?.length ? `<table class="std hist rec"><tbody>${list.map(x=>
+      `<tr><td><b>${x.len}</b> <span class="mute small">wins</span></td><td>${oLink(x.uid)}${x.active?' <span class="pill ok rk">still going</span>':''}</td>
+      <td class="mute small" style="white-space:nowrap">${wk(x.from)} – ${wk(x.to)}</td></tr>`).join('')}</tbody></table>` : '<p class="mute small">None yet.</p>'}</div>`;
+    const W = R.winStreak || {};
+    return o + card('Head-to-head', W.h2h) + card('Beating the median', W.median) + card('Head-to-head and the median', W.both)
+      + '<p class="mute small">Regular season only, and a streak carries over from one season into the next. Head-to-head and the median means winning the matchup and beating the median in the same week. Median games started in 2023, so those two count from then. A tie ends a streak. If two teams share the record, both are shown.</p>';
+  }
   if (recCat === 'pseason'){
     const ps = x => `${esc(x.name)}<div class="small mute">${oLink(x.uid)}${x.started < x.pts ? ` · ${pts(x.started)} started` : ''}</div>`;
     o += '<p class="mute small">The most points in a regular season by a player who was on the same team all season, counting every week, started or on the bench.</p>'
