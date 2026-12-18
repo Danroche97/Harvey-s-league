@@ -502,13 +502,17 @@ function records(){
         else { close(u, run[u]); delete run[u]; }
       }
     }
-    const last = list.at(-1), cur = seasons.at(-1);
-    for (const [u, r] of Object.entries(run)){ r.active = cur.status !== 'complete' && r.to.season === last.season && r.to.week === last.week; close(u, r); }
-    return best;
+    // streaks that ran through the last week played are still going: they carry into the next game, even next season
+    const last = list.at(-1), live = [];
+    for (const [u, r] of Object.entries(run)){ r.active = r.to.season === last.season && r.to.week === last.week; close(u, r);
+      if (r.active && (!live.length || r.len > live[0].len)) live.splice(0, live.length, r); else if (r.active && r.len === live[0].len) live.push(r); }
+    return {best, live};
   };
-  const winStreak = {h2h:longest(res.h2h), median:longest(res.median), both:longest(res.both)};
+  const ws = {h2h:longest(res.h2h), median:longest(res.median), both:longest(res.both)};
+  const winStreak = Object.fromEntries(Object.entries(ws).map(([k, v]) => [k, v.best]));
+  const activeStreak = Object.fromEntries(Object.entries(ws).map(([k, v]) => [k, v.live]));
   return {
-    weekHigh:top(weeks, 1), weekLow:top(weeks, -1), winStreak,
+    weekHigh:top(weeks, 1), weekLow:top(weeks, -1), winStreak, activeStreak,
     posHigh:byPos(starts, 1), posLow:byPos(starts, -1), benchHigh:byPos(bench, 1),
     playerSeason:byPos(kept, 1),
     mostPF:seasonTop('pf', 1), fewestPF:seasonTop('pf', -1), mostPA:seasonTop('pa', 1), fewestPA:seasonTop('pa', -1),
