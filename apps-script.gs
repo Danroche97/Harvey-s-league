@@ -19,10 +19,17 @@
  * sheet, since the sheet is viewable by anyone with the link. Set ALERTS_KEY
  * below to the same phrase as the ALERTS_KEY secret in the GitHub repo: the
  * alerts Action uses it to read the sign-ups.
+ *
+ * Harvey's League Insider: storyline tips owners send from the app's #insider chat,
+ * also in Script properties. The Fake News writer reads the queue (?insider=queue)
+ * and turns the oldest tip into a story. Tips are short and meant to be published as
+ * satire, so the queue is readable by anyone with this URL; anonymous tips carry no name.
+ * Tips expire after 45 days. The commish can delete one with the passcode.
  */
 const PASSCODE = 'change-me';
 const ALERTS_KEY = 'change-me-too';
 const MAX_PHONES = 150;
+const MAX_TIPS = 60, TIP_DAYS = 45;
 const TAB = 'App Ledger';
 const HEAD = ['When', 'Type', 'Team', 'Player', 'Years', 'Season', 'Note', 'Id'];
 
@@ -49,6 +56,7 @@ function out_(o) {
 
 function doGet(e) {
   if (e && e.parameter && e.parameter.alerts === 'summary') return out_({ ok: true, phones: alertSummary_() });
+  if (e && e.parameter && e.parameter.insider === 'queue') return out_({ ok: true, tips: tips_() });
   return out_({ ok: true, rows: rows_() });
 }
 
@@ -107,10 +115,41 @@ function alerts_(b) {
   return out_({ ok: false, error: 'Unknown action' });
 }
 
+/* ---------- Harvey's League Insider ---------- */
+function tips_() {
+  const all = props_().getProperties(), out = [], cutoff = Date.now() - TIP_DAYS * 864e5;
+  for (const k in all) if (k.indexOf('tip:') === 0) {
+    try { const t = JSON.parse(all[k]); if (Date.parse(t.at) >= cutoff) out.push(t); else props_().deleteProperty(k); } catch (err) {}
+  }
+  return out.sort((a, b) => a.at < b.at ? -1 : 1);
+}
+function insider_(b) {
+  if (b.action === 'insiderDelete') {
+    if (b.pass !== PASSCODE || PASSCODE === 'change-me') return out_({ ok: false, error: 'Wrong passcode' });
+    props_().deleteProperty('tip:' + String(b.id || ''));
+    return out_({ ok: true });
+  }
+  if (b.action !== 'insiderTip') return out_({ ok: false, error: 'Unknown action' });
+  const text = String(b.text || '').replace(/\s+/g, ' ').trim();
+  if (text.length < 10) return out_({ ok: false, error: 'Give the insider a little more than that' });
+  if (text.length > 500) return out_({ ok: false, error: 'Keep it under 500 characters' });
+  const from = b.from ? String(b.from).slice(0, 30) : null;
+  const lock = LockService.getScriptLock(); lock.waitLock(10000);
+  try {
+    const q = tips_();
+    if (q.length >= MAX_TIPS) return out_({ ok: false, error: 'The insider\'s inbox is full. Try again in a few days.' });
+    if (q.some(t => t.text === text)) return out_({ ok: false, error: 'The insider already has that one' });
+    const id = 't' + Utilities.getUuid().slice(0, 8), tip = { id, at: new Date().toISOString(), text, from };
+    props_().setProperty('tip:' + id, JSON.stringify(tip));
+    return out_({ ok: true, id, queued: q.length + 1 });
+  } finally { lock.releaseLock(); }
+}
+
 function doPost(e) {
   let b;
   try { b = JSON.parse(e.postData.contents); } catch (err) { return out_({ ok: false, error: 'Bad request' }); }
   if (String(b.action || '').indexOf('alerts') === 0) return alerts_(b);
+  if (String(b.action || '').indexOf('insider') === 0) return insider_(b);
   if (b.pass !== PASSCODE || PASSCODE === 'change-me') return out_({ ok: false, error: 'Wrong passcode' });
   const lock = LockService.getScriptLock(); lock.waitLock(10000);
   try {
