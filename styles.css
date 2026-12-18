@@ -381,9 +381,10 @@ svg.wp .hit{fill:transparent;cursor:crosshair}
 .games{padding-bottom:4px}
 .ngame{border-top:1px solid var(--line);padding:10px 0 4px}
 .games .ngame:first-of-type{border-top:0}
-.gh{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:15px}
+.gh{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;font-size:15px}
 .gh .tl{width:26px;height:26px;object-fit:contain}
-.gh .gi{flex-basis:100%;font-size:13px;color:var(--mute)}
+.gh .gi{flex-basis:100%;font-size:13px;color:var(--mute);text-align:center}
+.gt{font-size:12px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.03em;padding:4px 0 2px;border-bottom:1px solid var(--line);margin-bottom:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .gcols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px;padding:6px 0 2px;font-size:14px}
 .gcols ol{list-style:none;margin:0;padding:0}
 .gcols li{display:flex;align-items:center;gap:8px;padding:3px 0;line-height:1.25}

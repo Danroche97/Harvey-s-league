@@ -297,6 +297,7 @@ async function muGames(w, a, b){
     return {ev, c, st, home, away, teams, kick:Date.parse(ev.date), mine: sides.map(l=>l.filter(x=>teams.includes(teamOf(x))))};
   }).filter(g => g.st.state !== 'post' && g.mine.some(l=>l.length)).sort((x,y)=>x.kick-y.kick);
   if (!games.length) return '';
+  const heads = [a, b].map(m => m ? tName(m.roster_id) : 'Bye');
   const logo = x => x.team.logo ? `<img class="tl" alt="" src="${esc(x.team.logo)}" onerror="this.style.visibility='hidden'">` : '';
   const row = x => `<li>${headshot(x.id, x.p[1])}<span><b>${esc(x.p[0])}</b><span class="mute small"> ${esc(x.p[1])}${x.p[3] ? ` · <span class="over">${esc(x.p[3])}</span>` : ''}</span></span></li>`;
   return `<div class="card mu1 games"><h3 class="wph">Games to come</h3>` + games.map(g=>{
@@ -307,7 +308,7 @@ async function muGames(w, a, b){
       : d.toLocaleString(undefined, {weekday:'short', hour:'numeric', minute:'2-digit'});
     return `<div class="ngame"><div class="gh">${logo(g.away)}<b>${esc(g.teams[0])}</b><span class="mute">@</span><b>${esc(g.teams[1])}</b>${logo(g.home)}
       <span class="gi">${when}${weather ? ' · '+weather : ''}</span></div>
-      <div class="gcols"><ol>${g.mine[0].map(row).join('')}</ol><ol>${g.mine[1].map(row).join('')}</ol></div></div>`;
+      <div class="gcols">${[0,1].map(k=>`<div><div class="gt">${heads[k]}</div><ol>${g.mine[k].map(row).join('') || '<li class="mute small">No one</li>'}</ol></div>`).join('')}</div></div>`;
   }).join('') + `</div>`;
 }
 
