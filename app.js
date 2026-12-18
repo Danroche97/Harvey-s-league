@@ -641,9 +641,13 @@ function recordsView(h){
     const card = (title, list) => `<div class="card rec"><h3>${title}</h3>${list?.length ? `<table class="std hist rec"><tbody>${list.map(x=>
       `<tr><td><b>${x.len}</b> <span class="mute small">wins</span></td><td>${oLink(x.uid)}${x.active?' <span class="pill ok rk">still going</span>':''}</td>
       <td class="mute small" style="white-space:nowrap">${wk(x.from)} – ${wk(x.to)}</td></tr>`).join('')}</tbody></table>` : '<p class="mute small">None yet.</p>'}</div>`;
-    const W = R.winStreak || {};
-    return o + card('Head-to-head', W.h2h) + card('Beating the median', W.median) + card('Head-to-head and the median', W.both)
-      + '<p class="mute small">Regular season only, and a streak carries over from one season into the next. Head-to-head and the median means winning the matchup and beating the median in the same week. Median games started in 2023, so those two count from then. A tie ends a streak. If two teams share the record, both are shown.</p>';
+    const W = R.winStreak || {}, A = R.activeStreak || {};
+    // the longest streak going now, unless it's the record itself
+    const live = k => { const rec = new Set((W[k]||[]).map(x=>x.uid+'|'+x.len)), l = (A[k]||[]).filter(x=>!rec.has(x.uid+'|'+x.len));
+      return l.length ? `<p class="small" style="margin:8px 0 0"><span class="mute">Longest active:</span> ${l.map(x=>`<b>${x.len}</b> · ${oLink(x.uid)} <span class="mute">since ${wk(x.from)}</span>`).join('<br>')}</p>` : ''; };
+    const card2 = (title, k) => card(title, W[k]).replace(/<\/div>$/, live(k) + '</div>');
+    return o + card2('Head-to-head', 'h2h') + card2('Beating the median', 'median') + card2('Head-to-head and the median', 'both')
+      + '<p class="mute small">Regular season only, and a streak carries over from one season into the next. Head-to-head and the median means winning the matchup and beating the median in the same week. Median games started in 2023, so those two count from then. A tie ends a streak. If two teams share the record, both are shown. Longest active is the longest streak still going, which carries into next season.</p>';
   }
   if (recCat === 'pseason'){
     const ps = x => `${esc(x.name)}<div class="small mute">${oLink(x.uid)}${x.started < x.pts ? ` · ${pts(x.started)} started` : ''}</div>`;
