@@ -1,0 +1,180 @@
+{
+ "note": "Fake News: satire. Each story's `basis` is the real part; everything else is made up. Newest first. The app shows the latest 10 on Home and the rest in the archive. See CLAUDE.md, \"Fake News\".",
+ "stories": [
+  {
+   "id": "2026-12-18-herbert-grievance",
+   "written": "2026-12-18T16:00:00Z",
+   "kind": "Press conference",
+   "title": "Justin Herbert Files Formal Grievance After Scoring 32 Points on O' She Purdy Bench",
+   "dek": "\"I was told there'd be snacks back here,\" says the league's most productive spectator.",
+   "body": [
+    "Justin Herbert held an unscheduled press conference Tuesday from the end of O' She Purdy's bench, where he has reportedly been living since Week 9 in a two-man tent he shares with Shedeur Sanders.",
+    "\"Thirty-two point five eight,\" Herbert said, reading the number off a napkin he has apparently laminated. \"Geno got the start. Geno scored thirteen. I want everyone in this room to sit with that. I want Billy to sit with that. Billy loves sitting people.\"",
+    "Asked why he started Geno Smith over Herbert, Billy declined to comment and then commented for eleven minutes. \"The team is literally named O' She Purdy. You think I'm benching Purdy? Purdy is the brand. Purdy is on the merch. Justin can start the day they rename the franchise O' She Herbert, which is never, because it doesn't rhyme with anything.\"",
+    "Sources close to the bench say Herbert has started a union with Sanders, and their first demand is \"a chair with a back on it.\" Sanders, reached for comment, said only, \"I'm just happy to be included in something.\"",
+    "League officials confirmed that scoring 32 points on the bench is not a fineable offense, \"but it should be.\""
+   ],
+   "tags": [
+    "Billy",
+    "Justin Herbert",
+    "Geno Smith",
+    "Brock Purdy",
+    "Shedeur Sanders"
+   ],
+   "basis": "Herbert scored 32.58 on Billy's bench in Week 14 while Geno Smith started at QB (13.44) and Brock Purdy at superflex (19.48). Shedeur Sanders was also on the bench.",
+   "by": "claude-code",
+   "photo": {
+    "pid": "6797",
+    "espn": "4038941",
+    "team": "LAC",
+    "name": "Justin Herbert"
+   }
+  },
+  {
+   "id": "2026-12-18-mayo-bowl-mccarthy",
+   "written": "2026-12-18T10:00:00Z",
+   "kind": "Front office",
+   "title": "Drake's Mayo Bowl, Now Without Drake Maye, Signs the Quarterback Zack Threw in the Trash",
+   "dek": "DS calls J.J. McCarthy \"a bridge QB,\" declines to say what the bridge leads to.",
+   "body": [
+    "With Drake Maye out and Trevor Lawrence also out, Drake's Mayo Bowl entered the week with zero healthy quarterbacks and one very confident general manager.",
+    "\"People keep asking where the mayo is,\" DS told reporters, standing in front of an empty refrigerator he had wheeled in for the occasion. \"The mayo is a state of mind.\"",
+    "DS then announced the signing of J.J. McCarthy, three days after Zack dropped him onto waivers like a hot casserole dish. To make room, DS released Audric Estime, who was informed of the move by a Post-it note on his locker that read \"sorry bud, it's a QB league.\"",
+    "Zack, for his part, was unbothered. \"I cut him on purpose. Some of us have a plan,\" said Zack, who is 16-12 and would like everyone to stop asking what the plan is.",
+    "Front office insiders note this is the same team that started tight end Mike Gesicki at superflex in Week 14. Asked about that decision, DS said, \"Superflex means super flexible. I flexed.\" At press time the Mayo Bowl was 5-23 and \"pivoting to a culture of vibes.\""
+   ],
+   "tags": [
+    "DS",
+    "Zack",
+    "J.J. McCarthy",
+    "Drake Maye",
+    "Trevor Lawrence",
+    "Mike Gesicki",
+    "Audric Estime"
+   ],
+   "basis": "Zack dropped J.J. McCarthy on Dec 13; DS added him on Dec 16 and dropped Audric Estime. Sleeper lists Drake Maye (ankle) and Trevor Lawrence (concussion) as Out. DS started Mike Gesicki at superflex in Week 14 and is 5-23.",
+   "by": "claude-code",
+   "photo": {
+    "pid": "11565",
+    "team": "NYG",
+    "name": "J.J. McCarthy"
+   }
+  },
+  {
+   "id": "2026-12-18-purdy-medical-staff",
+   "written": "2026-12-18T04:00:00Z",
+   "kind": "Injury report",
+   "title": "O' She Purdy Medical Staff Placed Under Investigation After Team Runs Out of Ankles",
+   "dek": "Four ankles, two hamstrings and one Bucky Irving whose whereabouts are \"a matter for the authorities.\"",
+   "body": [
+    "The league office has opened an inquiry into O' She Purdy's training staff after the team's injury report grew longer than its depth chart.",
+    "The staff consists of one man named Gary, whose credentials are a lifeguard certificate from 2009 and \"a lot of YouTube.\" Gary's treatment plan for every injury is the same: a bag of frozen peas and the phrase \"walk it off, champ.\"",
+    "Brock Bowers, Jahmyr Gibbs and Bhayshul Tuten are all questionable with ankle issues, which Gary attributes to \"a cursed rug\" in the team facility. Davante Adams and A.J. Brown are on IR with hamstrings after what sources describe as \"an extremely competitive game of office Twister.\"",
+    "Then there is Bucky Irving, listed as Out with an ankle. Irving has not been seen at the facility in what teammates estimate is \"a while,\" and several believe he simply walked into the Gulf of Mexico one day to think. A milk carton bearing his photo was spotted in the team cafeteria Monday. Billy denies placing it there. Billy placed it there.",
+    "\"We're fine,\" Billy said, wearing a neck brace for no reason anyone could explain. \"Next man up. Next ankle up.\""
+   ],
+   "tags": [
+    "Billy",
+    "Bucky Irving",
+    "Brock Bowers",
+    "Jahmyr Gibbs",
+    "Bhayshul Tuten",
+    "Davante Adams",
+    "A.J. Brown"
+   ],
+   "basis": "Sleeper lists Billy's Bucky Irving as Out (ankle); Brock Bowers, Jahmyr Gibbs and Bhayshul Tuten as Questionable (ankle); Davante Adams and A.J. Brown on IR (hamstring).",
+   "by": "claude-code",
+   "photo": {
+    "pid": "11584",
+    "team": "TB",
+    "name": "Bucky Irving"
+   }
+  },
+  {
+   "id": "2026-12-17-commish-burks",
+   "written": "2026-12-17T22:00:00Z",
+   "kind": "League office",
+   "title": "Commissioner Signs Treylon Burks, Starts Him, Gets Zero, Declares Himself \"Not Above the Rules\"",
+   "dek": "A sweeping internal review conducted by the commissioner has cleared the commissioner of all wrongdoing.",
+   "body": [
+    "Commissioner DR opened Week 14 by cutting Josh Cameron, signing Treylon Burks off the street, and putting Burks straight into the starting lineup, a sequence experts describe as \"a choice.\"",
+    "Burks scored zero points. Commissh lost to MAC DADDY 138.13 to 127.45, a margin smaller than what Burks would have scored if he had simply been replaced by a folding chair that occasionally fell forward for a first down.",
+    "At a press conference held in his own kitchen, DR read a prepared statement. \"I want to be clear that the commissioner is not above the rules. I have reviewed the commissioner's conduct personally, and I found that the commissioner did nothing wrong, and also that the commissioner is very handsome.\"",
+    "When a reporter asked whether the review was independent, DR said the question was \"in violation of Rule 14(b),\" then wrote Rule 14(b) on the whiteboard behind him. It reads: \"Don't.\"",
+    "Commissh is 19-9 and still technically tied for the best record in the league, which DR described as \"the system working exactly as designed.\""
+   ],
+   "tags": [
+    "DR",
+    "Zack",
+    "Treylon Burks",
+    "Josh Cameron"
+   ],
+   "basis": "DR dropped Josh Cameron on Dec 12, added Treylon Burks on Dec 13 and started him in Week 14 (0 points). Commissh lost 127.45 to 138.13 to Zack and is 19-9, tied for the best record with Alec.",
+   "by": "claude-code",
+   "photo": {
+    "pid": "8135",
+    "team": "WAS",
+    "name": "Treylon Burks"
+   }
+  },
+  {
+   "id": "2026-12-17-floppers-darnold",
+   "written": "2026-12-17T16:00:00Z",
+   "kind": "Locker room",
+   "title": "Sloppy Floppers Leave 50 Points on the Bench, Then Cut the One Guy Who Started Over Them",
+   "dek": "Paul blames \"the algorithm.\" The algorithm is Paul.",
+   "body": [
+    "Sam Darnold scored 29.36 points for the Sloppy Floppers in Week 14 from a folding chair. Chase Brown added 21 from the next chair over. Neither counted, because Paul started Patrick Mahomes (13.92) at superflex, Sione Vaki (6.4) at running back, and DeVonta Smith, who scored zero.",
+    "\"I don't make the lineups, I make the vision,\" Paul said at a press availability held in a Buffalo Wild Wings booth. \"The lineups are made by a very advanced system.\" Asked to describe the system, Paul held up a Magic 8-Ball. It said \"Reply hazy.\"",
+    "Two days later, Paul released Sione Vaki. Teammates say Vaki was escorted out of the building while Darnold and Brown slow-clapped from the bench, which is the only place they're allowed to clap.",
+    "\"Honestly, respect,\" Darnold said. \"I've been benched by worse men. Not many. But some.\"",
+    "The Floppers are 7-21. Paul says the team is \"right where we want to be,\" and that where they want to be is \"emotionally.\""
+   ],
+   "tags": [
+    "Paul",
+    "Sam Darnold",
+    "Chase Brown",
+    "Patrick Mahomes",
+    "Sione Vaki",
+    "DeVonta Smith"
+   ],
+   "basis": "In Week 14 Paul benched Sam Darnold (29.36) and Chase Brown (21) while starting Patrick Mahomes (13.92), Sione Vaki (6.4) and DeVonta Smith (0). Paul dropped Sione Vaki on Dec 16. The Floppers are 7-21.",
+   "by": "claude-code",
+   "photo": {
+    "pid": "4943",
+    "espn": "3912547",
+    "team": "SEA",
+    "name": "Sam Darnold"
+   }
+  },
+  {
+   "id": "2026-12-17-shelly-216",
+   "written": "2026-12-17T10:00:00Z",
+   "kind": "Investigation",
+   "title": "League Launches Investigation Into Shelly's 216-Point Week; Investigators Find Only \"A Good Lineup\"",
+   "dek": "\"We looked everywhere,\" said the lead investigator. \"It was just a good lineup. I feel sick.\"",
+   "body": [
+    "Shortly after Running Up That Hill posted 216.09 points against O' She Purdy in Week 14, the highest score of the week, the league office dispatched a team of investigators to determine what, exactly, had happened.",
+    "Investigators combed through the lineup for 72 hours. They found Jaxon Smith-Njigba (42.1), Josh Allen (35.14), Jameson Williams (31.5) and Anthony Richardson at superflex (26.5). They found a kicker who scored 20. They found no wrongdoing of any kind, which several investigators described as \"deeply upsetting.\"",
+    "\"In my thirty years in this business I have never seen an owner just start the right guys,\" said the lead investigator, staring out a window. \"It shouldn't be allowed. It probably is allowed. I checked. It's allowed.\"",
+    "Billy, who scored 174.87 in the loss and would have beaten every other team that week, has requested a recount, a replay, and \"a general apology from the universe.\"",
+    "Shelly declined to comment, but was seen leaving the facility in sunglasses at night, which the league considers a comment."
+   ],
+   "tags": [
+    "Shelly",
+    "Billy",
+    "Jaxon Smith-Njigba",
+    "Josh Allen",
+    "Jameson Williams",
+    "Anthony Richardson Sr."
+   ],
+   "basis": "Shelly scored 216.09 in Week 14, the week's high, beating Billy's 174.87. Smith-Njigba scored 42.1, Allen 35.14, Williams 31.5, Richardson 26.5 and kicker Jason Sanders 20.1.",
+   "by": "claude-code",
+   "photo": {
+    "pid": "9488",
+    "team": "SEA",
+    "name": "Jaxon Smith-Njigba"
+   }
+  }
+ ]
+}
