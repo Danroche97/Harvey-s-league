@@ -28,7 +28,8 @@
     "espn": "4038941",
     "team": "LAC",
     "name": "Justin Herbert"
-   }
+   },
+   "art": "data/news-img/2026-12-18-herbert-grievance.jpg"
   },
   {
    "id": "2026-12-18-mayo-bowl-mccarthy",
@@ -58,7 +59,8 @@
     "pid": "11565",
     "team": "NYG",
     "name": "J.J. McCarthy"
-   }
+   },
+   "art": "data/news-img/2026-12-18-mayo-bowl-mccarthy.jpg"
   },
   {
    "id": "2026-12-18-purdy-medical-staff",
@@ -88,7 +90,8 @@
     "pid": "11584",
     "team": "TB",
     "name": "Bucky Irving"
-   }
+   },
+   "art": "data/news-img/2026-12-18-purdy-medical-staff.jpg"
   },
   {
    "id": "2026-12-17-commish-burks",
@@ -115,7 +118,8 @@
     "pid": "8135",
     "team": "WAS",
     "name": "Treylon Burks"
-   }
+   },
+   "art": "data/news-img/2026-12-17-commish-burks.jpg"
   },
   {
    "id": "2026-12-17-floppers-darnold",
@@ -145,7 +149,8 @@
     "espn": "3912547",
     "team": "SEA",
     "name": "Sam Darnold"
-   }
+   },
+   "art": "data/news-img/2026-12-17-floppers-darnold.jpg"
   },
   {
    "id": "2026-12-17-shelly-216",
@@ -174,7 +179,8 @@
     "pid": "9488",
     "team": "SEA",
     "name": "Jaxon Smith-Njigba"
-   }
+   },
+   "art": "data/news-img/2026-12-17-shelly-216.jpg"
   },
   {
    "id": "2026-12-17-miller-boswell",
@@ -201,7 +207,8 @@
     "team": "PIT",
     "name": "Chris Boswell"
    },
-   "by": "claude-code"
+   "by": "claude-code",
+   "art": "data/news-img/2026-12-17-miller-boswell.jpg"
   },
   {
    "id": "2026-12-16-jacobs-podcast",
@@ -227,7 +234,8 @@
     "team": "GB",
     "name": "Josh Jacobs"
    },
-   "by": "claude-code"
+   "by": "claude-code",
+   "art": "data/news-img/2026-12-16-jacobs-podcast.jpg"
   },
   {
    "id": "2026-12-16-model-ai",
@@ -253,7 +261,8 @@
     "team": "TB",
     "name": "Cade Otton"
    },
-   "by": "claude-code"
+   "by": "claude-code",
+   "art": "data/news-img/2026-12-16-model-ai.jpg"
   },
   {
    "id": "2026-12-16-toilet-bowl-sponsor",
@@ -274,7 +283,8 @@
     "Paul"
    ],
    "basis": "The Toilet Bowl's first round is Shelly vs DS and Ryan vs Paul, and its winner gets the best draft lottery odds (23 of 75). Gus, the sponsor and the gold toilet are made up.",
-   "by": "claude-code"
+   "by": "claude-code",
+   "art": "data/news-img/2026-12-16-toilet-bowl-sponsor.jpg"
   }
  ]
 }

@@ -248,18 +248,21 @@ const newsDate = iso => new Date(iso).toLocaleString(undefined, {month:'short', 
 const SATIRE = '<span class="pill hot fn">Fake news</span>';
 // the lead player's headshot over his team's logo: ESPN's large headshot if we have his ESPN id, else Sleeper's
 const ESPN_TEAM = {WAS:'wsh'};
-const newsPhoto = (ph, big) => { if (!ph?.pid && !ph?.team) return '';
+// a story's own caricature (data/news-img, drawn by tools/news-art.mjs) sits on top; if it fails to load, the headshot shows
+const newsPhoto = (ph, big, art) => { if (!ph?.pid && !ph?.team && !art) return '';
+  if (!ph?.pid && !ph?.team) ph = {};
   const srcs = [ph.espn ? `https://a.espncdn.com/i/headshots/nfl/players/full/${ph.espn}.png` : null,
     ph.pid && !/^[A-Z]+$/.test(ph.pid) ? `https://sleepercdn.com/content/nfl/players/${ph.pid}.jpg` : null].filter(Boolean);
   const logo = ph.team ? `https://a.espncdn.com/i/teamlogos/nfl/500/${(ESPN_TEAM[ph.team]||ph.team).toLowerCase()}.png` : '';
   const next = srcs.slice(1).map(u=>`'${u}'`).join(',');
-  return `<div class="fnph${big?' big':''}">${logo?`<img class="lg" alt="" src="${esc(logo)}" onerror="this.remove()">`:''}${srcs.length ? `<img class="hd" alt="${esc(ph.name||'')}" src="${esc(srcs[0])}"
-    data-next="${esc(next)}" onerror="const n=(this.dataset.next||'').split(',').filter(Boolean);if(n.length){this.dataset.next=n.slice(1).join(',');this.src=n[0].slice(1,-1)}else this.remove()">` : ''}</div>`; };
+  const pic = art ? `<img class="art" alt="Satire illustration${ph.name?` of ${esc(ph.name)}`:''}" src="${esc(art)}" onerror="this.parentNode.classList.remove('hasart');this.remove()">` : '';
+  return `<div class="fnph${big?' big':''}${art?' hasart':''}">${logo?`<img class="lg" alt="" src="${esc(logo)}" onerror="this.remove()">`:''}${srcs.length ? `<img class="hd" alt="${esc(ph.name||'')}" src="${esc(srcs[0])}"
+    data-next="${esc(next)}" onerror="const n=(this.dataset.next||'').split(',').filter(Boolean);if(n.length){this.dataset.next=n.slice(1).join(',');this.src=n[0].slice(1,-1)}else this.remove()">` : ''}${pic}</div>`; };
 async function newsStrip(){
   const n = await loadNews(), top = (n.stories||[]).slice(0, 10);
   if (!top.length) return '';
   return `<div class="fnhead"><h2>Fake News</h2><a href="#news" class="small">Archive ›</a></div>
-    <div class="fncar" role="list">${top.map(x=>`<a class="card fncard" role="listitem" href="#story-${esc(x.id)}">${newsPhoto(x.photo)}
+    <div class="fncar" role="list">${top.map(x=>`<a class="card fncard" role="listitem" href="#story-${esc(x.id)}">${newsPhoto(x.photo, false, x.art)}
       <span class="mute small">${esc(x.kind||'News')} · ${newsDate(x.written)}</span><h3>${esc(x.title)}</h3><p>${esc(x.dek||'')}</p>
       <span class="more">Read more ›</span></a>`).join('')}</div>
     <p class="mute small fnnote">Swipe for more. Satire: made up for laughs, loosely based on real league events.</p>`;
@@ -268,7 +271,7 @@ async function vStory(id){
   const n = await loadNews(), x = (n.stories||[]).find(s=>s.id===id);
   const back = '<a class="back" href="#home">‹ Home</a>';
   if (!x) return back + '<p class="empty">That story is gone. Try the <a href="#news">archive</a>.</p>';
-  return back + `<article class="card story">${newsPhoto(x.photo, true)}${SATIRE} <span class="mute small">${esc(x.kind||'News')} · ${newsDate(x.written)}</span>
+  return back + `<article class="card story">${newsPhoto(x.photo, true, x.art)}${SATIRE} <span class="mute small">${esc(x.kind||'News')} · ${newsDate(x.written)}</span>
     <h2>${esc(x.title)}</h2>${x.dek?`<p class="dek">${esc(x.dek)}</p>`:''}${(x.body||[]).map(p=>`<p>${esc(p)}</p>`).join('')}
     ${x.basis?`<div class="real"><b>The real part:</b> ${esc(x.basis)}</div>`:''}
     ${(x.tags||[]).length?`<div class="chips wrap fntags">${x.tags.map(t=>`<button data-newstag="${esc(t)}">${esc(t)}</button>`).join('')}</div>`:''}</article>
