@@ -230,6 +230,7 @@ async function vHome(){
     h += `<div class="spot"><div class="card"><span class="mute small">Week ${S.week} high</span><b>${pts(hi.points)}</b>${tName(hi.roster_id)}</div>
       <div class="card lo"><span class="mute small">Week ${S.week} low</span><b>${pts(lo.points)}</b>${tName(lo.roster_id)}</div></div>`;
   }
+  h += await newsStrip();
   if (postseason()) h += await bracket(S.lb, 'Toilet Bowl', 'Winning this gets you the best lottery odds.');
   else h += `<h2>Week ${S.week} matchups</h2>` + (pairUp(list).map(p=>matchupCard(p,false,weekRanks(list))).join('') || '<p class="empty">No matchups this week.</p>');
   h += `<a class="card link" href="#moves">This week's moves <span>›</span></a>`;
@@ -238,6 +239,50 @@ async function vHome(){
   const rl = (c.rulings||[]).slice(0,3);
   if (rl.length) h += '<h2>Latest rulings</h2>' + rl.map(r=>`<div class="card"><div class="mute small">${fmtDate(r.date)}</div><h3>${esc(r.title)}</h3>${md(r.body)}</div>`).join('');
   return h;
+}
+
+/* ----- Fake News: made-up stories loosely based on real league events (data/news.json, written every 6 hours) ----- */
+let NEWS = null, newsQ = '', newsMonth = '';
+async function loadNews(){ return NEWS ??= fetch('data/news.json', {cache:'no-cache'}).then(r=>r.ok ? r.json() : {stories:[]}).catch(()=>({stories:[]})); }
+const newsDate = iso => new Date(iso).toLocaleString(undefined, {month:'short', day:'numeric', hour:'numeric', minute:'2-digit'});
+const SATIRE = '<span class="pill hot fn">Fake news</span>';
+async function newsStrip(){
+  const n = await loadNews(), top = (n.stories||[]).slice(0, 10);
+  if (!top.length) return '';
+  return `<div class="fnhead"><h2>Fake News</h2><a href="#news" class="small">Archive ›</a></div>
+    <div class="fncar" role="list">${top.map(x=>`<a class="card fncard" role="listitem" href="#story-${esc(x.id)}">
+      <span class="mute small">${esc(x.kind||'News')} · ${newsDate(x.written)}</span><h3>${esc(x.title)}</h3><p>${esc(x.dek||'')}</p>
+      <span class="more">Read more ›</span></a>`).join('')}</div>
+    <p class="mute small fnnote">Swipe for more. Satire: made up for laughs, loosely based on real league events.</p>`;
+}
+async function vStory(id){
+  const n = await loadNews(), x = (n.stories||[]).find(s=>s.id===id);
+  const back = '<a class="back" href="#home">‹ Home</a>';
+  if (!x) return back + '<p class="empty">That story is gone. Try the <a href="#news">archive</a>.</p>';
+  return back + `<article class="card story">${SATIRE} <span class="mute small">${esc(x.kind||'News')} · ${newsDate(x.written)}</span>
+    <h2>${esc(x.title)}</h2>${x.dek?`<p class="dek">${esc(x.dek)}</p>`:''}${(x.body||[]).map(p=>`<p>${esc(p)}</p>`).join('')}
+    ${x.basis?`<div class="real"><b>The real part:</b> ${esc(x.basis)}</div>`:''}
+    ${(x.tags||[]).length?`<div class="chips wrap fntags">${x.tags.map(t=>`<button data-newstag="${esc(t)}">${esc(t)}</button>`).join('')}</div>`:''}</article>
+    <p class="mute small">Everything here is made up except "the real part." No player, owner or front office actually said or did any of it.</p>
+    <a class="card link" href="#news">More stories in the archive <span>›</span></a>`;
+}
+async function vNews(){
+  const n = await loadNews(), all = n.stories || [];
+  const months = [...new Set(all.map(x=>x.written.slice(0,7)))];
+  return `<a class="back" href="#home">‹ Home</a><h2>Fake News archive</h2>
+    <p class="mute small" style="margin:-4px 0 8px">Every story so far, newest first. Satire, loosely based on real league events.</p>
+    <input id="newsQ" class="search" type="search" placeholder="Search: a player, an owner, a word" value="${esc(newsQ)}" aria-label="Search stories">
+    <select id="newsMonth" class="recsel" aria-label="Month"><option value="">All dates</option>${months.map(m=>`<option value="${m}" ${m===newsMonth?'selected':''}>${new Date(m+'-02').toLocaleDateString(undefined,{month:'long',year:'numeric'})}</option>`).join('')}</select>
+    <div id="newsList"></div>`;
+}
+function drawNews(){
+  const el = document.getElementById('newsList'); if (!el || !NEWS) return;
+  NEWS.then(n=>{
+    const q = newsQ.trim().toLowerCase();
+    const list = (n.stories||[]).filter(x=>(!newsMonth || x.written.startsWith(newsMonth)) && (!q || [x.title, x.dek, x.kind, x.basis, ...(x.body||[]), ...(x.tags||[])].join(' ').toLowerCase().includes(q)));
+    el.innerHTML = list.length ? list.map(x=>`<a class="card link fnrow" href="#story-${esc(x.id)}"><span><span class="mute small">${esc(x.kind||'News')} · ${newsDate(x.written)}</span><br><b>${esc(x.title)}</b></span><span>›</span></a>`).join('')
+      : '<p class="empty">No stories match.</p>';
+  });
 }
 
 // The Matchups tab shows one matchup at a time, picked from a list. It follows the team you picked
@@ -1132,16 +1177,17 @@ function wpRead(q, sw, A, B){
 }
 
 /* ---------- router ---------- */
-const routes = { alerts:vAlerts, home:vHome, matchups:vMatchups, standings:vStandings, cap:vCap, moves:vMoves, rules:vRules, commish:vCommish, history:vHistory, trades:vTrades, drafts:vDrafts, caphistory:vCapHistory, pool:vPool };
+const routes = { alerts:vAlerts, home:vHome, matchups:vMatchups, standings:vStandings, cap:vCap, moves:vMoves, rules:vRules, commish:vCommish, history:vHistory, trades:vTrades, drafts:vDrafts, caphistory:vCapHistory, pool:vPool, news:vNews };
 // Pages that sit under a tab: team-<rid> under Cap, owner-<uid> and trade-<id> under History.
 const sub = h => h.startsWith('team-') ? ['cap', ()=>vTeam(h.slice(5))] : h.startsWith('owner-') ? ['history', ()=>vOwner(h.slice(6))]
+  : h.startsWith('story-') ? ['home', ()=>vStory(h.slice(6))]
   : h.startsWith('trade-') ? ['history', ()=>vTrade(h.slice(6))] : h.startsWith('wp-') ? ['matchups', ()=>{ location.replace('#matchups'); return vMatchups(); }]
   : h.startsWith('mu-') ? ['matchups', ()=>{ muTeam = +h.slice(3); store.set('muTeam', muTeam); S.week = Math.max(1, Math.min(lastWeek(), S.state?.display_week || S.week));
       location.replace('#matchups'); return vMatchups(); }] : null;
 async function render(){
   const h = location.hash.slice(1) || 'home', sp = sub(h);
   const tab = sp ? sp[0] : (routes[h] ? h : 'home');
-  document.querySelectorAll('#tabs a').forEach(a=>a.toggleAttribute('aria-current', a.dataset.t===({alerts:'home',moves:'home',commish:'cap',caphistory:'cap',pool:'cap',trades:'history',drafts:'history'}[tab]||tab)));
+  document.querySelectorAll('#tabs a').forEach(a=>a.toggleAttribute('aria-current', a.dataset.t===({alerts:'home',moves:'home',news:'home',commish:'cap',caphistory:'cap',pool:'cap',trades:'history',drafts:'history'}[tab]||tab)));
   if (tab === 'rules'){ view.innerHTML = vRules(); drawRules(); return; }
   if (!S.league){ view.innerHTML = vSetup(S.err); return; }
   if (tab === 'cap' || tab === 'commish') view.innerHTML = '<p class="empty">Working out the cap…</p>';
@@ -1150,6 +1196,7 @@ async function render(){
   try {
     const html = sp ? await sp[1]() : await routes[tab]();
     if ((location.hash.slice(1) || 'home') === h) view.innerHTML = html;
+    if (h === 'news') drawNews();
   } catch(e) {
     view.innerHTML = `<p class="err">Couldn't load this: ${esc(e.message)}. Tap ↻ to try again.</p>`;
   }
@@ -1175,6 +1222,7 @@ view.addEventListener('click', e=>{
   if (b.dataset.capyear){ capYear = +b.dataset.capyear; render(); return; }
   if (b.dataset.wpsort){ wpSort = b.dataset.wpsort; wpMore = false; render(); return; }
   if (b.dataset.wpmore){ wpMore = true; render(); return; }
+  if (b.dataset.newstag){ newsQ = b.dataset.newstag; newsMonth = ''; location.hash = '#news'; return; }
   if (b.dataset.poolmode){ poolMode = b.dataset.poolmode; poolMore = false; render(); return; }
   if (b.dataset.poolpos !== undefined){ poolPos = b.dataset.poolpos; poolMore = false; render(); return; }
   if (b.dataset.poolmore){ poolMore = true; render(); return; }
@@ -1186,9 +1234,10 @@ view.addEventListener('click', e=>{ const li = e.target.closest('.wpl li[data-x]
   const P = JSON.parse(s.dataset.pts), t = +li.dataset.x, q = P.filter(p=>p[2] <= t).at(-1) || P[0];
   const box = s.getBoundingClientRect(); wpHover(s, box.left + q[0]/s.viewBox.baseVal.width*box.width + 0.01);
   s.scrollIntoView({block:'nearest', behavior:'smooth'}); });
-view.addEventListener('input', e=>{ if (e.target.id==='q'){ ruleQ = e.target.value; drawRules(); } });
+view.addEventListener('input', e=>{ if (e.target.id==='q'){ ruleQ = e.target.value; drawRules(); } if (e.target.id==='newsQ'){ newsQ = e.target.value; drawNews(); } });
 view.addEventListener('change', e=>{ if (e.target.id==='recCat'){ recCat = e.target.value; render(); }
   if (e.target.id==='alTeam'){ $('#alAll').hidden = !allTeamsUid(e.target.value); }
+  if (e.target.id==='newsMonth'){ newsMonth = e.target.value; drawNews(); }
   if (e.target.id==='poolTeam'){ poolTeam = +e.target.value; render(); }
   if (e.target.id==='muPick'){ wpMore = false; muTeam = +e.target.value; store.set('muTeam', muTeam); render(); }
   if (e.target.id==='capPhase'){ capPhase = e.target.value; render(); } });
@@ -1206,7 +1255,7 @@ view.addEventListener('submit', async e=>{
   store.set('leagueId', v); await boot();
 });
 addEventListener('hashchange', ()=>{ render(); scrollTo(0,0); });
-$('#refresh').addEventListener('click', ()=>boot(true));
+$('#refresh').addEventListener('click', ()=>{ NEWS = null; boot(true); });
 
 async function boot(force){
   const btn = $('#refresh'); btn.classList.add('spin');

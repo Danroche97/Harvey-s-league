@@ -38,7 +38,7 @@ A tailored email goes to every owner on Tuesdays at 9 AM ET during the season (s
 Tone:
 - Match the tone to the week. Roast the teams that earned it: a terrible score, a blowout loss, a bench that would have won, a lost season. Praise the teams that played well and mean it. Don't roast a team that had a good week just for the bit.
 - The weekly high always gets the glory and the $20 (weeks 1 to 14). The weekly low gets the spotlight, including whether their bench would have won.
-- Every number and every claim comes from the facts or a cited news story. Never invent injuries, weather, quotes or stats.
+- Every number and every claim comes from the facts or a cited news story. Never invent injuries, weather, quotes or stats. (Fake News, below, is the one place where making things up is the point.)
 - Toilet Bowl teams are trying to **win**: the Toilet Bowl champion gets the best lottery odds (23 of 75), then 18, 14 and 10. Never say they're tanking.
 - Remember superflex (QBs matter most), dynasty (age and picks) and the cap.
 
@@ -68,3 +68,22 @@ Owners sign up on their phone at `#alerts` (a link on Home): one team each, with
 - `tools/alerts.mjs` runs every 15 minutes from September to January (`.github/workflows/alerts.yml`). About 90 and again 45 minutes before each NFL kickoff, it flags empty starting spots, starters on bye or not on an NFL team, starters who are Out, Doubtful, on IR, PUP or suspended (with the best bench swap), and teams over the cap. Warnings about players in the game that's about to start go out at both checks; anything else at most once every 20 hours.
 - One secret, `ALERTS_KEY`, is in both the GitHub repo secrets and `apps-script.gs`. The notification signing key is worked out from it. Run the "Game-day alerts" Action by hand with "setup" ticked to publish `data/alerts-key.json`, which the app needs.
 - Test the wording without sending: `NODE_USE_ENV_PROXY=1 node tools/alerts.mjs --dry-run --force --team all --pretend "Gibbs=Out,Purdy=bye"`.
+
+## Fake News
+
+Home has a swipeable strip of the 10 newest Fake News stories (each opens with "Read more"), and `#news` is a searchable archive of every story. They live in `data/news.json`, newest first. A scheduled session adds one story every 6 hours; the commish can also ask for one.
+
+1. If the newest story's `written` is less than 5 hours ago, stop.
+2. `NODE_USE_ENV_PROXY=1 node tools/news-facts.mjs --out <scratch>/hooks.json` lists the real hooks: moves in the last 72 hours, injured rostered players, bench players who outscored starters, last week's scores, standings, and the recent story titles. Use web search for the real NFL news behind a hook if you need it (a player missing practice, a benching), and only treat as real what a source says.
+3. Pick one hook nobody has covered lately (check `recentStories`) and blow it wildly out of proportion. About one story in four can be made up entirely, with no hook. Vary the kind: press conference, front office, injury report, locker room, league office, transaction, investigation.
+4. Add the story at the top of `stories`: `{id:"YYYY-MM-DD-short-slug", written:<now, ISO UTC>, kind, title, dek, body:[3 to 5 short paragraphs], tags:[owners and players named], basis, by:"claude-code"}`.
+   - `basis` is the real part, in one or two plain sentences, and it must be accurate. For a made-up story, write "Nothing. This one is made up entirely."
+   - Tags are the owner labels (the cap tab names in `league.json`) and the players' full names, so the archive search finds them.
+5. Commit and push to `main` (data-only).
+
+Tone and limits:
+- A sharp, absurd sports-satire voice: invented press conferences with ridiculous quotes, owners meddling in their front office, ludicrous origin stories for injuries, disgruntled benchwarmers, cuts and pickups as soap opera. Swearing is fine.
+- Make it absurd enough that nobody could mistake it for real news. The app labels every story as satire.
+- Real players: no invented crimes, drug use, sexual content, violence or real-life tragedy, and don't mock how bad an injury is. Joke about the made-up cause, never the pain.
+- Owners: roast their fantasy decisions and invent front-office antics. Leave their real jobs, families, looks and private lives alone. No slurs.
+- Keep the numbers in the story right when you use real ones.
