@@ -421,3 +421,20 @@ svg.wp .hit{fill:transparent;cursor:crosshair}
 .fncard{border-top:0;overflow:hidden}
 .fncard .fnph{border-bottom:4px solid var(--pylon)}
 .story .fnph{border-bottom:4px solid var(--pylon);margin-bottom:12px}
+
+/* season pages */
+a.troph.tlink{color:var(--ink);text-decoration:none;align-items:center}
+.troph .chev{margin-left:auto;font-size:22px;color:var(--mute)}
+.slineup select{width:100%;margin-bottom:6px}
+.slist{list-style:none;margin:0;padding:0}
+.slist li{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.slist .pill{min-width:40px;text-align:center;flex:none;padding:2px 6px}
+.slist .sn{flex:1;min-width:0}
+.slist .rk{font:700 18px/1 "Barlow Condensed",sans-serif;flex:none;min-width:44px;text-align:right;font-variant-numeric:tabular-nums}
+.tag.miss{display:inline-block;margin-top:3px;font-size:12px;font-weight:600;padding:1px 8px;border-radius:99px;background:color-mix(in srgb,var(--pylon) 18%,transparent);color:var(--ink)}
+table.srec td,table.srec th{padding:7px 6px;text-align:right;vertical-align:top;font-variant-numeric:tabular-nums}
+table.srec td.tm,table.srec th:first-child{text-align:left}
+table.srec td.tm a{display:inline;font-weight:600;text-decoration:none}
+table.srec{width:100%;table-layout:auto}
+table.srec td.tm{width:55%;white-space:normal}
+table.srec td:not(.tm),table.srec th:not(:first-child){white-space:nowrap;width:1%}

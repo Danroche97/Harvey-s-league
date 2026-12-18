@@ -16,6 +16,8 @@ jobs:
         with: { node-version: 22 }
       - run: npm install
       - run: node tools/build-history.mjs
+      - name: Build pages for newly finished seasons
+        run: node tools/build-seasons.mjs
       - name: Save today's copy of the salary cap
         run: node tools/cap-snapshot.mjs
       - name: Write trade blog posts

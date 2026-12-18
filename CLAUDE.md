@@ -57,6 +57,7 @@ Pre-draft and post-draft emails:
 
 ## Other notes
 
+- Season pages (`#season-<year>`, tap a trophy card in History) read `data/seasons/<year>.json`: both brackets, final records, and each team's usual lineup with positional ranks and missed weeks. `tools/build-seasons.mjs` builds a season once it's complete (the daily history Action runs it); `--all` or `--season <year>` rebuilds.
 - `node tests/cap.test.js` runs the cap engine tests.
 - Draft pick order comes from the commish's draft board sheet, saved in `data/draft-boards.json`. Re-import it with `NODE_USE_ENV_PROXY=1 node tools/import-draft-boards.mjs` when the commish updates the sheet (e.g. after a new draft), then rebuild the history.
 - Commish settings, rules and payouts live in `league.json`. The starting contracts are in `contracts.json`.

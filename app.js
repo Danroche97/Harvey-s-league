@@ -147,17 +147,19 @@ function matchupCard(pair, open, rank){
 }
 
 /* Sleeper bracket → rounds of games with that week's scores */
-async function bracket(list, title, note){
+// ctx (for a past season's page): {start, seed(rid), name(rid), score(week, rid)}; without it, this season from Sleeper
+async function bracket(list, title, note, ctx){
   if (!list?.length) return '';
   const rounds = Math.max(...list.map(m=>m.r)), out = [];
+  const seedOf = rid => ctx ? ctx.seed(rid) : S.teams[rid]?.seed, nameOf = rid => ctx ? ctx.name(rid) : tName(rid);
   for (let r = 1; r <= rounds; r++){
-    const wk = playoffStart() + r - 1, ms = await matchups(wk).catch(()=>[]);
-    const score = rid => { const m = (ms||[]).find(x=>x.roster_id===rid); return m && m.points ? pts(m.points) : ''; };
-    const src = n => { const g = list.find(x=>x.m===n); return g ? [g.t1,g.t2].map(t=>S.teams[t]?.seed).filter(Boolean).join(' v ') : ''; };
+    const wk = (ctx ? ctx.start : playoffStart()) + r - 1, ms = ctx ? null : await matchups(wk).catch(()=>[]);
+    const score = rid => { if (ctx) { const v = ctx.score(wk, rid); return v ? pts(v) : ''; } const m = (ms||[]).find(x=>x.roster_id===rid); return m && m.points ? pts(m.points) : ''; };
+    const src = n => { const g = list.find(x=>x.m===n); return g ? [g.t1,g.t2].map(seedOf).filter(Boolean).join(' v ') : ''; };
     const games = list.filter(m=>m.r===r && (m.t1 || m.t2 || m.t1_from || m.t2_from || m.p===5)).sort((a,b)=>(a.p||0)-(b.p||0) || a.m-b.m).map(m=>{
       const lab = m.p===1 ? (r===rounds ? 'Final' : '') : m.p===3 ? '3rd place' : m.p===5 ? 'Grudge match · lottery odds' : '';
-      const row = (rid, from) => rid ? `<div class="bt ${m.w===rid?'won':''} ${m.l===rid?'lost':''}"><span class="sd">${S.teams[rid]?.seed||''}</span>
-          <span class="nm">${tName(rid)}</span><span class="sc">${score(rid)}</span></div>`
+      const row = (rid, from) => rid ? `<div class="bt ${m.w===rid?'won':''} ${m.l===rid?'lost':''}"><span class="sd">${seedOf(rid)||''}</span>
+          <span class="nm">${nameOf(rid)}</span><span class="sc">${score(rid)}</span></div>`
         : `<div class="bt mute"><span class="sd"></span><span class="nm">${from ? (from.w?'Winner':'Loser')+' of '+(src(from.w||from.l)||'round '+(r-1)) : m.p===5 ? 'A round 1 loser' : (r>1 ? 'To be decided (reseeds)' : 'Bye')}</span></div>`;
       return `<div class="game">${lab?`<div class="mute small">${lab}</div>`:''}${row(m.t1, m.t1_from)}${row(m.t2, m.t2_from)}</div>`;
     }).join('');
@@ -681,11 +683,11 @@ async function vHistory(){
   let o = `<h2>League history</h2><p class="mute small" style="margin-top:-6px">${h.seasons[0].season}–${h.seasons.at(-1).season} · ${h.games.length} games · ${h.trades.length} trades</p>
     <div class="chips" role="group" aria-label="History section">${HTABS.map(([k,l])=>`<button data-htab="${k}" aria-pressed="${k===histTab}">${l}</button>`).join('')}</div>`;
 
-  if (histTab === 'trophies') o += done.map(s=>`<div class="card troph"><div class="yr">${s.season}</div><div>
-      <div class="champ">🏆 ${oLink(s.champion)}</div>
-      <div class="small">Runner-up ${oLink(s.runnerUp)}${s.third?` · 3rd ${oLink(s.third)}`:''}</div>
-      <div class="small mute">Top seed ${oLink(s.topSeed)} · League loser ${oLink(s.lowestSeed)}${s.toiletWinner?` · Toilet Bowl ${oLink(s.toiletWinner)}`:''}</div>
-    </div></div>`).join('') + (cur ? `<p class="mute small">${cur.season} is still being played.</p>` : '');
+  if (histTab === 'trophies') o += done.map(s=>`<a class="card troph tlink" href="#season-${s.season}"><div class="yr">${s.season}</div><div>
+      <div class="champ">🏆 ${esc(oName(s.champion))}</div>
+      <div class="small">Runner-up ${esc(oName(s.runnerUp))}${s.third?` · 3rd ${esc(oName(s.third))}`:''}</div>
+      <div class="small mute">Top seed ${esc(oName(s.topSeed))} · League loser ${esc(oName(s.lowestSeed))}${s.toiletWinner?` · Toilet Bowl ${esc(oName(s.toiletWinner))}`:''}</div>
+    </div><span class="chev">›</span></a>`).join('') + (done.length ? '<p class="mute small">Tap a season for its brackets, records and lineups.</p>' : '') + (cur ? `<p class="mute small">${cur.season} is still being played.</p>` : '');
 
   if (histTab === 'standings') o += `<div class="scroll"><table class="std hist"><thead><tr><th>Owner</th><th>Win %</th><th>H2H</th><th>Median</th><th>Playoffs</th><th>🏆</th></tr></thead><tbody>` +
     rows.map(r=>`<tr><td class="tm">${oLink(r.uid)} <span class="mute small">${r.seasons}y</span></td>
@@ -701,6 +703,39 @@ async function vHistory(){
     const dn = (h.drafts||[]).filter(d=>d.picks.length);
     if (dn.length) o += `<h3>Drafts</h3><a class="card link" href="#drafts">Every draft since ${dn[0].season}: ${dn.reduce((n,d)=>n+d.picks.length,0)} picks <span>›</span></a>`;
   }
+  return o;
+}
+
+// A finished season's page (#season-<year>): both brackets, final records, and each team's usual lineup.
+// The data is built by tools/build-seasons.mjs.
+const SEASONS = {}; let seasonTeam = {};
+const wkList = ws => { const out = []; for (const w of ws){ const l = out.at(-1); if (l && w === l[1] + 1) l[1] = w; else out.push([w, w]); }
+  return out.map(([a,b]) => a===b ? a : a+'–'+b).join(', '); };
+async function vSeason(year){
+  const back = '<a class="back" href="#history">‹ History</a>';
+  const h = await loadHistory(), s = h.seasons.find(x=>x.season === +year);
+  const d = await (SEASONS[year] ??= fetch(`data/seasons/${+year}.json`, {cache:'no-cache'}).then(r=>r.ok ? r.json() : null).catch(()=>null));
+  if (!s || !d) return back + `<p class="empty">No season page for ${esc(year)} yet.</p>`;
+  const byRid = Object.fromEntries(d.teams.map(t=>[t.rid, t]));
+  const ctx = {start:d.playoffStart, seed:rid => byRid[rid]?.seed, name:rid => esc(oName(byRid[rid]?.uid)), score:(w, rid) => d.scores?.[w]?.[rid]};
+  const finish = uid => s.champion===uid ? '🏆' : s.runnerUp===uid ? '2nd' : s.third===uid ? '3rd' : s.toiletWinner===uid ? '🚽' : '';
+  let o = back + `<h2>${d.season} season</h2><p class="mute small" style="margin-top:-6px">🏆 ${oLink(s.champion)} · Runner-up ${oLink(s.runnerUp)}${s.third?` · 3rd ${oLink(s.third)}`:''}${s.toiletWinner?` · Toilet Bowl ${oLink(s.toiletWinner)}`:''}</p>`;
+  o += await bracket(d.wb, 'Playoffs', '', ctx);
+  o += await bracket(d.lb, 'Toilet Bowl', '', ctx);
+  o += `<h2>Final records</h2><div class="scroll"><table class="srec"><thead><tr><th>Team</th><th>H2H</th>${d.median?'<th>Med</th>':''}<th>PF</th><th>PA</th></tr></thead><tbody>` +
+    d.teams.map(t=>`<tr><td class="tm"><span class="mute">${t.seed}</span> ${oLink(t.uid)} <span class="small">${finish(t.uid)}</span><br><span class="mute small">${esc(t.team||'')}</span></td><td>${t.w}-${t.l}${t.t?'-'+t.t:''}</td>
+      ${d.median?`<td>${t.mw}-${t.ml}</td>`:''}<td>${Math.round(t.pf)}</td><td>${Math.round(t.pa)}</td></tr>`).join('') +
+    `</tbody></table></div><p class="mute small">Regular season only, in seed order.${d.median?' Med: the second game each week, against the league median.':''}</p>`;
+  const pick = seasonTeam[year] ??= s.champion, L = d.lineups[pick];
+  o += `<h2>Lineups</h2><div class="card slineup"><select id="seasonTeam" class="recsel" data-year="${d.season}" aria-label="Team">${d.teams.map(t=>`<option value="${esc(t.uid)}"${t.uid===pick?' selected':''}>${esc(oName(t.uid))}${t.team?' · '+esc(t.team):''}</option>`).join('')}</select>`;
+  if (L){
+    o += `<p class="mute small">The players who were in the starting lineup most weeks (${L.weeks}-week regular season). Rank: his finish at his position that fantasy season, with this league's scoring.</p><ul class="slist">` +
+      L.core.map(c=>`<li><span class="pill pos-${esc(c.pos)}">${esc(c.pos)}</span><span class="sn"><b>${esc(c.name)}</b> <span class="mute small">${esc(c.nfl||'')}</span>
+        <br><span class="mute small">Started ${c.starts} of ${L.weeks} · ${pts(c.ppg)} a start</span>${c.missed.length?`<br><span class="tag miss">Missed wk ${wkList(c.missed)}</span>`:''}</span>
+        <span class="rk">${c.rank?esc(c.rank):'–'}</span></li>`).join('') + '</ul>';
+    if (L.others.length) o += `<p class="small"><b>Also started:</b> ${L.others.map(x=>`${esc(x.name)} <span class="mute">(${x.starts}${x.rank?', '+esc(x.rank):''})</span>`).join(', ')}</p>`;
+  }
+  o += `</div><p class="mute small">"Missed" means his NFL team played that week and he didn't (hurt, suspended or inactive), while he was on this roster. Byes don't count.</p>`;
   return o;
 }
 
@@ -1192,7 +1227,7 @@ function wpRead(q, sw, A, B){
 const routes = { alerts:vAlerts, home:vHome, matchups:vMatchups, standings:vStandings, cap:vCap, moves:vMoves, rules:vRules, commish:vCommish, history:vHistory, trades:vTrades, drafts:vDrafts, caphistory:vCapHistory, pool:vPool, news:vNews };
 // Pages that sit under a tab: team-<rid> under Cap, owner-<uid> and trade-<id> under History.
 const sub = h => h.startsWith('team-') ? ['cap', ()=>vTeam(h.slice(5))] : h.startsWith('owner-') ? ['history', ()=>vOwner(h.slice(6))]
-  : h.startsWith('story-') ? ['home', ()=>vStory(h.slice(6))]
+  : h.startsWith('story-') ? ['home', ()=>vStory(h.slice(6))] : h.startsWith('season-') ? ['history', ()=>vSeason(h.slice(7))]
   : h.startsWith('trade-') ? ['history', ()=>vTrade(h.slice(6))] : h.startsWith('wp-') ? ['matchups', ()=>{ location.replace('#matchups'); return vMatchups(); }]
   : h.startsWith('mu-') ? ['matchups', ()=>{ muTeam = +h.slice(3); store.set('muTeam', muTeam); S.week = Math.max(1, Math.min(lastWeek(), S.state?.display_week || S.week));
       location.replace('#matchups'); return vMatchups(); }] : null;
@@ -1250,6 +1285,7 @@ view.addEventListener('input', e=>{ if (e.target.id==='q'){ ruleQ = e.target.val
 view.addEventListener('change', e=>{ if (e.target.id==='recCat'){ recCat = e.target.value; render(); }
   if (e.target.id==='alTeam'){ $('#alAll').hidden = !allTeamsUid(e.target.value); }
   if (e.target.id==='newsMonth'){ newsMonth = e.target.value; drawNews(); }
+  if (e.target.id==='seasonTeam'){ seasonTeam[e.target.dataset.year] = e.target.value; render(); }
   if (e.target.id==='poolTeam'){ poolTeam = +e.target.value; render(); }
   if (e.target.id==='muPick'){ wpMore = false; muTeam = +e.target.value; store.set('muTeam', muTeam); render(); }
   if (e.target.id==='capPhase'){ capPhase = e.target.value; render(); } });
