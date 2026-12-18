@@ -79,8 +79,13 @@ Home has a swipeable strip of the 10 newest Fake News stories (each opens with "
 4. Add the story at the top of `stories`: `{id:"YYYY-MM-DD-short-slug", written:<now, ISO UTC>, kind, title, dek, body:[3 to 5 short paragraphs], tags:[owners and players named], basis, photo, by:"claude-code"}`.
    - `basis` is the real part, in one or two plain sentences, and it must be accurate. For a made-up story, write "Nothing. This one is made up entirely."
    - Tags are the owner labels (the cap tab names in `league.json`) and the players' full names, so the archive search finds them.
-   - `photo` is the story's lead player: `{pid, espn, team, name}`, using the Sleeper id, ESPN id and NFL team from the hooks (`espn` can be null; for a defense, `pid` is the team code). The app shows his headshot over his team's logo. Leave `photo` out if no one player leads the story. Don't use news or game photos: they belong to the photographers.
-5. Commit and push to `main` (data-only).
+   - `photo` is the story's lead player: `{pid, espn, team, name}`, using the Sleeper id, ESPN id and NFL team from the hooks (`espn` can be null; for a defense, `pid` is the team code). The app shows the story's `art` picture (step 5), or else his headshot over his team's logo. Leave `photo` out if no one player leads the story. Don't use news or game photos: they belong to the photographers.
+5. Draw its picture: `NODE_USE_ENV_PROXY=1 node tools/news-art.mjs --id <story id> --pid <lead player's Sleeper id> --look "<how he looks>" --scene "<the funny moment>" --keep <scratch>`. It makes a comic-book caricature with Cloudflare's free image AI (the token is a network secret on this environment, so the script never sees it), crops it to a banner, bakes "SATIRE · AI ILLUSTRATION" into the corner, saves `data/news-img/<id>.jpg` and sets the story's `art`.
+   - The player is recognized by his jersey colors and number, which the script adds from Sleeper. Don't ask for a photoreal likeness.
+   - `--look`: only what you know for sure (e.g. "a Black man with long dreadlocks and a beard"). If unsure, leave it out.
+   - `--scene`: one clear visual gag from the story, props around him. Never draw owners as real people: use objects, a stand-in prop, or a made-up character. Same limits as the story: no violence, crimes, drugs or sexual content.
+   - Look at the square it kept in `<scratch>`. If he's cut off, recrop with `--from <scratch>/<id>-square.jpg --y 0.2` (0 = top). If it came out wrong or off-limits, run it again. If Cloudflare fails, skip the picture: the app shows the headshot instead.
+6. Commit and push to `main` (data-only), the picture included.
 
 Tone and limits:
 - A sharp, absurd sports-satire voice: invented press conferences with ridiculous quotes, owners meddling in their front office, ludicrous origin stories for injuries, disgruntled benchwarmers, cuts and pickups as soap opera. Swearing is fine.

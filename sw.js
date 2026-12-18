@@ -1,5 +1,5 @@
 // Offline support. Bump VERSION when you change app files so phones pick up the update.
-const VERSION = 'v29';
+const VERSION = 'v30';
 const SHELL = ['./', 'index.html', 'styles.css', 'app.js', 'cap.js', 'winprob.js', 'contracts.json', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'data/history.json', 'data/trade-blog.json', 'data/news.json'];
 
 self.addEventListener('install', e => {
