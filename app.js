@@ -288,6 +288,15 @@ function insiderReply(text){
   if (who) return pickOne([`Say no more. I've had my eye on ${who} for weeks.`, `${who}? Oh, I've got a whole folder on ${who}.`]);
   return pickOne(["Oh, that's juicy.", "Noted. My sources are already making calls.", "Writing that down on a napkin as we speak.", "I can work with this. I can absolutely work with this."]);
 }
+// Tips the Fake News writer will probably skip (CLAUDE.md "Tone and limits"). A warning, never a block: they can reword or send anyway.
+// Swearing is fine, so it isn't here. Fantasy words that look alarming (dead cap, steal, MAC DADDY) are left out on purpose.
+const INS_RISK = [
+  ['sex stuff', /\b(sex|sexy|sexual\w*|porn\w*|nudes?|naked|horny|hookers?|prostitut\w*|strip(per|club)s?|orgy|orgies|threesome|blow ?jobs?|hand ?jobs?|onlyfans|penis|vagina|boobs?|tits|dildos?|erections?|masturbat\w*|hook(ing|ed)? up with|sle(pt|eps?|eping) with|affair|cheat(s|ed|ing)? on)\b/],
+  ['crimes, drugs or violence', /\b(arrest\w*|jail\w*|prison|dui|murder\w*|stab\w*|assault\w*|rape\w*|abus\w*|beat (him|her|them) up|punch(es|ed)?|guns?|cocaine|coke|meth|heroin|drugs?|steroids?|overdos\w*|robb\w*|domestic)\b/],
+  ["someone's real life (job, family or love life)", /\b(wife|wives|husband|girlfriend|boyfriend|gf|bf|kids?|son|daughter|mom|mother|dad|father|baby mama|pregnan\w*|divorc\w*|his job|her job|their job|at work|boss|coworkers?|fired from)\b/],
+  ['a real tragedy', /\b(cancer|funeral|suicid\w*)\b/],
+];
+const insRisk = text => INS_RISK.filter(([, re]) => re.test(text.toLowerCase())).map(([why]) => why);
 const insChat = () => store.get('insiderChat') || [{who:'ins', text:INS_HI, at:new Date().toISOString()}];
 async function drawInsider(){
   const el = $('#insChat'); if (!el) return;
@@ -297,7 +306,8 @@ async function drawInsider(){
   for (const s of (news.stories||[]).slice().reverse()) if (s.tip?.id && mine.has(s.tip.id) && !told.has(s.tip.id))
     chat.push({who:'ins', ran:s.tip.id, story:s.id, text:`Your tip ran: "${s.title}"`, at:new Date().toISOString()});
   store.set('insiderChat', chat);
-  el.innerHTML = chat.map(m=>`<div class="bub ${m.who==='me'?'me':'ins'}${m.err?' err':''}">${m.story?`<a href="#story-${esc(m.story)}">${esc(m.text)} ›</a>`:esc(m.text)}
+  el.innerHTML = chat.map((m,i)=>`<div class="bub ${m.who==='me'?'me':'ins'}${m.err?' err':''}${m.warn?' warn':''}">${m.story?`<a href="#story-${esc(m.story)}">${esc(m.text)} ›</a>`:esc(m.text)}
+    ${m.warn && i===chat.length-1 ? `<button type="button" class="mini" id="insAnyway">Send it anyway</button>` : ''}
     <span class="when">${newsDate(m.at)}</span></div>`).join('');
   el.scrollTop = el.scrollHeight;
 }
@@ -312,14 +322,19 @@ async function vInsider(){
       <select id="insFrom" class="recsel" aria-label="Who's the source?"><option value="">Who's talking?</option>${owners.map(([uid,n])=>`<option value="${esc(uid)}"${uid===from?' selected':''}>${esc(n)}</option>`).join('')}<option value="anon"${from==='anon'?' selected':''}>Anonymous source</option></select>
       <div class="insrow"><textarea id="insText" rows="2" maxlength="500" placeholder="Feed the insider a storyline…" required></textarea><button class="btn" id="insSend">Send</button></div></form>`
     : `<p class="mute small">The insider's line isn't connected yet: the commish still has to finish setting up the app's Google Apps Script.</p>`}</div>
-    <p class="mute small">Keep it to fantasy football: trades, lineups, benchings, injuries' made-up causes, owners' front-office antics. Nothing about anyone's real job, family or private life. The writer picks what runs and can skip a tip. Pick "Anonymous source" and your name isn't sent at all.</p>`;
+    <p class="mute small">Keep it to fantasy football: trades, lineups, benchings, injuries' made-up causes, owners' front-office antics. Swearing's fine. No sex stuff, no crimes, drugs or violence for real people, and nothing about anyone's real job, family or love life: the insider warns you if a tip looks like it'll be skipped. The writer picks what runs. Pick "Anonymous source" and your name isn't sent at all.</p>`;
 }
-async function sendTip(){
+async function sendTip(anyway){
   const text = $('#insText').value.trim(), from = $('#insFrom').value;
   if (!from){ alert("Pick who's talking (or Anonymous source)."); return; }
   if (text.length < 10){ alert('Give the insider a little more than that.'); return; }
   store.set('insiderFrom', from);
-  const chat = insChat(); chat.push({who:'me', text, at:new Date().toISOString()}); store.set('insiderChat', chat);
+  const chat = insChat(), risk = anyway ? [] : insRisk(text);
+  if (risk.length){                                   // keep the text in the box so they can reword it
+    chat.push({who:'ins', warn:true, at:new Date().toISOString(), text:`🕵️ Heads up: my editor will probably spike this one. It looks like it's about ${risk.join(' and ')}, and Fake News stays out of that. Tweak it and send again, or send it as is and take your chances.`});
+    store.set('insiderChat', chat); drawInsider(); return;
+  }
+  chat.push({who:'me', text, at:new Date().toISOString()}); store.set('insiderChat', chat);
   $('#insText').value = ''; $('#insSend').disabled = true; drawInsider();
   const name = from === 'anon' ? null : S.cfg.cap?.owners?.[from]?.tab || null;
   let reply;
@@ -1377,6 +1392,7 @@ async function render(){
 
 view.addEventListener('click', e=>{
   const b = e.target.closest('button'); if (!b) return;
+  if (b.id==='insAnyway'){ sendTip(true); return; }
   if (b.id==='prev' || b.id==='next'){
     S.week = Math.max(1, Math.min(lastWeek(), S.week + (b.id==='next'?1:-1))); render();
   }
