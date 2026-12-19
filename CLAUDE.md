@@ -83,7 +83,7 @@ Owners sign up on their phone at `#alerts` (a link on Home): one team each, with
 
 ## Fake News
 
-Home has a swipeable strip of the 10 newest Fake News stories (each opens with "Read more"), and `#news` is a searchable archive of every story. Below the strip, `#insider` (Harvey's League Insider) is a mock chat where owners send storyline tips into a queue kept by the Apps Script (`?insider=queue`); its replies are canned, so no AI runs in the app. They live in `data/news.json`, newest first. A scheduled session adds one story every 6 hours; the commish can also ask for one.
+Home has a swipeable strip of the 10 newest Fake News stories (each opens with "Read more"), and `#news` is a searchable archive of every story. Below the strip, `#insider` (Harvey's League Insider) is a mock chat where owners send storyline tips into a queue kept by the Apps Script (`?insider=queue`); its replies are canned, so no AI runs in the app. Before filing, it warns when a tip looks likely to be skipped (`INS_RISK` in `app.js`: keep it in step with the limits below). They live in `data/news.json`, newest first. A scheduled session adds one story every 6 hours; the commish can also ask for one.
 
 1. If the newest story's `written` is less than 5 hours ago, stop.
 2. `NODE_USE_ENV_PROXY=1 node tools/news-facts.mjs --out <scratch>/hooks.json` lists the real hooks: moves in the last 72 hours, injured rostered players, bench players who outscored starters, last week's scores, standings, and the recent story titles. Use web search for the real NFL news behind a hook if you need it (a player missing practice, a benching), and only treat as real what a source says.
