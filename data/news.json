@@ -3,6 +3,38 @@
  "skippedTips": [],
  "stories": [
   {
+   "id": "2026-12-19-honkin-horn-ban",
+   "written": "2026-12-19T15:23:57Z",
+   "kind": "Front office",
+   "title": "Honkin' for Harambe Bans Honking After Internal Review Blames Team Horn for Entire Injury Report",
+   "dek": "Ryan's 9-19 team has five players on the injury list and one theory: the ceremonial air horn did this.",
+   "body": [
+    "Honkin' for Harambe owner Ryan announced Saturday that the franchise is \"immediately and permanently\" banning honking, a policy reversal roughly as large as the Patriots banning hoodies. The decision follows a 40-page internal review into why the team's injury report now reads like a CVS receipt: Lamar Jackson on IR after thumb surgery, Colston Loveland Out (knee), De'Zhaun Stribling on IR (ankle), and starters T.J. Hockenson (illness) and Rhamondre Stevenson (knee) both Questionable for Week 15.",
+    "The review's central finding, printed in 72-point font on page one, was: THE HORN. Investigators concluded that the team's ceremonial pregame air horn, which every player was contractually required to honk \"with feeling\" before kickoff, had been \"a load-bearing mistake.\" The report traced Jackson's thumb to \"excessive trigger enthusiasm,\" Hockenson's illness to \"sharing one horn among 25 grown men,\" and Stevenson's knee to the time he tried to honk it with his leg. To be clear, none of that is true. The horn had nothing to do with anyone's injuries. The horn is innocent, legally speaking.",
+    "\"We built this franchise on honking,\" Ryan told reporters from behind a podium that still had a horn duct-taped to it. \"It's in the name. It's on the jerseys. But at 9-19 you have to look at everything, and everything looked like a horn.\" Asked whether the team's 130.48-to-173.84 Week 14 loss to Miller's The Naberhood could also be blamed on the horn, Ryan said \"absolutely,\" then said \"probably,\" then left.",
+    "The team will now enter the field to a new, injury-safe ritual: everyone quietly says \"honk\" in a calm indoor voice. Early reviews from the locker room are poor. One unnamed Honkin' for Harambe tight end, in a quote we invented, said it \"feels like being a goose at a funeral.\"",
+    "The banned horn has been donated to the Toilet Bowl, where Gus the plumber says it will be \"really useful for clearing a room.\" Honkin' for Harambe, 1,940 points for and eighth in the standings, says it remains \"committed to Harambe's memory\" and \"in the market for a quieter animal.\""
+   ],
+   "tags": [
+    "Ryan",
+    "Miller",
+    "Lamar Jackson",
+    "Colston Loveland",
+    "De'Zhaun Stribling",
+    "T.J. Hockenson",
+    "Rhamondre Stevenson"
+   ],
+   "basis": "Sleeper lists Ryan's Lamar Jackson on IR after thumb surgery, Colston Loveland Out (knee), De'Zhaun Stribling on IR (ankle), and starters T.J. Hockenson (illness) and Rhamondre Stevenson (knee) as Questionable. Honkin' for Harambe lost 130.48 to 173.84 to The Naberhood in Week 14 and is 9-19, eighth, with 1,940 points for.",
+   "photo": {
+    "pid": "4881",
+    "espn": "3916387",
+    "team": "BAL",
+    "name": "Lamar Jackson"
+   },
+   "by": "claude-code",
+   "art": "data/news-img/2026-12-19-honkin-horn-ban.jpg"
+  },
+  {
    "id": "2026-12-19-rj-harvey-namesake",
    "written": "2026-12-19T07:07:04Z",
    "kind": "Press conference",
