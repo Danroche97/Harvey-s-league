@@ -3,6 +3,35 @@
  "skippedTips": [],
  "stories": [
   {
+   "id": "2026-12-19-tucker-parade",
+   "written": "2026-12-19T00:59:42Z",
+   "kind": "Transaction",
+   "title": "MAC DADDY Spends $300 of FAAB on Sean Tucker, Throws Him a Ticker-Tape Parade Down a Single Hallway",
+   "dek": "Zack calls it \"the most important signing in franchise history.\" Tucker has not yet been told which franchise.",
+   "body": [
+    "MAC DADDY general manager Zack unveiled his newest superstar this week, Buccaneers running back Sean Tucker, at a press conference held in a supply closet chosen \"for intimacy.\" The price: $300 of FAAB, nearly a third of the league's $1,000 budget, for a man who was available on waivers about four days ago. To make room, Zack released wide receiver Devaughn Vele, who reportedly learned the news from a laminated sign taped to his locker reading \"THANK YOU FOR YOUR SERVICE. PLEASE RETURN THE LANYARD.\"",
+    "\"People said three hundred was too much,\" Zack told reporters, standing beside a giant novelty check that had been corrected twice in Sharpie. \"Those people don't understand leverage. Bucky Irving is out with an ankle. Somebody has to carry the football in Tampa, and when that somebody is Sean Tucker, MAC DADDY will be there, holding the receipt.\"",
+    "The celebration continued with a ticker-tape parade that ran the full length of one office hallway, roughly 40 feet. Confetti was made from shredded waiver claims Zack says he 'no longer needs.' A marching band of one interim intern played the same four bars of a fight song on kazoo until building security asked everyone to return to their desks.",
+    "When asked whether Tucker would actually be in the starting lineup this week, Zack paused for eleven seconds, then announced the press conference was over because \"the room is booked for a dentist at 2.\" League sources confirm Tucker was not among MAC DADDY's starters as of Saturday morning, which makes him the most expensive bench decoration in Harvey's League history, and possibly in the history of benches.",
+    "Tucker, reached by phone, said he was flattered but confused. \"I got a fruit basket and a framed photo of a stranger holding a check,\" he said, in a quote we made up. Asked about the parade, he added: \"A what?\""
+   ],
+   "tags": [
+    "Zack",
+    "Sean Tucker",
+    "Devaughn Vele",
+    "Bucky Irving"
+   ],
+   "basis": "Zack (MAC DADDY) claimed Sean Tucker off waivers on Dec. 16 for $300 of the league's $1,000 FAAB budget and dropped Devaughn Vele. Tampa Bay's Bucky Irving is listed Out with an ankle injury. Tucker was not in MAC DADDY's starting lineup as of Saturday morning.",
+   "photo": {
+    "pid": "9506",
+    "espn": null,
+    "team": "TB",
+    "name": "Sean Tucker"
+   },
+   "by": "claude-code",
+   "art": "data/news-img/2026-12-19-tucker-parade.jpg"
+  },
+  {
    "id": "2026-12-18-herbert-grievance",
    "written": "2026-12-18T16:00:00Z",
    "kind": "Press conference",
