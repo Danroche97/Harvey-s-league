@@ -3,6 +3,36 @@
  "skippedTips": [],
  "stories": [
   {
+   "id": "2026-12-19-rj-harvey-namesake",
+   "written": "2026-12-19T07:07:04Z",
+   "kind": "Press conference",
+   "title": "RJ Harvey, Benched in a League Literally Named Harvey's League, Demands Royalties and a Statue",
+   "dek": "The Broncos back scored 15.1 points on The Model 5.1's bench and now believes he owns the place.",
+   "body": [
+    "Denver running back RJ Harvey called a press conference Saturday to announce that he has \"recently discovered\" he is the founder, namesake and spiritual landlord of Harvey's League, and that he is \"frankly appalled\" to have spent Week 14 on a bench inside his own building. Harvey scored 15.1 points as a reserve for The Model 5.1, while one of Alec's starters put up 6.7. \"You don't bench the guy whose name is on the sign,\" Harvey said, gesturing at a hand-painted banner reading HARVEY'S LEAGUE, in which the apostrophe had been crossed out and redrawn to point at him.",
+    "Harvey then laid out his demands: a 30 percent royalty on all league dues, a bronze statue outside the commissioner's group chat, and the right to rename one owner per season. He also asked that the Toilet Bowl be renamed \"The RJ Harvey Memorial Lavatory,\" then clarified that he is not dead, and that the memorial is \"for the bench.\"",
+    "Alec, whose The Model 5.1 sits atop the league at 19-9 with a league-best 2,458 points for, declined to start Harvey out of guilt. \"The lineup is set by the model,\" he said, pointing at a laptop. The laptop displayed a single line: NAME RECOGNITION IS NOT A PROJECTION INPUT. Harvey responded by placing a sticky note on the screen that read \"IT IS NOW,\" and the laptop has reportedly not been the same since.",
+    "The league office, asked whether Harvey has any legal claim to the league's name, said it is \"looking into it\" and then immediately stopped looking into it. A spokesperson noted that the benching cost Alec nothing, since The Model 5.1 beat Drake's Mayo Bowl 173.77 to 111.8, and that by the same logic Bo Nix would own MAC DADDY, which he does not, despite scoring 17.16 on its bench.",
+    "At press time Harvey had begun charging teammates a $5 \"naming fee\" to say the word \"league\" in the locker room. Broncos staff said they are not concerned. \"He's a running back,\" one said, in a quote we made up. \"He'll get tired.\""
+   ],
+   "tags": [
+    "Alec",
+    "DS",
+    "Zack",
+    "RJ Harvey",
+    "Bo Nix"
+   ],
+   "basis": "RJ Harvey (RB, DEN) scored 15.1 points on The Model 5.1's bench in Week 14 while one of Alec's starters scored 6.7; The Model 5.1 beat Drake's Mayo Bowl 173.77 to 111.8 and leads the league at 19-9 with 2,458 points for. Bo Nix scored 17.16 on MAC DADDY's bench the same week.",
+   "photo": {
+    "pid": "12489",
+    "espn": null,
+    "team": "DEN",
+    "name": "RJ Harvey"
+   },
+   "by": "claude-code",
+   "art": "data/news-img/2026-12-19-rj-harvey-namesake.jpg"
+  },
+  {
    "id": "2026-12-19-tucker-parade",
    "written": "2026-12-19T00:59:42Z",
    "kind": "Transaction",
