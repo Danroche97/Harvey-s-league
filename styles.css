@@ -501,3 +501,13 @@ table.srec td:not(.tm),table.srec th:not(:first-child){white-space:nowrap;width:
 .usebars .ubar i{display:block;height:100%;background:var(--turf);border-radius:5px}
 :root:where([data-theme=dark]) .usebars .ubar i{background:#3fae7d}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .usebars .ubar i{background:#3fae7d}}
+.usechart{margin:0 0 14px}
+.usechart svg{display:block;width:100%;height:auto;margin-top:4px;touch-action:pan-y}
+.usechart text{font-size:10px;fill:var(--mute)}
+.usechart .grid{stroke:var(--line);stroke-width:1}
+.usechart .ub path{fill:var(--turf2)}
+.usechart .ub.on path{fill:var(--pylon)}
+:root:where([data-theme=dark]) .usechart .ub path{fill:#3fae7d}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .usechart .ub path{fill:#3fae7d}}
+:root:where([data-theme=dark]) .usechart .ub.on path{fill:var(--pylon)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .usechart .ub.on path{fill:var(--pylon)}}

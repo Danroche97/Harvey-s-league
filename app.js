@@ -240,7 +240,7 @@ async function vHome(){
   h += `<a class="card link" href="#alerts">${al ? `Game-day alerts are on for ${esc(alertTeamLabel(al.team))}` : 'Get game-day alerts on this phone'} <span>›</span></a>`;
   const rl = (c.rulings||[]).slice(0,3);
   if (rl.length) h += '<h2>Latest rulings</h2>' + rl.map(r=>`<div class="card"><div class="mute small">${fmtDate(r.date)}</div><h3>${esc(r.title)}</h3>${md(r.body)}</div>`).join('');
-  if (S.cfg.cap?.appsScriptUrl) h += `<p class="mute small usenote">Heads-up: the app counts which screens each phone opens, so the commish can see how much each team uses it. Nothing else is tracked.</p>`;
+  if (S.cfg.cap?.appsScriptUrl) h += `<p class="mute small usenote">The app collects usage info (which screens get opened) to help improve it.</p>`;
   return h;
 }
 
@@ -1296,6 +1296,11 @@ async function usageCard(){
     for (const [k, n] of Object.entries(p.s||{})){ r.s[k] = (r.s[k]||0) + n; screens[k] = (screens[k]||0) + n; }
   }
   const list = Object.values(rows).sort((a,b)=>b.days.size - a.days.size || b.v30 - a.v30);
+  // daily totals for the chart: screens opened, and how many people (owners, or unknown phones) opened them
+  const daily = Array.from({length:30}, (_, i) => { const day = ymd(29 - i), d = days[day] || {};
+    const who = new Set(Object.keys(d).map(ph => teamOf[ph] && owners[teamOf[ph]] ? 'o:'+teamOf[ph] : 'p:'+ph));
+    return {day, n:Object.values(d).reduce((a, p) => a + p.n, 0), people:who.size}; });
+  USE_DAILY = daily;
   let unknown = 0;
   for (const r of list) if (!r.name) r.name = `Unknown ${r.device || 'phone'} #${++unknown}`, r.hint = `first seen ${fmtDate(firstSeen[r.ph])}`;
   const quiet = Object.values(owners).filter(n => !list.some(r=>r.name===n));
@@ -1303,7 +1308,7 @@ async function usageCard(){
   const top = s => Object.entries(s).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([k])=>USE_SCREENS[k]||k).join(', ');
   const sc = Object.entries(screens).sort((a,b)=>b[1]-a[1]), max = sc[0]?.[1] || 1;
   return `<h3 style="margin:18px 0 6px">App usage</h3><div class="card usage">
-    ${list.length ? `<div class="scroll"><table class="std hist usetab"><thead><tr><th>Who</th><th>Days</th><th>7d</th><th>30d</th><th>Last</th></tr></thead><tbody>
+    ${list.length ? `${useChart(daily)}<div class="scroll"><table class="std hist usetab"><thead><tr><th>Who</th><th>Days</th><th>7d</th><th>30d</th><th>Last</th></tr></thead><tbody>
       ${list.map(r=>`<tr><td><b>${esc(r.name)}</b>${r.phones.size>1?` <span class="mute small">${r.phones.size} devices</span>`:''}<div class="mute small">${esc(r.hint ? r.hint+' · ' : '')}${esc(top(r.s))}</div></td>
         <td>${r.days.size}</td><td>${r.v7}</td><td>${r.v30}</td><td class="small">${ago(r.last)}</td></tr>`).join('')}</tbody></table></div>
       <p class="mute small">Days active and screens opened, last 30 days. 7d and 30d count screens opened.${quiet.length ? ` Not seen in 30 days: ${esc(quiet.join(', '))}.` : ''}
@@ -1313,6 +1318,29 @@ async function usageCard(){
     : '<p class="mute">No visits counted yet.</p>'}
     ${toggle}</div>`;
 }
+
+// daily screens opened, last 30 days: one series, so bars with no legend; tap a bar for its numbers
+function useChart(daily){
+  const W = 340, H = 150, L = 28, R = 4, T = 10, B = 22, n = daily.length, bw = (W - L - R) / n;
+  const top = Math.max(...daily.map(d => d.n), 1), step = [1,2,5,10,20,25,50,100,200,250,500,1000].find(s => top / s <= 4) || 2000;
+  const ymax = Math.ceil(top / step) * step, y = v => T + (H - T - B) * (1 - v / ymax);
+  const ticks = Array.from({length: ymax / step + 1}, (_, i) => i * step);
+  const lab = day => { const [, m, d] = day.split('-').map(Number); return `${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m-1]} ${d}`; };
+  const bar = (d, i) => { const x = L + i * bw + 1, w = Math.max(1, bw - 2), h = H - B - y(d.n), r = Math.min(4, w / 2, h);
+    // rounded top, square at the baseline
+    const path = d.n ? `M${x},${H-B} v${-(h - r)} q0,${-r} ${r},${-r} h${w - 2*r} q${r},0 ${r},${r} v${h - r} z` : '';
+    return `<g class="ub${i === n - 1 ? ' on' : ''}" data-i="${i}"><rect x="${L + i*bw}" y="${T}" width="${bw}" height="${H - T - B}" fill="transparent"/>${path ? `<path d="${path}"/>` : ''}</g>`; };
+  const last = daily[n - 1];
+  return `<div class="usechart"><div class="mute small" id="useTip" aria-live="polite">${useTip(last)}</div>
+    <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Screens opened per day, last 30 days">
+      ${ticks.map(t => `<line x1="${L}" x2="${W - R}" y1="${y(t)}" y2="${y(t)}" class="grid"/><text x="${L - 5}" y="${y(t) + 3.5}" text-anchor="end">${t}</text>`).join('')}
+      ${daily.map(bar).join('')}
+      ${[0, 14, n - 1].map(i => `<text x="${L + i*bw + bw/2}" y="${H - 6}" text-anchor="${i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle'}">${lab(daily[i].day)}</text>`).join('')}
+    </svg></div>`;
+}
+const useTip = d => { const [, m, dd] = d.day.split('-').map(Number);
+  return `<b>${new Date(2000, m - 1, dd).toLocaleDateString(undefined, {month:'short', day:'numeric'})}:</b> ${d.n} screen${d.n === 1 ? '' : 's'} opened${d.n ? ` by ${d.people} ${d.people === 1 ? 'person' : 'people'}` : ''}`; };
+let USE_DAILY = null;
 
 // the Insider's tip queue, for the commish to read and moderate (deleting needs the passcode)
 async function insiderQueue(){
@@ -1464,6 +1492,10 @@ async function render(){
   }
 }
 
+const useShow = e => { const g = e.target.closest?.('.usechart .ub'); if (!g || !USE_DAILY) return;
+  view.querySelectorAll('.usechart .ub.on').forEach(x=>x.classList.remove('on')); g.classList.add('on');
+  const t = $('#useTip'); if (t) t.innerHTML = useTip(USE_DAILY[+g.dataset.i]); };
+view.addEventListener('pointerover', useShow); view.addEventListener('pointerdown', useShow);
 view.addEventListener('click', e=>{
   const b = e.target.closest('button'); if (!b) return;
   if (b.id==='insAnyway'){ sendTip(true); return; }
