@@ -240,6 +240,7 @@ async function vHome(){
   h += `<a class="card link" href="#alerts">${al ? `Game-day alerts are on for ${esc(alertTeamLabel(al.team))}` : 'Get game-day alerts on this phone'} <span>›</span></a>`;
   const rl = (c.rulings||[]).slice(0,3);
   if (rl.length) h += '<h2>Latest rulings</h2>' + rl.map(r=>`<div class="card"><div class="mute small">${fmtDate(r.date)}</div><h3>${esc(r.title)}</h3>${md(r.body)}</div>`).join('');
+  if (S.cfg.cap?.appsScriptUrl) h += `<p class="mute small usenote">Heads-up: the app counts which screens each phone opens, so the commish can see how much each team uses it. Nothing else is tracked.</p>`;
   return h;
 }
 
@@ -636,6 +637,7 @@ async function vCommish(){
          <button class="btn" type="submit">Unlock editing</button></form>`}
       <p class="mute small">${esc(via)}</p></div>
     ${pass?`<div class="btns"><button class="btn ghost" data-new="contract">Set a contract</button><button class="btn ghost" data-new="dead">Add dead cap</button></div>`:''}
+    ${await usageCard()}
     ${await alertSignups()}
     ${await insiderQueue()}
     <h3 style="margin:18px 0 6px">Edit log</h3><div class="card"><ul class="log">${led || '<li class="mute">No edits yet.</li>'}</ul></div>
@@ -1267,6 +1269,51 @@ async function alertSignups(){
   } catch { return ''; }
 }
 
+// usage stats for the commish: per owner (all their phones together), then the screens people open
+async function usageCard(){
+  if (!S.cfg.cap?.appsScriptUrl) return '';
+  const pass = store.get('pass'), off = !!store.get('noCount');
+  const toggle = `<p class="small" style="margin:14px 0 0"><button class="btn ghost" id="noCount">${off ? 'Count this phone again' : "Don't count this phone"}</button></p>
+    <p class="mute small" style="margin:6px 0 0">${off ? 'This phone isn\'t counted.' : 'This phone is counted.'} Do this on every phone and browser you use, so the numbers are just your league mates.</p>`;
+  if (!pass) return `<h3 style="margin:18px 0 6px">App usage</h3><div class="card"><p class="mute small">Unlock editing to see who uses the app.</p>${toggle}</div>`;
+  let days;
+  try {
+    const j = await fetch(S.cfg.cap.appsScriptUrl, {method:'POST', headers:{'Content-Type':'text/plain'}, body:JSON.stringify({action:'usageSummary', pass})}).then(r=>r.json());
+    if (!j.ok) throw new Error(j.error || 'no data'); days = j.days || {};
+  } catch(e){ return `<h3 style="margin:18px 0 6px">App usage</h3><div class="card"><p class="err">Couldn't load usage: ${esc(e.message)}</p>${toggle}</div>`; }
+  const ymd = n => new Date(Date.now() - n*864e5).toLocaleDateString('en-CA', {timeZone:'America/New_York'});
+  const d7 = ymd(6), d30 = ymd(29);
+  const owners = Object.fromEntries(Object.entries(S.cfg.cap?.owners||{}).map(([u,o])=>[u,o.tab]));
+  // a phone keeps the last team it reported, so its earlier, team-less days still count for that owner
+  const teamOf = {}, firstSeen = {};
+  for (const day of Object.keys(days).sort()) for (const [ph, p] of Object.entries(days[day])){ if (p.t) teamOf[ph] = p.t; firstSeen[ph] ??= day; }
+  const rows = {}, screens = {};
+  for (const [day, d] of Object.entries(days)) for (const [ph, p] of Object.entries(d)){
+    if (day < d30) continue;
+    const t = teamOf[ph], key = t && owners[t] ? 'o:'+t : 'p:'+ph;
+    const r = rows[key] ??= {name: t && owners[t] ? owners[t] : null, ph, device:p.d, phones:new Set(), days:new Set(), v7:0, v30:0, last:'', s:{}};
+    r.phones.add(ph); r.days.add(day); r.v30 += p.n; if (day >= d7) r.v7 += p.n; if ((p.l||'') > r.last) r.last = p.l; r.device = p.d || r.device;
+    for (const [k, n] of Object.entries(p.s||{})){ r.s[k] = (r.s[k]||0) + n; screens[k] = (screens[k]||0) + n; }
+  }
+  const list = Object.values(rows).sort((a,b)=>b.days.size - a.days.size || b.v30 - a.v30);
+  let unknown = 0;
+  for (const r of list) if (!r.name) r.name = `Unknown ${r.device || 'phone'} #${++unknown}`, r.hint = `first seen ${fmtDate(firstSeen[r.ph])}`;
+  const quiet = Object.values(owners).filter(n => !list.some(r=>r.name===n));
+  const ago = t => { if (!t) return '–'; const m = (Date.now() - Date.parse(t))/6e4; return m < 60 ? 'just now' : m < 1440 ? Math.round(m/60)+'h ago' : Math.round(m/1440)+'d ago'; };
+  const top = s => Object.entries(s).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([k])=>USE_SCREENS[k]||k).join(', ');
+  const sc = Object.entries(screens).sort((a,b)=>b[1]-a[1]), max = sc[0]?.[1] || 1;
+  return `<h3 style="margin:18px 0 6px">App usage</h3><div class="card usage">
+    ${list.length ? `<div class="scroll"><table class="std hist usetab"><thead><tr><th>Who</th><th>Days</th><th>7d</th><th>30d</th><th>Last</th></tr></thead><tbody>
+      ${list.map(r=>`<tr><td><b>${esc(r.name)}</b>${r.phones.size>1?` <span class="mute small">${r.phones.size} devices</span>`:''}<div class="mute small">${esc(r.hint ? r.hint+' · ' : '')}${esc(top(r.s))}</div></td>
+        <td>${r.days.size}</td><td>${r.v7}</td><td>${r.v30}</td><td class="small">${ago(r.last)}</td></tr>`).join('')}</tbody></table></div>
+      <p class="mute small">Days active and screens opened, last 30 days. 7d and 30d count screens opened.${quiet.length ? ` Not seen in 30 days: ${esc(quiet.join(', '))}.` : ''}
+      "Unknown" phones haven't picked a team in Alerts or the Insider yet.</p>
+      <h3 style="margin:14px 0 6px">Most-opened screens</h3>
+      <ul class="usebars">${sc.map(([k,n])=>`<li><span>${esc(USE_SCREENS[k]||k)}</span><span class="ubar"><i style="width:${Math.max(3, Math.round(n/max*100))}%"></i></span><b>${n}</b></li>`).join('')}</ul>`
+    : '<p class="mute">No visits counted yet.</p>'}
+    ${toggle}</div>`;
+}
+
 // the Insider's tip queue, for the commish to read and moderate (deleting needs the passcode)
 async function insiderQueue(){
   if (!S.cfg.cap?.appsScriptUrl) return '';
@@ -1372,9 +1419,36 @@ const sub = h => h.startsWith('team-') ? ['cap', ()=>vTeam(h.slice(5))] : h.star
   : h.startsWith('trade-') ? ['history', ()=>vTrade(h.slice(6))] : h.startsWith('wp-') ? ['matchups', ()=>{ location.replace('#matchups'); return vMatchups(); }]
   : h.startsWith('mu-') ? ['matchups', ()=>{ muTeam = +h.slice(3); store.set('muTeam', muTeam); S.week = Math.max(1, Math.min(lastWeek(), S.state?.display_week || S.week));
       location.replace('#matchups'); return vMatchups(); }] : null;
+/* ----- usage stats: which screens each phone opens, for the commish (see apps-script.gs) ----- */
+// A random phone id, the team this phone picked (alerts or the Insider), the device type and the screen name. Nothing else.
+// "Don't count this phone" on the Commish page turns it off (store 'noCount').
+const USE_SCREENS = {home:'Home', matchups:'Matchups', standings:'Standings', power:'Power rankings', cap:'Cap', team:'Team cap pages',
+  commish:'Commish', caphistory:'Cap history', pool:'Draft pool', history:'History', owner:'Owner pages', season:'Season pages',
+  trades:'Trade blog', trade:'Trade pages', drafts:'Drafts', news:'Fake News archive', story:'Fake News stories', insider:'Insider',
+  alerts:'Alerts', moves:'Moves', rules:'Rules'};
+const myTeam = () => { const a = store.get('alerts')?.team, i = store.get('insiderFrom'); return a || (i && i !== 'anon' ? i : ''); };
+function deviceKind(){
+  const u = navigator.userAgent, app = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  const d = /iPhone/.test(u) ? 'iPhone' : /iPad/.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1) ? 'iPad' : /Android/.test(u) ? 'Android'
+    : /Mac/.test(u) ? 'Mac' : /Windows/.test(u) ? 'Windows' : 'Other';
+  return d + (app ? ' app' : ' browser');
+}
+let lastHit = {screen:'', t:0};
+function countView(screen){
+  const url = S.cfg?.cap?.appsScriptUrl;
+  if (!url || store.get('noCount') || !USE_SCREENS[screen]) return;
+  if (screen === lastHit.screen && Date.now() - lastHit.t < 60e3) return;     // a refresh or a quick back-and-forth counts once
+  lastHit = {screen, t:Date.now()};
+  let phone = store.get('phoneId');
+  if (!phone){ phone = Array.from(crypto.getRandomValues(new Uint8Array(6)), b => (b % 36).toString(36)).join('') + Date.now().toString(36).slice(-4); store.set('phoneId', phone); }
+  fetch(url, {method:'POST', keepalive:true, headers:{'Content-Type':'text/plain'},
+    body:JSON.stringify({action:'usageHit', phone, screen, team:myTeam(), device:deviceKind()})}).catch(()=>{});
+}
+
 async function render(){
   const h = location.hash.slice(1) || 'home', sp = sub(h);
   const tab = sp ? sp[0] : (routes[h] ? h : 'home');
+  countView(sp ? h.split('-')[0] : tab);
   document.querySelectorAll('#tabs a').forEach(a=>a.toggleAttribute('aria-current', a.dataset.t===({alerts:'home',moves:'home',news:'home',insider:'home',commish:'cap',caphistory:'cap',pool:'cap',trades:'history',drafts:'history'}[tab]||tab)));
   if (tab === 'rules'){ view.innerHTML = vRules(); drawRules(); return; }
   if (!S.league){ view.innerHTML = vSetup(S.err); return; }
@@ -1393,6 +1467,7 @@ async function render(){
 view.addEventListener('click', e=>{
   const b = e.target.closest('button'); if (!b) return;
   if (b.id==='insAnyway'){ sendTip(true); return; }
+  if (b.id==='noCount'){ store.set('noCount', !store.get('noCount')); render(); return; }
   if (b.id==='prev' || b.id==='next'){
     S.week = Math.max(1, Math.min(lastWeek(), S.week + (b.id==='next'?1:-1))); render();
   }
