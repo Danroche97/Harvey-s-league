@@ -491,3 +491,23 @@ table.srec td:not(.tm),table.srec th:not(:first-child){white-space:nowrap;width:
 .travel .tn b{font:800 26px/1 "Barlow Condensed",sans-serif;color:var(--pylon)}
 .bub.warn{background:color-mix(in srgb,#f5b301 26%,var(--line))}
 .bub.warn .mini{display:block;margin:8px 0 2px}
+.usenote{margin:18px 4px 4px}
+.usetab td:nth-child(n+2),.usetab th:nth-child(n+2){text-align:right;white-space:nowrap}
+.usetab td:first-child{white-space:normal;min-width:9em}
+.usebars{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.usebars li{display:grid;grid-template-columns:minmax(0,9.5em) 1fr auto;gap:8px;align-items:center;font-size:14px}
+.usebars li span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.usebars .ubar{height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.usebars .ubar i{display:block;height:100%;background:var(--turf);border-radius:5px}
+:root:where([data-theme=dark]) .usebars .ubar i{background:#3fae7d}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .usebars .ubar i{background:#3fae7d}}
+.usechart{margin:0 0 14px}
+.usechart svg{display:block;width:100%;height:auto;margin-top:4px;touch-action:pan-y}
+.usechart text{font-size:10px;fill:var(--mute)}
+.usechart .grid{stroke:var(--line);stroke-width:1}
+.usechart .ub path{fill:var(--turf2)}
+.usechart .ub.on path{fill:var(--pylon)}
+:root:where([data-theme=dark]) .usechart .ub path{fill:#3fae7d}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .usechart .ub path{fill:#3fae7d}}
+:root:where([data-theme=dark]) .usechart .ub.on path{fill:var(--pylon)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .usechart .ub.on path{fill:var(--pylon)}}

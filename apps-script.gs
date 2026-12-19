@@ -25,11 +25,17 @@
  * and turns the oldest tip into a story. Tips are short and meant to be published as
  * satire, so the queue is readable by anyone with this URL; anonymous tips carry no name.
  * Tips expire after 45 days. The commish can delete one with the passcode.
+ *
+ * Usage stats: the app reports which screen each phone opens (a random phone id,
+ * the team the phone picked for alerts or the Insider if any, the kind of device and
+ * the screen's name: nothing else). They're counted per day in Script properties and
+ * kept 60 days. Only the commish can read them (usageSummary needs the passcode).
  */
 const PASSCODE = 'change-me';
 const ALERTS_KEY = 'change-me-too';
 const MAX_PHONES = 150;
 const MAX_TIPS = 60, TIP_DAYS = 45;
+const USE_DAYS = 60, USE_MAX_BYTES = 8000;
 const TAB = 'App Ledger';
 const HEAD = ['When', 'Type', 'Team', 'Player', 'Years', 'Season', 'Note', 'Id'];
 
@@ -145,11 +151,45 @@ function insider_(b) {
   } finally { lock.releaseLock(); }
 }
 
+/* ---------- usage stats ---------- */
+// one Script property per day, 'use:YYYY-MM-DD' (Eastern time) → {phoneId: {t: team uid, d: device, n: views, s: {screen: views}, l: last ISO time}}
+function usage_(b) {
+  const P = props_();
+  if (b.action === 'usageSummary') {
+    if (b.pass !== PASSCODE || PASSCODE === 'change-me') return out_({ ok: false, error: 'Wrong passcode' });
+    const all = P.getProperties(), days = {};
+    for (const k in all) if (k.indexOf('use:') === 0) { try { days[k.slice(4)] = JSON.parse(all[k]); } catch (err) {} }
+    return out_({ ok: true, days });
+  }
+  if (b.action !== 'usageHit') return out_({ ok: false, error: 'Unknown action' });
+  const phone = String(b.phone || ''), screen = String(b.screen || ''), team = String(b.team || ''), device = String(b.device || '');
+  if (!/^[a-z0-9]{8,16}$/.test(phone) || !/^[a-z]{2,20}$/.test(screen) || (team && !/^\d{5,25}$/.test(team)) || !/^[A-Za-z ]{0,24}$/.test(device))
+    return out_({ ok: false, error: 'Bad hit' });
+  const day = Utilities.formatDate(new Date(), 'America/New_York', 'yyyy-MM-dd'), key = 'use:' + day;
+  const lock = LockService.getScriptLock(); lock.waitLock(10000);
+  try {
+    const raw = P.getProperty(key), d = raw ? JSON.parse(raw) : {};
+    if (!raw) {                                         // a new day: drop days older than USE_DAYS
+      const cutoff = Utilities.formatDate(new Date(Date.now() - USE_DAYS * 864e5), 'America/New_York', 'yyyy-MM-dd');
+      for (const k of P.getKeys()) if (k.indexOf('use:') === 0 && k.slice(4) < cutoff) P.deleteProperty(k);
+    }
+    const p = d[phone] || (d[phone] = { n: 0, s: {} });
+    if (team) p.t = team;
+    if (device) p.d = device;
+    p.n++; p.s[screen] = (p.s[screen] || 0) + 1; p.l = new Date().toISOString();
+    const json = JSON.stringify(d);
+    if (json.length > USE_MAX_BYTES) return out_({ ok: false, error: 'Full for today' });
+    P.setProperty(key, json);
+    return out_({ ok: true });
+  } finally { lock.releaseLock(); }
+}
+
 function doPost(e) {
   let b;
   try { b = JSON.parse(e.postData.contents); } catch (err) { return out_({ ok: false, error: 'Bad request' }); }
   if (String(b.action || '').indexOf('alerts') === 0) return alerts_(b);
   if (String(b.action || '').indexOf('insider') === 0) return insider_(b);
+  if (String(b.action || '').indexOf('usage') === 0) return usage_(b);
   if (b.pass !== PASSCODE || PASSCODE === 'change-me') return out_({ ok: false, error: 'Wrong passcode' });
   const lock = LockService.getScriptLock(); lock.waitLock(10000);
   try {
