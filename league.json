@@ -2,6 +2,10 @@
   "appName": "Harvey's League",
   "leagueId": "1385774392843177984",
   "commissioner": "Dan (DR)",
+  "roles": {
+    "735771372873240576": {"tag": "C", "title": "Commissioner"},
+    "741830308315795456": {"tag": "A", "title": "Assistant to the commissioner"}
+  },
   "bylawsUrl": "https://docs.google.com/document/d/13-JTEJuUPNGXerKZa3ppugd8RJc-0iFwTic0texPdjg/edit",
   "cap": {
     "limit": 34,
