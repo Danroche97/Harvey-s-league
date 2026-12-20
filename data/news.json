@@ -3,6 +3,35 @@
  "skippedTips": [],
  "stories": [
   {
+   "id": "2026-12-20-purdy-kicker-interview",
+   "written": "2026-12-20T01:06:37Z",
+   "kind": "Front office",
+   "title": "O' She Purdy Swaps Kickers After Six-Round Interview Process; Jason Myers Hired, Asked to Kick the Water Cooler as Final Test",
+   "dek": "Billy cut Jake Bates for Jason Myers on Saturday. The front office insists it was \"a rigorous, merit-based search\" that involved a ring light.",
+   "body": [
+    "O' She Purdy owner Billy released Jake Bates on Saturday and signed Seattle's Jason Myers, a routine kicker swap that the franchise has somehow turned into the most documented hiring process since the Manhattan Project. The team issued a 31-page press release, a hype video set to orchestral music, and a single PowerPoint slide that just says \"LEG.\"",
+    "According to the front office, the search began Friday night with 14 applicants, all kickers, plus one guy who \"seemed really confident\" and turned out to be a punter. Round one was a written exam (\"Define 'wide left' in your own words\"). Round two was a personality test. Round three was a panel interview in front of three goalposts that Billy had wheeled into his living room and introduced as \"the hiring committee.\" Myers advanced after answering \"What is your greatest weakness?\" with \"onside kicks,\" which the committee found \"refreshingly honest.\"",
+    "The final round required each candidate to kick the office water cooler through a doorway from 40 feet. Myers did it. The water cooler has been placed on the O' She Purdy injury report, which, given the state of that injury report, means it will be in good company and also probably never seen again. The team's medical staff, still under investigation for losing track of everyone's ankles, has been asked to look at it anyway.",
+    "\"Jake was a great employee,\" Billy said at a podium flanked by two kicking tees and a ring light, in a quote we made up. \"But this is a 16-12 team with 2,342 points for that just gave up 216 to Shelly. When you get scored on like that, you look at everything. I looked at the kicker. I don't know why. He wasn't on defense. Nobody on my team is on defense. It's fantasy football.\"",
+    "Bates was escorted out with a cardboard box containing a tee, a framed photo of the uprights, and a \"Sorry You're Leaving\" card signed by the whole roster. Myers was given a lanyard, a desk, and a 90-day probationary period, during which any missed extra point will trigger, per the press release, \"Round seven.\" Nobody knows what Round seven is. Billy says \"Myers will find out.\""
+   ],
+   "tags": [
+    "Billy",
+    "Shelly",
+    "Jason Myers",
+    "Jake Bates"
+   ],
+   "basis": "On Dec. 19, Billy's O' She Purdy dropped kicker Jake Bates (DET) and added Jason Myers (SEA). O' She Purdy is 16-12 with 2,342 points for and lost 174.87 to 216.09 to Shelly's Running Up That Hill in Week 14.",
+   "photo": {
+    "pid": "2747",
+    "espn": "2473037",
+    "team": "SEA",
+    "name": "Jason Myers"
+   },
+   "by": "claude-code",
+   "art": "data/news-img/2026-12-20-purdy-kicker-interview.jpg"
+  },
+  {
    "id": "2026-12-19-honkin-horn-ban",
    "written": "2026-12-19T15:23:57Z",
    "kind": "Front office",
