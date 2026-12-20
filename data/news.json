@@ -3,6 +3,38 @@
  "skippedTips": [],
  "stories": [
   {
+   "id": "2026-12-20-dirtymike-hazmat-soundboard",
+   "written": "2026-12-20T18:55:07Z",
+   "kind": "Locker room",
+   "title": "Hazmat Crews Evacuate DirtyMikeObamna Facility Over Nick's Fart Soundboard; Real Smell Traced to Josh Jacobs Rotting on the Bench",
+   "dek": "The team now practices at a community center between a Zumba class and a bingo night. Investigators say the noise was the prank. The stench was the lineup.",
+   "body": [
+    "DirtyMikeObamna + da boyz have been evicted from their own building for the third time this month after hazmat crews, responding to what one dispatcher called \"a sustained acoustic event,\" found Nick's front office had wired a 400-button fart soundboard into every locker, the weight-room speakers and, sources say, the team chaplain's microphone. \"Morale tool,\" Nick explained, pressing button 212 (\"The Long Goodbye\") throughout the press conference. \"Championship cultures are loud.\"",
+    "But the noise was never the problem. The smell was real, and investigators in full suits followed it down a hallway, past a pallet of whoopee cushions marked FRAGILE, to the bench, where Josh Jacobs had been left sitting since Week 14. Jacobs scored 18.1 points there while one of Nick's starters put up 2.8. \"You leave an 18-point running back in a sealed container that long, it turns,\" said the lead technician. \"We've seen this before. Usually in leagues with a trade deadline problem.\"",
+    "Jacobs, interviewed through a plastic sheet, was philosophical. \"I'm not mad. I'm aging. Like cheese. Or like a man who has been on a bench for a week holding a helmet nobody asked him to put on.\" Asked whether the soundboard bothered him, he said button 88 (\"Tuba in a Canyon\") was \"honestly kind of a banger.\"",
+    "The players have been relocated to the Eastside Community Center, where they practice in a multipurpose room between seniors' Zumba and a bingo night that has already banned two linemen for yelling \"BINGO\" at incorrect times. The soundboard came with them. Facility staff have filed a complaint, a second complaint, and then a complaint about the sound the first complaint made when it was slid under the door.",
+    "For the record, da boyz beat Paul's Sloppy Floppers 167.82 to 123.01 that week anyway, which Nick cited as proof the system works. \"Smell, noise, whatever,\" he said, holding down three buttons at once. \"We put up 167. You think the Lombardi Trophy cares how the locker room smells?\" The fumigation crew has asked that it not be quoted on the Lombardi Trophy."
+   ],
+   "tags": [
+    "Nick",
+    "Paul",
+    "Josh Jacobs"
+   ],
+   "basis": "An Insider tip about Nick's locker room, turned into front-office antics. Real: in Week 14 Nick's team beat Paul's 167.82 to 123.01 while Josh Jacobs scored 18.1 points on Nick's bench and one of his starters scored 2.8. The soundboard, hazmat crews and community center are made up.",
+   "photo": {
+    "pid": "5850",
+    "espn": "4047365",
+    "team": "GB",
+    "name": "Josh Jacobs"
+   },
+   "tip": {
+    "id": "t44bebaf7",
+    "from": null
+   },
+   "by": "claude-code",
+   "art": "data/news-img/2026-12-20-dirtymike-hazmat-soundboard.jpg"
+  },
+  {
    "id": "2026-12-20-purdy-water-cooler-test",
    "written": "2026-12-20T12:55:18Z",
    "kind": "Investigation",
