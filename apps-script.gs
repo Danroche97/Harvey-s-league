@@ -64,6 +64,7 @@ function out_(o) {
 function doGet(e) {
   if (e && e.parameter && e.parameter.alerts === 'summary') return out_({ ok: true, phones: alertSummary_() });
   if (e && e.parameter && e.parameter.insider === 'queue') return out_({ ok: true, tips: tips_() });
+  if (e && e.parameter && e.parameter.lottery) return out_({ ok: true, result: lotteryGet_(e.parameter.lottery) });
   return out_({ ok: true, rows: rows_() });
 }
 
@@ -202,6 +203,7 @@ function doPost(e) {
   if (String(b.action || '').indexOf('alerts') === 0) return alerts_(b);
   if (String(b.action || '').indexOf('insider') === 0) return insider_(b);
   if (String(b.action || '').indexOf('usage') === 0) return usage_(b);
+  if (String(b.action || '').indexOf('lottery') === 0) return lottery_(b);
   if (b.pass !== PASSCODE || PASSCODE === 'change-me') return out_({ ok: false, error: 'Wrong passcode' });
   const lock = LockService.getScriptLock(); lock.waitLock(10000);
   try {
@@ -219,5 +221,49 @@ function doPost(e) {
       sh.deleteRow(i + 2);
     } else return out_({ ok: false, error: 'Unknown action' });
     return out_({ ok: true, rows: rows_() });
+  } finally { lock.releaseLock(); }
+}
+
+/* ---------- draft lottery ----------
+   The commish runs it once from the app's Commish page (passcode). The draw happens here, so nobody's phone decides it,
+   and the result is stored in Script properties: the balls drawn, the full order, and a seed the app uses to play the
+   same ping-pong-ball animation on every phone. ?lottery=latest (or a season) reads it. */
+function lotteryGet_(which) {
+  const season = which === 'latest' ? props_().getProperty('lottery:latest') : String(Number(which));
+  const raw = season && props_().getProperty('lottery:' + season);
+  return raw ? JSON.parse(raw) : null;
+}
+function lottery_(b) {
+  if (b.pass !== PASSCODE || PASSCODE === 'change-me') return out_({ ok: false, error: 'Wrong passcode' });
+  const season = Math.floor(Number(b.season));
+  if (!(season > 2000 && season < 2100)) return out_({ ok: false, error: 'Bad season' });
+  const key = 'lottery:' + season, lock = LockService.getScriptLock(); lock.waitLock(10000);
+  try {
+    if (b.action === 'lotteryReset') {
+      props_().deleteProperty(key);
+      if (props_().getProperty('lottery:latest') === String(season)) props_().deleteProperty('lottery:latest');
+      return out_({ ok: true });
+    }
+    if (b.action !== 'lotteryRun') return out_({ ok: false, error: 'Unknown action' });
+    if (props_().getProperty(key)) return out_({ ok: false, error: 'The lottery for ' + season + ' already ran', result: lotteryGet_(season) });
+    const str = (v, n) => String(v == null ? '' : v).slice(0, n || 60);
+    const teams = (Array.isArray(b.teams) ? b.teams : []).slice(0, 8).map(t => ({ rid: Number(t.rid), uid: str(t.uid, 24), name: str(t.name),
+      place: str(t.place), chances: Math.floor(Number(t.chances)) }));
+    const after = (Array.isArray(b.after) ? b.after : []).slice(0, 12).map(t => ({ rid: Number(t.rid), uid: str(t.uid, 24), name: str(t.name), how: str(t.how) }));
+    if (teams.length < 2 || teams.some(t => !(t.chances > 0 && t.chances <= 100) || !t.rid)) return out_({ ok: false, error: 'Bad teams' });
+    const picks = Math.min(3, teams.length), balls = [];
+    teams.forEach((t, i) => { for (let k = 0; k < t.chances; k++) balls.push({ no: balls.length + 1, team: i }); });
+    const draws = [], gone = {};
+    for (let k = 0; k < picks; k++) {
+      const left = balls.filter(x => !gone[x.team]), x = left[Math.floor(Math.random() * left.length)];
+      draws.push({ pick: k + 1, ball: x.no, team: x.team }); gone[x.team] = true;
+    }
+    const order = draws.map(d => ({ rid: teams[d.team].rid, uid: teams[d.team].uid, name: teams[d.team].name, how: 'Lottery · ball ' + d.ball }))
+      .concat(teams.filter((t, i) => !gone[i]).map(t => ({ rid: t.rid, uid: t.uid, name: t.name, how: 'Best odds left · ' + t.place })))
+      .concat(after).map((o, i) => Object.assign({ pick: i + 1 }, o));
+    const res = { season: season, at: new Date().toISOString(), seed: Math.floor(Math.random() * 4294967296), teams: teams, draws: draws, order: order };
+    props_().setProperty(key, JSON.stringify(res));
+    props_().setProperty('lottery:latest', String(season));
+    return out_({ ok: true, result: res });
   } finally { lock.releaseLock(); }
 }

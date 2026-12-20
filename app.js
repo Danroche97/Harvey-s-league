@@ -229,7 +229,132 @@ function lottery(){
   return `<h2>Draft lottery odds</h2><div class="card">`+L.map((x,i)=>`<div class="odds"><span class="nm">${esc(x.place)}<br>
     <span class="mute small">${who[i] ? tName(who[i]) : 'To be decided'}</span></span>
     <span class="obar"><i style="width:${(x.chances/23*100).toFixed(0)}%"></i></span><b>${esc(x.chances)}/75</b></div>`).join('')+
-    `<p class="mute small">Top 3 picks of rounds 1 and 2 are drawn. The grudge match is between the two teams that lose in round 1 of the playoffs.</p></div>`;
+    `<p class="mute small">Top 3 picks of rounds 1 and 2 are drawn. The grudge match is between the two teams that lose in round 1 of the playoffs.</p></div>
+    <a class="card link" href="#lottery">${LOT ? 'See the draft lottery draw' : 'The draft lottery machine'} <span>›</span></a>`;
+}
+
+/* ----- draft lottery screen (#lottery): odds, the ball machine (lottery.js), and the result the commish ran ----- */
+// The Apps Script draws the balls once (lotteryRun) and keeps the result; every phone replays the same draw from its seed.
+// A phone plays it the first time it opens #lottery after the run (store 'lotterySeen:<season>'), then shows the results.
+let LOT, LOT_T = 0, lotPractice = null, lotPlayer = null;
+const lotSeen = s => 'lotterySeen:' + s;
+function lotTeams(){
+  const L = S.cfg.lottery || [], lb = S.lb || [], wb = S.wb || [];
+  const fin = lb.find(m=>m.p===1 && m.t1_from), third = lb.find(m=>m.p===3 && m.t1_from), grudge = wb.find(m=>m.p===5);
+  const champ = wb.find(m=>m.p===1 && m.t1_from), bronze = wb.find(m=>m.p===3 && m.t1_from);
+  const ids = [fin?.w, fin?.l, third?.w, third?.l, grudge?.w, grudge?.l];
+  const row = rid => ({rid, uid:S.teams[rid]?.uid || '', name:S.teams[rid]?.name || 'Team '+rid});
+  const teams = L.map((x,i)=>({...(ids[i] ? row(ids[i]) : {rid:null, uid:'', name:''}), place:x.place, chances:x.chances}));
+  const after = [[bronze?.l,'Lost the 3rd-place game'],[bronze?.w,'Won the 3rd-place game'],[champ?.l,'Runner-up'],[champ?.w,'Champion']]
+    .map(([rid,how])=>rid ? {...row(rid), how} : null);
+  return {season:+S.league.season, teams, after, ready:teams.length > 1 && teams.every(t=>t.rid) && after.every(Boolean)};
+}
+// the full order: the 3 drawn, then the rest of the lottery teams by odds, then the playoff teams (same as the Apps Script)
+function lotOrder(teams, draws, after){
+  const won = new Set(draws.map(d=>d.team));
+  return [...draws.map(d=>({...teams[d.team], how:'Lottery · ball '+d.ball})),
+    ...teams.filter((t,i)=>!won.has(i)).map(t=>({...t, how:'Best odds left · '+t.place})), ...after].map((o,i)=>({pick:i+1, rid:o.rid, uid:o.uid, name:o.name, how:o.how}));
+}
+function lotPracticeRun(){
+  const T = lotTeams(), teams = T.teams.map((t,i)=>({...t, name:t.name || 'Team '+'ABCDEFGH'[i]})), seed = crypto.getRandomValues(new Uint32Array(1))[0];
+  const draws = Lottery.draw(teams, 3);
+  const after = T.after.map((a,i)=>a || {rid:null, uid:'', name:['3rd-place game loser','3rd-place game winner','Runner-up','Champion'][i], how:['Lost the 3rd-place game','Won the 3rd-place game','Runner-up','Champion'][i]});
+  return {season:T.season, at:new Date().toISOString(), seed, teams, draws, order:lotOrder(teams, draws, after), practice:true};
+}
+async function loadLottery(force){
+  const url = S.cfg.cap?.appsScriptUrl; if (!url) return null;
+  if (LOT !== undefined && !force && Date.now() - LOT_T < 60e3) return LOT;
+  try {
+    const j = await Promise.race([fetch(url + '?lottery=latest').then(r=>r.json()), new Promise((_,no)=>setTimeout(()=>no(new Error('slow')), 6000))]);
+    if (!j.ok) throw new Error(j.error); LOT = j.result || null; LOT_T = Date.now(); store.set('lottery', LOT);
+  } catch { if (LOT === undefined) LOT = store.get('lottery') || null; }
+  return LOT;
+}
+const lball = (i, no) => { const [bg, fg] = Lottery.COLORS[i % Lottery.COLORS.length]; return `<span class="lball" style="background:${bg};color:${fg}">${no ?? ''}</span>`; };
+function lotOddsRows(teams, won = []){
+  const R = Lottery.ranges(teams), left = teams.reduce((s,t,i)=>won.includes(i) ? s : s + t.chances, 0);
+  return teams.map((t,i)=>{ const p = won.indexOf(i);
+    return `<div class="lrow ${p >= 0 ? 'won' : ''}" data-lt="${i}">${lball(i)}<span class="nm">${esc(t.name || 'To be decided')}<br>
+      <span class="mute small">${esc(t.place)} · balls ${R[i][0]}–${R[i][1]}</span></span>
+      <span class="lpct">${p >= 0 ? `<span class="pill">Pick ${p+1}</span>` : `<b>${Math.round(t.chances / left * 100)}%</b><span class="mute small">${t.chances} of ${left}</span>`}</span></div>`; }).join('');
+}
+function lotOrderList(order){
+  return `<h2>Rounds 1 and 2 order</h2><div class="card"><ol class="lorder">${order.map(o=>`<li><b>${o.pick}</b><span>${esc(o.name)}<br><span class="mute small">${esc(o.how)}</span></span></li>`).join('')}</ol>
+    <p class="mute small">The same order in round 1 and round 2 (no snake). Round 2 snakes into round 3.</p></div>`;
+}
+async function vLottery(){
+  const T = lotTeams(), res = lotPractice || await loadLottery(true), pass = store.get('pass');
+  let h = `<a class="back" href="#standings">‹ Standings</a><h2>${(res?.season || T.season) + 1} draft lottery</h2>`;
+  if (!res){
+    h += `<div class="card"><p>${T.ready ? 'The season\'s over. The commish hasn\'t run the lottery yet.' : 'The lottery runs once the playoffs and the Toilet Bowl are over.'}
+      When it runs, the draw plays here the first time you open this page.</p></div>`;
+    h += `<h2>Odds for pick 1</h2><div class="card lodds">${lotOddsRows(T.teams)}</div>
+      <p class="mute small">Each team gets that many numbered ping-pong balls. Picks 1 to 3 are drawn; a team that wins a pick is out of the next draw.</p>`;
+    if (pass) h += `<a class="card link" href="#commish">Run it from Commish tools <span>›</span></a>`;
+    return h;
+  }
+  const play = res.practice || !store.get(lotSeen(res.season)), won = res.draws.map(d=>d.team);
+  h += res.practice ? `<p><span class="pill hot">Practice run · not saved</span> <span class="mute small">Only this phone sees it.</span></p>`
+    : `<p class="mute small">Run by the commish on ${esc(fmtDate(res.at.slice(0,10)))}. Every phone plays the same draw.</p>`;
+  h += `<div class="lotstage" data-play="${play ? 1 : 0}" ${play ? '' : 'hidden'}><canvas id="lotCanvas" class="lotdrum" aria-label="The lottery machine"></canvas>
+    <div class="lotpicks">${res.draws.map((d,i)=>`<div class="lotpick" data-lp="${i}"><span class="n">Pick ${d.pick}</span><span class="who">${play ? '?' : esc(res.teams[d.team].name)}</span></div>`).join('')}</div>
+    <p class="lotnow mute small" aria-live="polite"></p></div>
+    <div class="btns"><button class="btn ghost" data-lot="skip" ${play ? '' : 'hidden'}>Skip to the results</button><button class="btn ghost" data-lot="replay" ${play ? 'hidden' : ''}>Watch the draw again</button></div>`;
+  h += `<div class="lotres" ${play ? 'hidden' : ''}>${lotOrderList(res.order)}</div>`;
+  h += `<h2>The odds</h2><div class="card lodds">${lotOddsRows(res.teams, play ? [] : won)}</div>`;
+  return h;
+}
+function drawLottery(replay){
+  const st = view.querySelector('.lotstage'), res = lotPractice || LOT;
+  if (!st || !res || (st.dataset.play !== '1' && !replay)) return;
+  lotPlayer?.stop();
+  const won = [], q = s => view.querySelector(s), now = q('.lotnow');
+  const done = () => { if (!res.practice) store.set(lotSeen(res.season), true);
+    q('.lotres').hidden = false; q('[data-lot=skip]').hidden = true; q('[data-lot=replay]').hidden = false;
+    now.textContent = 'That\'s the draw. The full order is below.'; };
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches){ res.draws.forEach((d,i)=>pick(i)); done(); st.hidden = false; q('.lotdrum').hidden = true; return; }
+  function pick(i){ const d = res.draws[i], t = res.teams[d.team], el = view.querySelector(`[data-lp="${i}"]`); if (!el) return;
+    won.push(d.team); el.querySelector('.who').innerHTML = `${lball(d.team, d.ball)} ${esc(t.name)}`; el.classList.add('in');
+    q('.lodds').innerHTML = lotOddsRows(res.teams, won);
+    now.textContent = `Ball ${d.ball}: pick ${d.pick} goes to ${t.name}.`; }
+  st.hidden = false; q('.lotdrum').hidden = false; q('.lotres').hidden = true; q('[data-lot=skip]').hidden = false; q('[data-lot=replay]').hidden = true;
+  st.querySelectorAll('.lotpick').forEach(el=>{ el.classList.remove('in'); el.querySelector('.who').textContent = '?'; });
+  q('.lodds').innerHTML = lotOddsRows(res.teams);
+  now.textContent = 'Mixing the balls…';
+  lotPlayer = Lottery.play(q('#lotCanvas'), res, {onPick:pick, onDone:done});
+}
+async function lotteryCard(){
+  if (!S.cfg.cap?.appsScriptUrl || !(S.cfg.lottery||[]).length) return '';
+  const T = lotTeams(), res = await loadLottery(true), pass = store.get('pass'), mine = res && res.season === T.season;
+  const p1 = mine ? res.teams[res.draws[0].team]?.name : '';
+  return `<h3 style="margin:18px 0 6px">Draft lottery</h3><div class="card">
+    <p>${mine ? `Ran on ${esc(fmtDate(res.at.slice(0,10)))}: ${esc(p1)} won pick 1.` : T.ready ? 'The playoffs and the Toilet Bowl are done, so it\'s ready to run.' : 'It can run once the playoffs and the Toilet Bowl are finished.'}</p>
+    <div class="btns"><button class="btn ghost" data-lot="practice">Practice run</button>
+      ${pass && !mine ? `<button class="btn" data-lot="run" ${T.ready ? '' : 'disabled'}>Run the lottery</button>` : ''}
+      ${pass && mine ? `<a class="btn ghost" href="#lottery">Open it</a><button class="btn ghost" data-lot="reset">Delete the result</button>` : ''}</div>
+    <p class="mute small">A practice run plays a random draw on this phone only and saves nothing. Running it for real draws once on the server and saves it; each owner sees the same draw the first time they open the lottery page. ${pass ? '' : 'Unlock editing to run it.'}</p></div>`;
+}
+async function lotteryAct(b, what){
+  const url = S.cfg.cap.appsScriptUrl, T = lotTeams(), pass = store.get('pass');
+  if (what === 'skip'){ lotPlayer?.skip(); view.querySelector('.lotdrum').hidden = true; return; }
+  if (what === 'replay'){ drawLottery(true); return; }
+  if (what === 'practice'){ lotPractice = lotPracticeRun(); if (location.hash === '#lottery') render(); else location.hash = '#lottery'; return; }
+  if (what === 'run'){
+    if (!confirm(`Run the ${T.season + 1} draft lottery for real? The draw is saved and every owner will see it.`)) return;
+    b.disabled = true;
+    const r = await fetch(url, {method:'POST', headers:{'Content-Type':'text/plain'}, body:JSON.stringify({action:'lotteryRun', pass, season:T.season,
+      teams:T.teams.map(({rid,uid,name,place,chances})=>({rid,uid,name,place,chances})), after:T.after})}).then(r=>r.json()).catch(e=>({ok:false, error:e.message}));
+    if (!r.ok && !r.result){ alert(r.error || 'That didn\'t work.'); b.disabled = false; return; }
+    if (!r.ok) alert(r.error);
+    LOT = r.result; LOT_T = Date.now(); store.set('lottery', LOT); lotPractice = null; location.hash = '#lottery'; return;
+  }
+  if (what === 'reset'){
+    if (prompt('Type DELETE to erase the saved lottery result. If you run it again, it will be a new draw.') !== 'DELETE') return;
+    b.disabled = true;
+    const r = await fetch(url, {method:'POST', headers:{'Content-Type':'text/plain'}, body:JSON.stringify({action:'lotteryReset', pass, season:T.season})}).then(r=>r.json()).catch(e=>({ok:false, error:e.message}));
+    if (!r.ok){ alert(r.error || 'That didn\'t work.'); b.disabled = false; return; }
+    LOT = null; LOT_T = Date.now(); store.set('lottery', null); render();
+  }
 }
 
 /* ----- payouts: 1st, 2nd, and the weekly high score ----- */
@@ -273,6 +398,10 @@ async function vHome(){
     <h3 style="margin:4px 0">${esc(a.title)}</h3>${md(a.body)}</div>`).join('');
   const capNow = await loadCap().catch(()=>null);
   if (capNow) h = overList(capNow) + h;
+  if (S.state?.season_type !== 'regular' || postseason()){
+    const lr = await loadLottery();
+    if (lr && !store.get(lotSeen(lr.season))) h = `<a class="card link lotban" href="#lottery"><span><b>The ${lr.season + 1} draft lottery is in.</b><br><span class="small">Watch the draw</span></span> <span>›</span></a>` + h;
+  }
   if (postseason() && S.seeds.length){
     const L = loserTeam();
     h += `<div class="card loser">${av(L)}<div><span class="mute small">League loser · lowest seed</span><h3>${esc(L.name)}</h3>
@@ -769,6 +898,7 @@ async function vCommish(){
     ${await usageCard()}
     ${await alertSignups()}
     ${await insiderQueue()}
+    ${await lotteryCard()}
     <h3 style="margin:18px 0 6px">Edit log</h3><div class="card"><ul class="log">${led || '<li class="mute">No edits yet.</li>'}</ul></div>
     <div class="card"><h3>What edits do</h3><ul class="small">
       <li><b>Contract:</b> sets a player's years left, starting in a season. Use it to sign rookies, fix a deal, or handle anything odd.</li>
@@ -1665,7 +1795,7 @@ function wpRead(q, sw, A, B){
 /* ---------- router ---------- */
 const routes = { alerts:vAlerts, home:vHome, matchups:vMatchups, standings:vStandings, cap:vCap, moves:vMoves, rules:vRules, commish:vCommish, history:vHistory, insider:vInsider, trades:vTrades, drafts:vDrafts, caphistory:vCapHistory, pool:vPool, news:vNews };
 // Pages that sit under a tab: team-<rid> under Cap, owner-<uid> and trade-<id> under History.
-const sub = h => h.startsWith('team-') ? ['cap', ()=>vTeam(h.slice(5))] : h.startsWith('owner-') ? ['history', ()=>vOwner(h.slice(6))]
+const sub = h => h === 'lottery' ? ['standings', vLottery] : h.startsWith('team-') ? ['cap', ()=>vTeam(h.slice(5))] : h.startsWith('owner-') ? ['history', ()=>vOwner(h.slice(6))]
   : h.startsWith('story-') ? ['home', ()=>vStory(h.slice(6))] : h.startsWith('power-') ? ['standings', ()=>vPower(h.slice(6))] : h.startsWith('season-') ? ['history', ()=>vSeason(h.slice(7))]
   : h.startsWith('trade-') ? ['history', ()=>vTrade(h.slice(6))] : h.startsWith('wp-') ? ['matchups', ()=>{ location.replace('#matchups'); return vMatchups(); }]
   : h.startsWith('mu-') ? ['matchups', ()=>{ muTeam = +h.slice(3); store.set('muTeam', muTeam); S.week = Math.max(1, Math.min(lastWeek(), S.state?.display_week || S.week));
@@ -1676,7 +1806,7 @@ const sub = h => h.startsWith('team-') ? ['cap', ()=>vTeam(h.slice(5))] : h.star
 const USE_SCREENS = {home:'Home', matchups:'Matchups', standings:'Standings', power:'Power rankings', cap:'Cap', team:'Team cap pages',
   commish:'Commish', caphistory:'Cap history', pool:'Draft pool', history:'History', owner:'Owner pages', season:'Season pages',
   trades:'Trade blog', trade:'Trade pages', drafts:'Drafts', news:'Fake News archive', story:'Fake News stories', insider:'Insider',
-  alerts:'Alerts', moves:'Moves', rules:'Rules'};
+  alerts:'Alerts', moves:'Moves', rules:'Rules', lottery:'Draft lottery'};
 const myTeam = () => { const a = store.get('alerts')?.team, i = store.get('insiderFrom'); return a || (i && i !== 'anon' ? i : ''); };
 function deviceKind(){
   const u = navigator.userAgent, app = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
@@ -1706,11 +1836,13 @@ async function render(){
   if (tab === 'cap' || tab === 'commish') view.innerHTML = '<p class="empty">Working out the cap…</p>';
   if (tab === 'history' && !HIST) view.innerHTML = '<p class="empty">Loading league history…</p>';
   if (tab !== 'matchups') clearTimeout(wpTimer);
+  lotPlayer?.stop(); if (h !== 'lottery') lotPractice = null;
   try {
     const html = sp ? await sp[1]() : await routes[tab]();
     if ((location.hash.slice(1) || 'home') === h){ view.innerHTML = html; tipFix(view.querySelector('.tipq')); }
     if (h === 'news') drawNews();
     if (h === 'history' && histTab === 'nicks') drawNicks();
+    if (h === 'lottery') drawLottery();
   } catch(e) {
     view.innerHTML = `<p class="err">Couldn't load this: ${esc(e.message)}. Tap ↻ to try again.</p>`;
   }
@@ -1783,6 +1915,7 @@ view.addEventListener('click', e=>{
   if (b.dataset.del){ if (!confirm('Delete this edit?')) return; b.disabled = true;
     Cap.writeLedger(S.cfg.cap, store.get('pass'), {action:'delete', id:b.dataset.del}).then(()=>{ S.cap = null; render(); })
       .catch(err=>{ b.disabled = false; alert(err.message); }); return; }
+  if (b.dataset.lot){ lotteryAct(b, b.dataset.lot); return; }
   if (b.id==='alOff'){ alertsOff(); return; }
   if (b.id==='alTest'){ alertTest(); return; }
   if (b.id==='lock'){ store.set('pass', null); try{localStorage.removeItem('pass')}catch{} render(); return; }

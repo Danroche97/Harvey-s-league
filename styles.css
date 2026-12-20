@@ -554,3 +554,29 @@ table.srec td:not(.tm),table.srec th:not(:first-child){white-space:nowrap;width:
 .lineups .lol{flex:none;font-size:13px;line-height:1.4}
 .lineups li{box-sizing:border-box;height:2.45em;align-items:center}
 .lineups li.pad{border-bottom-color:transparent}
+
+/* draft lottery (#lottery) */
+.lotstage{display:grid;gap:12px;justify-items:center;margin:6px 0 10px}
+.lotstage[hidden]{display:none}
+.lotdrum{width:min(100%,320px);aspect-ratio:1;display:block}
+.lotdrum[hidden]{display:none}
+.lotpicks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%;max-width:520px}
+.lotpick{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 6px;text-align:center;min-height:68px}
+.lotpick .n{display:block;font-size:13px;color:var(--mute)}
+.lotpick .who{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;font:800 19px/1.1 "Barlow Condensed",sans-serif;overflow-wrap:anywhere}
+.lotpick.in{border-color:var(--pylon);animation:lotpop .45s ease-out}
+@keyframes lotpop{from{transform:scale(.85);opacity:.3}}
+@media(prefers-reduced-motion:reduce){.lotpick.in{animation:none}}
+.lotnow{margin:0;min-height:1.5em;text-align:center}
+.lball{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;font:700 11px/1 system-ui,sans-serif;flex:none;
+  box-shadow:inset -3px -3px 6px rgba(0,0,0,.18),inset 3px 3px 6px rgba(255,255,255,.35)}
+.lodds .lrow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.lodds .lrow:last-child{border-bottom:0}
+.lodds .lrow.won .nm{font-weight:700}
+.lodds .lpct{display:grid;justify-items:end;text-align:right}
+.lodds .lpct b{font:800 22px/1 "Barlow Condensed",sans-serif}
+.lorder{list-style:none;margin:0;padding:0}
+.lorder li{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}
+.lorder li:last-child{border-bottom:0}
+.lorder li>b{font:800 22px/1 "Barlow Condensed",sans-serif;text-align:center}
+.lotban{border-left:4px solid var(--pylon)}
