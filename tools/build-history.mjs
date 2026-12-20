@@ -550,12 +550,33 @@ function records(){
   for (const pos of ['QB','RB','WR','TE','K','DEF']) mostCut[pos] = top3(Object.values(cutBy).filter(x => x.pos === pos)
     .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name)), 'count')
     .map(x => ({...x, by:Object.entries(x.by).sort((a, b) => b[1] - a[1]).map(([uid, n]) => ({uid, n}))}));
+  // oldest and youngest starters by position (no defenses: they have no age). A start is dated by its NFL
+  // week's Sunday: week 1 is the Sunday after Labor Day (the first Monday in September), then a week apart.
+  const weekSunday = (season, week) => { const d = new Date(Date.UTC(season, 8, 1)); d.setUTCDate(1 + (8 - d.getUTCDay()) % 7);
+    d.setUTCDate(d.getUTCDate() + 6 + 7 * (week - 1)); return d; };
+  const ageAt = {};
+  for (const x of starts){ if (x.pos === 'DEF') continue; const born = P(x.pid).born; if (!born) continue;
+    const days = Math.floor((weekSunday(x.season, x.week) - Date.parse(born + 'T00:00:00Z')) / 864e5); if (!(days > 0)) continue;
+    const a = ageAt[x.pid] ??= {old:null, young:null};
+    const e = {pid:x.pid, name:x.name, pos:x.pos, uid:x.uid, season:x.season, week:x.week, po:x.po, days, born};
+    if (!a.old || days > a.old.days) a.old = e; if (!a.young || days < a.young.days) a.young = e; }
+  // exact age as years and days since the last birthday, for display
+  const yd = e => { const at = weekSunday(e.season, e.week), b = new Date(e.born + 'T00:00:00Z');
+    let y = at.getUTCFullYear() - b.getUTCFullYear(); const bd = yr => new Date(Date.UTC(yr, b.getUTCMonth(), b.getUTCDate()));
+    if (bd(at.getUTCFullYear()) > at) y--; const last = bd(b.getUTCFullYear() + y);
+    const {born, ...rest} = e; return {...rest, years:y, extra:Math.round((at - last) / 864e5)}; };
+  const oldest = {}, youngest = {};
+  for (const pos of ['QB','RB','WR','TE','K']){
+    const mine = Object.values(ageAt).filter(a => a.old.pos === pos);
+    oldest[pos] = top3(mine.map(a => a.old).sort((a, b) => b.days - a.days), 'days').map(yd);
+    youngest[pos] = top3(mine.map(a => ({...a.young, neg:-a.young.days})).sort((a, b) => a.days - b.days), 'neg').map(({neg, ...x}) => yd(x));
+  }
   const faabTop = top3(Object.values(wars).flatMap(g => g.bids.filter(b => b.won && b.bid > 0).map(b => ({...card(g), bid:b.bid, uid:b.uid})))
     .sort((a, b) => b.bid - a.bid || a.season - b.season || a.week - b.week), 'bid');
   const claimWars = top3(Object.values(wars).filter(g => g.bids.length > 1).map(g => ({...card(g), count:g.bids.length}))
     .sort((a, b) => b.count - a.count || a.season - b.season || a.week - b.week), 'count');
   return {
-    weekHigh:top(weeks, 1), weekLow:top(weeks, -1), winStreak, activeStreak, journeymen, faabTop, claimWars, mostCut,
+    weekHigh:top(weeks, 1), weekLow:top(weeks, -1), winStreak, activeStreak, journeymen, faabTop, claimWars, mostCut, oldest, youngest,
     posHigh:byPos(starts, 1), posLow:byPos(starts, -1), benchHigh:byPos(bench, 1),
     playerSeason:byPos(kept, 1),
     mostPF:seasonTop('pf', 1), fewestPF:seasonTop('pf', -1), mostPA:seasonTop('pa', 1), fewestPA:seasonTop('pa', -1),
