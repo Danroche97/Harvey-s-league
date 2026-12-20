@@ -473,22 +473,22 @@ async function recordsBefore(w){
 async function muSubs(w){
   const R = await recordsBefore(w), rec = r => `${r.w}-${r.l}${r.t ? '-'+r.t : ''}`, po = w >= playoffStart();
   return rid => { const r = R[rid]; if (!r) return '';
-    return po ? `${S.teams[rid]?.seed ? `Seed ${S.teams[rid].seed} · ` : ''}${rec(r)}` : (w === 1 ? '0-0 going in' : `${rec(r)} going in`); };
+    return po ? `${S.teams[rid]?.seed ? `Seed ${S.teams[rid].seed} · ` : ''}${rec(r)}` : rec(r); };
 }
 async function muMedian(w, list, a, b){
-  if (!medianOn() || w >= playoffStart()) return '';
+  if (!medianOn() || w >= playoffStart() || !b) return '';
   const played = (list||[]).filter(m=>m.matchup_id != null); if (!played.length) return '';
-  const nm = m => esc(tName(m.roster_id)), sides = [a, b].filter(Boolean);
-  if (weekOver(w)){
-    const med = medOf(played.map(m=>m.points||0));
-    const say = m => `${nm(m)} ${m.points > med ? '<b class="mwin">beat it</b>' : m.points < med ? 'fell short' : 'tied it'}`;
-    return `<p class="medline">League median <b>${pts(med)}</b> · ${sides.map(say).join(' · ')}</p>`;
+  let med, at, proj = !weekOver(w);
+  if (!proj){ med = medOf(played.map(m=>m.points||0)); at = m => m.points || 0; }
+  else {
+    let fin; try { fin = await WP.finals({season:+S.league.season, week:w, lineups:played.map(m=>({pids:m.starters||[], points:m.points||0})), info:player, scoring:S.league.scoring_settings||{}}); }
+    catch { return ''; }
+    med = medOf(fin); const by = Object.fromEntries(played.map((m, i)=>[m.roster_id, fin[i]])); at = m => by[m.roster_id];
   }
-  let fin; try { fin = await WP.finals({season:+S.league.season, week:w, lineups:played.map(m=>({pids:m.starters||[], points:m.points||0})), info:player, scoring:S.league.scoring_settings||{}}); }
-  catch { return ''; }
-  const med = medOf(fin), at = Object.fromEntries(played.map((m, i)=>[m.roster_id, fin[i]]));
-  const say = m => `${nm(m)} ${at[m.roster_id] > med ? '<b class="mwin">on pace to beat it</b>' : 'on pace to fall short'}`;
-  return `<p class="medline" title="The middle of every team's projected final: points so far plus what each starter is still projected to score">Projected league median <b>${pts(med)}</b> · ${sides.map(say).join(' · ')}</p>`;
+  // a check or an x on each side: beat the median, or fell short (projected, while the week is on)
+  const mark = m => { const v = at(m), ok = v > med, tie = v === med, what = proj ? (ok ? 'On pace to beat the median' : 'On pace to fall short of the median') : tie ? 'Tied the median' : ok ? 'Beat the median' : 'Fell short of the median';
+    return `<span class="mmk ${tie ? '' : ok ? 'ok' : 'no'}" title="${esc(tName(m.roster_id))}: ${what}" aria-label="${esc(tName(m.roster_id))}: ${what}">${tie ? '–' : ok ? '✓' : '✗'}</span>`; };
+  return `<div class="medline"${proj ? ' title="Projected: the middle of every team\'s projected final"' : ''}>${mark(a)}<span>${proj ? 'Projected median' : 'League median'} <b>${pts(med)}</b></span>${mark(b)}</div>`;
 }
 async function vMatchups(){
   const w = S.week, list = await matchups(w), pairs = pairUp(list);
