@@ -84,6 +84,7 @@ The Standings tab has a "Power rankings" view for the current season: every team
 - `node tests/cap.test.js` runs the cap engine tests.
 - Draft pick order comes from the commish's draft board sheet, saved in `data/draft-boards.json`. Re-import it with `NODE_USE_ENV_PROXY=1 node tools/import-draft-boards.mjs` when the commish updates the sheet (e.g. after a new draft), then rebuild the history.
 - Usage stats: each screen a phone opens is counted by the Apps Script (`usageHit`: a random phone id, the team the phone picked in Alerts or the Insider, the device type and the screen; nothing else), per day in Script properties, kept 60 days. The Commish page's "App usage" card reads them with the passcode (`usageSummary`) and has a "Don't count this phone" switch. Home has a line saying usage info (which screens get opened) is collected to help improve the app; keep it accurate if tracking changes.
+- `league.json` → `roles` (owner uid → `{tag, title}`) puts a small badge after that owner's team name on Standings and Matchups (`roleTag`): C for the commissioner (DR), A for his assistant (Ryan).
 - Commish settings, rules and payouts live in `league.json`. The starting contracts are in `contracts.json`.
 
 ## Game-day alerts
