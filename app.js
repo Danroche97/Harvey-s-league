@@ -126,7 +126,7 @@ function weekRanks(list){
     if (!c || !(v > 0) || v < c.nth) return null;
     return {pos, rank: c.all.indexOf(v) + 1, fire: v === c.best}; };
 }
-const rankLegend = st => `<p class="legend mute" title="Ranked against every rostered player that week, in league scoring"><span class="hl">Top 5 QB/TE/K/DEF · top 10 RB/WR</span><span class="hl fire">#1 at position</span><span title="Lowest-scoring starter at each position whose game is over. Never a highlighted top player.">💀 Worst starter at position</span>${st?.live ? '<span class="lg-st"><i class="gs pre"></i>Yet to play</span><span class="lg-st"><i class="gs in"></i>Playing now</span>' : ''}</p>`;
+const rankLegend = st => `<p class="legend mute" title="Ranked against every rostered player that week, in league scoring"><span class="hl">Top 5 QB/TE/K/DEF · top 10 RB/WR</span><span class="hl fire">#1 at position</span><span title="Lowest-scoring starter at each position who has played or is playing now. Never a highlighted top player. It can move mid-game.">💀 Worst starter at position</span>${st?.live ? '<span class="lg-st"><i class="gs pre"></i>Yet to play</span><span class="lg-st"><i class="gs in"></i>Playing now</span>' : ''}</p>`;
 
 /* Where each starter's NFL game stands this week: 'pre' (yet to play), 'in' (playing now) or 'post'
    (done, or on bye). A finished week is all 'post' without asking ESPN. Unknown (ESPN down) is null. */
@@ -142,12 +142,14 @@ async function weekStates(w){
   return {live: Object.values(by).some(x=>x!=='post'), of};
 }
 /* The lowest score at each position among every team's starters that week (ties share it), counting
-   only players whose game is over, so a 0 from someone yet to play never gets the skull. A player with a
-   top-at-position highlight (or the 🔥) never gets it either: the skull goes to the next lowest instead. */
+   players whose game is over or under way, so it can move mid-game. Players yet to play don't count, or
+   every 0 would share it. A player with a top-at-position highlight (or the 🔥) never gets it either:
+   the skull goes to the next lowest instead. */
 function weekSkulls(list, st, rank){
   const low = {}, out = new Set();
   for (const m of list||[]) (m.starters||[]).forEach((id, i)=>{
-    if (!id || id==='0' || st?.of(id) !== 'post') return;
+    const g = st?.of(id);
+    if (!id || id==='0' || (g !== 'post' && g !== 'in')) return;
     const pos = player(id)[1], v = m.starters_points?.[i] ?? 0; if (!TOP_N[pos] || (rank && rank(id, v))) return;
     if (!low[pos] || v < low[pos].v) low[pos] = {v, ids:[id]}; else if (v === low[pos].v) low[pos].ids.push(id);
   });
@@ -164,7 +166,7 @@ function muLineup(m, rank, st, skulls){
       if (id==='0') return `<li><span class="pos">${esc(slot)}</span><span class="mute">Empty</span></li>`;
       const v = m.starters_points?.[i], r = rank && rank(id, v), g = st?.of(id), skull = skulls?.has(id);
       const cls = [r && `hl p-${r.pos}${r.fire?' fire':''}`, (g==='pre' || g==='in') && 'st-'+g].filter(Boolean).join(' ');
-      const tip = [r && `${r.fire?'Best':'#'+r.rank} ${r.pos} this week`, skull && `Lowest-scoring ${p[1]} started this week`, g==='pre' && 'Yet to play', g==='in' && 'Playing now'].filter(Boolean).join(' · ');
+      const tip = [r && `${r.fire?'Best':'#'+r.rank} ${r.pos} this week`, skull && `Lowest-scoring ${p[1]} started this week${g==='in' ? ' (so far)' : ''}`, g==='pre' && 'Yet to play', g==='in' && 'Playing now'].filter(Boolean).join(' · ');
       return `<li${cls?` class="${cls}"`:''}${tip?` title="${esc(tip)}"`:''}><span class="pos">${esc(slot)}</span><span>${esc(p[0])}</span>${skull?'<span class="skull" aria-label="Worst starter at position">💀</span>':''}<span class="mpts">${g==='pre'||g==='in'?`<i class="gs ${g}" aria-hidden="true"></i>`:''}${pts(v)}</span></li>`;
     }).join('')+'</ol>';
 }
