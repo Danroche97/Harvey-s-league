@@ -79,7 +79,7 @@ function phoneId_(endpoint) {
 }
 // what the Commish page shows: who signed up for what, no addresses
 function alertSummary_() {
-  return phones_().map(p => ({ id: p.id, team: p.team, lineup: p.lineup, cap: p.cap, since: p.since }));
+  return phones_().map(p => ({ id: p.id, team: p.team, lineup: p.lineup, cap: p.cap, news: !!p.news, newsTag: p.newsTag || '', since: p.since }));
 }
 function alerts_(b) {
   const P = props_();
@@ -90,7 +90,8 @@ function alerts_(b) {
     const id = phoneId_(ep), was = P.getProperty('phone:' + id);
     if (!was && phones_().length >= MAX_PHONES) return out_({ ok: false, error: 'Too many phones signed up. Ask the commish.' });
     const old = was ? JSON.parse(was) : {};
-    P.setProperty('phone:' + id, JSON.stringify({ id, team: String(b.team), lineup: !!b.lineup, cap: !!b.cap,
+    P.setProperty('phone:' + id, JSON.stringify({ id, team: String(b.team), lineup: !!b.lineup, cap: !!b.cap, news: !!b.news,
+      newsTag: /^[A-Za-z0-9 .'-]{1,20}$/.test(String(b.newsTag || '')) ? String(b.newsTag) : '',
       sub: { endpoint: ep, keys: { p256dh: String(s.keys.p256dh), auth: String(s.keys.auth) } },
       since: old.since || new Date().toISOString(), sent: old.sent || {} }));
     return out_({ ok: true, id });

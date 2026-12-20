@@ -520,3 +520,5 @@ table.srec td:not(.tm),table.srec th:not(:first-child){white-space:nowrap;width:
 @keyframes tipflash{from{background:rgba(63,174,125,.22)}to{background:transparent}}
 .tipsave{color:light-dark(#16523d,#3fae7d);font-weight:600}
 @media (prefers-reduced-motion: reduce){.tipq li.flash{animation:none}}
+.alnewswho{margin:2px 0 6px 34px}
+.alnewswho select{margin-top:4px}

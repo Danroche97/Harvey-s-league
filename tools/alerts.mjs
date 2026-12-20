@@ -17,9 +17,9 @@
 //          [--pretend "Gibbs=Out,Allen=bye"]   (dry runs only) treat players as hurt or on bye, to test the wording
 import fs from 'node:fs';
 import path from 'node:path';
-import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
+import { vapid as vapidFrom } from './push-key.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CFG = JSON.parse(fs.readFileSync(path.join(ROOT, 'league.json'), 'utf8'));
@@ -34,13 +34,9 @@ const DRY = flag('--dry-run');
 const NOW = arg('--now') ? Date.parse(arg('--now')) : Date.now();
 const MIN = 6e4;
 
-// ---- the signing key (VAPID), worked out from ALERTS_KEY so there's only one secret to keep ----
-const b64u = b => Buffer.from(b).toString('base64url');
-function vapid(){
-  const d = crypto.createHash('sha256').update('harveys-league-vapid|' + KEY).digest();
-  const ecdh = crypto.createECDH('prime256v1'); ecdh.setPrivateKey(d);
-  return {publicKey:b64u(ecdh.getPublicKey()), privateKey:b64u(d)};
-}
+// ---- the signing key (VAPID), worked out from ALERTS_KEY (tools/push-key.mjs) ----
+const vapid = () => vapidFrom(KEY);
+
 if (flag('--public-key')){
   if (!KEY) throw new Error('Set ALERTS_KEY first');
   const out = path.join(ROOT, 'data', 'alerts-key.json'), publicKey = vapid().publicKey;
