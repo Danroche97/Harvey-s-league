@@ -1602,7 +1602,7 @@ function wpChart(R, A, B){
   let d = '', prev = null;
   for (const q of R.points){ const x = X(q.x).toFixed(1), y = Y(q.p).toFixed(1);
     d += prev == null ? `M${x},${y}` : `H${x}V${y}`; prev = y; }
-  const grid = [0.25,0.75].map(p=>`<line class="g" x1="${L}" x2="${W-Rr}" y1="${Y(p)}" y2="${Y(p)}"/>`).join('');
+  const grid = [0,0.25,0.75,1].map(p=>`<line class="g" x1="${L}" x2="${W-Rr}" y1="${Y(p)}" y2="${Y(p)}"/>`).join('');
   const days = R.windows.map(w=>`<line class="g" x1="${X(w.x0)}" x2="${X(w.x0)}" y1="${T}" y2="${T+ih}"/>
     <text class="ax" x="${X(w.x0)+3}" y="${T+ih+16}">${esc(dayClock(w.t0))}</text>`).join('');
   const big = R.swings.filter(s=>!s.adjust).sort((a,b)=>Math.abs(b.after-b.before)-Math.abs(a.after-a.before)).slice(0,3)
