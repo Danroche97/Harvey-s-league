@@ -126,7 +126,7 @@ function weekRanks(list){
     if (!c || !(v > 0) || v < c.nth) return null;
     return {pos, rank: c.all.indexOf(v) + 1, fire: v === c.best}; };
 }
-const rankLegend = st => `<p class="legend mute" title="Ranked against every rostered player that week, in league scoring"><span class="hl">Top 5 QB/TE/K/DEF · top 10 RB/WR</span><span class="hl fire">#1 at position</span><span title="Shows once every starter at that position has played">💀 Worst starter at position</span>${st?.live ? '<span class="lg-st"><i class="gs pre"></i>Yet to play</span><span class="lg-st"><i class="gs in"></i>Playing now</span>' : ''}</p>`;
+const rankLegend = st => `<p class="legend mute" title="Ranked against every rostered player that week, in league scoring"><span class="hl">Top 5 QB/TE/K/DEF · top 10 RB/WR</span><span class="hl fire">#1 at position</span><span title="Lowest-scoring starter at each position whose game is over. Never a highlighted top player.">💀 Worst starter at position</span>${st?.live ? '<span class="lg-st"><i class="gs pre"></i>Yet to play</span><span class="lg-st"><i class="gs in"></i>Playing now</span>' : ''}</p>`;
 
 /* Where each starter's NFL game stands this week: 'pre' (yet to play), 'in' (playing now) or 'post'
    (done, or on bye). A finished week is all 'post' without asking ESPN. Unknown (ESPN down) is null. */
@@ -141,17 +141,17 @@ async function weekStates(w){
   const of = id => { const p = player(id), team = p[1]==='DEF' ? id : p[2]; return !team ? 'post' : (by[team] || 'post'); };
   return {live: Object.values(by).some(x=>x!=='post'), of};
 }
-/* The lowest score at each position among every team's starters that week (ties share it). A
-   position's skull shows only once every starter there has finished, so it's never handed out early. */
-function weekSkulls(list, st){
-  const low = {}, open = new Set(), out = new Set();
+/* The lowest score at each position among every team's starters that week (ties share it), counting
+   only players whose game is over, so a 0 from someone yet to play never gets the skull. A player with a
+   top-at-position highlight (or the 🔥) never gets it either: the skull goes to the next lowest instead. */
+function weekSkulls(list, st, rank){
+  const low = {}, out = new Set();
   for (const m of list||[]) (m.starters||[]).forEach((id, i)=>{
-    if (!id || id==='0') return;
-    const pos = player(id)[1], v = m.starters_points?.[i] ?? 0; if (!TOP_N[pos]) return;
-    if (st?.of(id) !== 'post'){ open.add(pos); return; }
+    if (!id || id==='0' || st?.of(id) !== 'post') return;
+    const pos = player(id)[1], v = m.starters_points?.[i] ?? 0; if (!TOP_N[pos] || (rank && rank(id, v))) return;
     if (!low[pos] || v < low[pos].v) low[pos] = {v, ids:[id]}; else if (v === low[pos].v) low[pos].ids.push(id);
   });
-  for (const [pos, x] of Object.entries(low)) if (!open.has(pos)) x.ids.forEach(id=>out.add(id));
+  for (const x of Object.values(low)) x.ids.forEach(id=>out.add(id));
   return out;
 }
 
@@ -262,7 +262,7 @@ async function vHome(){
   }
   h += await newsStrip();
   if (postseason()) h += await bracket(S.lb, 'Toilet Bowl', 'Winning this gets you the best lottery odds.');
-  else { const st = await weekStates(S.week), sk = weekSkulls(list, st), rk = weekRanks(list);
+  else { const st = await weekStates(S.week), rk = weekRanks(list), sk = weekSkulls(list, st, rk);
     h += `<h2>Week ${S.week} matchups</h2>` + (pairUp(list).map(p=>matchupCard(p,false,rk,st,sk)).join('') || '<p class="empty">No matchups this week.</p>'); }
   h += `<a class="card link" href="#moves">This week's moves <span>›</span></a>`;
   const al = store.get('alerts');
@@ -422,7 +422,7 @@ async function vMatchups(){
   const pair = pairs.find(p=>p.some(m=>m.roster_id===muTeam)) || pairs[0], [a, b] = pair;
   const pick = `<select id="muPick" class="recsel" aria-label="Matchup">${pairs.map(p=>`<option value="${p[0].roster_id}" ${p===pair?'selected':''}>${
     p.map(m=>tName(m.roster_id)).join(' vs ')}</option>`).join('')}</select>`;
-  const rank = weekRanks(list), lead = (b && b.points > a.points) ? b : a, st = await weekStates(w), skulls = weekSkulls(list, st);
+  const rank = weekRanks(list), lead = (b && b.points > a.points) ? b : a, st = await weekStates(w), skulls = weekSkulls(list, st, rank);
   let R = null, err = '';
   if (b){ try { R = await wpFor(w, a, b); } catch(e){ err = e.message; } }
   clearTimeout(wpTimer);
