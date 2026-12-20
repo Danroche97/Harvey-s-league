@@ -555,3 +555,11 @@ table.srec td:not(.tm),table.srec th:not(:first-child){white-space:nowrap;width:
 .lineups li{box-sizing:border-box;height:2.45em;align-items:center}
 .lineups li.pad{border-bottom-color:transparent}
 .hotmiss{margin-top:4px;font-weight:600}
+/* draft picks on a team's cap page */
+.picks .pkhead{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.picks .pkhead b{font:800 20px/1 "Barlow Condensed",sans-serif}
+.pklist{display:flex;flex-wrap:wrap;gap:6px}
+.pk{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:8px;padding:3px 8px;font-weight:700;font-size:15px}
+.pk.via{border-color:var(--win)}
+.pk.via .pill{font-weight:600}
+.pk.gone{color:var(--mute);font-weight:500;text-decoration:line-through;border-style:dashed}
