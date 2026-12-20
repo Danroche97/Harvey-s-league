@@ -157,8 +157,8 @@ function weekSkulls(list, st, rank){
   return out;
 }
 
-const muSide = (m, lead, extra='') => m ? `<div class="side ${m===lead && m.points>0 ? 'lead':''}"><div class="who">${av(S.teams[m.roster_id])}
-      <span class="nm">${tName(m.roster_id)}</span></div><span class="pts">${pts(m.points)}</span>${extra}</div>` : '<div class="side mute"><div class="who"><span class="nm">Bye</span></div></div>';
+const muSide = (m, lead, extra='', sub='') => m ? `<div class="side ${m===lead && m.points>0 ? 'lead':''}"><div class="who">${av(S.teams[m.roster_id])}
+      <span class="nm">${tName(m.roster_id)}</span></div>${sub ? `<span class="mrec">${sub}</span>` : ''}<span class="pts">${pts(m.points)}</span>${extra}</div>` : '<div class="side mute"><div class="who"><span class="nm">Bye</span></div></div>';
 function muLineup(m, rank, st, skulls){
   const pos = S.league?.roster_positions || [];
   return !m ? '<ol></ol>' : '<ol>'+(m.starters||[]).map((id,i)=>{
@@ -450,6 +450,46 @@ function drawNews(){
 // The Matchups tab shows one matchup at a time, picked from a list. It follows the team you picked
 // from week to week (muTeam is a roster id), and shows the win probability graph under the totals.
 let muTeam = store.get('muTeam');
+/* Each team's record going into week w (head-to-head plus the weekly median game, as Standings counts it),
+   or in the playoffs its seed and final regular-season record. And the league median: what it ended up as
+   for a finished regular-season week, or what it projects to for one still being played. */
+const medianOn = () => !!S.league?.settings?.league_average_match;
+const weekOver = w => S.league.status === 'complete' || String(S.state.season) !== String(S.league.season) || w < (+S.state.week || 0);
+const medOf = v => { const s = [...v].sort((a,b)=>a-b), n = s.length; return !n ? 0 : n % 2 ? s[(n-1)/2] : (s[n/2-1] + s[n/2]) / 2; };
+async function recordsBefore(w){
+  const upTo = Math.min(w, playoffStart()) - 1, R = {};
+  for (const t of Object.values(S.teams)) R[t.rid] = {w:0, l:0, t:0};
+  const weeks = await Promise.all(Array.from({length:Math.max(0, upTo)}, (_, i)=>matchups(i + 1).catch(()=>[])));
+  for (const list of weeks){
+    const played = (list||[]).filter(m=>m.matchup_id != null);
+    for (const [a, b] of pairUp(played)){ if (!a || !b) continue;
+      const A = R[a.roster_id], B = R[b.roster_id]; if (!A || !B) continue;
+      if (a.points > b.points){ A.w++; B.l++; } else if (b.points > a.points){ B.w++; A.l++; } else { A.t++; B.t++; } }
+    if (medianOn() && played.length){ const med = medOf(played.map(m=>m.points||0));
+      for (const m of played){ const X = R[m.roster_id]; if (!X) continue; if (m.points > med) X.w++; else if (m.points < med) X.l++; else X.t++; } }
+  }
+  return R;
+}
+async function muSubs(w){
+  const R = await recordsBefore(w), rec = r => `${r.w}-${r.l}${r.t ? '-'+r.t : ''}`, po = w >= playoffStart();
+  return rid => { const r = R[rid]; if (!r) return '';
+    return po ? `${S.teams[rid]?.seed ? `Seed ${S.teams[rid].seed} · ` : ''}${rec(r)}` : (w === 1 ? '0-0 going in' : `${rec(r)} going in`); };
+}
+async function muMedian(w, list, a, b){
+  if (!medianOn() || w >= playoffStart()) return '';
+  const played = (list||[]).filter(m=>m.matchup_id != null); if (!played.length) return '';
+  const nm = m => esc(tName(m.roster_id)), sides = [a, b].filter(Boolean);
+  if (weekOver(w)){
+    const med = medOf(played.map(m=>m.points||0));
+    const say = m => `${nm(m)} ${m.points > med ? '<b class="mwin">beat it</b>' : m.points < med ? 'fell short' : 'tied it'}`;
+    return `<p class="medline">League median <b>${pts(med)}</b> · ${sides.map(say).join(' · ')}</p>`;
+  }
+  let fin; try { fin = await WP.finals({season:+S.league.season, week:w, lineups:played.map(m=>({pids:m.starters||[], points:m.points||0})), info:player, scoring:S.league.scoring_settings||{}}); }
+  catch { return ''; }
+  const med = medOf(fin), at = Object.fromEntries(played.map((m, i)=>[m.roster_id, fin[i]]));
+  const say = m => `${nm(m)} ${at[m.roster_id] > med ? '<b class="mwin">on pace to beat it</b>' : 'on pace to fall short'}`;
+  return `<p class="medline" title="The middle of every team's projected final: points so far plus what each starter is still projected to score">Projected league median <b>${pts(med)}</b> · ${sides.map(say).join(' · ')}</p>`;
+}
 async function vMatchups(){
   const w = S.week, list = await matchups(w), pairs = pairUp(list);
   if (!pairs.length) return weekBar('Matchups') + '<p class="empty">No matchups for this week.</p>';
@@ -457,6 +497,7 @@ async function vMatchups(){
   const pick = `<select id="muPick" class="recsel" aria-label="Matchup">${pairs.map(p=>`<option value="${p[0].roster_id}" ${p===pair?'selected':''}>${
     p.map(m=>tName(m.roster_id)).join(' vs ')}</option>`).join('')}</select>`;
   const rank = weekRanks(list), lead = (b && b.points > a.points) ? b : a, st = await weekStates(w), skulls = weekSkulls(list, st, rank);
+  const [sub, medLine] = await Promise.all([muSubs(w).catch(()=>()=>''), muMedian(w, list, a, b).catch(()=>'')]);
   let R = null, err = '';
   if (b){ try { R = await wpFor(w, a, b); } catch(e){ err = e.message; } }
   clearTimeout(wpTimer);
@@ -473,7 +514,7 @@ async function vMatchups(){
   // totals with the lineups under them, then the graph, then the plays
   const note = R && R.windows.length ? `<p class="mute small wpnote">${R.live ? '<span class="pill hot">Live</span> Updates every 30 seconds. ' : ''}Odds come from points scored plus Sleeper's projections for what's left of each player's game.</p>` : '';
   return weekBar('Matchups') + pick + rankLegend(st) +
-    `<div class="card mu mu1"><div class="tot">${muSide(a,lead,b?odds(R?.now):'')}${muSide(b,lead,odds(1-(R?.now ?? .5)))}</div>
+    `<div class="card mu mu1"><div class="tot">${muSide(a,lead,b?odds(R?.now):'',sub(a.roster_id))}${muSide(b,lead,odds(1-(R?.now ?? .5)),b?sub(b.roster_id):'')}</div>${medLine}
       <div class="lineups">${muLineup(a,rank,st,skulls)}${muLineup(b,rank,st,skulls)}</div></div>` +
     (graph ? `<div class="card mu mu1 wpcard"><h3 class="wph">Win probability</h3>${graph}${note}</div>` : '') +
     (R && R.windows.length ? wpPlays(R, A, B) : '') + await muGames(w, a, b);

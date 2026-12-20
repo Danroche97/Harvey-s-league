@@ -267,5 +267,24 @@
       games:games.map(g => ({name:g.name, state:g.state})), fromPlays, P};
   }
 
-  root.WP = {build, keysFor, scorePlay};
+  // Every lineup's projected final, for the league median: points so far plus each starter's Sleeper projection
+  // times the share of his game still to play (from the scoreboard's quarter and clock; no play-by-play needed).
+  // lineups: [{pids, points}]
+  async function finals({season, week, lineups, info, scoring:S, fetchJSON = getJSON}){
+    const [board, proj] = await Promise.all([
+      fetchJSON(`${ESPN}/scoreboard?dates=${season}&seasontype=2&week=${week}`),
+      fetchJSON(`${SL}/projections/nfl/${season}/${week}?season_type=regular&position[]=QB&position[]=RB&position[]=WR&position[]=TE&position[]=K&position[]=DEF`).catch(() => []),
+    ]);
+    const left = {};   // NFL team -> share of its game still to play
+    for (const ev of board.events || []){ const c = ev.competitions?.[0]; if (!c) continue;
+      const st = c.status || {}, state = st.type?.state || 'pre', per = st.period || 1, clock = +st.clock || 0;
+      const l = state === 'post' ? 0 : state === 'pre' ? 1 : per > 4 ? 0.02 : Math.max(0, Math.min(1, 1 - ((per - 1) * 900 + (900 - clock)) / 3600));
+      for (const t of c.competitors) left[ab(t.team.abbreviation)] = l; }
+    const byPid = {}; for (const r of proj || []) byPid[r.player_id] = r.stats;
+    return lineups.map(L => (L.points || 0) + L.pids.filter(p => p && p !== '0').reduce((a, pid) => { const [, pos, team] = info(pid);
+      const tm = pos === 'DEF' ? pid : team, l = tm && tm in left ? left[tm] : 0;
+      return a + (byPid[pid] ? Math.max(0, projected(byPid[pid], pos, S)) : 0) * l; }, 0));
+  }
+
+  root.WP = {build, finals, keysFor, scorePlay};
 })(typeof window !== 'undefined' ? window : globalThis);
