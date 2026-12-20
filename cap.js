@@ -38,8 +38,9 @@ window.Cap = (() => {
     if (C.appsScriptUrl){
       try { const r = await fetch(C.appsScriptUrl); const j = await r.json(); if (j.ok) return {rows:j.rows, via:'script'}; } catch {}
     }
-    if (!C.sheetId) return {rows:[], via:'none'};
-    const r = await fetch(`https://docs.google.com/spreadsheets/d/${C.sheetId}/gviz/tq?tqx=out:csv&headers=1&sheet=${encodeURIComponent(C.ledgerTab || 'App Ledger')}`);
+    const sid = C.ledgerSheetId || C.sheetId;          // the App Ledger tab lives in the app-data sheet, not the cap sheet
+    if (!sid) return {rows:[], via:'none'};
+    const r = await fetch(`https://docs.google.com/spreadsheets/d/${sid}/gviz/tq?tqx=out:csv&headers=1&sheet=${encodeURIComponent(C.ledgerTab || 'App Ledger')}`);
     if (!r.ok) return {rows:[], via:'none'};
     const t = csv(await r.text());
     if ((t[0]?.[1] || '').trim() !== 'Type') return {rows:[], via:'missing'};   // tab not created yet

@@ -9,7 +9,8 @@
     "snapshot": "contracts.json",
     "sheetId": "1MYpUbmA1HFSZh3hfHm3PZCD3W9gED9xQ__FrxGDJPP8",
     "ledgerTab": "App Ledger",
-    "appsScriptUrl": "",
+    "appsScriptUrl": "https://script.google.com/macros/s/AKfycbz7BODUCachUlcPrD9dlRmgwPf5CSS95FhqcWZXcIr3VFU3E4LYYBL8XfZ8BjrDB0f3/exec",
+    "ledgerSheetId": "16ZEMoAmOJ8fNs3_RfRajXCSKX0deJNyzM0w8RnT4O1w",
     "owners": {
       "735771372873240576": {
         "tab": "DR"
