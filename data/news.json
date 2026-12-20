@@ -3,6 +3,38 @@
  "skippedTips": [],
  "stories": [
   {
+   "id": "2026-12-20-purdy-water-cooler-test",
+   "written": "2026-12-20T12:55:18Z",
+   "kind": "Investigation",
+   "title": "League Tests O' She Purdy for Performance Enhancers After Jason Myers' 15.9; Lab Finds Only Water From the Cooler He Kicked",
+   "dek": "An anonymous tip said Billy's team was juiced. Investigators seized every beverage in the building and came back with one suspect: the office water cooler, which is still on the injury report.",
+   "body": [
+    "The league office opened a formal performance-enhancement investigation into Billy's O' She Purdy on Sunday morning after an anonymous tip landed in the Insider queue and Jason Myers, signed off waivers barely a day earlier, put up 15.9 points in Seattle's 25-17 win at Philadelphia on Saturday. \"A kicker does not walk in off the street and do that,\" said a league investigator, holding up a clipboard with a single word on it: \"Suspicious.\"",
+    "Agents raided the O' She Purdy facility at dawn and seized every liquid in the building: 41 sports drinks, a thermos of chicken noodle soup, a jar of pickles the medical staff swears is \"for cramps,\" and, most damning of all, the office water cooler that Myers kicked through a doorway from 40 feet as the final round of his job interview. The cooler was found in the trainer's room with an ice pack on it and a sign-in sheet listing every kicker who had ever touched it.",
+    "Lab results came back within the hour. \"It's water,\" the lead chemist said. \"Room temperature. Slightly dented-tasting. There is nothing in this water. If anything, it's less than water.\" Investigators then theorized that the kick itself was the enhancer: that being booted across an office had \"charged\" the cooler in some way. This theory was rejected by everyone with a science degree and adopted immediately by Billy, who has ordered a second cooler and asked Myers to kick it before every game.",
+    "\"We have nothing to hide,\" Billy said at a press conference, flanked by both coolers. \"My guys are clean. My bench, unfortunately, is also clean. Justin Herbert put 32.58 on it in Week 14, and nobody tested him. Where was the league then?\" Asked whether Myers was the only O' She Purdy starter to play Saturday, Billy confirmed he was, then said, \"Which means my entire team is 100% kicker-powered so far this week, and I'd like that on the record.\"",
+    "The investigation was closed Sunday at noon with no findings, though the league did issue O' She Purdy a formal warning for \"excessive hydration theater.\" The original cooler remains on the injury report, listed as Questionable (Dent). Myers has been asked to provide a sample, and handed the league a cup of water from the cooler, which investigators have agreed not to discuss."
+   ],
+   "tags": [
+    "Billy",
+    "Jason Myers",
+    "Justin Herbert"
+   ],
+   "basis": "Billy signed kicker Jason Myers (dropping Jake Bates) on December 19, and Myers scored 15.9 points as O' She Purdy's only starter to play Saturday, in Seattle's 25-17 win at Philadelphia. Justin Herbert scored 32.58 on Billy's bench in Week 14. There is no investigation and no performance enhancers; the tip and everything else is made up.",
+   "photo": {
+    "pid": "2747",
+    "espn": "2473037",
+    "team": "SEA",
+    "name": "Jason Myers"
+   },
+   "tip": {
+    "id": "t7ec23df0",
+    "from": null
+   },
+   "by": "claude-code",
+   "art": "data/news-img/2026-12-20-purdy-water-cooler-test.jpg"
+  },
+  {
    "id": "2026-12-20-allen-it-was-personal",
    "written": "2026-12-20T08:39:09Z",
    "manual": true,
