@@ -126,7 +126,7 @@ function weekRanks(list){
     if (!c || !(v > 0) || v < c.nth) return null;
     return {pos, rank: c.all.indexOf(v) + 1, fire: v === c.best}; };
 }
-const rankLegend = st => `<p class="legend mute" title="Ranked against every rostered player that week, in league scoring"><span class="hl">Top 5 QB/TE/K/DEF · top 10 RB/WR</span><span class="hl fire">#1 at position</span><span title="Lowest-scoring starter at each position who has played or is playing now. Never a highlighted top player. It can move mid-game.">💀 Worst starter at position</span>${st?.live ? '<span class="lg-st"><i class="gs pre"></i>Yet to play</span><span class="lg-st"><i class="gs in"></i>Playing now</span>' : ''}</p>`;
+const rankLegend = (st, lol) => `<p class="legend mute" title="Ranked against every rostered player that week, in league scoring"><span class="hl">Top 5 QB/TE/K/DEF · top 10 RB/WR</span><span class="hl fire">#1 at position</span><span title="Lowest-scoring starter at each position who has played or is playing now. Never a highlighted top player. It can move mid-game.">💀 Worst starter at position</span>${lol ? '<span title="A bench player who scored enough to be a top player at his position that week">😂 Top scorer left on the bench</span>' : ''}${st?.live ? '<span class="lg-st"><i class="gs pre"></i>Yet to play</span><span class="lg-st"><i class="gs in"></i>Playing now</span>' : ''}</p>`;
 
 /* Where each starter's NFL game stands this week: 'pre' (yet to play), 'in' (playing now) or 'post'
    (done, or on bye). A finished week is all 'post' without asking ESPN. Unknown (ESPN down) is null. */
@@ -159,7 +159,7 @@ function weekSkulls(list, st, rank){
 
 const muSide = (m, lead, extra='', sub='') => m ? `<div class="side ${m===lead && m.points>0 ? 'lead':''}"><div class="who">${av(S.teams[m.roster_id])}
       <span class="nm">${tName(m.roster_id)}</span></div>${sub ? `<span class="mrec">${sub}</span>` : ''}<span class="pts">${pts(m.points)}</span>${extra}</div>` : '<div class="side mute"><div class="who"><span class="nm">Bye</span></div></div>';
-function muLineup(m, rank, st, skulls){
+function muLineup(m, rank, st, skulls, bench){
   const pos = S.league?.roster_positions || [];
   return !m ? '<ol></ol>' : '<ol>'+(m.starters||[]).map((id,i)=>{
       const p = player(id), slot = (pos[i]||'').replace('SUPER_FLEX','SF').replace('REC_FLEX','RF').replace('WRRB_FLEX','W/R');
@@ -168,7 +168,22 @@ function muLineup(m, rank, st, skulls){
       const cls = [r && `hl p-${r.pos}${r.fire?' fire':''}`, (g==='pre' || g==='in') && 'st-'+g].filter(Boolean).join(' ');
       const tip = [r && `${r.fire?'Best':'#'+r.rank} ${r.pos} this week`, skull && `Lowest-scoring ${p[1]} started this week${g==='in' ? ' (so far)' : ''}`, g==='pre' && 'Yet to play', g==='in' && 'Playing now'].filter(Boolean).join(' · ');
       return `<li${cls?` class="${cls}"`:''}${tip?` title="${esc(tip)}"`:''}><span class="pos">${esc(slot)}</span><span>${esc(p[0])}</span>${skull?'<span class="skull" aria-label="Worst starter at position">💀</span>':''}<span class="mpts">${g==='pre'||g==='in'?`<i class="gs ${g}" aria-hidden="true"></i>`:''}${pts(v)}</span></li>`;
-    }).join('')+'</ol>';
+    }).join('')+'</ol>'+(bench ? muBench(m, rank, st) : '');
+}
+/* Under the starters on the Matchups tab: the bench, then IR. A bench player who scored enough to be a
+   top player at his position that week (the same cut as the highlights) gets 😂. IR is the roster's
+   current IR, so for past weeks it shows who's on IR now. */
+const POS_ORDER = {QB:0, RB:1, WR:2, TE:3, K:4, DEF:5};
+function muBench(m, rank, st){
+  const on = new Set(m.starters||[]), ir = new Set(S.teams[m.roster_id]?.roster?.reserve||[]);
+  const pp = m.players_points||{}, rest = (m.players||[]).filter(id=>id && id!=='0' && !on.has(id));
+  const sort = l => l.sort((x,y)=>(POS_ORDER[player(x)[1]]??9)-(POS_ORDER[player(y)[1]]??9) || (pp[y]||0)-(pp[x]||0));
+  const row = (id, isIr) => { const p = player(id), v = pp[id], g = st?.of(id), lol = !isIr && rank && rank(id, v);
+    const tip = [lol && `Would have been ${lol.fire ? 'the best' : '#'+lol.rank} ${lol.pos} this week, on the bench`, g==='pre' && 'Yet to play', g==='in' && 'Playing now'].filter(Boolean).join(' · ');
+    return `<li class="bn${g==='pre'||g==='in' ? ' st-'+g : ''}"${tip?` title="${esc(tip)}"`:''}><span class="pos">${esc(p[1]||'')}</span><span>${esc(p[0])}</span>${lol?'<span class="lol" aria-label="Top scorer at his position, on the bench">😂</span>':''}<span class="mpts">${g==='pre'||g==='in'?`<i class="gs ${g}" aria-hidden="true"></i>`:''}${pts(v)}</span></li>`; };
+  const bn = sort(rest.filter(id=>!ir.has(id))), irl = sort(rest.filter(id=>ir.has(id)));
+  return `<h4 class="bh">Bench</h4><ol class="bench">${bn.map(id=>row(id, false)).join('') || '<li class="mute">Empty</li>'}</ol>`
+    + (irl.length ? `<h4 class="bh">IR</h4><ol class="bench">${irl.map(id=>row(id, true)).join('')}</ol>` : '');
 }
 function matchupCard(pair, open, rank, st, skulls){
   const [a,b] = pair, lead = (b && b.points > a.points) ? b : a;
@@ -513,9 +528,9 @@ async function vMatchups(){
   else if (err) graph = `<p class="mute small wpnote">Couldn't load the play-by-play for the win probability graph (${esc(err)}). Tap ↻ to try again.</p>`;
   // totals with the lineups under them, then the graph, then the plays
   const note = R && R.windows.length ? `<p class="mute small wpnote">${R.live ? '<span class="pill hot">Live</span> Updates every 30 seconds. ' : ''}Odds come from points scored plus Sleeper's projections for what's left of each player's game.</p>` : '';
-  return weekBar('Matchups') + pick + rankLegend(st) +
+  return weekBar('Matchups') + pick + rankLegend(st, true) +
     `<div class="card mu mu1"><div class="tot">${muSide(a,lead,b?odds(R?.now):'',sub(a.roster_id))}${muSide(b,lead,odds(1-(R?.now ?? .5)),b?sub(b.roster_id):'')}</div>${medLine}
-      <div class="lineups">${muLineup(a,rank,st,skulls)}${muLineup(b,rank,st,skulls)}</div></div>` +
+      <div class="lineups"><div>${muLineup(a,rank,st,skulls,true)}</div><div>${b ? muLineup(b,rank,st,skulls,true) : ''}</div></div></div>` +
     (graph ? `<div class="card mu mu1 wpcard"><h3 class="wph">Win probability</h3>${graph}${note}</div>` : '') +
     (R && R.windows.length ? wpPlays(R, A, B) : '') + await muGames(w, a, b);
 }

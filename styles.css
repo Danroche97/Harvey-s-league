@@ -546,3 +546,9 @@ table.srec td:not(.tm),table.srec th:not(:first-child){white-space:nowrap;width:
 .medline .mmk{font-weight:800;font-size:17px;line-height:1;min-width:20px;text-align:center}
 .medline .mmk.ok{color:var(--win)}
 .medline .mmk.no{color:light-dark(#b3261e,#ff8a80)}
+
+/* Matchups: bench and IR under each side's starters */
+.lineups .bh{margin:12px 0 2px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+.lineups ol.bench li{color:var(--mute)}
+.lineups ol.bench li .pos{opacity:.85}
+.lineups .lol{flex:none;font-size:13px;line-height:1.4}
