@@ -3,6 +3,57 @@
  "skippedTips": [],
  "stories": [
   {
+   "id": "2026-12-20-sloppy-floppers-saturday-holiday",
+   "written": "2026-12-20T23:17:12Z",
+   "kind": "Game recap",
+   "title": "Sloppy Floppers Declare December 19 a Team Holiday After 85-Point Saturday; Dalton Kincaid Assigned to Hold the Parade Banner",
+   "dek": "Paul's receivers lit up Saturday, Josh Allen and Caleb Williams finished in an exact tie, and the Commish watched James Cook score 11.5 points for a team on a bye.",
+   "body": [
+    "Saturday belonged to Paul. The Sloppy Floppers, owners of a 7-21 record and a Toilet Bowl date with Ryan, got 85.15 points from their starters before most of the league had finished brunch: DJ Moore 29.3, Luther Burden III 21.2, DeVonta Smith 19.9 and Kyle Monangai 12.9. Ryan's Honkin' for Harambe managed 24.4 on the day. Paul immediately declared December 19 a paid team holiday, ordered a parade through the parking lot and had \"WE ARE NOT TANKING, WE ARE PEAKING\" painted on the side of the team bus, which he does not own.",
+    "The parade had one passenger who was not invited to wave. Dalton Kincaid, who started at tight end and scored 1.85, was handed the banner and told to walk in front. \"Every point in the Toilet Bowl is a ping-pong ball,\" Paul told reporters, pointing at Kincaid. \"That man cost me a ping-pong ball.\" Asked about Sam Darnold's 16.74 points on his bench, Paul said the team \"does not discuss the bench on holidays.\"",
+    "In the other Toilet Bowl game, Shelly's starters put up 53.54 to DS's 25, almost all of it from Josh Allen (32.54) and Jaxon Smith-Njigba (17.5). The league office has since opened an inquiry into Allen and Bears quarterback Caleb Williams, who played each other and finished with exactly 32.54 points apiece. \"Two quarterbacks, one game, identical to the hundredth,\" said an investigator holding a magnifying glass over a calculator. \"Either it's a coincidence or they split a check.\" Zack, who started Williams, got 44.24 on Saturday, while Billy answered with Jason Myers' 15.9 and nothing else.",
+    "Then there is the Commish. DR's team has a first-round bye, which did not stop James Cook from scoring 11.5 for his starting lineup and D'Andre Swift from putting up 16.5 on his bench, in a week where none of it counts. Sources say DR filed a formal request to \"bank\" the points for the semifinal and was denied by the league office, which is also him. Miller, whose starters didn't score a point on Saturday, was reportedly unbothered and spent the day \"letting the others tire themselves out.\""
+   ],
+   "tags": [
+    "Paul",
+    "Ryan",
+    "Shelly",
+    "DS",
+    "Zack",
+    "Billy",
+    "DR",
+    "Miller",
+    "Nick",
+    "DJ Moore",
+    "Luther Burden III",
+    "DeVonta Smith",
+    "Kyle Monangai",
+    "Dalton Kincaid",
+    "Sam Darnold",
+    "Josh Allen",
+    "Jaxon Smith-Njigba",
+    "Caleb Williams",
+    "Jason Myers",
+    "James Cook III",
+    "D'Andre Swift",
+    "Khalil Shakir"
+   ],
+   "basis": "On Saturday, December 19 (Week 15), Seattle beat Philadelphia 25-17 and Buffalo beat Chicago 34-28. Paul's starters scored 85.15 that day (DJ Moore 29.3, Luther Burden III 21.2, DeVonta Smith 19.9, Kyle Monangai 12.9, Dalton Kincaid 1.85) with Sam Darnold's 16.74 on his bench; Ryan's starters scored 24.4, Shelly's 53.54 (Josh Allen 32.54, Jaxon Smith-Njigba 17.5), DS's 25, Zack's 44.24 (Caleb Williams 32.54), Billy's 15.9, Nick's 9, Miller's 0, and DR's 11.5 (James Cook) with D'Andre Swift's 16.5 on his bench in DR's bye week. The parade, quotes and investigation are made up.",
+   "photo": {
+    "pid": "4983",
+    "espn": "3915416",
+    "team": "BUF",
+    "name": "DJ Moore"
+   },
+   "covers": {
+    "type": "recap",
+    "id": "2026-12-19"
+   },
+   "manual": true,
+   "by": "claude-code",
+   "art": "data/news-img/2026-12-20-sloppy-floppers-saturday-holiday.jpg"
+  },
+  {
    "id": "2026-12-20-dirtymike-hazmat-soundboard",
    "written": "2026-12-20T18:55:07Z",
    "kind": "Locker room",
