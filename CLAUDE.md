@@ -121,7 +121,8 @@ Home has a swipeable strip of the 10 newest Fake News stories (each opens with "
    - `--look`: only what you know for sure (e.g. "a Black man with long dreadlocks and a beard"). If unsure, leave it out.
    - `--scene`: one clear visual gag from the story, props around him. An owner can appear as a generic made-up cartoon person (the commish's call, 2026-12-20), or as an object, a stand-in prop or a made-up character. Never base the drawing on a photo or on any description of an owner's real appearance, and keep the joke in the scene (props, setting, what he's doing), never his face or body. Same limits as the story: no violence, crimes, drugs or sexual content.
    - Look at the square it kept in `<scratch>`. If he's cut off, recrop with `--from <scratch>/<id>-square.jpg --y 0.2` (0 = top). If it came out wrong or off-limits, run it again. If Cloudflare fails, skip the picture: the app shows the headshot instead.
-8. Commit and push to `main` (data-only), the picture included.
+8. Run `node tools/share-pages.mjs`, which writes the story's share page (`s/<id>.html`: the headline, dek and picture that texts and chat apps show as a link preview, then it opens `#story-<id>`). The Share button on each story links there; `404.html` sends a missing share page to the story anyway, just without the preview.
+9. Commit and push to `main` (data-only), the picture and the share page included.
 
 Tone and limits:
 - A sharp, absurd sports-satire voice: invented press conferences with ridiculous quotes, owners meddling in their front office, ludicrous origin stories for injuries, disgruntled benchwarmers, cuts and pickups as soap opera. Swearing is fine.

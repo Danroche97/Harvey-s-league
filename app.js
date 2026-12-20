@@ -440,6 +440,15 @@ async function sendTip(anyway, asIs){
   store.set('insiderChat', chat); $('#insSend') && ($('#insSend').disabled = false); drawInsider();
 }
 
+// Share a story: the link is its share page (s/<id>.html, from tools/share-pages.mjs), which shows a preview in texts and chats
+// and then opens #story-<id> (in the installed app on Android). Uses the phone's share sheet, or copies the link.
+async function shareStory(b){
+  const x = (await loadNews()).stories.find(s=>s.id===b.dataset.share); if (!x) return;
+  const url = new URL('s/'+x.id+'.html', location.href.split('#')[0]).href, msg = b.parentNode.querySelector('.sharemsg');
+  if (navigator.share){ try { await navigator.share({title:x.title, url}); } catch {} return; }
+  try { await navigator.clipboard.writeText(url); msg.textContent = 'Link copied.'; }
+  catch { prompt('Copy this link:', url); }
+}
 async function vStory(id){
   const n = await loadNews(), x = (n.stories||[]).find(s=>s.id===id);
   const back = '<a class="back" href="#home">‹ Home</a>';
@@ -448,7 +457,8 @@ async function vStory(id){
     <h2>${esc(x.title)}</h2>${x.dek?`<p class="dek">${esc(x.dek)}</p>`:''}${(x.body||[]).map(p=>`<p>${esc(p)}</p>`).join('')}
     ${x.basis?`<div class="real"><b>The real part:</b> ${esc(x.basis)}</div>`:''}
     ${x.tip?`<p class="mute small">🕵️ Tip from ${x.tip.from?esc(x.tip.from):'an anonymous source'} via the <a href="#insider">Insider</a>.</p>`:''}
-    ${(x.tags||[]).length?`<div class="chips wrap fntags">${x.tags.map(t=>`<button data-newstag="${esc(t)}">${esc(t)}</button>`).join('')}</div>`:''}</article>
+    ${(x.tags||[]).length?`<div class="chips wrap fntags">${x.tags.map(t=>`<button data-newstag="${esc(t)}">${esc(t)}</button>`).join('')}</div>`:''}
+    <div class="sharerow"><button class="btn ghost share" data-share="${esc(x.id)}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg> Share</button><span class="sharemsg mute small" aria-live="polite"></span></div></article>
     <p class="mute small">Everything here is made up except "the real part." No player, owner or front office actually said or did any of it.</p>
     <a class="card link" href="#news">More stories in the archive <span>›</span></a>`;
 }
@@ -1816,6 +1826,7 @@ view.addEventListener('click', e=>{
   if (b.dataset.del){ if (!confirm('Delete this edit?')) return; b.disabled = true;
     Cap.writeLedger(S.cfg.cap, store.get('pass'), {action:'delete', id:b.dataset.del}).then(()=>{ S.cap = null; render(); })
       .catch(err=>{ b.disabled = false; alert(err.message); }); return; }
+  if (b.dataset.share){ shareStory(b); return; }
   if (b.id==='alOff'){ alertsOff(); return; }
   if (b.id==='alTest'){ alertTest(); return; }
   if (b.id==='lock'){ store.set('pass', null); try{localStorage.removeItem('pass')}catch{} render(); return; }
