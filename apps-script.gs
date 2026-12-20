@@ -22,7 +22,8 @@
  *
  * Harvey's League Insider: storyline tips owners send from the app's #insider chat,
  * also in Script properties. The Fake News writer reads the queue (?insider=queue)
- * and turns the oldest tip into a story. Tips are short and meant to be published as
+ * and turns the tip at the top of the queue into a story. The commish can reorder the queue
+ * (insiderOrder) and delete tips with the passcode. Tips are short and meant to be published as
  * satire, so the queue is readable by anyone with this URL; anonymous tips carry no name.
  * Tips expire after 45 days. The commish can delete one with the passcode.
  *
@@ -127,13 +128,23 @@ function tips_() {
   for (const k in all) if (k.indexOf('tip:') === 0) {
     try { const t = JSON.parse(all[k]); if (Date.parse(t.at) >= cutoff) out.push(t); else props_().deleteProperty(k); } catch (err) {}
   }
-  return out.sort((a, b) => a.at < b.at ? -1 : 1);
+  // the commish's order first (set with insiderOrder), then anything newer, oldest first
+  const ord = t => typeof t.order === 'number' ? t.order : 1e9;
+  return out.sort((a, b) => ord(a) - ord(b) || (a.at < b.at ? -1 : 1));
 }
 function insider_(b) {
   if (b.action === 'insiderDelete') {
     if (b.pass !== PASSCODE || PASSCODE === 'change-me') return out_({ ok: false, error: 'Wrong passcode' });
     props_().deleteProperty('tip:' + String(b.id || ''));
     return out_({ ok: true });
+  }
+  if (b.action === 'insiderOrder') {                    // b.ids: tip ids in the order they should run
+    if (b.pass !== PASSCODE || PASSCODE === 'change-me') return out_({ ok: false, error: 'Wrong passcode' });
+    const want = (b.ids || []).map(String), lock = LockService.getScriptLock(); lock.waitLock(10000);
+    try {
+      for (const t of tips_()) { const i = want.indexOf(t.id); if (i < 0) continue; t.order = i; props_().setProperty('tip:' + t.id, JSON.stringify(t)); }
+    } finally { lock.releaseLock(); }
+    return out_({ ok: true, tips: tips_() });
   }
   if (b.action !== 'insiderTip') return out_({ ok: false, error: 'Unknown action' });
   const text = String(b.text || '').replace(/\s+/g, ' ').trim();

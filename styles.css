@@ -511,3 +511,6 @@ table.srec td:not(.tm),table.srec th:not(:first-child){white-space:nowrap;width:
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .usechart .ub path{fill:#3fae7d}}
 :root:where([data-theme=dark]) .usechart .ub.on path{fill:var(--pylon)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .usechart .ub.on path{fill:var(--pylon)}}
+.tipbtns{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tipbtns .mini{margin:0}
+.tipbtns .mini:disabled{opacity:.4}
