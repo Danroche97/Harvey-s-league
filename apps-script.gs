@@ -267,3 +267,36 @@ function lottery_(b) {
     return out_({ ok: true, result: res });
   } finally { lock.releaseLock(); }
 }
+
+/* ---------- Game-day alerts timer ----------
+   GitHub runs the "Game-day alerts" Action's 15-minute schedule hours late, so this script starts it instead.
+   Every 15 minutes (September to January) it looks at ESPN's NFL scoreboard and, when a game kicks off in the
+   next 100 minutes, asks GitHub to run alerts.yml. GH_TOKEN (Script properties) is a fine-grained GitHub token
+   limited to this repository with Actions read and write. Run setupAlertsTimer() once to start the timer. */
+const GH_REPO = 'Danroche97/Harvey-s-league';
+function pokeAlerts() {
+  const month = new Date().getMonth() + 1;
+  if (month > 1 && month < 9) return;
+  const token = props_().getProperty('GH_TOKEN');
+  if (!token) return;
+  const board = JSON.parse(UrlFetchApp.fetch('https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard', {muteHttpExceptions: true}).getContentText() || '{}');
+  const now = Date.now();
+  const soon = (board.events || []).some(function (ev) {
+    const state = ev.competitions && ev.competitions[0].status.type.state;
+    const mins = (Date.parse(ev.date) - now) / 60000;
+    return state === 'pre' && mins > 0 && mins <= 100;
+  });
+  if (!soon) return;
+  const res = UrlFetchApp.fetch('https://api.github.com/repos/' + GH_REPO + '/actions/workflows/alerts.yml/dispatches', {
+    method: 'post', contentType: 'application/json', muteHttpExceptions: true,
+    headers: {Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json'},
+    payload: JSON.stringify({ref: 'main'})
+  });
+  props_().setProperty('alertsPoke', new Date().toISOString() + ' ' + res.getResponseCode());
+}
+function setupAlertsTimer() {
+  ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'pokeAlerts') ScriptApp.deleteTrigger(t); });
+  ScriptApp.newTrigger('pokeAlerts').timeBased().everyMinutes(15).create();
+  pokeAlerts();
+  return props_().getProperty('alertsPoke') || 'Timer set. No kickoff in the next 100 minutes, so nothing was started yet.';
+}
