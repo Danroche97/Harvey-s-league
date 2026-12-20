@@ -168,22 +168,29 @@ function muLineup(m, rank, st, skulls, bench){
       const cls = [r && `hl p-${r.pos}${r.fire?' fire':''}`, (g==='pre' || g==='in') && 'st-'+g].filter(Boolean).join(' ');
       const tip = [r && `${r.fire?'Best':'#'+r.rank} ${r.pos} this week`, skull && `Lowest-scoring ${p[1]} started this week${g==='in' ? ' (so far)' : ''}`, g==='pre' && 'Yet to play', g==='in' && 'Playing now'].filter(Boolean).join(' · ');
       return `<li${cls?` class="${cls}"`:''}${tip?` title="${esc(tip)}"`:''}><span class="pos">${esc(slot)}</span><span>${esc(p[0])}</span>${skull?'<span class="skull" aria-label="Worst starter at position">💀</span>':''}<span class="mpts">${g==='pre'||g==='in'?`<i class="gs ${g}" aria-hidden="true"></i>`:''}${pts(v)}</span></li>`;
-    }).join('')+'</ol>'+(bench ? muBench(m, rank, st) : '');
+    }).join('')+'</ol>'+(bench ? muBench(m, rank, st, bench) : '');
 }
 /* Under the starters on the Matchups tab: the bench, then IR. A bench player who scored enough to be a
    top player at his position that week (the same cut as the highlights) gets 😂. IR is the roster's
    current IR, so for past weeks it shows who's on IR now. */
 const POS_ORDER = {QB:0, RB:1, WR:2, TE:3, K:4, DEF:5};
-function muBench(m, rank, st){
-  const on = new Set(m.starters||[]), ir = new Set(S.teams[m.roster_id]?.roster?.reserve||[]);
-  const pp = m.players_points||{}, rest = (m.players||[]).filter(id=>id && id!=='0' && !on.has(id));
+function benchOf(m){
+  if (!m) return {bn:[], ir:[]};
+  const on = new Set(m.starters||[]), ir = new Set(S.teams[m.roster_id]?.roster?.reserve||[]), pp = m.players_points||{};
+  const rest = (m.players||[]).filter(id=>id && id!=='0' && !on.has(id));
   const sort = l => l.sort((x,y)=>(POS_ORDER[player(x)[1]]??9)-(POS_ORDER[player(y)[1]]??9) || (pp[y]||0)-(pp[x]||0));
+  return {bn:sort(rest.filter(id=>!ir.has(id))), ir:sort(rest.filter(id=>ir.has(id)))};
+}
+// n: how many rows each list fills ({bn, ir}), the longer side's count, so the two sides' bench and IR line up
+function muBench(m, rank, st, n){
+  const {bn, ir} = benchOf(m), pp = m.players_points||{};
   const row = (id, isIr) => { const p = player(id), v = pp[id], g = st?.of(id), lol = !isIr && rank && rank(id, v);
     const tip = [lol && `Would have been ${lol.fire ? 'the best' : '#'+lol.rank} ${lol.pos} this week, on the bench`, g==='pre' && 'Yet to play', g==='in' && 'Playing now'].filter(Boolean).join(' · ');
     return `<li class="bn${g==='pre'||g==='in' ? ' st-'+g : ''}"${tip?` title="${esc(tip)}"`:''}><span class="pos">${esc(p[1]||'')}</span><span>${esc(p[0])}</span>${lol?'<span class="lol" aria-label="Top scorer at his position, on the bench">😂</span>':''}<span class="mpts">${g==='pre'||g==='in'?`<i class="gs ${g}" aria-hidden="true"></i>`:''}${pts(v)}</span></li>`; };
-  const bn = sort(rest.filter(id=>!ir.has(id))), irl = sort(rest.filter(id=>ir.has(id)));
-  return `<h4 class="bh">Bench</h4><ol class="bench">${bn.map(id=>row(id, false)).join('') || '<li class="mute">Empty</li>'}</ol>`
-    + (irl.length ? `<h4 class="bh">IR</h4><ol class="bench">${irl.map(id=>row(id, true)).join('')}</ol>` : '');
+  const fill = (list, k, isIr) => list.map(id=>row(id, isIr)).join('') + (list.length ? '' : '<li class="mute">None</li>')
+    + '<li class="pad" aria-hidden="true"></li>'.repeat(Math.max(0, k - Math.max(list.length, 1)));
+  const nb = n?.bn ?? bn.length, ni = n?.ir ?? ir.length;
+  return `<h4 class="bh">Bench</h4><ol class="bench">${fill(bn, nb, false)}</ol>` + (ni ? `<h4 class="bh">IR</h4><ol class="bench">${fill(ir, ni, true)}</ol>` : '');
 }
 function matchupCard(pair, open, rank, st, skulls){
   const [a,b] = pair, lead = (b && b.points > a.points) ? b : a;
@@ -512,6 +519,7 @@ async function vMatchups(){
   const pick = `<select id="muPick" class="recsel" aria-label="Matchup">${pairs.map(p=>`<option value="${p[0].roster_id}" ${p===pair?'selected':''}>${
     p.map(m=>tName(m.roster_id)).join(' vs ')}</option>`).join('')}</select>`;
   const rank = weekRanks(list), lead = (b && b.points > a.points) ? b : a, st = await weekStates(w), skulls = weekSkulls(list, st, rank);
+  const ba = benchOf(a), bb = benchOf(b), rows = {bn:Math.max(ba.bn.length, bb.bn.length, 1), ir:Math.max(ba.ir.length, bb.ir.length)};
   const [sub, medLine] = await Promise.all([muSubs(w).catch(()=>()=>''), muMedian(w, list, a, b).catch(()=>'')]);
   let R = null, err = '';
   if (b){ try { R = await wpFor(w, a, b); } catch(e){ err = e.message; } }
@@ -530,7 +538,7 @@ async function vMatchups(){
   const note = R && R.windows.length ? `<p class="mute small wpnote">${R.live ? '<span class="pill hot">Live</span> Updates every 30 seconds. ' : ''}Odds come from points scored plus Sleeper's projections for what's left of each player's game.</p>` : '';
   return weekBar('Matchups') + pick + rankLegend(st, true) +
     `<div class="card mu mu1"><div class="tot">${muSide(a,lead,b?odds(R?.now):'',sub(a.roster_id))}${muSide(b,lead,odds(1-(R?.now ?? .5)),b?sub(b.roster_id):'')}</div>${medLine}
-      <div class="lineups"><div>${muLineup(a,rank,st,skulls,true)}</div><div>${b ? muLineup(b,rank,st,skulls,true) : ''}</div></div></div>` +
+      <div class="lineups"><div>${muLineup(a,rank,st,skulls,rows)}</div><div>${b ? muLineup(b,rank,st,skulls,rows) : ''}</div></div></div>` +
     (graph ? `<div class="card mu mu1 wpcard"><h3 class="wph">Win probability</h3>${graph}${note}</div>` : '') +
     (R && R.windows.length ? wpPlays(R, A, B) : '') + await muGames(w, a, b);
 }

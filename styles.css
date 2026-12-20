@@ -263,7 +263,7 @@ table.money tfoot td{border-bottom:0;font-weight:600}
 
 /* ----- weekly position highlights in lineups ----- */
 .p-QB{--c:#fc2b6d}.p-RB{--c:#20ceb8}.p-WR{--c:#56c9f8}.p-TE{--c:#feae58}.p-K{--c:#c96cff}.p-DEF{--c:#bf755d}
-.lineups li.hl{position:relative;border-radius:8px;border-bottom-color:transparent;margin:2px -6px;padding:5px 6px;
+.lineups li.hl{position:relative;border-radius:8px;border-bottom-color:transparent;margin:0 -6px;padding:5px 6px;
   background:color-mix(in srgb,var(--c) 24%,transparent);box-shadow:inset 3px 0 0 var(--c)}
 .lineups li.hl .pos{color:var(--ink);font-weight:700}
 .lineups li.fire{outline:2px solid #ff6a00;outline-offset:-1px;
@@ -552,3 +552,5 @@ table.srec td:not(.tm),table.srec th:not(:first-child){white-space:nowrap;width:
 .lineups ol.bench li{color:var(--mute)}
 .lineups ol.bench li .pos{opacity:.85}
 .lineups .lol{flex:none;font-size:13px;line-height:1.4}
+.lineups li{box-sizing:border-box;height:2.45em;align-items:center}
+.lineups li.pad{border-bottom-color:transparent}
