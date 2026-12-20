@@ -797,10 +797,10 @@ function attention(cap){
 }
 
 async function vCap(){
-  const cap = await loadCap(), y = cap.season;
+  const cap = await loadCap(), y = cap.season, P = await loadPicks().catch(()=>null);
   const rows = S.seeds.slice().sort((a,b)=>cap.teams[b.rid].used[y]-cap.teams[a.rid].used[y]).map(t=>{
     const T = cap.teams[t.rid], u = T.used[y], d = T.dead.reduce((a,x)=>a+x.y[y],0);
-    return `<a class="card capt" href="#team-${t.rid}">${av(t)}<span class="nm">${esc(t.name)}<br><span class="mute small">${esc(T.tab)} · ${T.used[y+1]} committed for ${y+1}${d?` · <span class="over">${d} dead</span>`:''}</span></span>
+    return `<a class="card capt" href="#team-${t.rid}">${av(t)}<span class="nm">${esc(t.name)}<br><span class="mute small">${esc(T.tab)} · ${T.used[y+1]} committed for ${y+1}${d?` · <span class="over">${d} dead</span>`:''}${P?` · ${picksOf(P,t.rid)[0].count} picks in ${P.years[0]}`:''}</span></span>
       <span class="num"><b class="${u>cap.limit?'over':''}">${u}</b><span class="mute small">/${cap.limit}</span><br>
       <span class="small ${T.room<0?'over':'mute'}">${T.room<0?'Over by '+(-T.room):T.room+' left'}</span></span>${capBar(u,cap.limit)}</a>`;
   }).join('');
@@ -848,6 +848,35 @@ async function vCapHistory(){
   return o + `<p class="mute small">A copy is saved every day and kept for each phase: pre-draft, post-draft, then weeks 1 to 17. Each one shows the cap at the end of that phase. Tap a team for its contracts.</p>`;
 }
 
+/* ----- draft picks per team (Sleeper's traded_picks): own picks, picks acquired (via the original team), picks traded away ----- */
+// Shows the next two drafts: this season's if its draft hasn't happened yet, else next season's and the one after.
+async function loadPicks(){
+  if (S.picks && Date.now() - S.picks.t < 5 * 60e3) return S.picks;
+  const id = leagueId(), season = +S.league.season;
+  const [tp, drafts] = await Promise.all([api('/league/'+id+'/traded_picks'), api('/league/'+id+'/drafts').catch(()=>[])]);
+  const cur = (drafts||[]).find(d=>+d.season === season), start = cur && cur.status !== 'complete' ? season : season + 1;
+  return S.picks = {t:Date.now(), tp, years:[start, start + 1], rounds:+S.league.settings?.draft_rounds || 4};
+}
+const teamLabel = rid => S.teams[rid]?.tab || S.teams[rid]?.owner || 'Team '+rid;
+function picksOf(P, rid){
+  return P.years.map(y=>{ const list = [];
+    for (let r = 1; r <= P.rounds; r++){
+      const moved = P.tp.filter(t=>+t.season === y && t.round === r);
+      const mine = moved.find(t=>t.roster_id === rid);
+      if (!mine || mine.owner_id === rid) list.push({round:r, own:true});
+      else list.push({round:r, gone:true, to:mine.owner_id});
+      for (const t of moved) if (t.owner_id === rid && t.roster_id !== rid) list.push({round:r, via:t.roster_id});
+    }
+    return {year:y, list, count:list.filter(p=>!p.gone).length};
+  });
+}
+function picksCard(P, rid){
+  return `<h3 style="margin:18px 0 6px">Draft picks</h3>` + picksOf(P, rid).map(({year, list, count})=>`<div class="card picks"><div class="pkhead"><b>${year}</b><span class="mute small">${count} pick${count===1?'':'s'}</span></div>
+    <div class="pklist">${list.map(p=>p.gone ? `<span class="pk gone" title="Traded to ${esc(teamLabel(p.to))}">R${p.round} <span class="small">to ${esc(teamLabel(p.to))}</span></span>`
+      : p.via ? `<span class="pk via">R${p.round} <span class="pill">via ${esc(teamLabel(p.via))}</span></span>` : `<span class="pk">R${p.round}</span>`).join('')}</div></div>`).join('') +
+    `<p class="mute small">From Sleeper. Crossed out: an own pick this team traded away, and who has it now. The lottery sets the order of the first 3 picks in rounds 1 and 2.</p>`;
+}
+
 async function vTeam(rid){
   const t = S.teams[rid]; if (!t) return '<p class="empty">Team not found.</p>';
   const head = `<a class="back" href="#cap">‹ Cap</a>
@@ -868,6 +897,7 @@ async function vTeam(rid){
   const dead = T.dead.map(d=>`<tr class="deadrow"><td class="pl"><b>Dead cap</b>${d.pid?' · '+esc(player(d.pid)[0]):''}<div class="mute small">${esc(d.why)}</div></td>
     ${Y.map(yy=>`<td>${d.y[yy]||'<span class="mute">–</span>'}</td>`).join('')}</tr>`).join('');
   const log = T.log.map(l=>`<li><span class="mute small">${when(l.when)}</span> ${esc(l.text)}${C&&l.kind==='edit'&&canWrite()&&l.ref?` <button class="mini" data-del="${esc(l.ref)}">Undo</button>`:''}</li>`).join('');
+  const picks = await loadPicks().catch(()=>null);
   const es = extSeason(), used = T.extUsed[es] || [];
   const extLine = `<p class="small" style="margin:10px 2px 0"><b>${es} extension:</b> ${used.length ? 'used on '+esc(player(used[0])[0]) : '<span class="ok">still available</span>'}.
     <span class="mute">One per offseason, up to 5 years. “Extended” players can't be extended again by this team.</span></p>`;
@@ -879,6 +909,7 @@ async function vTeam(rid){
     <div class="scroll"><table class="ctab"><thead><tr><th>Player</th>${Y.map(yy=>`<th>${yy}</th>`).join('')}</tr></thead><tbody>
     ${rows.map(row).join('')}${dead}<tr class="tot"><td class="pl">Total</td>${Y.map(yy=>`<td>${T.used[yy]}</td>`).join('')}</tr></tbody></table></div>
     <p class="mute small">Years left on each deal in that season. IR players count.</p>
+    ${picks ? picksCard(picks, +rid) : ''}
     <h3 style="margin:18px 0 6px">Cap history</h3><div class="card"><ul class="log">${log || '<li class="mute">No changes since the contracts were frozen.</li>'}</ul></div>`;
 }
 
