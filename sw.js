@@ -1,5 +1,5 @@
 // Offline support. Bump VERSION when you change app files so phones pick up the update.
-const VERSION = 'v39';
+const VERSION = 'v40';
 const SHELL = ['./', 'index.html', 'styles.css', 'app.js', 'cap.js', 'winprob.js', 'contracts.json', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'data/history.json', 'data/trade-blog.json', 'data/news.json', 'data/power-rankings.json'];
 
 self.addEventListener('install', e => {
@@ -25,11 +25,11 @@ self.addEventListener('fetch', e => {
   );
 });
 
-// Game-day alerts (sent by tools/alerts.mjs). Tapping one opens the app on that matchup.
+// Game-day alerts (tools/alerts.mjs) and new Fake News stories (tools/news-alert.mjs). Tapping one opens the app where it points.
 self.addEventListener('push', e => {
   let d = {}; try { d = e.data ? e.data.json() : {}; } catch { d = {body: e.data && e.data.text()}; }
   e.waitUntil(self.registration.showNotification(d.title || "Harvey's League", {
-    body: d.body || '', tag: d.tag, renotify: true, icon: 'icons/icon-192.png', badge: 'icons/icon-192.png', data: {url: d.url || '#matchups'}}));
+    body: d.body || '', tag: d.tag, renotify: true, icon: 'icons/icon-192.png', badge: 'icons/icon-192.png', image: d.image, data: {url: d.url || '#matchups'}}));
 });
 self.addEventListener('notificationclick', e => {
   e.notification.close();

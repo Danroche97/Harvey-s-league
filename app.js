@@ -237,7 +237,7 @@ async function vHome(){
   else h += `<h2>Week ${S.week} matchups</h2>` + (pairUp(list).map(p=>matchupCard(p,false,weekRanks(list))).join('') || '<p class="empty">No matchups this week.</p>');
   h += `<a class="card link" href="#moves">This week's moves <span>›</span></a>`;
   const al = store.get('alerts');
-  h += `<a class="card link" href="#alerts">${al ? `Game-day alerts are on for ${esc(alertTeamLabel(al.team))}` : 'Get game-day alerts on this phone'} <span>›</span></a>`;
+  h += `<a class="card link" href="#alerts">${al ? `Game-day alerts are on for ${esc(alertTeamLabel(al.team))}` : 'Get game-day and Fake News alerts on this phone'} <span>›</span></a>`;
   const rl = (c.rulings||[]).slice(0,3);
   if (rl.length) h += '<h2>Latest rulings</h2>' + rl.map(r=>`<div class="card"><div class="mute small">${fmtDate(r.date)}</div><h3>${esc(r.title)}</h3>${md(r.body)}</div>`).join('');
   if (S.cfg.cap?.appsScriptUrl) h += `<p class="mute small usenote">The app collects usage info (which screens get opened) to help improve it.</p>`;
@@ -1204,7 +1204,7 @@ async function vAlerts(){
   alertKey ??= await fetch('data/alerts-key.json', {cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null);
   const on = store.get('alerts');
   const head = `<a class="back" href="#home">‹ Home</a><h2>Game-day alerts</h2>
-    <p class="mute small" style="margin:-4px 0 12px">About 90 minutes and again 45 minutes before each NFL game, this phone gets a notification if your team needs fixing. No problems, no notification.</p>`;
+    <p class="mute small" style="margin:-4px 0 12px">About 90 minutes and again 45 minutes before each NFL game, this phone gets a notification if your team needs fixing. No problems, no notification. You can also hear when a new Fake News story drops.</p>`;
   const ready = S.cfg.cap?.appsScriptUrl && alertKey?.publicKey;
   if (!ready) return head + `<div class="card"><p>Alerts aren't switched on yet. The commish still has to finish setting them up.</p></div>`;
   const ios = /iPhone|iPad|iPod/.test(navigator.userAgent), standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
@@ -1224,6 +1224,7 @@ async function vAlerts(){
       <p class="small mute" style="margin:10px 0 4px">Tell me about</p>
       <label class="chk"><input type="checkbox" id="alLineup" ${on ? (on.lineup?'checked':'') : 'checked'}><span><b>Lineup problems</b><br><span class="mute small">An empty spot, a starter on bye, or a starter who's Out, Doubtful, on IR or suspended, with the best bench player to start instead.</span></span></label>
       <label class="chk"><input type="checkbox" id="alCap" ${on ? (on.cap?'checked':'') : 'checked'}><span><b>Salary cap</b><br><span class="mute small">When the team is over the cap.</span></span></label>
+      <label class="chk"><input type="checkbox" id="alNews" ${on ? (on.news?'checked':'') : 'checked'}><span><b>New Fake News stories</b><br><span class="mute small">The headline, whenever a new story drops (about every 6 hours).</span></span></label>
       <div class="btns"><button class="btn" type="submit">${on ? 'Save changes' : 'Turn on alerts'}</button>${on ? '<button class="btn ghost" type="button" id="alOff">Turn off</button>' : ''}</div>
       ${alertMsg ? `<p class="small" role="status">${esc(alertMsg)}</p>` : ''}
     </form>
@@ -1232,15 +1233,15 @@ async function vAlerts(){
 }
 
 async function saveAlerts(){
-  const team = $('#alTeam').value, lineup = $('#alLineup').checked, cap = $('#alCap').checked;
+  const team = $('#alTeam').value, lineup = $('#alLineup').checked, cap = $('#alCap').checked, news = $('#alNews').checked;
   if (!team){ alertMsg = 'Pick your team first.'; return render(); }
-  if (!lineup && !cap){ alertMsg = 'Pick at least one thing to hear about, or tap Turn off.'; return render(); }
+  if (!lineup && !cap && !news){ alertMsg = 'Pick at least one thing to hear about, or tap Turn off.'; return render(); }
   try {
     if (await Notification.requestPermission() !== 'granted'){ alertMsg = 'Notifications weren\'t allowed, so alerts are off.'; return render(); }
     const reg = await navigator.serviceWorker.ready;
     const sub = await reg.pushManager.getSubscription() || await reg.pushManager.subscribe({userVisibleOnly:true, applicationServerKey:b64ToBytes(alertKey.publicKey)});
-    await scriptCall({action:'alertsSave', sub:sub.toJSON(), team, lineup, cap});
-    store.set('alerts', {team, lineup, cap}); alertMsg = 'Saved. You\'re all set.';
+    await scriptCall({action:'alertsSave', sub:sub.toJSON(), team, lineup, cap, news});
+    store.set('alerts', {team, lineup, cap, news}); alertMsg = 'Saved. You\'re all set.';
   } catch(e){ alertMsg = 'Couldn\'t turn alerts on: ' + e.message; }
   render();
 }
@@ -1263,8 +1264,8 @@ async function alertSignups(){
   try {
     const j = await fetch(S.cfg.cap.appsScriptUrl + '?alerts=summary').then(r=>r.json());
     const rows = (j.phones || []).map(p=>`<li>${esc(alertTeamLabel(p.team))}${allTeamsUid(p.team)?' <span class="pill">every team</span>':''}<br>
-      <span class="mute small">${[p.lineup&&'Lineup', p.cap&&'Cap'].filter(Boolean).join(' + ') || 'Nothing'} · since ${esc(fmtDate(String(p.since).slice(0,10)))}</span></li>`).join('');
-    return `<h3 style="margin:18px 0 6px">Game-day alert sign-ups</h3><div class="card"><ul class="log">${rows || '<li class="mute">No phones yet.</li>'}</ul>
+      <span class="mute small">${[p.lineup&&'Lineup', p.cap&&'Cap', p.news&&'Fake News'].filter(Boolean).join(' + ') || 'Nothing'} · since ${esc(fmtDate(String(p.since).slice(0,10)))}</span></li>`).join('');
+    return `<h3 style="margin:18px 0 6px">Alert sign-ups</h3><div class="card"><ul class="log">${rows || '<li class="mute">No phones yet.</li>'}</ul>
       <p class="mute small">One line per phone. To remove one, ask that owner to tap Turn off, or delete it in the Apps Script's Script properties.</p></div>`;
   } catch { return ''; }
 }

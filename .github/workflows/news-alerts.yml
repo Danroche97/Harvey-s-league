@@ -1,0 +1,37 @@
+name: Fake News alerts
+# When a new Fake News story lands in data/news.json, send its headline to the phones that signed up
+# for news alerts in the app. Runs on every push that changes the file, and hourly as a backup.
+on:
+  push:
+    branches: [main]
+    paths: ['data/news.json']
+  schedule:
+    - cron: '41 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: { group: news-alerts, cancel-in-progress: false }
+jobs:
+  news:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      ALERTS_KEY: ${{ secrets.ALERTS_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Stop if alerts aren't set up yet
+        id: ready
+        run: |
+          if [ -z "$ALERTS_KEY" ]; then echo "ALERTS_KEY secret isn't set; nothing to do."; echo "go=no" >> "$GITHUB_OUTPUT"; else echo "go=yes" >> "$GITHUB_OUTPUT"; fi
+      - name: Any story in the last 12 hours?
+        id: fresh
+        if: steps.ready.outputs.go == 'yes'
+        run: |
+          if node tools/news-alert.mjs --dry-run | grep -q '^→'; then echo "go=yes" >> "$GITHUB_OUTPUT"; else echo "No new story."; echo "go=no" >> "$GITHUB_OUTPUT"; fi
+      - run: npm install --no-audit --no-fund
+        if: steps.fresh.outputs.go == 'yes'
+      - name: Send news alerts
+        if: steps.fresh.outputs.go == 'yes'
+        run: node tools/news-alert.mjs
