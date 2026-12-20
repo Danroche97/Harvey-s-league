@@ -260,7 +260,10 @@
         line:e.items.map(i => `${i.who}: ${i.what}`).join(' · '), items:e.items.map(i => ({...i, side:sideOf[i.pid]}))}); }
     points.sort((a, b) => a.x - b.x || a.t - b.t);
     const proj0 = [0, 1].map(k => cands.filter(c => sideOf[c.pid] === k).reduce((a, c) => a + (P[c.pid] || 0), 0));
-    return {points, swings, windows, xmax:windows.length ? windows.at(-1).x1 : 1, live, now:points.at(-1).p, projected:proj0,
+    // what each side is still projected to add from here: each starter's projection times the share of his game left
+    const remaining = [0, 1].map(k => cands.filter(c => sideOf[c.pid] === k).reduce((a, c) => { const g = gameOf[c.pid];
+      return a + (P[c.pid] || 0) * (!g || g.state === 'post' ? 0 : 1 - progress(g, now)); }, 0));
+    return {points, swings, windows, xmax:windows.length ? windows.at(-1).x1 : 1, live, now:points.at(-1).p, projected:proj0, remaining,
       games:games.map(g => ({name:g.name, state:g.state})), fromPlays, P};
   }
 

@@ -126,24 +126,54 @@ function weekRanks(list){
     if (!c || !(v > 0) || v < c.nth) return null;
     return {pos, rank: c.all.indexOf(v) + 1, fire: v === c.best}; };
 }
-const rankLegend = () => `<p class="legend mute" title="Ranked against every rostered player that week, in league scoring"><span class="hl">Top 5 QB/TE/K/DEF · top 10 RB/WR</span><span class="hl fire">#1 at position</span></p>`;
+const rankLegend = st => `<p class="legend mute" title="Ranked against every rostered player that week, in league scoring"><span class="hl">Top 5 QB/TE/K/DEF · top 10 RB/WR</span><span class="hl fire">#1 at position</span><span title="Lowest-scoring starter at each position who has played or is playing now. Never a highlighted top player. It can move mid-game.">💀 Worst starter at position</span>${st?.live ? '<span class="lg-st"><i class="gs pre"></i>Yet to play</span><span class="lg-st"><i class="gs in"></i>Playing now</span>' : ''}</p>`;
+
+/* Where each starter's NFL game stands this week: 'pre' (yet to play), 'in' (playing now) or 'post'
+   (done, or on bye). A finished week is all 'post' without asking ESPN. Unknown (ESPN down) is null. */
+async function weekStates(w){
+  // the league is 'post_season' through the fantasy playoffs, so go by the NFL week, not the league status
+  const done = S.league.status === 'complete' || S.state.season_type !== 'regular' || String(S.state.season) !== String(S.league.season) || w < (+S.state.week || 0);
+  if (done) return {live:false, of:()=> 'post'};
+  let board; try { board = await nflBoard(S.league.season, w); } catch { return {live:false, of:()=> null}; }
+  const by = {};
+  for (const ev of board.events||[]){ const c = ev.competitions?.[0]; if (!c) continue;
+    for (const t of c.competitors) by[ESPN_AB[t.team.abbreviation] || t.team.abbreviation] = c.status?.type?.state || 'pre'; }
+  const of = id => { const p = player(id), team = p[1]==='DEF' ? id : p[2]; return !team ? 'post' : (by[team] || 'post'); };
+  return {live: Object.values(by).some(x=>x!=='post'), of};
+}
+/* The lowest score at each position among every team's starters that week (ties share it), counting
+   players whose game is over or under way, so it can move mid-game. Players yet to play don't count, or
+   every 0 would share it. A player with a top-at-position highlight (or the 🔥) never gets it either:
+   the skull goes to the next lowest instead. */
+function weekSkulls(list, st, rank){
+  const low = {}, out = new Set();
+  for (const m of list||[]) (m.starters||[]).forEach((id, i)=>{
+    const g = st?.of(id);
+    if (!id || id==='0' || (g !== 'post' && g !== 'in')) return;
+    const pos = player(id)[1], v = m.starters_points?.[i] ?? 0; if (!TOP_N[pos] || (rank && rank(id, v))) return;
+    if (!low[pos] || v < low[pos].v) low[pos] = {v, ids:[id]}; else if (v === low[pos].v) low[pos].ids.push(id);
+  });
+  for (const x of Object.values(low)) x.ids.forEach(id=>out.add(id));
+  return out;
+}
 
 const muSide = (m, lead, extra='') => m ? `<div class="side ${m===lead && m.points>0 ? 'lead':''}"><div class="who">${av(S.teams[m.roster_id])}
       <span class="nm">${tName(m.roster_id)}</span></div><span class="pts">${pts(m.points)}</span>${extra}</div>` : '<div class="side mute"><div class="who"><span class="nm">Bye</span></div></div>';
-function muLineup(m, rank){
+function muLineup(m, rank, st, skulls){
   const pos = S.league?.roster_positions || [];
   return !m ? '<ol></ol>' : '<ol>'+(m.starters||[]).map((id,i)=>{
       const p = player(id), slot = (pos[i]||'').replace('SUPER_FLEX','SF').replace('REC_FLEX','RF').replace('WRRB_FLEX','W/R');
       if (id==='0') return `<li><span class="pos">${esc(slot)}</span><span class="mute">Empty</span></li>`;
-      const v = m.starters_points?.[i], r = rank && rank(id, v);
-      const cls = r ? ` class="hl p-${r.pos}${r.fire?' fire':''}" title="${r.fire?'Best':'#'+r.rank} ${r.pos} this week"` : '';
-      return `<li${cls}><span class="pos">${esc(slot)}</span><span>${esc(p[0])}</span><span>${pts(v)}</span></li>`;
+      const v = m.starters_points?.[i], r = rank && rank(id, v), g = st?.of(id), skull = skulls?.has(id);
+      const cls = [r && `hl p-${r.pos}${r.fire?' fire':''}`, (g==='pre' || g==='in') && 'st-'+g].filter(Boolean).join(' ');
+      const tip = [r && `${r.fire?'Best':'#'+r.rank} ${r.pos} this week`, skull && `Lowest-scoring ${p[1]} started this week${g==='in' ? ' (so far)' : ''}`, g==='pre' && 'Yet to play', g==='in' && 'Playing now'].filter(Boolean).join(' · ');
+      return `<li${cls?` class="${cls}"`:''}${tip?` title="${esc(tip)}"`:''}><span class="pos">${esc(slot)}</span><span>${esc(p[0])}</span>${skull?'<span class="skull" aria-label="Worst starter at position">💀</span>':''}<span class="mpts">${g==='pre'||g==='in'?`<i class="gs ${g}" aria-hidden="true"></i>`:''}${pts(v)}</span></li>`;
     }).join('')+'</ol>';
 }
-function matchupCard(pair, open, rank){
+function matchupCard(pair, open, rank, st, skulls){
   const [a,b] = pair, lead = (b && b.points > a.points) ? b : a;
   return `<details class="card mu" ${open?'open':''}><summary>${muSide(a,lead)}${muSide(b,lead)}</summary>
-    <div class="lineups">${muLineup(a,rank)}${muLineup(b,rank)}</div></details>`;
+    <div class="lineups">${muLineup(a,rank,st,skulls)}${muLineup(b,rank,st,skulls)}</div></details>`;
 }
 
 /* Sleeper bracket → rounds of games with that week's scores */
@@ -234,7 +264,8 @@ async function vHome(){
   }
   h += await newsStrip();
   if (postseason()) h += await bracket(S.lb, 'Toilet Bowl', 'Winning this gets you the best lottery odds.');
-  else h += `<h2>Week ${S.week} matchups</h2>` + (pairUp(list).map(p=>matchupCard(p,false,weekRanks(list))).join('') || '<p class="empty">No matchups this week.</p>');
+  else { const st = await weekStates(S.week), rk = weekRanks(list), sk = weekSkulls(list, st, rk);
+    h += `<h2>Week ${S.week} matchups</h2>` + (pairUp(list).map(p=>matchupCard(p,false,rk,st,sk)).join('') || '<p class="empty">No matchups this week.</p>'); }
   h += `<a class="card link" href="#moves">This week's moves <span>›</span></a>`;
   const al = store.get('alerts');
   h += `<a class="card link" href="#alerts">${al ? `Game-day alerts are on for ${esc(alertTeamLabel(al.team))}` : 'Get game-day and Fake News alerts on this phone'} <span>›</span></a>`;
@@ -393,13 +424,15 @@ async function vMatchups(){
   const pair = pairs.find(p=>p.some(m=>m.roster_id===muTeam)) || pairs[0], [a, b] = pair;
   const pick = `<select id="muPick" class="recsel" aria-label="Matchup">${pairs.map(p=>`<option value="${p[0].roster_id}" ${p===pair?'selected':''}>${
     p.map(m=>tName(m.roster_id)).join(' vs ')}</option>`).join('')}</select>`;
-  const rank = weekRanks(list), lead = (b && b.points > a.points) ? b : a;
+  const rank = weekRanks(list), lead = (b && b.points > a.points) ? b : a, st = await weekStates(w), skulls = weekSkulls(list, st, rank);
   let R = null, err = '';
   if (b){ try { R = await wpFor(w, a, b); } catch(e){ err = e.message; } }
   clearTimeout(wpTimer);
   if (R?.live) wpTimer = setTimeout(()=>{ if ((location.hash.slice(1) || 'home') === 'matchups' && S.week === w){ delete S.matchups[w]; render(); } }, 30e3);
   let side = 0;   // the first team is blue (top of the graph), the second red (bottom)
-  const odds = p => R ? `<span class="wpp"><i class="sq ${side++ ? 'dn' : 'up'}"></i>${wpPct(p)}% to win</span>` : '';
+  // the projected final: points so far plus what each side's starters are still projected to score
+  const projOf = (m, k) => R?.remaining && R.remaining.some(x=>x > 0.05) ? `<span class="wproj" title="Points so far plus Sleeper's projections for what's left of each starter's game">Proj. ${pts((m?.points||0) + R.remaining[k])}</span>` : '';
+  const odds = p => { if (!R) return ''; const k = side++; return `<span class="wpp"><i class="sq ${k ? 'dn' : 'up'}"></i>${wpPct(p)}% to win</span>${projOf(k ? b : a, k)}`; };
   const A = tName(a.roster_id), B = b ? tName(b.roster_id) : '';
   let graph = '';
   if (R && R.windows.length) graph = `<div class="wpchart">${wpChart(R, A, B)}</div>`;
@@ -407,9 +440,9 @@ async function vMatchups(){
   else if (err) graph = `<p class="mute small wpnote">Couldn't load the play-by-play for the win probability graph (${esc(err)}). Tap ↻ to try again.</p>`;
   // totals with the lineups under them, then the graph, then the plays
   const note = R && R.windows.length ? `<p class="mute small wpnote">${R.live ? '<span class="pill hot">Live</span> Updates every 30 seconds. ' : ''}Odds come from points scored plus Sleeper's projections for what's left of each player's game.</p>` : '';
-  return weekBar('Matchups') + pick + rankLegend() +
+  return weekBar('Matchups') + pick + rankLegend(st) +
     `<div class="card mu mu1"><div class="tot">${muSide(a,lead,b?odds(R?.now):'')}${muSide(b,lead,odds(1-(R?.now ?? .5)))}</div>
-      <div class="lineups">${muLineup(a,rank)}${muLineup(b,rank)}</div></div>` +
+      <div class="lineups">${muLineup(a,rank,st,skulls)}${muLineup(b,rank,st,skulls)}</div></div>` +
     (graph ? `<div class="card mu mu1 wpcard"><h3 class="wph">Win probability</h3>${graph}${note}</div>` : '') +
     (R && R.windows.length ? wpPlays(R, A, B) : '') + await muGames(w, a, b);
 }
