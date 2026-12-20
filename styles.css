@@ -532,3 +532,4 @@ table.srec td:not(.tm),table.srec th:not(:first-child){white-space:nowrap;width:
 .gs.pre{border:1.5px solid var(--mute);width:4px;height:4px}
 .gs.in{background:light-dark(#1f9d62,#3fae7d);box-shadow:0 0 0 2px color-mix(in srgb,light-dark(#1f9d62,#3fae7d) 25%,transparent)}
 .legend .lg-st{display:inline-flex;align-items:center;gap:5px}
+.wproj{display:block;font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums;margin-top:1px}

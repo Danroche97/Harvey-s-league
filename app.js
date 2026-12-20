@@ -428,7 +428,9 @@ async function vMatchups(){
   clearTimeout(wpTimer);
   if (R?.live) wpTimer = setTimeout(()=>{ if ((location.hash.slice(1) || 'home') === 'matchups' && S.week === w){ delete S.matchups[w]; render(); } }, 30e3);
   let side = 0;   // the first team is blue (top of the graph), the second red (bottom)
-  const odds = p => R ? `<span class="wpp"><i class="sq ${side++ ? 'dn' : 'up'}"></i>${wpPct(p)}% to win</span>` : '';
+  // the projected final: points so far plus what each side's starters are still projected to score
+  const projOf = (m, k) => R?.remaining && R.remaining.some(x=>x > 0.05) ? `<span class="wproj" title="Points so far plus Sleeper's projections for what's left of each starter's game">Proj. ${pts((m?.points||0) + R.remaining[k])}</span>` : '';
+  const odds = p => { if (!R) return ''; const k = side++; return `<span class="wpp"><i class="sq ${k ? 'dn' : 'up'}"></i>${wpPct(p)}% to win</span>${projOf(k ? b : a, k)}`; };
   const A = tName(a.roster_id), B = b ? tName(b.roster_id) : '';
   let graph = '';
   if (R && R.windows.length) graph = `<div class="wpchart">${wpChart(R, A, B)}</div>`;
