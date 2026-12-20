@@ -227,6 +227,10 @@
     }
   ],
   "rulings": [],
+  "news": {
+    "_note": "Fake News must-write stories (trades, the draft, game-day recaps) count only from this time on.",
+    "mustFrom": "2026-12-20T02:00:00Z"
+  },
   "formerOwners": {
     "472492064177647616": "Mike B.",
     "741829262113611776": "Mike I."

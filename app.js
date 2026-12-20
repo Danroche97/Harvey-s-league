@@ -317,7 +317,7 @@ async function vInsider(){
   const ready = !!S.cfg.cap?.appsScriptUrl, from = store.get('insiderFrom') ?? '';
   const owners = Object.entries(S.cfg.cap?.owners||{}).map(([uid,o])=>[uid,o.tab]).filter(x=>x[1]);
   setTimeout(drawInsider);
-  return back + `<div class="card insider"><div class="inshead"><b>🕵️ Harvey's League Insider</b><span class="mute small">Tips become Fake News. One story drops every 6 hours, oldest tip first.</span></div>
+  return back + `<div class="card insider"><div class="inshead"><b>🕵️ Harvey's League Insider</b><span class="mute small">Tips become Fake News. One story drops every 6 hours, in the queue's order.</span></div>
     <div id="insChat" class="chat" aria-live="polite"></div>
     ${ready ? `<form id="insForm" class="insform">
       <select id="insFrom" class="recsel" aria-label="Who's the source?"><option value="">Who's talking?</option>${owners.map(([uid,n])=>`<option value="${esc(uid)}"${uid===from?' selected':''}>${esc(n)}</option>`).join('')}<option value="anon"${from==='anon'?' selected':''}>Anonymous source</option></select>
@@ -1342,16 +1342,18 @@ const useTip = d => { const [, m, dd] = d.day.split('-').map(Number);
   return `<b>${new Date(2000, m - 1, dd).toLocaleDateString(undefined, {month:'short', day:'numeric'})}:</b> ${d.n} screen${d.n === 1 ? '' : 's'} opened${d.n ? ` by ${d.people} ${d.people === 1 ? 'person' : 'people'}` : ''}`; };
 let USE_DAILY = null;
 
-// the Insider's tip queue, for the commish to read and moderate (deleting needs the passcode)
+let INS_Q = [];
+// the Insider's tip queue, for the commish to read, reorder and moderate (deleting needs the passcode)
 async function insiderQueue(){
   if (!S.cfg.cap?.appsScriptUrl) return '';
   try {
     const [j, news] = await Promise.all([fetch(S.cfg.cap.appsScriptUrl + '?insider=queue').then(r=>r.json()), loadNews()]);
     const used = new Set([...(news.stories||[]).map(s=>s.tip?.id).filter(Boolean), ...(news.skippedTips||[])]);
     const q = (j.tips||[]).filter(t=>!used.has(t.id)), pass = store.get('pass');
-    return `<h3 style="margin:18px 0 6px">Insider tip queue</h3><div class="card"><ul class="log">${q.map(t=>`<li><span class="mute small">${esc(fmtDate(String(t.at).slice(0,10)))} · ${esc(t.from || 'Anonymous')}</span><br>${esc(t.text)}
-      ${pass?` <button class="mini" data-tipdel="${esc(t.id)}">Delete</button>`:''}</li>`).join('') || '<li class="mute">No tips waiting.</li>'}</ul>
-      <p class="mute small">Oldest first: the next Fake News story uses the top one. ${pass?'':'Unlock editing to delete a tip.'}</p></div>`;
+    INS_Q = q.map(t=>t.id);
+    return `<h3 style="margin:18px 0 6px">Insider tip queue</h3><div class="card"><ul class="log tipq">${q.map((t,i)=>`<li><span class="mute small">#${i+1} · ${esc(fmtDate(String(t.at).slice(0,10)))} · ${esc(t.from || 'Anonymous')}</span><br>${esc(t.text)}
+      ${pass?`<div class="tipbtns"><button class="mini" data-tipmove="${esc(t.id)}" data-dir="-1" ${i===0?'disabled':''} aria-label="Move up">↑ Up</button><button class="mini" data-tipmove="${esc(t.id)}" data-dir="1" ${i===q.length-1?'disabled':''} aria-label="Move down">↓ Down</button>${i?`<button class="mini" data-tipmove="${esc(t.id)}" data-dir="top">Make next</button>`:''}<button class="mini" data-tipdel="${esc(t.id)}">Delete</button></div>`:''}</li>`).join('') || '<li class="mute">No tips waiting.</li>'}</ul>
+      <p class="mute small">The next Fake News story uses the top tip, unless a must-write story is due first: every trade, the draft, and a recap of each NFL game day within 4 stories of it ending. ${pass?'':'Unlock editing to reorder or delete tips.'}</p></div>`;
   } catch { return ''; }
 }
 
@@ -1505,6 +1507,16 @@ view.addEventListener('click', e=>{
   }
   if (b.dataset.edit){ openEditor({pid:b.dataset.edit, rid:b.dataset.rid}); return; }
   if (b.dataset.new){ openEditor({type:b.dataset.new, rid:b.dataset.rid}); return; }
+  if (b.dataset.tipmove){
+    const ids = INS_Q.slice(), i = ids.indexOf(b.dataset.tipmove); if (i < 0) return;
+    const [id] = ids.splice(i, 1), d = b.dataset.dir;
+    ids.splice(d === 'top' ? 0 : Math.max(0, Math.min(ids.length, i + +d)), 0, id);
+    view.querySelectorAll('[data-tipmove]').forEach(x=>x.disabled = true);
+    fetch(S.cfg.cap.appsScriptUrl, {method:'POST', headers:{'Content-Type':'text/plain'}, body:JSON.stringify({action:'insiderOrder', ids, pass:store.get('pass')})})
+      .then(r=>r.json()).then(r=>{ if (!r.ok) throw new Error(r.error === 'Unknown action' ? 'The Apps Script needs the latest code to reorder tips (paste it in and redeploy).' : r.error); render(); })
+      .catch(err=>{ alert(err.message); render(); });
+    return;
+  }
   if (b.dataset.tipdel){ if (!confirm('Delete this tip?')) return; b.disabled = true;
     fetch(S.cfg.cap.appsScriptUrl, {method:'POST', headers:{'Content-Type':'text/plain'}, body:JSON.stringify({action:'insiderDelete', id:b.dataset.tipdel, pass:store.get('pass')})})
       .then(r=>r.json()).then(r=>{ if (!r.ok) throw new Error(r.error); render(); }).catch(err=>{ alert(err.message); b.disabled = false; }); return; }
