@@ -863,7 +863,24 @@ function allTime(h){
 }
 
 let histTab = 'trophies', recCat = 'weeks';
-const HTABS = [['trophies','Trophies'],['standings','Standings'],['records','Records'],['startsit','Start/sit'],['more','Trades & drafts']];
+// Nickname catalog (data/nicknames.json, built with the history): filtered in place so the search box keeps focus.
+let NICKS = null, nickQ = '', nickOwner = '', nickTeam = '';
+const loadNicks = () => NICKS ??= fetch('data/nicknames.json', {cache:'no-cache'}).then(r=>r.ok ? r.json() : {nicknames:[]}).catch(()=>({nicknames:[]}));
+function drawNicks(){
+  const el = document.getElementById('nickList'); if (!el) return;
+  loadNicks().then(n=>{
+    const q = nickQ.trim().toLowerCase(), L = (n.nicknames || []).filter(x=>(!nickOwner || x.uid === nickOwner)
+      && (!nickTeam || (nickTeam === 'FA' ? (!x.team || x.team === 'FA') : x.team === nickTeam))
+      && (!q || [x.nick, x.name, oName(x.uid), x.team].join(' ').toLowerCase().includes(q)));
+    const yy = v => `'${String(v).slice(2)}`;
+    const span = x => x.current ? (x.first === x.last ? '' : `since ${yy(x.first)}`) : (x.first === x.last ? `${x.first} only` : `${yy(x.first)}–${yy(x.last)}`);
+    const row = x => `<li>${headshot(x.pid, x.pos)}<span class="tv"><b>“${esc(x.nick)}”</b><br><span class="small">${esc(x.name)} <span class="mute">${esc(x.pos)}${x.team && x.team !== 'FA' ? ' · ' + esc(x.team) : ''}</span> · ${oLink(x.uid)}${span(x) ? ` <span class="mute">· ${span(x)}</span>` : ''}${x.seen ? ` <span class="mute">· spotted ${new Date(x.seen + 'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric'})}</span>` : ''}</span></span></li>`;
+    const by = {}; for (const x of L) (by[x.first] ??= []).push(x);
+    el.innerHTML = `<p class="mute small">${L.length} nickname${L.length === 1 ? '' : 's'}</p>` + (L.length ? Object.keys(by).sort((a,b)=>b-a).map(y=>`<div class="card rec"><h3>First seen in ${y}</h3><ul class="travel nicks">${by[y].map(row).join('')}</ul></div>`).join('')
+      : '<p class="empty">No nicknames match.</p>');
+  });
+}
+const HTABS = [['trophies','Trophies'],['standings','Standings'],['records','Records'],['startsit','Start/sit'],['nicks','Nicknames'],['more','Trades & drafts']];
 async function vHistory(){
   const h = await loadHistory(), rows = allTime(h);
   const done = h.seasons.filter(s=>s.status==='complete').reverse();
@@ -885,6 +902,17 @@ async function vHistory(){
 
   if (histTab === 'records') o += recordsView(h);
   if (histTab === 'startsit') o += startSit(h);
+  if (histTab === 'nicks'){
+    const n = await loadNicks(), L = n.nicknames || [];
+    const owners = [...new Set(L.map(x=>x.uid))].map(u=>[u, oName(u)]).sort((a,b)=>a[1].localeCompare(b[1]));
+    const teams = [...new Set(L.map(x=>x.team).filter(t=>t && t !== 'FA'))].sort();
+    o += `<p class="mute small">Every nickname an owner has given a player in Sleeper, newest first. Search by nickname or player, or pick an owner or NFL team.</p>
+      <input id="nickQ" class="search" type="search" placeholder="Search: a nickname or a player" value="${esc(nickQ)}" aria-label="Search nicknames">
+      <div class="nickf"><select id="nickOwner" class="recsel" aria-label="Owner"><option value="">All owners</option>${owners.map(([u,nm])=>`<option value="${esc(u)}" ${u===nickOwner?'selected':''}>${esc(nm)}</option>`).join('')}</select>
+      <select id="nickTeam" class="recsel" aria-label="NFL team"><option value="">All NFL teams</option>${teams.map(t=>`<option ${t===nickTeam?'selected':''}>${esc(t)}</option>`).join('')}${L.some(x=>x.team==='FA'||!x.team)?`<option value="FA" ${nickTeam==='FA'?'selected':''}>Free agents and retired</option>`:''}</select></div>
+      <div id="nickList"></div>
+      <p class="mute small">Sleeper doesn't record when a nickname was set, so each one is dated by the first season it shows up on that owner's roster. New ones get the date they were first spotted. A nickname that's gone from Sleeper shows the seasons it was used. NFL teams are where each player is now.</p>`;
+  }
   if (histTab === 'more'){
     const recent = h.trades.slice(-3).reverse();
     o += `<h3>Recent trades</h3>` + recent.map(t=>tradeCard(h, t)).join('') + `<a class="card link" href="#trades">All ${h.trades.length} trades, with grades <span>›</span></a>`;
@@ -1618,6 +1646,7 @@ async function render(){
     const html = sp ? await sp[1]() : await routes[tab]();
     if ((location.hash.slice(1) || 'home') === h){ view.innerHTML = html; tipFix(view.querySelector('.tipq')); }
     if (h === 'news') drawNews();
+    if (h === 'history' && histTab === 'nicks') drawNicks();
   } catch(e) {
     view.innerHTML = `<p class="err">Couldn't load this: ${esc(e.message)}. Tap ↻ to try again.</p>`;
   }
@@ -1713,11 +1742,13 @@ view.addEventListener('click', e=>{ const li = e.target.closest('.wpl li[data-x]
   const P = JSON.parse(s.dataset.pts), t = +li.dataset.x, q = P.filter(p=>p[2] <= t).at(-1) || P[0];
   const box = s.getBoundingClientRect(); wpHover(s, box.left + q[0]/s.viewBox.baseVal.width*box.width + 0.01);
   s.scrollIntoView({block:'nearest', behavior:'smooth'}); });
-view.addEventListener('input', e=>{ if (e.target.id==='q'){ ruleQ = e.target.value; drawRules(); } if (e.target.id==='newsQ'){ newsQ = e.target.value; drawNews(); } });
+view.addEventListener('input', e=>{ if (e.target.id==='q'){ ruleQ = e.target.value; drawRules(); } if (e.target.id==='newsQ'){ newsQ = e.target.value; drawNews(); } if (e.target.id==='nickQ'){ nickQ = e.target.value; drawNicks(); } });
 view.addEventListener('change', e=>{ if (e.target.id==='recCat'){ recCat = e.target.value; render(); }
   if (e.target.id==='alTeam'){ $('#alAll').hidden = !allTeamsUid(e.target.value); }
   if (e.target.id==='alNews'){ $('#alNewsWho').hidden = !e.target.checked; }
   if (e.target.id==='newsMonth'){ newsMonth = e.target.value; drawNews(); }
+  if (e.target.id==='nickOwner'){ nickOwner = e.target.value; drawNicks(); }
+  if (e.target.id==='nickTeam'){ nickTeam = e.target.value; drawNicks(); }
   if (e.target.id==='seasonTeam'){ seasonTeam[e.target.dataset.year] = e.target.value; render(); }
   if (e.target.id==='poolTeam'){ poolTeam = +e.target.value; render(); }
   if (e.target.id==='muPick'){ wpMore = false; muTeam = +e.target.value; store.set('muTeam', muTeam); render(); }

@@ -254,6 +254,7 @@ function fromBoard(L, S, board, real, late, ordered, mk, uidOf, burst){
     sleeperRounds:0, numbered: out.filter(p => p.no).length, boardPicks: board.slots.length, picks: out};
 }
 
+const nicks = {};
 for (const L of chain){
   const S = +L.season, st = L.settings, id = L.league_id, poStart = st.playoff_week_start || 15;
   const [users, rosters, wb, lb] = await Promise.all([get(`/league/${id}/users`), get(`/league/${id}/rosters`),
@@ -266,6 +267,11 @@ for (const L of chain){
   const txs = (await pool(Array.from({length: 19}, (_, i) => i), 6, w => get(`/league/${id}/transactions/${w}`))).flat().filter(Boolean);
 
   const uidOf = Object.fromEntries(rosters.map(r => [r.roster_id, r.owner_id]));
+  // player nicknames owners set in Sleeper (roster metadata p_nick_<pid>), per season, for data/nicknames.json
+  for (const r of rosters) for (const [k, v] of Object.entries(r.metadata || {})){
+    const nick = String(v || '').trim(); if (!k.startsWith('p_nick_') || !nick || !r.owner_id) continue;
+    const pid = k.slice(7), e = nicks[`${r.owner_id}|${pid}|${nick}`] ??= {uid:r.owner_id, pid, nick, seasons:[]};
+    e.seasons.push(S); if (current) e.current = true; }
   for (const u of users){
     const o = owners[u.user_id] ??= {uid:u.user_id, seasons:{}};
     o.name = u.display_name; o.avatar = u.avatar || o.avatar || null;
@@ -601,4 +607,19 @@ const out = {generated:new Date().toISOString(), leagueId:cfg.leagueId, seasons,
   draftOrder:Object.fromEntries(Object.entries(ORDER).map(([S, o]) => [S, {r12:o.A.map(r => seasons.find(x => x.season === +S).teams.find(t => t.rid === r)?.uid), r3:o.C.map(r => seasons.find(x => x.season === +S).teams.find(t => t.rid === r)?.uid)}]))};
 fs.mkdirSync(path.join(ROOT, 'data'), {recursive:true});
 fs.writeFileSync(path.join(ROOT, 'data', 'history.json'), JSON.stringify(out));
+
+// Nickname catalog. Sleeper keeps no date for a nickname, so each one is dated by the seasons it shows up in, plus
+// `seen`: the day this build first found it (kept from the last file; null for those already there when tracking began).
+{
+  const file = path.join(ROOT, 'data', 'nicknames.json');
+  let prev = null; try { prev = JSON.parse(fs.readFileSync(file, 'utf8')); } catch {}
+  const seenBefore = Object.fromEntries((prev?.nicknames || []).map(x => [`${x.uid}|${x.pid}|${x.nick}`, x.seen ?? null]));
+  const today = new Date().toISOString().slice(0, 10);
+  const list = Object.entries(nicks).map(([k, e]) => { const p = P(e.pid);
+    return {nick:e.nick, pid:e.pid, name:p.name, pos:p.pos, team:p.team || '', uid:e.uid, first:Math.min(...e.seasons), last:Math.max(...e.seasons),
+      current:!!e.current, seen: prev ? (k in seenBefore ? seenBefore[k] : today) : null}; })
+    .sort((a, b) => b.first - a.first || (b.seen || '').localeCompare(a.seen || '') || a.name.localeCompare(b.name) || a.nick.localeCompare(b.nick));
+  fs.writeFileSync(file, JSON.stringify({generated:new Date().toISOString(), since:prev?.since || today, nicknames:list}, null, 0).replace(/\},\{/g, '},\n{'));
+  console.log(`nicknames.json: ${list.length} nicknames`);
+}
 console.log(`history.json: ${seasons.length} seasons, ${games.length} games, ${trades.length} trades, ${drafts.reduce((n, d) => n + d.picks.length, 0)} draft picks, ${(JSON.stringify(out).length / 1024).toFixed(0)} KB`);
