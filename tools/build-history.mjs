@@ -49,6 +49,8 @@ const owners = {}, seasons = [], games = [], weekly = {}, rosterAt = {}, trades 
 const held = {};
 // every waiver claim with a bid, won or lost: for the FAAB and claim-war records
 const claims = [];
+// every cut an owner made (free agent and waiver drops; commissioner moves, like the season's roster setup, don't count)
+const cuts = [];
 const hold = (pid, uid, when) => { if (!pid || !uid || pid === '0') return; const h = held[pid] ??= {}; if (h[uid] == null || when < h[uid]) h[uid] = when; };
 const NOW_SEASON = +chain.at(-1).season;
 
@@ -276,6 +278,8 @@ for (const L of chain){
   // games, median games, start/sit
   mups.forEach((list, i) => { for (const m of list || []) for (const pid of m.players || []) hold(pid, uidOf[m.roster_id], S * 100 + i + 1); });
   for (const t of txs) if (t.status === 'complete') for (const [pid, rid] of Object.entries(t.adds || {})) hold(pid, uidOf[rid], S * 100 + (t.leg || 0) + (t.created || 0) / 1e15);
+  for (const t of txs) if ((t.type === 'waiver' || t.type === 'free_agent') && t.status === 'complete')
+    for (const [pid, rid] of Object.entries(t.drops || {})) cuts.push({season:S, week:t.leg || 0, pid, uid:uidOf[rid]});
   for (const t of txs) if (t.type === 'waiver' && (t.status === 'complete' || t.status === 'failed'))
     for (const [pid, rid] of Object.entries(t.adds || {})) claims.push({season:S, week:t.leg || 0, run:t.status_updated || t.created || 0, pid,
       uid:uidOf[rid], bid:t.settings?.waiver_bid || 0, won:t.status === 'complete'});
@@ -538,12 +542,20 @@ function records(){
   const card = g => ({pid:g.pid, name:P(g.pid).name, pos:P(g.pid).pos, season:g.season, week:g.week,
     bids:g.bids.slice().sort((a, b) => b.won - a.won || b.bid - a.bid)});
   // the biggest winning bids, with who else bid; the most owners claiming one player at once
+  // most-cut players by position: how many times owners dropped him, and who did it
+  const cutBy = {};
+  for (const c of cuts){ const x = cutBy[c.pid] ??= {pid:c.pid, name:P(c.pid).name, pos:P(c.pid).pos, count:0, by:{}, first:c.season, last:c.season};
+    x.count++; if (c.uid) x.by[c.uid] = (x.by[c.uid] || 0) + 1; x.first = Math.min(x.first, c.season); x.last = Math.max(x.last, c.season); }
+  const mostCut = {};
+  for (const pos of ['QB','RB','WR','TE','K','DEF']) mostCut[pos] = top3(Object.values(cutBy).filter(x => x.pos === pos)
+    .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name)), 'count')
+    .map(x => ({...x, by:Object.entries(x.by).sort((a, b) => b[1] - a[1]).map(([uid, n]) => ({uid, n}))}));
   const faabTop = top3(Object.values(wars).flatMap(g => g.bids.filter(b => b.won && b.bid > 0).map(b => ({...card(g), bid:b.bid, uid:b.uid})))
     .sort((a, b) => b.bid - a.bid || a.season - b.season || a.week - b.week), 'bid');
   const claimWars = top3(Object.values(wars).filter(g => g.bids.length > 1).map(g => ({...card(g), count:g.bids.length}))
     .sort((a, b) => b.count - a.count || a.season - b.season || a.week - b.week), 'count');
   return {
-    weekHigh:top(weeks, 1), weekLow:top(weeks, -1), winStreak, activeStreak, journeymen, faabTop, claimWars,
+    weekHigh:top(weeks, 1), weekLow:top(weeks, -1), winStreak, activeStreak, journeymen, faabTop, claimWars, mostCut,
     posHigh:byPos(starts, 1), posLow:byPos(starts, -1), benchHigh:byPos(bench, 1),
     playerSeason:byPos(kept, 1),
     mostPF:seasonTop('pf', 1), fewestPF:seasonTop('pf', -1), mostPA:seasonTop('pa', 1), fewestPA:seasonTop('pa', -1),

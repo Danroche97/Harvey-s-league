@@ -928,7 +928,7 @@ async function vSeason(year){
 }
 
 // Records: top 3s, built by tools/build-history.mjs. A {pts, count} entry is a score many shared (usually 0).
-const REC_CATS = [['weeks','Team weeks'],['seasons','Seasons'],['best','Best starts by position'],['worst','Worst starts by position'],['bench','Wasted on the bench'],['pseason','Best player seasons'],['streaks','Longest win streaks'],['travel','Most-traveled players'],['waivers','Waiver wars']];
+const REC_CATS = [['weeks','Team weeks'],['seasons','Seasons'],['best','Best starts by position'],['worst','Worst starts by position'],['bench','Wasted on the bench'],['pseason','Best player seasons'],['streaks','Longest win streaks'],['travel','Most-traveled players'],['cuts','Most-cut players'],['waivers','Waiver wars']];
 function recordsView(h){
   const R = h.records;
   if (!R) return '<p class="empty">Records will show after the next history update.</p>';
@@ -964,6 +964,16 @@ function recordsView(h){
       <span class="tv"><b>${esc(x.name)}</b> <span class="mute small">${esc(x.pos)}</span><br><span class="small">${x.owners.map(w=>`${esc(oName(w.uid))} <span class="mute">'${String(w.season).slice(2)}</span>`).join(' → ')}</span></span>
       <span class="tn"><b>${x.count}</b><span class="mute small">teams</span></span></li>`).join('')}</ul>` : '<p class="mute small">None yet.</p>'}</div>
       <p class="mute small">Different owners a player has belonged to: drafted, traded for, picked up, or on the roster in a played week. The arrow order is when he first joined each one, with the season. QBs, RBs, WRs and TEs only, since kickers and defenses get streamed. Ties for third are all shown.</p>`;
+  }
+  if (recCat === 'cuts'){
+    const M = R.mostCut || {};
+    const span = x => x.first === x.last ? `'${String(x.first).slice(2)}` : `'${String(x.first).slice(2)}–'${String(x.last).slice(2)}`;
+    const card = pos => { const L = M[pos] || [];
+      return `<div class="card rec"><h3>${pos}</h3>${L.length ? `<ul class="travel">${L.map(x => `<li>${headshot(x.pid, x.pos)}
+        <span class="tv"><b>${esc(x.name)}</b> <span class="mute small">${span(x)}</span><br><span class="small">${x.by.map(b => `${esc(oName(b.uid))}${b.n > 1 ? ` <span class="mute">×${b.n}</span>` : ''}`).join(' · ')}</span></span>
+        <span class="tn"><b>${x.count}</b><span class="mute small">cuts</span></span></li>`).join('')}</ul>` : '<p class="mute small">None yet.</p>'}</div>`; };
+    return o + '<p class="mute small">The players owners have dropped the most, by position, and who dropped them.</p>' + POS.map(card).join('')
+      + '<p class="mute small">Every free-agent and waiver drop since 2021. Commissioner moves, like the roster setup before each season, don\'t count. Ties for third are all shown.</p>';
   }
   if (recCat === 'waivers'){
     const wk = x => `Wk ${x.week} '${String(x.season).slice(2)}`;
