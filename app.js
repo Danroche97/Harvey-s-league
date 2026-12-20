@@ -928,7 +928,7 @@ async function vSeason(year){
 }
 
 // Records: top 3s, built by tools/build-history.mjs. A {pts, count} entry is a score many shared (usually 0).
-const REC_CATS = [['weeks','Team weeks'],['seasons','Seasons'],['best','Best starts by position'],['worst','Worst starts by position'],['bench','Wasted on the bench'],['pseason','Best player seasons'],['streaks','Longest win streaks'],['travel','Most-traveled players'],['cuts','Most-cut players'],['waivers','Waiver wars']];
+const REC_CATS = [['weeks','Team weeks'],['seasons','Seasons'],['best','Best starts by position'],['worst','Worst starts by position'],['bench','Wasted on the bench'],['pseason','Best player seasons'],['streaks','Longest win streaks'],['travel','Most-traveled players'],['cuts','Most-cut players'],['ages','Oldest and youngest starters'],['waivers','Waiver wars']];
 function recordsView(h){
   const R = h.records;
   if (!R) return '<p class="empty">Records will show after the next history update.</p>';
@@ -964,6 +964,15 @@ function recordsView(h){
       <span class="tv"><b>${esc(x.name)}</b> <span class="mute small">${esc(x.pos)}</span><br><span class="small">${x.owners.map(w=>`${esc(oName(w.uid))} <span class="mute">'${String(w.season).slice(2)}</span>`).join(' → ')}</span></span>
       <span class="tn"><b>${x.count}</b><span class="mute small">teams</span></span></li>`).join('')}</ul>` : '<p class="mute small">None yet.</p>'}</div>
       <p class="mute small">Different owners a player has belonged to: drafted, traded for, picked up, or on the roster in a played week. The arrow order is when he first joined each one, with the season. QBs, RBs, WRs and TEs only, since kickers and defenses get streamed. Ties for third are all shown.</p>`;
+  }
+  if (recCat === 'ages'){
+    const age = x => `${x.years} yrs${x.extra ? `, ${x.extra} day${x.extra === 1 ? '' : 's'}` : ''}`;
+    const card = (title, L) => `<div class="card rec"><h3>${title}</h3>${L?.length ? `<ul class="travel">${L.map(x => `<li>${headshot(x.pid, x.pos)}
+      <span class="tv"><b>${esc(x.name)}</b><br><span class="small">${oLink(x.uid)} <span class="mute">· ${when(x)}</span></span></span>
+      <span class="tn"><b>${x.years}</b><span class="mute small" style="white-space:nowrap">${x.extra ? `+${x.extra} d` : 'yrs'}</span></span></li>`).join('')}</ul>` : '<p class="mute small">None yet.</p>'}</div>`;
+    return o + '<p class="mute small">The oldest and youngest players to start a game in this league, by position: each player\'s oldest (or youngest) start, for the owner who started him.</p>'
+      + ['QB','RB','WR','TE','K'].map(p => card(`Oldest ${p}`, (R.oldest||{})[p]) + card(`Youngest ${p}`, (R.youngest||{})[p])).join('')
+      + '<p class="mute small">Age on the Sunday of that NFL week, so it can be off by a few days for a Thursday or Monday game. The big number is years, plus days past that birthday. Regular season and playoffs. Defenses don\'t have ages, so they\'re left out.</p>';
   }
   if (recCat === 'cuts'){
     const M = R.mostCut || {};
