@@ -340,8 +340,11 @@ async function drawInsider(){
   store.set('insiderChat', chat);
   el.innerHTML = chat.map((m,i)=>`<div class="bub ${m.who==='me'?'me':'ins'}${m.err?' err':''}${m.warn?' warn':''}">${m.story?`<a href="#story-${esc(m.story)}">${esc(m.text)} ›</a>`:esc(m.text)}
     ${m.warn && i===chat.length-1 ? `<button type="button" class="mini" id="insAnyway">Send it anyway</button>` : ''}
+    ${m.ask && i===chat.length-1 && store.get('insDraft') ? `<button type="button" class="mini" id="insAsIs">File it as is</button>` : ''}
     <span class="when">${newsDate(m.at)}</span></div>`).join('');
   el.scrollTop = el.scrollHeight;
+  const box = $('#insText'), draft = store.get('insDraft');
+  if (box){ box.placeholder = draft ? 'Add the details…' : 'Feed the insider a storyline…'; box.maxLength = 500 - (draft ? draft.length + 1 : 0); }
 }
 async function vInsider(){
   const back = '<a class="back" href="#home">‹ Home</a>';
@@ -352,22 +355,51 @@ async function vInsider(){
     <div id="insChat" class="chat" aria-live="polite"></div>
     ${ready ? `<form id="insForm" class="insform">
       <select id="insFrom" class="recsel" aria-label="Who's the source?"><option value="">Who's talking?</option>${owners.map(([uid,n])=>`<option value="${esc(uid)}"${uid===from?' selected':''}>${esc(n)}</option>`).join('')}<option value="anon"${from==='anon'?' selected':''}>Anonymous source</option></select>
-      <div class="insrow"><textarea id="insText" rows="2" maxlength="500" placeholder="Feed the insider a storyline…" required></textarea><button class="btn" id="insSend">Send</button></div></form>`
+      <div class="insrow"><textarea id="insText" rows="2" maxlength="${500 - (store.get('insDraft') ? store.get('insDraft').length + 1 : 0)}" placeholder="${store.get('insDraft') ? 'Add the details…' : 'Feed the insider a storyline…'}"></textarea><button class="btn" id="insSend">Send</button></div></form>`
     : `<p class="mute small">The insider's line isn't connected yet: the commish still has to finish setting up the app's Google Apps Script.</p>`}</div>
     <p class="mute small">Keep it to fantasy football: trades, lineups, benchings, injuries' made-up causes, owners' front-office antics. Swearing's fine. No sex stuff, no crimes, drugs or violence for real people, and nothing about anyone's real job, family or love life: the insider warns you if a tip looks like it'll be skipped. The writer picks what runs. Pick "Anonymous source" and your name isn't sent at all.</p>`;
 }
-async function sendTip(anyway){
-  const text = $('#insText').value.trim(), from = $('#insFrom').value;
+// A tip under 8 words ("Miller got fleeced") is a headline, not a story: the insider asks for more first.
+// The short tip waits in 'insDraft'; the next message is added to it and both are filed as one tip.
+const INS_SHORT = 8;
+const insWords = t => t.split(/\s+/).filter(Boolean).length;
+function insiderAsk(text){
+  const t = text.toLowerCase();
+  const owners = Object.values(S.cfg.cap?.owners||{}).map(o=>o.tab).filter(Boolean);
+  const who = owners.find(n => new RegExp('\\b'+n.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b').test(t));
+  let q;
+  if (/trade|deal|fleece|offer|veto|swindl|robbed|ripped off/.test(t)) q = `Fleeced how?${who ? ` Who did ${who} deal with,` : ' Who was on the other end,'} and who walked away with what? Players, picks, the whole crime scene. Satirically speaking.`;
+  else if (/\b(cut|drop|dropped|waiver|waivers|signed|pickup|picked up|faab)\b/.test(t)) q = 'Which player, and why does it matter? Was it a panic move, a bidding war, a grudge?';
+  else if (/bench|start|lineup/.test(t)) q = 'Who sat, who started, and how bad did it go?';
+  else if (who) q = `${who}, huh? I need more than that. What did ${who} do, when, and who else is mixed up in it?`;
+  else q = "That's a headline, not a story. Give me the who, the what and the dirt.";
+  return `🕵️ ${q} Reply and I'll file it all together, or file it as is.`;
+}
+async function sendTip(anyway, asIs){
+  const box = $('#insText'), typed = asIs ? '' : box.value.trim(), from = $('#insFrom').value;
   if (!from){ alert("Pick who's talking (or Anonymous source)."); return; }
-  if (text.length < 10){ alert('Give the insider a little more than that.'); return; }
+  const draft = store.get('insDraft') || '';
+  if (!asIs && !draft && typed.length < 10){ alert('Give the insider a little more than that.'); return; }
+  if (!asIs && draft && !typed){ alert('Add the details, or tap "File it as is".'); return; }
   store.set('insiderFrom', from);
+  const text = draft ? (typed ? `${draft}\n${typed}` : draft) : typed;
   const chat = insChat(), risk = anyway ? [] : insRisk(text);
   if (risk.length){                                   // keep the text in the box so they can reword it
     chat.push({who:'ins', warn:true, at:new Date().toISOString(), text:`🕵️ Heads up: my editor will probably spike this one. It looks like it's about ${risk.join(' and ')}, and Fake News stays out of that. Tweak it and send again, or send it as is and take your chances.`});
     store.set('insiderChat', chat); drawInsider(); return;
   }
-  chat.push({who:'me', text, at:new Date().toISOString()}); store.set('insiderChat', chat);
-  $('#insText').value = ''; $('#insSend').disabled = true; drawInsider();
+  if (!draft && !asIs && insWords(text) < INS_SHORT){   // too thin: ask for more before filing
+    chat.push({who:'me', text, at:new Date().toISOString()});
+    chat.push({who:'ins', ask:true, text:insiderAsk(text), at:new Date().toISOString()});
+    store.set('insDraft', text); store.set('insiderChat', chat); box.value = ''; drawInsider(); return;
+  }
+  if (text.length > 500){ alert(`That's ${text.length - 500} characters too long (500 max, counting the first part).`); return; }
+  // the bubble that gets the tip's id, so the chat can say when it ran: the new message, or the short tip it adds to
+  let tagged = null;
+  if (typed) chat.push(tagged = {who:'me', text:typed, at:new Date().toISOString()});
+  else tagged = chat.slice().reverse().find(m=>m.who==='me' && m.text===draft && !m.tipId) || null;
+  store.set('insDraft', null); store.set('insiderChat', chat);
+  box.value = ''; $('#insSend').disabled = true; drawInsider();
   const name = from === 'anon' ? null : S.cfg.cap?.owners?.[from]?.tab || null;
   let reply;
   try {
@@ -376,7 +408,7 @@ async function sendTip(anyway){
     const used = new Set(((await loadNews()).stories||[]).map(s=>s.tip?.id).filter(Boolean));
     const ahead = await fetch(S.cfg.cap.appsScriptUrl + '?insider=queue').then(r=>r.json()).then(j=>(j.tips||[]).filter(t=>!used.has(t.id))).catch(()=>null);
     const pos = Math.max(1, ahead ? (ahead.findIndex(t=>t.id===r.id) + 1 || ahead.length) : r.queued);
-    chat.at(-1).tipId = r.id;
+    if (tagged) tagged.tipId = r.id;
     reply = [{who:'ins', text:insiderReply(text)}, {who:'ins', text:`Filed. You're #${pos} in the queue. A story drops every 6 hours, and I'll tell you here when yours runs.`}];
   } catch(err){ reply = [{who:'ins', err:true, text:`Couldn't file that one: ${err.message}. Try again in a bit.`}]; }
   await new Promise(r=>setTimeout(r, 700));
@@ -1580,6 +1612,7 @@ view.addEventListener('pointerover', useShow); view.addEventListener('pointerdow
 view.addEventListener('click', e=>{
   const b = e.target.closest('button'); if (!b) return;
   if (b.id==='insAnyway'){ sendTip(true); return; }
+  if (b.id==='insAsIs'){ sendTip(false, true); return; }
   if (b.id==='noCount'){ store.set('noCount', !store.get('noCount')); render(); return; }
   if (b.id==='prev' || b.id==='next'){
     S.week = Math.max(1, Math.min(lastWeek(), S.week + (b.id==='next'?1:-1))); render();
