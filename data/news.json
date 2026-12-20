@@ -3,6 +3,34 @@
  "skippedTips": [],
  "stories": [
   {
+   "id": "2026-12-20-bake-mas-intervention",
+   "written": "2026-12-20T02:43:52Z",
+   "kind": "Investigation",
+   "title": "League Stages Bake-Mas Intervention for DS; Cookie Tin Seized, Snickerdoodles Found Hidden Inside the Playbook",
+   "dek": "\"I can quit whenever I want,\" says the 5-23 owner, brushing crumbs off a lineup card.",
+   "body": [
+    "Nine owners of Harvey's League gathered in a rented hotel conference room Saturday to confront DS about what one attendee called \"the cookie situation.\" It began in early December, when a holiday tin stamped BAKE-MAS arrived at the Drake's Mayo Bowl facility. DS swears the cookies came straight from the Maye household. Nobody has been able to confirm that. The tin had no return address, only a powdered-sugar thumbprint.",
+    "Each owner read a prepared letter. \"You started Mike Gesicki at superflex in Week 14,\" Miller read, voice cracking. \"I believe the frosting made that call, not you.\" Alec's letter was written by The Model 5.1 and ran 41 pages, the last 30 of which were a recipe. Alec has asked that the recipe not be shared, citing \"safety concerns.\"",
+    "Front office staff describe a team in freefall: game film replaced by a looping video of an oven timer, the waiver wire searched only for players with \"cookie-adjacent\" names, and a depth chart listing gingerbread men at three positions. The Mayo Bowl scored 111.8 points in Week 14, losing to Alec's 173.77, and sits at 5-23.",
+    "Optimism for recovery is low. Midway through the intervention DS stepped out to \"take a call\" and was found 20 minutes later on the team bus, eating snickerdoodles out of a hollowed-out playbook. \"I can quit whenever I want,\" DS told reporters. \"I just don't want to until the Toilet Bowl's over. These are performance cookies.\"",
+    "The league office has ruled that the cookies are not a banned substance, but has asked DS to stop entering them as a flex option on Sleeper."
+   ],
+   "tags": [
+    "DS",
+    "Miller",
+    "Alec",
+    "Drake Maye",
+    "Mike Gesicki"
+   ],
+   "basis": "The cookies and the intervention are made up from an Insider tip. True parts: DS started Mike Gesicki at superflex in Week 14, lost to Alec 173.77 to 111.8, and is 5-23.",
+   "tip": {
+    "id": "t9b9dd5d7",
+    "from": null
+   },
+   "by": "claude-code",
+   "art": "data/news-img/2026-12-20-bake-mas-intervention.jpg"
+  },
+  {
    "id": "2026-12-20-purdy-kicker-interview",
    "written": "2026-12-20T01:06:37Z",
    "kind": "Front office",
