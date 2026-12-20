@@ -928,7 +928,7 @@ async function vSeason(year){
 }
 
 // Records: top 3s, built by tools/build-history.mjs. A {pts, count} entry is a score many shared (usually 0).
-const REC_CATS = [['weeks','Team weeks'],['seasons','Seasons'],['best','Best starts by position'],['worst','Worst starts by position'],['bench','Wasted on the bench'],['pseason','Best player seasons'],['streaks','Longest win streaks'],['travel','Most-traveled players']];
+const REC_CATS = [['weeks','Team weeks'],['seasons','Seasons'],['best','Best starts by position'],['worst','Worst starts by position'],['bench','Wasted on the bench'],['pseason','Best player seasons'],['streaks','Longest win streaks'],['travel','Most-traveled players'],['waivers','Waiver wars']];
 function recordsView(h){
   const R = h.records;
   if (!R) return '<p class="empty">Records will show after the next history update.</p>';
@@ -964,6 +964,24 @@ function recordsView(h){
       <span class="tv"><b>${esc(x.name)}</b> <span class="mute small">${esc(x.pos)}</span><br><span class="small">${x.owners.map(w=>`${esc(oName(w.uid))} <span class="mute">'${String(w.season).slice(2)}</span>`).join(' → ')}</span></span>
       <span class="tn"><b>${x.count}</b><span class="mute small">teams</span></span></li>`).join('')}</ul>` : '<p class="mute small">None yet.</p>'}</div>
       <p class="mute small">Different owners a player has belonged to: drafted, traded for, picked up, or on the roster in a played week. The arrow order is when he first joined each one, with the season. QBs, RBs, WRs and TEs only, since kickers and defenses get streamed. Ties for third are all shown.</p>`;
+  }
+  if (recCat === 'waivers'){
+    const wk = x => `Wk ${x.week} '${String(x.season).slice(2)}`;
+    const money = v => '$' + v;
+    // bids only mean something in FAAB seasons; before FAAB (2021-2024) every claim shows $0, so hide the amounts
+    const faab = x => x.bids.some(b => b.bid > 0);
+    const others = (x, lead) => { const rest = x.bids.filter(b => !b.won);
+      return rest.length ? `<br><span class="small mute">${lead} ${rest.map(b => `${esc(oName(b.uid))}${faab(x) ? ' ' + money(b.bid) : ''}`).join(' · ')}</span>` : ''; };
+    const winner = x => x.bids.find(b => b.won);
+    const list = (items, big, unit, line) => items.length ? `<ul class="travel">${items.map(x => `<li>${headshot(x.pid, x.pos)}
+      <span class="tv"><b>${esc(x.name)}</b> <span class="mute small">${esc(x.pos)} · ${wk(x)}</span><br><span class="small">${line(x)}</span></span>
+      <span class="tn"><b>${big(x)}</b><span class="mute small">${unit}</span></span></li>`).join('')}</ul>` : '<p class="mute small">None yet.</p>';
+    const F = R.faabTop || [], C = R.claimWars || [];
+    return o + `<div class="card rec"><h3>Biggest FAAB bids</h3>${list(F, x => money(x.bid), 'FAAB',
+        x => `Won by ${oLink(x.uid)}` + others(x, 'Outbid:'))}</div>
+      <div class="card rec"><h3>Most claims on one player</h3>${list(C, x => x.count, 'claims',
+        x => { const w = winner(x); return (w ? `Won by ${oLink(w.uid)}${faab(x) ? ' for ' + money(w.bid) : ''}` : 'Nobody got him') + others(x, 'Also claimed:'); })}</div>
+      <p class="mute small">From Sleeper's waiver claims, won or lost. Claims on the same player in the same waiver run count as one bidding war. FAAB started in 2025, with a $1,000 budget a season; before that, waivers went by priority, so older claims have no bids. Ties for third are all shown.</p>`;
   }
   if (recCat === 'streaks'){
     const wk = x => `Wk ${x.week} '${String(x.season).slice(2)}`;
