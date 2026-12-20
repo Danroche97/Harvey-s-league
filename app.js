@@ -928,7 +928,7 @@ async function vSeason(year){
 }
 
 // Records: top 3s, built by tools/build-history.mjs. A {pts, count} entry is a score many shared (usually 0).
-const REC_CATS = [['weeks','Team weeks'],['seasons','Seasons'],['best','Best starts by position'],['worst','Worst starts by position'],['bench','Wasted on the bench'],['pseason','Best player seasons'],['streaks','Longest win streaks'],['travel','Most-traveled players'],['starts','Most starts'],['cuts','Most-cut players'],['ages','Oldest and youngest starters'],['waivers','Waiver wars']];
+const REC_CATS = [['weeks','Team weeks'],['seasons','Seasons'],['best','Best starts by position'],['worst','Worst starts by position'],['bench','Wasted on the bench'],['pseason','Best player seasons'],['streaks','Longest win streaks'],['travel','Most-traveled players'],['starts','Most starts'],['careerpts','Most career points'],['cuts','Most-cut players'],['ages','Oldest and youngest starters'],['waivers','Waiver wars']];
 function recordsView(h){
   const R = h.records;
   if (!R) return '<p class="empty">Records will show after the next history update.</p>';
@@ -984,6 +984,18 @@ function recordsView(h){
         <span class="tn"><b>${x.count}</b><span class="mute small">starts</span></span></li>`).join('')}</ul>` : '<p class="mute small">None yet.</p>'}</div>`; };
     return o + '<p class="mute small">The players started the most weeks in this league, by position, and which owners started him.</p>' + POS.map(card).join('')
       + '<p class="mute small">Every week since 2021 that a player was in a starting spot, on any team: regular season and playoffs, the Toilet Bowl included. Ties for third are all shown.</p>';
+  }
+  if (recCat === 'careerpts'){
+    const M = R.mostPoints || {};
+    const span = x => x.first === x.last ? `'${String(x.first).slice(2)}` : `'${String(x.first).slice(2)}–'${String(x.last).slice(2)}`;
+    const n1 = v => Number(v).toLocaleString(undefined, {maximumFractionDigits:1});
+    const who = by => by.slice(0, 3).map(b => `${esc(oName(b.uid))} <span class="mute">${Math.round(b.pts).toLocaleString()}</span>`).join(' · ') + (by.length > 3 ? ` <span class="mute">+${by.length - 3} more</span>` : '');
+    const card = pos => { const L = M[pos] || [];
+      return `<div class="card rec"><h3>${pos}</h3>${L.length ? `<ul class="travel">${L.map(x => `<li>${headshot(x.pid, x.pos)}
+        <span class="tv"><b>${esc(x.name)}</b> <span class="mute small">${span(x)}</span><br><span class="small">${who(x.by)}</span></span>
+        <span class="tn"><b>${n1(x.pts)}</b><span class="mute small">pts</span></span></li>`).join('')}</ul>` : '<p class="mute small">None yet.</p>'}</div>`; };
+    return o + '<p class="mute small">The most fantasy points scored in this league by position, counting only weeks a player was in a starting spot, and which owners got them (rounded).</p>' + POS.map(card).join('')
+      + '<p class="mute small">Points on the bench don\'t count. Every week since 2021 on any team: regular season and playoffs, the Toilet Bowl included. Ties for third are all shown.</p>';
   }
   if (recCat === 'cuts'){
     const M = R.mostCut || {};

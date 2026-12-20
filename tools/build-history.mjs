@@ -553,11 +553,16 @@ function records(){
   // most starts by position: every week a player sat in a starting spot (regular season and playoffs), and who started him
   const startBy = {};
   for (const x of starts){ const a = startBy[x.pid] ??= {pid:x.pid, name:x.name, pos:x.pos, count:0, by:{}, first:x.season, last:x.season};
-    a.count++; a.by[x.uid] = (a.by[x.uid] || 0) + 1; a.first = Math.min(a.first, x.season); a.last = Math.max(a.last, x.season); }
+    a.count++; a.pts = (a.pts || 0) + x.pts; a.by[x.uid] = (a.by[x.uid] || 0) + 1; a.pb ??= {}; a.pb[x.uid] = (a.pb[x.uid] || 0) + x.pts; a.first = Math.min(a.first, x.season); a.last = Math.max(a.last, x.season); }
+  // most career points by position, counting only points scored in a starting spot, and which owners got them
+  const mostPoints = {};
+  for (const pos of POS) mostPoints[pos] = top3(Object.values(startBy).filter(x => x.pos === pos).map(x => ({...x, pts:r2(x.pts)}))
+    .sort((a, b) => b.pts - a.pts || a.name.localeCompare(b.name)), 'pts')
+    .map(({by, pb, ...x}) => ({...x, by:Object.entries(pb).sort((a, b) => b[1] - a[1]).map(([uid, v]) => ({uid, pts:r2(v), n:by[uid]}))}));
   const mostStarts = {};
   for (const pos of POS) mostStarts[pos] = top3(Object.values(startBy).filter(x => x.pos === pos)
     .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name)), 'count')
-    .map(x => ({...x, by:Object.entries(x.by).sort((a, b) => b[1] - a[1]).map(([uid, n]) => ({uid, n}))}));
+    .map(({pb, ...x}) => ({...x, pts:r2(x.pts), by:Object.entries(x.by).sort((a, b) => b[1] - a[1]).map(([uid, n]) => ({uid, n}))}));
   // oldest and youngest starters by position (no defenses: they have no age). A start is dated by its NFL
   // week's Sunday: week 1 is the Sunday after Labor Day (the first Monday in September), then a week apart.
   const weekSunday = (season, week) => { const d = new Date(Date.UTC(season, 8, 1)); d.setUTCDate(1 + (8 - d.getUTCDay()) % 7);
@@ -584,7 +589,7 @@ function records(){
   const claimWars = top3(Object.values(wars).filter(g => g.bids.length > 1).map(g => ({...card(g), count:g.bids.length}))
     .sort((a, b) => b.count - a.count || a.season - b.season || a.week - b.week), 'count');
   return {
-    weekHigh:top(weeks, 1), weekLow:top(weeks, -1), winStreak, activeStreak, journeymen, faabTop, claimWars, mostCut, mostStarts, oldest, youngest,
+    weekHigh:top(weeks, 1), weekLow:top(weeks, -1), winStreak, activeStreak, journeymen, faabTop, claimWars, mostCut, mostStarts, mostPoints, oldest, youngest,
     posHigh:byPos(starts, 1), posLow:byPos(starts, -1), benchHigh:byPos(bench, 1),
     playerSeason:byPos(kept, 1),
     mostPF:seasonTop('pf', 1), fewestPF:seasonTop('pf', -1), mostPA:seasonTop('pa', 1), fewestPA:seasonTop('pa', -1),
