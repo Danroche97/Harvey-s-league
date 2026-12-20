@@ -3,7 +3,42 @@
  "skippedTips": [],
  "stories": [
   {
+   "id": "2026-12-20-allen-it-was-personal",
+   "written": "2026-12-20T08:39:09Z",
+   "manual": true,
+   "kind": "Press conference",
+   "title": "Josh Allen Calls Toilet Bowl Rout of DS \"Personal,\" Unveils the Jar of Mayonnaise He Says He Was Traded For",
+   "dek": "Allen hung 32.54 on Saturday night against the man who traded him away in 2023, then thanked his own receiver for scoring all of DS's points.",
+   "body": [
+    "Josh Allen walked into his postgame press conference Saturday night carrying a single jar of mayonnaise, set it on the podium and stared at it for a full minute before speaking. \"It was personal,\" he said. \"Every snap tonight, I was thinking about this jar. This is what DS thought I was worth. This, and a fistful of scratch-offs that didn't hit.\"",
+    "For the record, the real price in the summer of 2023 was Deshaun Watson, Trevor Lawrence, Chris Olave and two first-round picks. Allen does not accept the record. \"Condiments and lottery tickets,\" he repeated, peeling a losing scratch-off from the lid. \"I've had them framed. One for every touchdown.\" Allen then scored 32.54 points against Chicago for Shelly's Running Up That Hill, who happen to be playing DS's Drake's Mayo Bowl in the first round of the Toilet Bowl.",
+    "Asked about Shelly, who has listed him in Sleeper as \"Midlen\" since 2023, Allen grew quiet. \"We're working through it. You don't call a guy Midlen and then start him 59 times. That's a mixed message.\" A Running Up That Hill spokesperson said the nickname is \"a term of endearment that will be reviewed after the season.\"",
+    "Allen saved his warmest words for teammate Khalil Shakir, whose 25 points against him on Saturday night make up all 25.00 of Drake's Mayo Bowl's score so far. \"Khalil carried DS's entire franchise on his back tonight and still had to watch me win,\" Allen said. \"That's love. That's family. DS, if you're listening: you can have him. I'll keep the mayo.\" Running Up That Hill leads 68.34 to 25.00, with Sunday's games still to play.",
+    "League office sources confirm the jar will be displayed in Buffalo's trophy case next to the team's four Super Bowl losses \"for perspective.\" DS has not commented, but a Mayo Bowl intern was seen leaving the building with a sandwich."
+   ],
+   "tags": [
+    "DS",
+    "Shelly",
+    "Josh Allen",
+    "Khalil Shakir"
+   ],
+   "basis": "DS traded Josh Allen away on July 31, 2023 for Deshaun Watson, Trevor Lawrence, Chris Olave and two first-round picks. On Saturday night Allen scored 32.54 for Shelly against Chicago in the Toilet Bowl's first round against DS, whose 25.00 so far all came from Khalil Shakir; Shelly's Sleeper nickname for Allen is \"Midlen\" and Shelly has started him 59 times.",
+   "photo": {
+    "pid": "4984",
+    "espn": "3918298",
+    "team": "BUF",
+    "name": "Josh Allen"
+   },
+   "tip": {
+    "id": "tff819f8b",
+    "from": null
+   },
+   "by": "claude-code",
+   "art": "data/news-img/2026-12-20-allen-it-was-personal.jpg"
+  },
+  {
    "id": "2026-12-20-trench-coat-mittens",
+   "manual": true,
    "written": "2026-12-20T04:14:44Z",
    "kind": "Locker room",
    "title": "Sources: Drake's Mayo Bowl Is Run by Three Kids in a Trench Coat; Cam Skattebo's Christmas Gift to the Boss Was Three Pairs of Tiny Mittens",
@@ -39,6 +74,7 @@
   },
   {
    "id": "2026-12-20-bake-mas-intervention",
+   "manual": true,
    "written": "2026-12-20T02:43:52Z",
    "kind": "Investigation",
    "title": "League Stages Bake-Mas Intervention for DS; Cookie Tin Seized, Snickerdoodles Found Hidden Inside the Playbook",
