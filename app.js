@@ -473,7 +473,7 @@ async function recordsBefore(w){
 async function muSubs(w){
   const R = await recordsBefore(w), rec = r => `${r.w}-${r.l}${r.t ? '-'+r.t : ''}`, po = w >= playoffStart();
   return rid => { const r = R[rid]; if (!r) return '';
-    return po ? `${S.teams[rid]?.seed ? `Seed ${S.teams[rid].seed} · ` : ''}${rec(r)}` : rec(r); };
+    return po ? `${S.teams[rid]?.seed ? `${S.teams[rid].seed} seed · ` : ''}${rec(r)}` : rec(r); };
 }
 async function muMedian(w, list, a, b){
   if (!medianOn() || w >= playoffStart() || !b) return '';
