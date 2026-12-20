@@ -3,6 +3,33 @@
  "skippedTips": [],
  "stories": [
   {
+   "id": "2026-12-20-commish-bunker-coup",
+   "written": "2026-12-20T23:42:29Z",
+   "kind": "League office",
+   "title": "Commish Broadcasts From Doomsday Bunker After Failed Coup by His Own Assistant; Polls Show League Would Have Handed the Office to DS",
+   "dek": "Ryan, the Assistant to the Commissioner, made his move during DR's bye week. Only the league loser stood by the throne, and the league briefly wanted him on it.",
+   "body": [
+    "DR is in exile. The commissioner of Harvey's League addressed the league on Sunday from a reinforced doomsday bunker of undisclosed ownership, seated behind a card table, three pallets of canned peaches and a laminated copy of the bylaws. \"I built this league from the ground up,\" he said, adjusting a desk lamp powered by a hand crank. \"And today the man I trusted most tried to take it from me.\"",
+    "That man is Ryan, the Assistant to the Commissioner, who sources say has kept a tape measure in his pocket for years \"to check whether his desk would fit in the big office.\" Ryan chose his moment carefully: Week 15, with DR's Commissh sitting on a first-round bye and Ryan's own Honkin' for Harambe, a 9-19 team, stuck in a Toilet Bowl game against Paul. \"When you're playing for lottery balls, you have a lot of free time,\" one insider said. The mutiny reportedly reached a full vote before it collapsed.",
+    "Only one owner stood by the throne: DS, whose Drake's Mayo Bowl went 5-23 and finished as the league loser. Then the exit polling came in, and it got strange. Asked who should hold the office if DR fell, a clear majority of the league did not pick Ryan. They picked DS. \"I didn't even run,\" DS said, holding a commemorative mug that already said COMMISH on it. \"I just showed up with snacks.\" Ryan called the result \"a popularity contest\" and \"technically what an election is.\"",
+    "Within hours of the failed coup, the league app began showing a small orange C next to DR's team name and an A next to Ryan's, a reminder of the chain of command that the league office insists is \"purely decorative\" and \"absolutely load-bearing.\" DR says he is safe for now, but is not leaving the bunker until the semifinal. \"My position remains precarious,\" he said, opening a can of peaches with a key. \"Tell DS to stop measuring my chair.\""
+   ],
+   "tags": [
+    "DR",
+    "Ryan",
+    "DS",
+    "Paul"
+   ],
+   "basis": "DR is the league's commissioner and Ryan is the assistant to the commissioner; on December 20 the app started showing a C next to DR's team and an A next to Ryan's. In Week 15 DR's team (2nd seed) has a first-round bye, Ryan's 9-19 team plays Paul's in the Toilet Bowl, and DS finished 5-23 as the league loser. The coup, the bunker, the vote and the quotes are made up.",
+   "tip": {
+    "id": "t3e44f759",
+    "from": "DR"
+   },
+   "manual": true,
+   "by": "claude-code",
+   "art": "data/news-img/2026-12-20-commish-bunker-coup.jpg"
+  },
+  {
    "id": "2026-12-20-sloppy-floppers-saturday-holiday",
    "written": "2026-12-20T23:17:12Z",
    "kind": "Game recap",
