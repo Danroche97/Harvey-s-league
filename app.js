@@ -955,7 +955,7 @@ async function vHistory(){
   if (histTab === 'trophies') o += done.map(s=>`<a class="card troph tlink" href="#season-${s.season}"><div class="yr">${s.season}</div><div>
       <div class="champ">🏆 ${esc(oName(s.champion))}</div>
       <div class="small">Runner-up ${esc(oName(s.runnerUp))}${s.third?` · 3rd ${esc(oName(s.third))}`:''}</div>
-      <div class="small mute">Top seed ${esc(oName(s.topSeed))} · League loser ${esc(oName(s.lowestSeed))}${s.toiletWinner?` · Toilet Bowl ${esc(oName(s.toiletWinner))}`:''}</div>
+      <div class="small mute">Top seed ${esc(oName(s.topSeed))} · League loser ${esc(oName(s.lowestSeed))}${s.toiletWinner?` · Toilet Bowl ${esc(oName(s.toiletWinner))}`:''}</div>${(s.hotMiss||[]).map(x=>`<div class="small hotmiss">🔥 Would-be champ: ${esc(oName(x.uid))} missed the playoffs, then outscored every team still alive every playoff week (${x.weeks.map(w=>`Wk ${w.week} ${pts(w.pts)} v ${pts(w.best)}`).join(', ')})</div>`).join('')}
     </div><span class="chev">›</span></a>`).join('') + (done.length ? '<p class="mute small">Tap a season for its brackets, records and lineups.</p>' : '') + (cur ? `<p class="mute small">${cur.season} is still being played.</p>` : '');
 
   if (histTab === 'standings') o += `<div class="scroll"><table class="std hist"><thead><tr><th>Owner</th><th>Win %</th><th>H2H</th><th>Median</th><th>Playoffs</th><th>🏆</th></tr></thead><tbody>` +
@@ -1602,7 +1602,7 @@ function wpChart(R, A, B){
   let d = '', prev = null;
   for (const q of R.points){ const x = X(q.x).toFixed(1), y = Y(q.p).toFixed(1);
     d += prev == null ? `M${x},${y}` : `H${x}V${y}`; prev = y; }
-  const grid = [0.25,0.75].map(p=>`<line class="g" x1="${L}" x2="${W-Rr}" y1="${Y(p)}" y2="${Y(p)}"/>`).join('');
+  const grid = [0,0.25,0.75,1].map(p=>`<line class="g" x1="${L}" x2="${W-Rr}" y1="${Y(p)}" y2="${Y(p)}"/>`).join('');
   const days = R.windows.map(w=>`<line class="g" x1="${X(w.x0)}" x2="${X(w.x0)}" y1="${T}" y2="${T+ih}"/>
     <text class="ax" x="${X(w.x0)+3}" y="${T+ih+16}">${esc(dayClock(w.t0))}</text>`).join('');
   const big = R.swings.filter(s=>!s.adjust).sort((a,b)=>Math.abs(b.after-b.before)-Math.abs(a.after-a.before)).slice(0,3)

@@ -332,6 +332,23 @@ for (const L of chain){
     teams: seeds.map(t => ({uid:t.uid, rid:t.rid, seed:t.seed, w:t.w, l:t.l, t:t.t, mw:t.mw, ml:t.ml, pf:r2(t.pf), pa:r2(t.pa),
       ss: t.ss.slots ? {pct: r2(t.ss.correct / t.ss.slots * 100), correct:t.ss.correct, slots:t.ss.slots, lostPerWeek: r2(t.ss.lost / t.ss.weeks), weeks:t.ss.weeks} : null}))});
 
+  // "would-be champ": a team that missed the playoffs but, every playoff week, outscored every team still alive for the
+  // title (bye teams count in round 1). Kept only when someone did it; the Trophies card shows it.
+  if (done && fin?.w && wb?.length){
+    const po = new Set(wb.flatMap(m => [m.t1, m.t2]).filter(Boolean)), rounds = Math.max(...wb.map(m => m.r));
+    const pts = (wk, rid) => (mups[wk - 1] || []).find(m => m.roster_id === rid)?.points || 0;
+    const hot = [];
+    for (const rid of Object.keys(T).map(Number).filter(r => !po.has(r))){
+      const weeks = [];
+      for (let r = 1; r <= rounds; r++){
+        const wk = poStart + r - 1, out = new Set(wb.filter(m => m.r < r && (!m.p || m.p === 1) && m.l).map(m => m.l));
+        const best = [...po].filter(x => !out.has(x)).map(x => ({rid:x, pts:pts(wk, x)})).sort((a, b) => b.pts - a.pts)[0];
+        weeks.push({week:wk, pts:r2(pts(wk, rid)), best:r2(best.pts), bestUid:uidOf[best.rid]});
+      }
+      if (weeks.every(w => w.pts > w.best)) hot.push({uid:uidOf[rid], weeks});
+    }
+    if (hot.length) seasons.at(-1).hotMiss = hot;
+  }
   drafts.push(await buildDraft(L, S, txs, uidOf));
   for (const p of drafts.at(-1).picks) hold(p.pid, p.uid, S * 100);
 
