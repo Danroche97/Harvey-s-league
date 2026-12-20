@@ -157,8 +157,10 @@ function weekSkulls(list, st, rank){
   return out;
 }
 
+// a little C (commissioner) or A (assistant) after a team's name, from league.json → roles (by owner uid)
+const roleTag = rid => { const r = S.cfg.roles?.[S.teams[rid]?.uid]; return r ? ` <abbr class="role" title="${esc(r.title)}" aria-label="${esc(r.title)}">${esc(r.tag)}</abbr>` : ''; };
 const muSide = (m, lead, extra='', sub='') => m ? `<div class="side ${m===lead && m.points>0 ? 'lead':''}"><div class="who">${av(S.teams[m.roster_id])}
-      <span class="nm">${tName(m.roster_id)}</span></div>${sub ? `<span class="mrec">${sub}</span>` : ''}<span class="pts">${pts(m.points)}</span>${extra}</div>` : '<div class="side mute"><div class="who"><span class="nm">Bye</span></div></div>';
+      <span class="nm">${tName(m.roster_id)}${roleTag(m.roster_id)}</span></div>${sub ? `<span class="mrec">${sub}</span>` : ''}<span class="pts">${pts(m.points)}</span>${extra}</div>` : '<div class="side mute"><div class="who"><span class="nm">Bye</span></div></div>';
 function muLineup(m, rank, st, skulls, bench){
   const pos = S.league?.roster_positions || [];
   return !m ? '<ol></ol>' : '<ol>'+(m.starters||[]).map((id,i)=>{
@@ -632,7 +634,7 @@ async function standingsTable(){
     : t.seed === n ? '<span class="pill hot">League loser</span>' : '<span class="pill">Toilet Bowl</span>';
   const capS = S.cap;
   let h = `<h2>Standings</h2><div class="scroll"><table class="std"><thead><tr><th>#</th><th>Team</th><th>W-L</th><th>PF</th><th>PA</th></tr></thead><tbody>`+
-    S.seeds.map(x=>`<tr class="${x.seed===cut?'cut':''}"><td>${x.seed}</td><td class="tm"><a href="#team-${x.rid}">${av(x)}<span>${esc(x.name)}<br>${tag(x)}${capS?.teams[x.rid]?.over?' <span class="pill hot">Over cap</span>':''}</span></a></td>
+    S.seeds.map(x=>`<tr class="${x.seed===cut?'cut':''}"><td>${x.seed}</td><td class="tm"><a href="#team-${x.rid}">${av(x)}<span>${esc(x.name)}${roleTag(x.rid)}<br>${tag(x)}${capS?.teams[x.rid]?.over?' <span class="pill hot">Over cap</span>':''}</span></a></td>
       <td>${x.wins}-${x.losses}${x.ties?'-'+x.ties:''}</td><td>${pts(x.pf)}</td><td>${pts(x.pa)}</td></tr>`).join('')+
     `</tbody></table></div><p class="mute small">Records include the weekly game against the league median. Ties are broken by points for. The lowest seed is the league loser.</p>`;
   if (postseason()){
