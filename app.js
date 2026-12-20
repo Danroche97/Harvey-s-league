@@ -1351,9 +1351,9 @@ async function insiderQueue(){
     const used = new Set([...(news.stories||[]).map(s=>s.tip?.id).filter(Boolean), ...(news.skippedTips||[])]);
     const q = (j.tips||[]).filter(t=>!used.has(t.id)), pass = store.get('pass');
     INS_Q = q.map(t=>t.id);
-    return `<h3 style="margin:18px 0 6px">Insider tip queue</h3><div class="card"><ul class="log tipq">${q.map((t,i)=>`<li><span class="mute small">#${i+1} · ${esc(fmtDate(String(t.at).slice(0,10)))} · ${esc(t.from || 'Anonymous')}</span><br>${esc(t.text)}
-      ${pass?`<div class="tipbtns"><button class="mini" data-tipmove="${esc(t.id)}" data-dir="-1" ${i===0?'disabled':''} aria-label="Move up">↑ Up</button><button class="mini" data-tipmove="${esc(t.id)}" data-dir="1" ${i===q.length-1?'disabled':''} aria-label="Move down">↓ Down</button>${i?`<button class="mini" data-tipmove="${esc(t.id)}" data-dir="top">Make next</button>`:''}<button class="mini" data-tipdel="${esc(t.id)}">Delete</button></div>`:''}</li>`).join('') || '<li class="mute">No tips waiting.</li>'}</ul>
-      <p class="mute small">The next Fake News story uses the top tip, unless a must-write story is due first: every trade, the draft, and a recap of each NFL game day within 4 stories of it ending. ${pass?'':'Unlock editing to reorder or delete tips.'}</p></div>`;
+    return `<h3 style="margin:18px 0 6px">Insider tip queue</h3><div class="card"><ul class="log tipq">${q.map((t,i)=>`<li data-tid="${esc(t.id)}"><span class="mute small">#<span class="tipn">${i+1}</span> · ${esc(fmtDate(String(t.at).slice(0,10)))} · ${esc(t.from || 'Anonymous')}</span><br>${esc(t.text)}
+      ${pass?`<div class="tipbtns"><button class="mini" data-tipmove="${esc(t.id)}" data-dir="-1" aria-label="Move up">↑ Up</button><button class="mini" data-tipmove="${esc(t.id)}" data-dir="1" aria-label="Move down">↓ Down</button><button class="mini" data-tipmove="${esc(t.id)}" data-dir="top">Make next</button><button class="mini" data-tipdel="${esc(t.id)}">Delete</button></div>`:''}</li>`).join('') || '<li class="mute">No tips waiting.</li>'}</ul>
+      <p class="mute small">The next Fake News story uses the top tip, unless a must-write story is due first: every trade, the draft, and a recap of each NFL game day within 4 stories of it ending. ${pass?'':'Unlock editing to reorder or delete tips.'} <span id="tipSave" class="tipsave" aria-live="polite"></span></p></div>`;
   } catch { return ''; }
 }
 
@@ -1487,11 +1487,53 @@ async function render(){
   if (tab !== 'matchups') clearTimeout(wpTimer);
   try {
     const html = sp ? await sp[1]() : await routes[tab]();
-    if ((location.hash.slice(1) || 'home') === h) view.innerHTML = html;
+    if ((location.hash.slice(1) || 'home') === h){ view.innerHTML = html; tipFix(view.querySelector('.tipq')); }
     if (h === 'news') drawNews();
   } catch(e) {
     view.innerHTML = `<p class="err">Couldn't load this: ${esc(e.message)}. Tap ↻ to try again.</p>`;
   }
+}
+
+// Tip queue: move the card on screen right away (a short slide), then save the new order in the background.
+function tipFix(ul){ if (!ul) return; const lis = [...ul.querySelectorAll('li[data-tid]')];
+  if (!lis.length && !ul.querySelector('li')) ul.innerHTML = '<li class="mute">No tips waiting.</li>';
+  lis.forEach((li, i)=>{ const n = li.querySelector('.tipn'); if (n) n.textContent = i + 1;
+    li.querySelectorAll('[data-tipmove]').forEach(x=>{ const d = x.dataset.dir;
+      x.disabled = d === '-1' ? i === 0 : d === '1' ? i === lis.length - 1 : false;
+      if (d === 'top') x.hidden = i === 0; }); }); }
+let tipSaveT = null, tipSaved = null, tipBusy = false;
+function tipMove(id, dir){
+  const ul = view.querySelector('.tipq'), i = INS_Q.indexOf(id); if (!ul || i < 0) return;
+  if (!tipSaved) tipSaved = INS_Q.slice();
+  const ids = INS_Q.slice(); ids.splice(i, 1);
+  ids.splice(dir === 'top' ? 0 : Math.max(0, Math.min(ids.length, i + +dir)), 0, id);
+  if (ids.join() === INS_Q.join()) return;
+  const lis = [...ul.querySelectorAll('li[data-tid]')], before = new Map(lis.map(li=>[li, li.getBoundingClientRect().top]));
+  INS_Q = ids;
+  ids.forEach(t=>{ const li = lis.find(x=>x.dataset.tid === t); if (li) ul.appendChild(li); });
+  tipFix(ul);
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  lis.forEach(li=>{ const dy = before.get(li) - li.getBoundingClientRect().top; if (!dy || calm) return;
+    li.animate([{transform:`translateY(${dy}px)`}, {transform:'none'}], {duration:220, easing:'ease-out'}); });
+  const moved = lis.find(x=>x.dataset.tid === id);
+  if (moved){ moved.classList.remove('flash'); void moved.offsetWidth; moved.classList.add('flash');
+    if (dir === 'top') moved.scrollIntoView({block:'nearest', behavior: calm ? 'auto' : 'smooth'}); }
+  tipStatus('Saving…'); clearTimeout(tipSaveT); tipSaveT = setTimeout(tipSave, 700);
+}
+function tipStatus(t){ const el = $('#tipSave'); if (el) el.textContent = t; }
+async function tipSave(){
+  if (tipBusy){ tipSaveT = setTimeout(tipSave, 300); return; }
+  tipBusy = true; const ids = INS_Q.slice();
+  try {
+    const r = await fetch(S.cfg.cap.appsScriptUrl, {method:'POST', headers:{'Content-Type':'text/plain'}, body:JSON.stringify({action:'insiderOrder', ids, pass:store.get('pass')})}).then(r=>r.json());
+    if (!r.ok) throw new Error(r.error === 'Unknown action' ? 'The Apps Script needs the latest code to reorder tips (paste it in and redeploy).' : r.error);
+    if (ids.join() === INS_Q.join()){ tipSaved = null; tipStatus('Saved ✓'); setTimeout(()=>{ if ($('#tipSave')?.textContent === 'Saved ✓') tipStatus(''); }, 2000); }
+  } catch(err){
+    clearTimeout(tipSaveT); tipStatus('');
+    alert("Couldn't save the new order: " + err.message);
+    const back = tipSaved; tipSaved = null; if (back){ INS_Q = back; const ul = view.querySelector('.tipq');
+      if (ul){ back.forEach(t=>{ const li = ul.querySelector(`li[data-tid="${CSS.escape(t)}"]`); if (li) ul.appendChild(li); }); tipFix(ul); } }
+  } finally { tipBusy = false; }
 }
 
 const useShow = e => { const g = e.target.closest?.('.usechart .ub'); if (!g || !USE_DAILY) return;
@@ -1507,19 +1549,14 @@ view.addEventListener('click', e=>{
   }
   if (b.dataset.edit){ openEditor({pid:b.dataset.edit, rid:b.dataset.rid}); return; }
   if (b.dataset.new){ openEditor({type:b.dataset.new, rid:b.dataset.rid}); return; }
-  if (b.dataset.tipmove){
-    const ids = INS_Q.slice(), i = ids.indexOf(b.dataset.tipmove); if (i < 0) return;
-    const [id] = ids.splice(i, 1), d = b.dataset.dir;
-    ids.splice(d === 'top' ? 0 : Math.max(0, Math.min(ids.length, i + +d)), 0, id);
-    view.querySelectorAll('[data-tipmove]').forEach(x=>x.disabled = true);
-    fetch(S.cfg.cap.appsScriptUrl, {method:'POST', headers:{'Content-Type':'text/plain'}, body:JSON.stringify({action:'insiderOrder', ids, pass:store.get('pass')})})
-      .then(r=>r.json()).then(r=>{ if (!r.ok) throw new Error(r.error === 'Unknown action' ? 'The Apps Script needs the latest code to reorder tips (paste it in and redeploy).' : r.error); render(); })
-      .catch(err=>{ alert(err.message); render(); });
-    return;
-  }
+  if (b.dataset.tipmove){ tipMove(b.dataset.tipmove, b.dataset.dir); return; }
   if (b.dataset.tipdel){ if (!confirm('Delete this tip?')) return; b.disabled = true;
+    const li = b.closest('li');
     fetch(S.cfg.cap.appsScriptUrl, {method:'POST', headers:{'Content-Type':'text/plain'}, body:JSON.stringify({action:'insiderDelete', id:b.dataset.tipdel, pass:store.get('pass')})})
-      .then(r=>r.json()).then(r=>{ if (!r.ok) throw new Error(r.error); render(); }).catch(err=>{ alert(err.message); b.disabled = false; }); return; }
+      .then(r=>r.json()).then(r=>{ if (!r.ok) throw new Error(r.error);
+        INS_Q = INS_Q.filter(x=>x !== b.dataset.tipdel);
+        li.classList.add('gone'); setTimeout(()=>{ const ul = li.parentNode; li.remove(); tipFix(ul); }, 250); })
+      .catch(err=>{ alert(err.message); b.disabled = false; }); return; }
   if (b.dataset.del){ if (!confirm('Delete this edit?')) return; b.disabled = true;
     Cap.writeLedger(S.cfg.cap, store.get('pass'), {action:'delete', id:b.dataset.del}).then(()=>{ S.cap = null; render(); })
       .catch(err=>{ b.disabled = false; alert(err.message); }); return; }
