@@ -1,0 +1,8 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Harvey's League</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>
+// A story's share page that hasn't been built yet (s/<id>.html) still lands on the story; anything else goes Home.
+(function(){ var m = location.pathname.match(/^(.*?)\/s\/([\w-]+)\.html$/);
+  location.replace(m ? m[1] + '/#story-' + m[2] : (location.pathname.split('/').slice(0, 2).join('/') + '/#home')); })();
+</script></head><body style="font-family:system-ui,sans-serif;padding:24px"><p>Opening Harvey's League…</p></body></html>
