@@ -3,6 +3,41 @@
  "skippedTips": [],
  "stories": [
   {
+   "id": "2026-12-20-trench-coat-mittens",
+   "written": "2026-12-20T04:14:44Z",
+   "kind": "Locker room",
+   "title": "Sources: Drake's Mayo Bowl Is Run by Three Kids in a Trench Coat; Cam Skattebo's Christmas Gift to the Boss Was Three Pairs of Tiny Mittens",
+   "dek": "A 10:49 PM waiver move, made well past everyone's bedtime, has been entered into evidence.",
+   "body": [
+    "A growing body of evidence suggests that DS, general manager of Drake's Mayo Bowl, is not one adult but three children standing on each other's shoulders inside a long beige trench coat. The theory, first floated by rival owner Nick, picked up steam in the locker room this week when running back Cam Skattebo was spotted wrapping three pairs of very small mittens as a Christmas gift for \"the boss.\"",
+    "\"I bought what fit,\" Skattebo said, declining to elaborate. Teammates say the gift tag read \"To DS (all of you).\"",
+    "Investigators point to the front office's track record: a 5-23 season, a superflex start for tight end Mike Gesicki in Week 14, and a Saturday-night move at 10:49 PM that dropped tight end Hunter Henry to pick up quarterback Spencer Rattler. \"That is a decision made by someone who was told to go to sleep and didn't,\" said one veteran scout. \"Also, nobody in that building can reach the top shelf of the depth chart.\"",
+    "\"I'm suspicious beyond a reasonable doubt,\" Nick told reporters, which the league's legal department pointed out is not a standard of proof. Nick added that the Mayo Bowl's trade calls \"always end abruptly around 8:30\" and that he once heard someone in the background yelling that it was his turn to hold the phone.",
+    "The Mayo Bowl front office answered with a statement written in crayon. It read, in full: \"NO.\" Sources say the middle child is now negotiating a later bedtime so he can watch Rattler's start, and is refusing to come down until he gets it."
+   ],
+   "tags": [
+    "DS",
+    "Nick",
+    "Cam Skattebo",
+    "Spencer Rattler",
+    "Hunter Henry",
+    "Mike Gesicki"
+   ],
+   "basis": "The trench coat and the mittens are made up from Nick's Insider tip. True: Cam Skattebo is on DS's roster, DS is 5-23, started Mike Gesicki at superflex in Week 14, and at 10:49 PM ET Saturday dropped Hunter Henry to add Spencer Rattler.",
+   "photo": {
+    "pid": "12481",
+    "espn": null,
+    "team": "NYG",
+    "name": "Cam Skattebo"
+   },
+   "tip": {
+    "id": "t0b5e8bf0",
+    "from": "Nick"
+   },
+   "by": "claude-code",
+   "art": "data/news-img/2026-12-20-trench-coat-mittens.jpg"
+  },
+  {
    "id": "2026-12-20-bake-mas-intervention",
    "written": "2026-12-20T02:43:52Z",
    "kind": "Investigation",
