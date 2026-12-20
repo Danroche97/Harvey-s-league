@@ -1225,6 +1225,9 @@ async function vAlerts(){
       <label class="chk"><input type="checkbox" id="alLineup" ${on ? (on.lineup?'checked':'') : 'checked'}><span><b>Lineup problems</b><br><span class="mute small">An empty spot, a starter on bye, or a starter who's Out, Doubtful, on IR or suspended, with the best bench player to start instead.</span></span></label>
       <label class="chk"><input type="checkbox" id="alCap" ${on ? (on.cap?'checked':'') : 'checked'}><span><b>Salary cap</b><br><span class="mute small">When the team is over the cap.</span></span></label>
       <label class="chk"><input type="checkbox" id="alNews" ${on ? (on.news?'checked':'') : 'checked'}><span><b>New Fake News stories</b><br><span class="mute small">The headline, whenever a new story drops (about every 6 hours).</span></span></label>
+      <div class="alnewswho" id="alNewsWho" ${(on ? on.news : true) ? '' : 'hidden'}><label for="alNewsTag" class="small mute">Which stories</label>
+        <select id="alNewsTag" class="recsel"><option value="">All stories</option>${Object.values(S.cfg.cap?.owners||{}).map(o=>o.tab).filter(Boolean).sort((a,b)=>a.localeCompare(b)).map(t=>
+          `<option value="${esc(t)}" ${on?.newsTag===t?'selected':''}>Only stories about ${esc(t)}</option>`).join('')}</select></div>
       <div class="btns"><button class="btn" type="submit">${on ? 'Save changes' : 'Turn on alerts'}</button>${on ? '<button class="btn ghost" type="button" id="alOff">Turn off</button>' : ''}</div>
       ${alertMsg ? `<p class="small" role="status">${esc(alertMsg)}</p>` : ''}
     </form>
@@ -1233,15 +1236,15 @@ async function vAlerts(){
 }
 
 async function saveAlerts(){
-  const team = $('#alTeam').value, lineup = $('#alLineup').checked, cap = $('#alCap').checked, news = $('#alNews').checked;
+  const team = $('#alTeam').value, lineup = $('#alLineup').checked, cap = $('#alCap').checked, news = $('#alNews').checked, newsTag = news ? $('#alNewsTag').value : '';
   if (!team){ alertMsg = 'Pick your team first.'; return render(); }
   if (!lineup && !cap && !news){ alertMsg = 'Pick at least one thing to hear about, or tap Turn off.'; return render(); }
   try {
     if (await Notification.requestPermission() !== 'granted'){ alertMsg = 'Notifications weren\'t allowed, so alerts are off.'; return render(); }
     const reg = await navigator.serviceWorker.ready;
     const sub = await reg.pushManager.getSubscription() || await reg.pushManager.subscribe({userVisibleOnly:true, applicationServerKey:b64ToBytes(alertKey.publicKey)});
-    await scriptCall({action:'alertsSave', sub:sub.toJSON(), team, lineup, cap, news});
-    store.set('alerts', {team, lineup, cap, news}); alertMsg = 'Saved. You\'re all set.';
+    await scriptCall({action:'alertsSave', sub:sub.toJSON(), team, lineup, cap, news, newsTag});
+    store.set('alerts', {team, lineup, cap, news, newsTag}); alertMsg = 'Saved. You\'re all set.';
   } catch(e){ alertMsg = 'Couldn\'t turn alerts on: ' + e.message; }
   render();
 }
@@ -1264,7 +1267,7 @@ async function alertSignups(){
   try {
     const j = await fetch(S.cfg.cap.appsScriptUrl + '?alerts=summary').then(r=>r.json());
     const rows = (j.phones || []).map(p=>`<li>${esc(alertTeamLabel(p.team))}${allTeamsUid(p.team)?' <span class="pill">every team</span>':''}<br>
-      <span class="mute small">${[p.lineup&&'Lineup', p.cap&&'Cap', p.news&&'Fake News'].filter(Boolean).join(' + ') || 'Nothing'} · since ${esc(fmtDate(String(p.since).slice(0,10)))}</span></li>`).join('');
+      <span class="mute small">${[p.lineup&&'Lineup', p.cap&&'Cap', p.news&&(p.newsTag?`Fake News about ${esc(p.newsTag)}`:'Fake News')].filter(Boolean).join(' + ') || 'Nothing'} · since ${esc(fmtDate(String(p.since).slice(0,10)))}</span></li>`).join('');
     return `<h3 style="margin:18px 0 6px">Alert sign-ups</h3><div class="card"><ul class="log">${rows || '<li class="mute">No phones yet.</li>'}</ul>
       <p class="mute small">One line per phone. To remove one, ask that owner to tap Turn off, or delete it in the Apps Script's Script properties.</p></div>`;
   } catch { return ''; }
@@ -1587,6 +1590,7 @@ view.addEventListener('click', e=>{ const li = e.target.closest('.wpl li[data-x]
 view.addEventListener('input', e=>{ if (e.target.id==='q'){ ruleQ = e.target.value; drawRules(); } if (e.target.id==='newsQ'){ newsQ = e.target.value; drawNews(); } });
 view.addEventListener('change', e=>{ if (e.target.id==='recCat'){ recCat = e.target.value; render(); }
   if (e.target.id==='alTeam'){ $('#alAll').hidden = !allTeamsUid(e.target.value); }
+  if (e.target.id==='alNews'){ $('#alNewsWho').hidden = !e.target.checked; }
   if (e.target.id==='newsMonth'){ newsMonth = e.target.value; drawNews(); }
   if (e.target.id==='seasonTeam'){ seasonTeam[e.target.dataset.year] = e.target.value; render(); }
   if (e.target.id==='poolTeam'){ poolTeam = +e.target.value; render(); }

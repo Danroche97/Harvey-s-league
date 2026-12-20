@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Fake News alerts: when a new story lands in data/news.json, send its headline to every phone that
-// signed up for "New Fake News stories" in the app (#alerts). Run by the "Fake News alerts" Action
+// signed up for "New Fake News stories" in the app (#alerts), either every story or only those tagged with one owner. Run by the "Fake News alerts" Action
 // whenever data/news.json changes on main, and hourly as a backup.
 //
 // Only stories written in the last 12 hours count, so a phone that signs up later isn't flooded with
@@ -8,7 +8,8 @@
 // has missed more than one, it gets the newest with a count of the others.
 //
 //   node tools/news-alert.mjs              send (needs ALERTS_KEY)
-//   node tools/news-alert.mjs --dry-run [--now 2026-12-20T03:00:00Z]   print what would be sent
+//   node tools/news-alert.mjs --dry-run [--now 2026-12-20T03:00:00Z] [--tag DS]   print what would be sent
+//                                          (--tag: as a phone that only wants stories about that owner)
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -29,7 +30,7 @@ const fresh = (NEWS.stories || []).filter(s => s.written && NOW - Date.parse(s.w
 if (!fresh.length){ console.log('No story in the last 12 hours.'); process.exit(0); }
 
 let phones;
-if (DRY) phones = [{id:'dry-run', team:'', news:true, sent:{}}];
+if (DRY) phones = [{id:'dry-run', team:'', news:true, newsTag:arg('--tag') || '', sent:{}}];
 else {
   if (!KEY || !CFG.cap?.appsScriptUrl) throw new Error('News alerts need ALERTS_KEY and league.json cap.appsScriptUrl');
   const r = await (await fetch(CFG.cap.appsScriptUrl, {method:'POST', headers:{'Content-Type':'text/plain'}, body:JSON.stringify({action:'alertsList', key:KEY})})).json();
@@ -41,7 +42,8 @@ const cut = (t, n) => t.length > n ? t.slice(0, n - 1).trimEnd() + '…' : t;
 const messages = [];
 for (const ph of phones){
   if (!ph.news) continue;
-  const unsent = fresh.filter(s => !(ph.sent || {})['news:' + s.id]);
+  // a phone can ask for only the stories tagged with one owner (newsTag); none means every story
+  const unsent = fresh.filter(s => !(ph.sent || {})['news:' + s.id] && (!ph.newsTag || (s.tags || []).includes(ph.newsTag)));
   if (!unsent.length) continue;
   const s = unsent[0], more = unsent.length - 1, at = new Date(NOW).toISOString();
   messages.push({ph, mark:Object.fromEntries(unsent.map(x => ['news:' + x.id, at])), payload:{
