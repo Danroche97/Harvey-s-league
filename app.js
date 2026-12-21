@@ -324,25 +324,27 @@ async function newsStrip(){
       <span class="mute small">${esc(x.kind||'News')} · ${newsDate(x.written)}</span><h3>${esc(x.title)}</h3><p>${esc(x.dek||'')}</p>
       <span class="more">Read more ›</span></a>`).join('')}</div>
     <p class="mute small fnnote">Swipe for more. Satire: made up for laughs, loosely based on real league events.</p>
-    <a class="card link insiderlink" href="#insider"><span>🕵️ <b>Harvey's League Insider</b><br><span class="mute small">Got a storyline? Feed it to the insider.</span></span><span>›</span></a>`;
+    <a class="card link insiderlink" href="#insider"><span>👨‍🍳 <b>Adam Chefter</b> · Harvey's League Insider<br><span class="mute small">Got a storyline cooking? Feed it to the chef.</span></span><span>›</span></a>`;
 }
 /* Harvey's League Insider (#insider): a mock chat where owners feed storylines into the Fake News queue.
    Tips go to the Apps Script (insiderTip); the Fake News writer reads ?insider=queue and marks a story with tip:{id, from}.
    The insider's replies are canned, picked from keywords: no AI runs in the app. The chat lives on this phone. */
-const INS_HI = "🕵️ Harvey's League Insider here. Sources say you know something. Feed me a storyline: a trade rumor, a suspicious benching, an owner losing it in the group chat. Real or ridiculous. The best ones become Fake News.";
+// The insider is Adam Chefter, a chef. (A parody name: never use a real reporter's photo or likeness for him.)
+const INS_HI_OLD = "🕵️ Harvey's League Insider here. Sources say you know something. Feed me a storyline: a trade rumor, a suspicious benching, an owner losing it in the group chat. Real or ridiculous. The best ones become Fake News.";
+const INS_HI = "👨‍🍳 Adam Chefter here, Harvey's League Insider. Sources tell me you've got something cooking. Feed me a storyline: a trade rumor, a suspicious benching, an owner losing it in the group chat. Real or ridiculous. The best ones get plated as Fake News.";
 const pickOne = l => l[Math.floor(Math.random()*l.length)];
 function insiderReply(text){
   const t = text.toLowerCase();
   const owners = Object.values(S.cfg.cap?.owners||{}).map(o=>o.tab).filter(Boolean);
   const who = owners.find(n => new RegExp('\\b'+n.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b').test(t));
-  if (/\b(commish|commissioner)\b/.test(t) || who === 'DR') return pickOne(["Going after the commissioner? Bold. I'm switching to a burner phone.", "The commish? My lawyer just felt a disturbance."]);
-  if (/injur|hurt|\bir\b|ankle|hamstring|knee|concussion|questionable|doubtful/.test(t)) return pickOne(["Medical drama. My favorite. I've got a guy in a training room who owes me a favor.", "An injury angle? I'll need a trainer, a bag of frozen peas and zero respect for HIPAA. Kidding. Mostly."]);
-  if (/trade|deal|fleece|offer|veto/.test(t)) return pickOne(["A trade angle. I can already smell the press conference.", "Trades are where the bodies are buried. Figuratively. Satirically. You know what I mean."]);
-  if (/\b(cut|drop|dropped|waiver|waivers|signed|pickup|picked up|faab)\b/.test(t)) return pickOne(["The waiver wire never sleeps, and neither do I.", "A transaction! Somebody get this man a soap opera budget."]);
-  if (/bench/.test(t)) return pickOne(["Bench drama? The benchwarmers' union is going to love this.", "A player rotting on the bench is my bread and butter."]);
-  if (/toilet|lottery|loser/.test(t)) return "The Toilet Bowl beat. Nobody wants it. I live for it.";
+  if (/\b(commish|commissioner)\b/.test(t) || who === 'DR') return pickOne(["Going after the commissioner? Bold. I'm switching to a burner phone and a back-burner.", "The commish? My lawyer just felt a disturbance."]);
+  if (/injur|hurt|\bir\b|ankle|hamstring|knee|concussion|questionable|doubtful/.test(t)) return pickOne(["Medical drama. My favorite. I've got a guy in a training room who owes me a casserole.", "An injury angle? I'll need a trainer, a bag of frozen peas and zero respect for HIPAA. Kidding. Mostly."]);
+  if (/trade|deal|fleece|offer|veto/.test(t)) return pickOne(["A trade angle. I can smell it from the walk-in.", "Trades are where the real recipes are hidden. Somebody got cooked here."]);
+  if (/\b(cut|drop|dropped|waiver|waivers|signed|pickup|picked up|faab)\b/.test(t)) return pickOne(["The waiver wire never sleeps, and neither does a good kitchen.", "A transaction! Fire it. Table five wants drama."]);
+  if (/bench/.test(t)) return pickOne(["Bench drama? The benchwarmers' union is going to love this.", "A player rotting on the bench is literally my bread and butter. Mostly the bread. It's gone stale."]);
+  if (/toilet|lottery|loser/.test(t)) return "The Toilet Bowl beat. Nobody wants that station. I'll take it.";
   if (who) return pickOne([`Say no more. I've had my eye on ${who} for weeks.`, `${who}? Oh, I've got a whole folder on ${who}.`]);
-  return pickOne(["Oh, that's juicy.", "Noted. My sources are already making calls.", "Writing that down on a napkin as we speak.", "I can work with this. I can absolutely work with this."]);
+  return pickOne(["Oh, that's juicy. Like a properly rested steak.", "Noted. My sources are already preheating.", "Writing that down on a ticket and hanging it on the rail.", "I can work with this. Let it simmer.", "Sources tell me this needs salt. Sources are me. I'm adding salt."]);
 }
 // Tips the Fake News writer will probably skip (CLAUDE.md "Tone and limits"). A warning, never a block: they can reword or send anyway.
 // Swearing is fine, so it isn't here. Fantasy words that look alarming (dead cap, steal, MAC DADDY) are left out on purpose.
@@ -353,14 +355,15 @@ const INS_RISK = [
   ['a real tragedy', /\b(cancer|funeral|suicid\w*)\b/],
 ];
 const insRisk = text => INS_RISK.filter(([, re]) => re.test(text.toLowerCase())).map(([why]) => why);
-const insChat = () => store.get('insiderChat') || [{who:'ins', text:INS_HI, at:new Date().toISOString()}];
+const insChat = () => { const c = store.get('insiderChat') || [{who:'ins', text:INS_HI, at:new Date().toISOString()}];
+  if (c[0]?.text === INS_HI_OLD) c[0].text = INS_HI; return c; };
 async function drawInsider(){
   const el = $('#insChat'); if (!el) return;
   let chat = insChat();
   // tell them when one of their tips ran
   const news = await loadNews(), mine = new Set(chat.filter(m=>m.tipId).map(m=>m.tipId)), told = new Set(chat.filter(m=>m.ran).map(m=>m.ran));
   for (const s of (news.stories||[]).slice().reverse()) if (s.tip?.id && mine.has(s.tip.id) && !told.has(s.tip.id))
-    chat.push({who:'ins', ran:s.tip.id, story:s.id, text:`Your tip ran: "${s.title}"`, at:new Date().toISOString()});
+    chat.push({who:'ins', ran:s.tip.id, story:s.id, text:`Order up! Your tip ran: "${s.title}"`, at:new Date().toISOString()});
   store.set('insiderChat', chat);
   el.innerHTML = chat.map((m,i)=>`<div class="bub ${m.who==='me'?'me':'ins'}${m.err?' err':''}${m.warn?' warn':''}">${m.story?`<a href="#story-${esc(m.story)}">${esc(m.text)} ›</a>`:esc(m.text)}
     ${m.warn && i===chat.length-1 ? `<button type="button" class="mini" id="insAnyway">Send it anyway</button>` : ''}
@@ -368,20 +371,20 @@ async function drawInsider(){
     <span class="when">${newsDate(m.at)}</span></div>`).join('');
   el.scrollTop = el.scrollHeight;
   const box = $('#insText'), draft = store.get('insDraft');
-  if (box){ box.placeholder = draft ? 'Add the details…' : 'Feed the insider a storyline…'; box.maxLength = 500 - (draft ? draft.length + 1 : 0); }
+  if (box){ box.placeholder = draft ? 'Add the details…' : 'Feed the chef a storyline…'; box.maxLength = 500 - (draft ? draft.length + 1 : 0); }
 }
 async function vInsider(){
   const back = '<a class="back" href="#home">‹ Home</a>';
   const ready = !!S.cfg.cap?.appsScriptUrl, from = store.get('insiderFrom') ?? '';
   const owners = Object.entries(S.cfg.cap?.owners||{}).map(([uid,o])=>[uid,o.tab]).filter(x=>x[1]);
   setTimeout(drawInsider);
-  return back + `<div class="card insider"><div class="inshead"><b>🕵️ Harvey's League Insider</b><span class="mute small">Tips become Fake News. One story drops every 6 hours, in the queue's order.</span></div>
+  return back + `<div class="card insider"><div class="inshead"><b>👨‍🍳 Adam Chefter</b><span class="small">Harvey's League Insider</span><span class="mute small">Tips become Fake News. One story drops every 6 hours, in the queue's order.</span></div>
     <div id="insChat" class="chat" aria-live="polite"></div>
     ${ready ? `<form id="insForm" class="insform">
       <select id="insFrom" class="recsel" aria-label="Who's the source?"><option value="">Who's talking?</option>${owners.map(([uid,n])=>`<option value="${esc(uid)}"${uid===from?' selected':''}>${esc(n)}</option>`).join('')}<option value="anon"${from==='anon'?' selected':''}>Anonymous source</option></select>
-      <div class="insrow"><textarea id="insText" rows="2" maxlength="${500 - (store.get('insDraft') ? store.get('insDraft').length + 1 : 0)}" placeholder="${store.get('insDraft') ? 'Add the details…' : 'Feed the insider a storyline…'}"></textarea><button class="btn" id="insSend">Send</button></div></form>`
-    : `<p class="mute small">The insider's line isn't connected yet: the commish still has to finish setting up the app's Google Apps Script.</p>`}</div>
-    <p class="mute small">Keep it to fantasy football: trades, lineups, benchings, injuries' made-up causes, owners' front-office antics. Swearing's fine. No sex stuff, no crimes, drugs or violence for real people, and nothing about anyone's real job, family or love life: the insider warns you if a tip looks like it'll be skipped. The writer picks what runs. Pick "Anonymous source" and your name isn't sent at all.</p>`;
+      <div class="insrow"><textarea id="insText" rows="2" maxlength="${500 - (store.get('insDraft') ? store.get('insDraft').length + 1 : 0)}" placeholder="${store.get('insDraft') ? 'Add the details…' : 'Feed the chef a storyline…'}"></textarea><button class="btn" id="insSend">Send</button></div></form>`
+    : `<p class="mute small">The chef's line isn't connected yet: the commish still has to finish setting up the app's Google Apps Script.</p>`}</div>
+    <p class="mute small">Keep it to fantasy football: trades, lineups, benchings, injuries' made-up causes, owners' front-office antics. Swearing's fine. No sex stuff, no crimes, drugs or violence for real people, and nothing about anyone's real job, family or love life: the chef warns you if a tip looks like it'll be skipped. The writer picks what runs. Pick "Anonymous source" and your name isn't sent at all.</p>`;
 }
 // A tip under 8 words ("Miller got fleeced") is a headline, not a story: the insider asks for more first.
 // The short tip waits in 'insDraft'; the next message is added to it and both are filed as one tip.
@@ -396,20 +399,20 @@ function insiderAsk(text){
   else if (/\b(cut|drop|dropped|waiver|waivers|signed|pickup|picked up|faab)\b/.test(t)) q = 'Which player, and why does it matter? Was it a panic move, a bidding war, a grudge?';
   else if (/bench|start|lineup/.test(t)) q = 'Who sat, who started, and how bad did it go?';
   else if (who) q = `${who}, huh? I need more than that. What did ${who} do, when, and who else is mixed up in it?`;
-  else q = "That's a headline, not a story. Give me the who, the what and the dirt.";
-  return `🕵️ ${q} Reply and I'll file it all together, or file it as is.`;
+  else q = "That's a garnish, not a meal. Give me the who, the what and the dirt.";
+  return `👨‍🍳 ${q} Reply and I'll put it all in one order, or file it as is.`;
 }
 async function sendTip(anyway, asIs){
   const box = $('#insText'), typed = asIs ? '' : box.value.trim(), from = $('#insFrom').value;
   if (!from){ alert("Pick who's talking (or Anonymous source)."); return; }
   const draft = store.get('insDraft') || '';
-  if (!asIs && !draft && typed.length < 10){ alert('Give the insider a little more than that.'); return; }
+  if (!asIs && !draft && typed.length < 10){ alert('Give the chef a little more than that.'); return; }
   if (!asIs && draft && !typed){ alert('Add the details, or tap "File it as is".'); return; }
   store.set('insiderFrom', from);
   const text = draft ? (typed ? `${draft}\n${typed}` : draft) : typed;
   const chat = insChat(), risk = anyway ? [] : insRisk(text);
   if (risk.length){                                   // keep the text in the box so they can reword it
-    chat.push({who:'ins', warn:true, at:new Date().toISOString(), text:`🕵️ Heads up: my editor will probably spike this one. It looks like it's about ${risk.join(' and ')}, and Fake News stays out of that. Tweak it and send again, or send it as is and take your chances.`});
+    chat.push({who:'ins', warn:true, at:new Date().toISOString(), text:`👨‍🍳 Heads up: the head chef will probably send this one back. It looks like it's about ${risk.join(' and ')}, and Fake News stays out of that. Tweak it and send again, or send it as is and take your chances.`});
     store.set('insiderChat', chat); drawInsider(); return;
   }
   if (!draft && !asIs && insWords(text) < INS_SHORT){   // too thin: ask for more before filing
@@ -433,7 +436,7 @@ async function sendTip(anyway, asIs){
     const ahead = await fetch(S.cfg.cap.appsScriptUrl + '?insider=queue').then(r=>r.json()).then(j=>(j.tips||[]).filter(t=>!used.has(t.id))).catch(()=>null);
     const pos = Math.max(1, ahead ? (ahead.findIndex(t=>t.id===r.id) + 1 || ahead.length) : r.queued);
     if (tagged) tagged.tipId = r.id;
-    reply = [{who:'ins', text:insiderReply(text)}, {who:'ins', text:`Filed. You're #${pos} in the queue. A story drops every 6 hours, and I'll tell you here when yours runs.`}];
+    reply = [{who:'ins', text:insiderReply(text)}, {who:'ins', text:`Order's in. You're #${pos} in the queue. A story comes out of the kitchen every 6 hours, and I'll tell you here when yours is served.`}];
   } catch(err){ reply = [{who:'ins', err:true, text:`Couldn't file that one: ${err.message}. Try again in a bit.`}]; }
   await new Promise(r=>setTimeout(r, 700));
   for (const m of reply) chat.push({...m, at:new Date().toISOString()});
@@ -456,7 +459,7 @@ async function vStory(id){
   return back + `<article class="card story">${newsPhoto(x.photo, true, x.art)}${SATIRE} <span class="mute small">${esc(x.kind||'News')} · ${newsDate(x.written)}</span>
     <h2>${esc(x.title)}</h2>${x.dek?`<p class="dek">${esc(x.dek)}</p>`:''}${(x.body||[]).map(p=>`<p>${esc(p)}</p>`).join('')}
     ${x.basis?`<div class="real"><b>The real part:</b> ${esc(x.basis)}</div>`:''}
-    ${x.tip?`<p class="mute small">🕵️ Tip from ${x.tip.from?esc(x.tip.from):'an anonymous source'} via the <a href="#insider">Insider</a>.</p>`:''}
+    ${x.tip?`<p class="mute small">👨‍🍳 Tip from ${x.tip.from?esc(x.tip.from):'an anonymous source'}, via <a href="#insider">Adam Chefter</a>, Harvey's League Insider.</p>`:''}
     ${(x.tags||[]).length?`<div class="chips wrap fntags">${x.tags.map(t=>`<button data-newstag="${esc(t)}">${esc(t)}</button>`).join('')}</div>`:''}
     <div class="sharerow"><button class="btn ghost share" data-share="${esc(x.id)}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg> Share</button><span class="sharemsg mute small" aria-live="polite"></span></div></article>
     <p class="mute small">Everything here is made up except "the real part." No player, owner or front office actually said or did any of it.</p>
