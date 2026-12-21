@@ -3,6 +3,64 @@
  "skippedTips": [],
  "stories": [
   {
+   "id": "2026-12-21-bryce-young-double-agent",
+   "written": "2026-12-21T18:55:35Z",
+   "kind": "Game recap",
+   "title": "Nick Accuses Bryce Young of Being a Naberhood Double Agent After His Own Quarterback Throws Miller Into the Semifinals",
+   "dek": "Carolina dropped 45 on Cincinnati, Miller owned the receivers catching the passes, Dak scored 28.04 on Nick’s bench, and Billy takes a 2.54-point lead into a Monday night he has no players in.",
+   "body": [
+    "Nick did everything right on Sunday, if the goal was to help Miller. His quarterback, Bryce Young, put up 30.5 points in Carolina’s 45-20 rout of Cincinnati, the second-best day of anyone in the league. The problem is who Young was throwing to: Tetairoa McMillan (34.1, the best day in the league) and Chuba Hubbard (26), both starting for The Naberhood. Miller’s starters scored 183.75 on Sunday alone, more than any other team managed all week, and buried DirtyMikeObamna + da boyz 183.75 to 115.23. Nick has since filed a formal grievance accusing Young of being “a sleeper cell embedded in my lineup by a foreign power, and that foreign power is Miller.”",
+    "The league office reviewed the tape and found the real culprit sitting on Nick’s own bench. Dak Prescott scored 28.04 there while Nick started Baker Mayfield, who returned 3.88 in a 32-20 loss to the Saints. Chig Okonkwo added 2.15 at tight end and Caleb Douglas 3.6 at receiver, giving Nick a matching set of duds. Asked why Dak sat, Nick said he “didn’t want to be the kind of owner who plays the guy who’s going to score.” He has since asked whether Young can be traded to himself.",
+    "Miller, meanwhile, is so stacked that he benched the man his team is named after. Malik Nabers scored 21.4 on the Naberhood bench, alongside 20 from the Lions defense, and Miller still won by 68.52. “The Naberhood is a philosophy, not a lineup,” Miller said, while Jordan Love (27.3), Blake Corum (23.4) and Harold Fannin Jr. (20.15) carried in the furniture. Nabers was last seen walking around the facility holding a framed photo of himself.",
+    "The other semifinal spot is a cliffhanger. Billy’s O’ She Purdy leads Zack’s MAC DADDY 151.07 to 148.53 behind Jahmyr Gibbs (30.2), Brock Bowers (22.25) and Brock Purdy (22.58), and Billy has nobody left to play. Zack does: Kenneth Walker III plays Monday night when Kansas City hosts New England, and he needs 2.54 points. Zack would be cruising if Drake London hadn’t scored a flat 0 in his lineup while Sean Tucker put up 21.3 on his bench. Billy has reportedly hired a hypnotist to stand outside Arrowhead whispering “fumble” to nobody in particular.",
+    "In the Toilet Bowl, where every point is a better shot at the No. 1 lottery odds, Ryan’s Fernando Mendoza (27.96) and Ja’Marr Chase (27.1) did their part while the Bengals defense scored -2, the only negative number in the league. Ryan has asked for a refund on the defense and been told it is “a dynasty asset.” Paul leads him 154.11 to 145.14 with Patrick Mahomes still to play, and Shelly leads DS 139.64 to 134.51 heading into Monday, when Rashee Rice for Shelly and the Chiefs defense for DS settle it. Somewhere, Bryce Young is reportedly already looking at semifinal tickets in Miller’s section."
+   ],
+   "tags": [
+    "Nick",
+    "Miller",
+    "Billy",
+    "Zack",
+    "Ryan",
+    "Paul",
+    "Shelly",
+    "DS",
+    "Bryce Young",
+    "Tetairoa McMillan",
+    "Chuba Hubbard",
+    "Dak Prescott",
+    "Baker Mayfield",
+    "Chig Okonkwo",
+    "Caleb Douglas",
+    "Malik Nabers",
+    "Jordan Love",
+    "Blake Corum",
+    "Harold Fannin Jr.",
+    "Jahmyr Gibbs",
+    "Brock Bowers",
+    "Brock Purdy",
+    "Kenneth Walker III",
+    "Drake London",
+    "Sean Tucker",
+    "Fernando Mendoza",
+    "Ja’Marr Chase",
+    "Patrick Mahomes",
+    "Rashee Rice"
+   ],
+   "basis": "On Sunday, December 20 (Week 15), Carolina beat Cincinnati 45-20 and New Orleans beat Tampa Bay 32-20. Miller’s starters scored 183.75 that day (Tetairoa McMillan 34.1, Jordan Love 27.3, Chuba Hubbard 26, Blake Corum 23.4, Harold Fannin Jr. 20.15) with Malik Nabers 21.4 and the Lions defense 20 on his bench, and Miller beat Nick 183.75-115.23; Nick started Bryce Young (30.5), Baker Mayfield (3.88), Chig Okonkwo (2.15) and Caleb Douglas (3.6) with Dak Prescott’s 28.04 on his bench. Heading into Monday night (NE at KC), Billy leads Zack 151.07-148.53 with only Zack’s Kenneth Walker III left to play (Drake London 0 started, Sean Tucker 21.3 benched); Paul leads Ryan 154.11-145.14 (Mendoza 27.96, Chase 27.1, Bengals defense -2) and Shelly leads DS 139.64-134.51. The grievance, quotes and hypnotist are made up.",
+   "photo": {
+    "pid": "9228",
+    "espn": null,
+    "team": "CAR",
+    "name": "Bryce Young"
+   },
+   "covers": {
+    "type": "recap",
+    "id": "2026-12-20"
+   },
+   "by": "claude-code",
+   "art": "data/news-img/2026-12-21-bryce-young-double-agent.jpg"
+  },
+  {
    "id": "2026-12-21-order-of-the-fifth-trade",
    "written": "2026-12-21T13:03:19Z",
    "kind": "Investigation",
