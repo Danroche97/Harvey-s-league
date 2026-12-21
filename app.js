@@ -569,12 +569,17 @@ async function muPreview(w){
 
 async function vMatchups(){
   const w = S.week, list = await matchups(w), pairs = pairUp(list);
+  // playoff weeks: teams with no game (a first-round bye, or out of both brackets) still get a look at how they did
+  const solo = pairs.length && w >= playoffStart() ? (list||[]).filter(m=>m.matchup_id == null && (m.starters||[]).some(id=>id && id!=='0')).sort((x,y)=>(S.teams[x.roster_id]?.seed||99)-(S.teams[y.roster_id]?.seed||99)) : [];
+  const byeOf = rid => (S.wb||[]).some(g=>g.r===w-playoffStart()+2 && !g.p && (g.t1===rid || g.t2===rid)) && !(S.wb||[]).some(g=>g.r===w-playoffStart()+1 && (g.t1===rid || g.t2===rid));
+  const soloLab = rid => byeOf(rid) ? 'Bye' : 'No game';
+  for (const m of solo) pairs.push([m]);
   if (!pairs.length){ const pre = w >= playoffStart() ? await muPreview(w) : '';
     return weekBar('Matchups') + (pre || '<p class="empty">No matchups for this week.</p>'); }
   const pair = pairs.find(p=>p.some(m=>m.roster_id===muTeam)) || pairs[0], [a, b] = pair;
   const pick = `<select id="muPick" class="recsel" aria-label="Matchup">${pairs.map(p=>`<option value="${p[0].roster_id}" ${p===pair?'selected':''}>${
-    p.map(m=>tName(m.roster_id)).join(' vs ')}</option>`).join('')}</select>`;
-  const rank = weekRanks(list), lead = (b && b.points > a.points) ? b : a, st = await weekStates(w), skulls = weekSkulls(list, st, rank);
+    p.length > 1 ? p.map(m=>tName(m.roster_id)).join(' vs ') : `${tName(p[0].roster_id)} (${soloLab(p[0].roster_id).toLowerCase()})`}</option>`).join('')}</select>`;
+  const rank = weekRanks(list), lead = !b ? null : b.points > a.points ? b : a, st = await weekStates(w), skulls = weekSkulls(list, st, rank);
   const ba = benchOf(a), bb = benchOf(b), rows = {bn:Math.max(ba.bn.length, bb.bn.length, 1), ir:Math.max(ba.ir.length, bb.ir.length)};
   const [sub, medLine] = await Promise.all([muSubs(w).catch(()=>()=>''), muMedian(w, list, a, b).catch(()=>'')]);
   let R = null, err = '';
@@ -593,8 +598,8 @@ async function vMatchups(){
   // totals with the lineups under them, then the graph, then the plays
   const note = R && R.windows.length ? `<p class="mute small wpnote">${R.live ? '<span class="pill hot">Live</span> Updates every 30 seconds. ' : ''}Odds come from points scored plus Sleeper's projections for what's left of each player's game.</p>` : '';
   return weekBar('Matchups') + pick + rankLegend(st, true) +
-    `<div class="card mu mu1"><div class="tot">${muSide(a,lead,b?odds(R?.now):'',sub(a.roster_id))}${muSide(b,lead,odds(1-(R?.now ?? .5)),b?sub(b.roster_id):'')}</div>${medLine}
-      <div class="lineups"><div>${muLineup(a,rank,st,skulls,rows)}</div><div>${b ? muLineup(b,rank,st,skulls,rows) : ''}</div></div></div>` +
+    `<div class="card mu mu1"><div class="tot">${muSide(a,lead,b?odds(R?.now):'',sub(a.roster_id))}${b ? muSide(b,lead,odds(1-(R?.now ?? .5)),sub(b.roster_id)) : `<div class="side mute"><div class="who"><span class="nm">${soloLab(a.roster_id)}</span></div><span class="mrec">${byeOf(a.roster_id) ? `Through to Week ${w+1}` : 'Season over'}</span></div>`}</div>${medLine}
+      <div class="lineups${b ? '' : ' solo'}"><div>${muLineup(a,rank,st,skulls,rows)}</div><div>${b ? muLineup(b,rank,st,skulls,rows) : ''}</div></div></div>` +
     (graph ? `<div class="card mu mu1 wpcard"><h3 class="wph">Win probability</h3>${graph}${note}</div>` : '') +
     (R && R.windows.length ? wpPlays(R, A, B) : '') + await muGames(w, a, b);
 }
@@ -637,7 +642,7 @@ async function muGames(w, a, b){
       : d.toLocaleString(undefined, {weekday:'short', hour:'numeric', minute:'2-digit'});
     return `<div class="ngame"><div class="gh">${logo(g.away)}<b>${esc(g.teams[0])}</b><span class="mute">@</span><b>${esc(g.teams[1])}</b>${logo(g.home)}
       <span class="gi">${when}${weather ? ' · '+weather : ''}</span></div>
-      <div class="gcols">${[0,1].map(k=>`<div><div class="gt">${heads[k]}</div><ol>${g.mine[k].map(row).join('') || '<li class="mute small">No one</li>'}</ol></div>`).join('')}</div></div>`;
+      <div class="gcols">${(b ? [0,1] : [0]).map(k=>`<div><div class="gt">${heads[k]}</div><ol>${g.mine[k].map(row).join('') || '<li class="mute small">No one</li>'}</ol></div>`).join('')}</div></div>`;
   }).join('') + `</div>`;
 }
 
