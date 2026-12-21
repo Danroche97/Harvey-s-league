@@ -581,3 +581,5 @@ abbr.role{display:inline-grid;place-items:center;width:1.25em;height:1.25em;marg
 /* a playoff team with no game this week (bye or out): its lineup takes the full width */
 .lineups.solo{grid-template-columns:1fr}
 .lineups.solo>div:empty{display:none}
+
+.nextstory{margin:0 0 8px;padding-bottom:8px;border-bottom:1px solid var(--line)}
