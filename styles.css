@@ -577,3 +577,7 @@ abbr.role{display:inline-grid;place-items:center;width:1.25em;height:1.25em;marg
 .mupre .tbd .nm{font-weight:600;color:var(--mute);font-style:italic}
 .mupre .tbd .mrec{line-height:1.3}
 .mupre .av.q{display:inline-grid;place-items:center;font-weight:800;color:var(--mute);border:1.5px dashed var(--mute);background:none;box-sizing:border-box}
+
+/* a playoff team with no game this week (bye or out): its lineup takes the full width */
+.lineups.solo{grid-template-columns:1fr}
+.lineups.solo>div:empty{display:none}
