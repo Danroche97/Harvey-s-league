@@ -3,6 +3,42 @@
  "skippedTips": [],
  "stories": [
   {
+   "id": "2026-12-21-commish-soft-on-crime",
+   "written": "2026-12-21T00:55:34Z",
+   "kind": "Investigation",
+   "title": "League Office Accused of Being Soft on Crime as Miller's 2025 Punishment Enters Its Second Fiscal Year; DS's Chug Debt Now Larger Than His Points Total",
+   "dek": "An anonymous source alleges payoffs, favors and a commissioner who \"has gone soft.\" The commissioner responded by losing the paperwork again.",
+   "body": [
+    "A bombshell tip delivered to the Harvey's League Insider late Sunday alleges that Miller, the official league loser of 2025 after finishing as the 10th and lowest seed at 5-9, has STILL not done last year's punishment, and that the commissioner's office has simply let it slide. \"It's ridiculous,\" the source wrote, using four exclamation points in a row, which league forensic linguists rank as \"furious, possibly standing up.\" \"Some are saying the commissioner has gone soft. Why? Who knows. Possible pay-off? Favors?\"",
+    "Investigators who raided the commissioner's office found the case file for Miller's punishment being used as a coaster, a cup holder and, briefly, a plate. The bylaws are clear: skip the punishment and you forfeit your next 1st-round pick. The problem, an assistant explained while hiding a fruit basket behind his back, is that Miller's 2027 1st already belongs to Paul. \"You can't confiscate a pick a man already traded away,\" he said. \"The penalty rolls to a later season, or the commish decides. And the commish has decided to think about it. Since about February.\"",
+    "Meanwhile The Naberhood, unburdened by consequences, went 18-10 and grabbed the 3 seed behind Jordan Love and C.J. Stroud, prompting critics to ask whether punishment-dodging is now a performance enhancer. Miller, reached at a press conference he held to announce he was too busy for press conferences, called the allegations \"a witch hunt\" and \"something I will address at a time that is not now, or ever.\"",
+    "The tip also names DS, whose Drake's Mayo Bowl put up the league's lowest score in 7 of the 14 regular-season weeks (Weeks 2, 3, 8, 10, 11, 12 and 14). According to the source, DS owes a beer chug for each and has done exactly zero. League accountants say the chug debt is now accruing interest, has been bundled into a security and sold to Zack, and as of Sunday is the only thing in the Mayo Bowl organization that is going up.",
+    "The commissioner's office issued a one-line statement calling the league \"a place of laws,\" then rescheduled the hearing to \"after the playoffs,\" \"after the draft,\" and, in a since-deleted correction, \"after Miller is ready.\" A league spokesman denied the office was soft on crime, pausing only to sign for a second fruit basket addressed to \"My Guy, The Commish, Love Miller.\""
+   ],
+   "tags": [
+    "Miller",
+    "DR",
+    "DS",
+    "Paul",
+    "Zack",
+    "Jordan Love",
+    "C.J. Stroud"
+   ],
+   "basis": "Miller finished 2025 as the lowest seed (10th, 5-9), and the league rules say the lowest seed does the punishment or forfeits their next 1st; Miller's 2027 1st belongs to Paul. DS had the league's lowest score in 7 of the 14 regular-season weeks in 2026. That Miller and DS haven't paid up comes from the anonymous tip; the payoffs, fruit baskets and quotes are made up.",
+   "photo": {
+    "pid": "6804",
+    "espn": "4036378",
+    "team": "GB",
+    "name": "Jordan Love"
+   },
+   "tip": {
+    "id": "t60f54b07",
+    "from": null
+   },
+   "by": "claude-code",
+   "art": "data/news-img/2026-12-21-commish-soft-on-crime.jpg"
+  },
+  {
    "id": "2026-12-20-commish-bunker-coup",
    "written": "2026-12-20T23:42:29Z",
    "kind": "League office",
