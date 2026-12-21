@@ -1655,6 +1655,15 @@ const useTip = d => { const [, m, dd] = d.day.split('-').map(Number);
   return `<b>${new Date(2000, m - 1, dd).toLocaleDateString(undefined, {month:'short', day:'numeric'})}:</b> ${d.n} screen${d.n === 1 ? '' : 's'} opened${d.n ? ` by ${d.people} ${d.people === 1 ? 'person' : 'people'}` : ''}`; };
 let USE_DAILY = null;
 
+// when the scheduled Fake News session next runs (league.json → news.schedule, UTC), in this phone's time
+function nextStoryLine(){
+  const sc = S.cfg.news?.schedule; if (!sc?.everyHours) return '';
+  const now = new Date(), d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), 0, sc.minute || 0));
+  while (d <= now) d.setUTCHours(d.getUTCHours() + sc.everyHours);
+  const time = d.toLocaleTimeString(undefined, {hour:'numeric', minute:'2-digit'});
+  const day = d.toDateString() === now.toDateString() ? '' : new Date(now.getTime() + 864e5).toDateString() === d.toDateString() ? ' tomorrow' : ' ' + d.toLocaleDateString(undefined, {weekday:'long'});
+  return `<p class="nextstory">🗞️ Next scheduled story: <b>${time}${day}</b></p>`;
+}
 let INS_Q = [];
 // the Insider's tip queue, for the commish to read, reorder and moderate (deleting needs the passcode)
 async function insiderQueue(){
@@ -1664,7 +1673,7 @@ async function insiderQueue(){
     const used = new Set([...(news.stories||[]).map(s=>s.tip?.id).filter(Boolean), ...(news.skippedTips||[])]);
     const q = (j.tips||[]).filter(t=>!used.has(t.id)), pass = store.get('pass');
     INS_Q = q.map(t=>t.id);
-    return `<h3 style="margin:18px 0 6px">Insider tip queue</h3><div class="card"><ul class="log tipq">${q.map((t,i)=>`<li data-tid="${esc(t.id)}"><span class="mute small">#<span class="tipn">${i+1}</span> · ${esc(fmtDate(String(t.at).slice(0,10)))} · ${esc(t.from || 'Anonymous')}</span><br>${esc(t.text)}
+    return `<h3 style="margin:18px 0 6px">Insider tip queue</h3><div class="card">${nextStoryLine()}<ul class="log tipq">${q.map((t,i)=>`<li data-tid="${esc(t.id)}"><span class="mute small">#<span class="tipn">${i+1}</span> · ${esc(fmtDate(String(t.at).slice(0,10)))} · ${esc(t.from || 'Anonymous')}</span><br>${esc(t.text)}
       ${pass?`<div class="tipbtns"><button class="mini" data-tipmove="${esc(t.id)}" data-dir="-1" aria-label="Move up">↑ Up</button><button class="mini" data-tipmove="${esc(t.id)}" data-dir="1" aria-label="Move down">↓ Down</button><button class="mini" data-tipmove="${esc(t.id)}" data-dir="top">Make next</button><button class="mini" data-tipdel="${esc(t.id)}">Delete</button></div>`:''}</li>`).join('') || '<li class="mute">No tips waiting.</li>'}</ul>
       <p class="mute small">The next Fake News story uses the top tip, unless a must-write story is due first: every trade, the draft, and a recap of each NFL game day within 4 stories of it ending. ${pass?'':'Unlock editing to reorder or delete tips.'} <span id="tipSave" class="tipsave" aria-live="polite"></span></p></div>`;
   } catch { return ''; }
