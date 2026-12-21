@@ -378,7 +378,7 @@ async function vInsider(){
   const ready = !!S.cfg.cap?.appsScriptUrl, from = store.get('insiderFrom') ?? '';
   const owners = Object.entries(S.cfg.cap?.owners||{}).map(([uid,o])=>[uid,o.tab]).filter(x=>x[1]);
   setTimeout(drawInsider);
-  return back + `<div class="card insider"><div class="inshead"><b>👨‍🍳 Adam Chefter</b><span class="small">Harvey's League Insider</span><span class="mute small">Tips become Fake News. One story drops every 6 hours, in the queue's order.</span></div>
+  return back + `<div class="card insider"><div class="inshead"><b>👨‍🍳 Adam Chefter</b><span class="small">Harvey's League Insider</span><span class="mute small">Tips become Fake News. One story drops every 6 hours.</span></div>
     <div id="insChat" class="chat" aria-live="polite"></div>
     ${ready ? `<form id="insForm" class="insform">
       <select id="insFrom" class="recsel" aria-label="Who's the source?"><option value="">Who's talking?</option>${owners.map(([uid,n])=>`<option value="${esc(uid)}"${uid===from?' selected':''}>${esc(n)}</option>`).join('')}<option value="anon"${from==='anon'?' selected':''}>Anonymous source</option></select>
@@ -432,11 +432,8 @@ async function sendTip(anyway, asIs){
   try {
     const r = await fetch(S.cfg.cap.appsScriptUrl, {method:'POST', headers:{'Content-Type':'text/plain'}, body:JSON.stringify({action:'insiderTip', text, from:name})}).then(r=>r.json());
     if (!r.ok) throw new Error(r.error || 'The line went dead');
-    const used = new Set(((await loadNews()).stories||[]).map(s=>s.tip?.id).filter(Boolean));
-    const ahead = await fetch(S.cfg.cap.appsScriptUrl + '?insider=queue').then(r=>r.json()).then(j=>(j.tips||[]).filter(t=>!used.has(t.id))).catch(()=>null);
-    const pos = Math.max(1, ahead ? (ahead.findIndex(t=>t.id===r.id) + 1 || ahead.length) : r.queued);
     if (tagged) tagged.tipId = r.id;
-    reply = [{who:'ins', text:insiderReply(text)}, {who:'ins', text:`Order's in. You're #${pos} in the queue. A story comes out of the kitchen every 6 hours, and I'll tell you here when yours is served.`}];
+    reply = [{who:'ins', text:insiderReply(text)}, {who:'ins', text:`Thanks for the juicy tip! I'll get right on writing it up, and I'll tell you here when your story is served.`}];
   } catch(err){ reply = [{who:'ins', err:true, text:`Couldn't file that one: ${err.message}. Try again in a bit.`}]; }
   await new Promise(r=>setTimeout(r, 700));
   for (const m of reply) chat.push({...m, at:new Date().toISOString()});
