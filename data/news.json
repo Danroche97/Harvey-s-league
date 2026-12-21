@@ -3,6 +3,39 @@
  "skippedTips": [],
  "stories": [
   {
+   "id": "2026-12-21-order-of-the-fifth-trade",
+   "written": "2026-12-21T13:03:19Z",
+   "kind": "Investigation",
+   "title": "Secret Society of DR, Miller and DS Exposed as the Order of the Fifth Trade; Owners Draft Revolution Plans on a Napkin",
+   "dek": "An anonymous tip says the league's soft-on-crime office is no accident. Investigators followed the Travis Kelce receipts to a candlelit basement and a jar of ceremonial mayonnaise.",
+   "body": [
+    "The Harvey's League Insider has obtained evidence of a shadow organization operating at the highest levels of the league. According to an anonymous tip, DR, Miller and DS meet in secret as the Order of the Fifth Trade, a hooded brotherhood that \"is overtaking the league through behind-the-scenes collusion.\" The tipster says it explains everything in Sunday night's soft-on-crime story: why Miller's 2025 punishment is still in a drawer and why DS's chug debt has never been called in. \"You don't punish your own,\" the source wrote. \"You just pass them the mayonnaise.\"",
+    "The paper trail is real, and it is long. DR and Miller have made five trades with each other since 2021, tied for the most of any pair in the league. Travis Kelce went from DR to Miller in 2021 and came back in 2023, along with Lamar Jackson, which cult experts describe as \"a ceremonial exchange of the sacred tight end.\" DR also sent Kyle Pitts to Miller in 2023 for a 2024 9th-round pick, then got Pitts back from DS this October for Pat Freiermuth and a 2027 4th. \"The relic always returns to the high priest,\" said one former member, who asked to be identified only as a robe.",
+    "The order's ranks, as described by the tip: DR, the high priest, who also happens to be the commissioner and holds the 2 seed and a first-round bye. Miller, keeper of the scrolls, whose 3-seed Naberhood led Nick by more than 68 points heading into Monday night. And DS, junior acolyte, in charge of snacks, candles and the jar, whose Drake's Mayo Bowl finished 5-23 and is the league loser. \"Why would a secret society keep the league loser?\" one owner asked. \"Who else is going to bring the mayo,\" a second owner answered.",
+    "The rest of the league wants action, and it wants it promptly. Rumors of a revolution are swirling, and a planning napkin recovered from a sports bar booth lists three demands: an independent trade review board, the immediate release of the commissioner's case files, and \"robes for everyone, or for no one.\" Organizers say Ryan has volunteered to lead the uprising, citing \"recent experience,\" though several owners noted that his last attempt to take the office ended with the league voting for DS.",
+    "DR denied the existence of the order from behind a podium draped in a dark cloth with a single candle on it. \"There is no secret society,\" he said, as Miller handed him a scroll and DS refilled a bowl of mayonnaise. \"This is a regular league meeting. We have always met in a basement. The chanting is a cadence count.\" The league office has promised a full investigation, to be led by the league office."
+   ],
+   "tags": [
+    "DR",
+    "Miller",
+    "DS",
+    "Ryan",
+    "Nick",
+    "Travis Kelce",
+    "Kyle Pitts Sr.",
+    "Lamar Jackson",
+    "Pat Freiermuth"
+   ],
+   "basis": "DR and Miller have made five trades with each other since 2021, tied for the most of any pair in the league. Travis Kelce went from DR to Miller in 2021 and back to DR (with Lamar Jackson) in 2023; DR traded Kyle Pitts to Miller in 2023 for a 2024 9th and got him back from DS in 2026 for Pat Freiermuth and a 2027 4th. DR is the commissioner and 2 seed, Miller is the 3 seed and led Nick 183.75 to 115.23 going into Monday night of Week 15, and DS finished 5-23 as the league loser. The secret society, the revolution and the quotes are made up from an anonymous tip.",
+   "tip": {
+    "id": "tf4066a48",
+    "from": null
+   },
+   "manual": true,
+   "by": "claude-code",
+   "art": "data/news-img/2026-12-21-order-of-the-fifth-trade.jpg"
+  },
+  {
    "id": "2026-12-21-bye-week-betrayal",
    "written": "2026-12-21T12:55:14Z",
    "kind": "Front office",
