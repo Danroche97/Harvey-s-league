@@ -3,6 +3,40 @@
  "skippedTips": [],
  "stories": [
   {
+   "id": "2026-12-21-bye-week-betrayal",
+   "written": "2026-12-21T12:55:14Z",
+   "kind": "Front office",
+   "title": "Alec and DR Furious After Their Players Spend a Hard-Earned Playoff Bye Playing Football; The Model Responds Only in Beeps",
+   "dek": "The league's two top seeds earned a week off. Their rosters treated it like a regular Sunday and dropped 225 points nobody asked for.",
+   "body": [
+    "The top two seeds in Harvey's League are in open revolt against their own rosters after learning, via a Sunday afternoon of NFL highlights, that a majority of their players had chosen to suit up and play professional football during Week 15. Commissh and The Model 5.1 both finished the regular season 19-9 and earned first-round byes. Their players apparently did not get the memo, or got it and laminated it into a coaster.",
+    "\"We EARNED this bye,\" DR said at an emergency press conference held from a recliner, under a heated blanket, with the lights dimmed to what he called 'recovery mode.' \"Don't these guys know they should be resting up for the playoffs? My starters put up 115.98 points on Sunday. For nothing. Kyle Pitts Sr. dropped 19.2 from my BENCH, during a BYE. That's not effort, that's a cry for help.\" DR then announced that any player caught running a route before Week 16 will be fined one Gatorade.",
+    "Alec could not be reached for comment. The Model, however, issued a statement through a fax machine wedged into The Model 5.1's front office: \"beep beep boop beep.\" League cryptographers worked through the night and believe it translates to \"Braelon Allen scored 20.6 points on my bench in a game that does not exist to me,\" though one analyst insists it is simply the sound of a printer jamming. The Model's starters wasted 109.76 points on Sunday, including 3.5 from the Minnesota defense, which The Model has flagged as \"the only player who understood the assignment.\"",
+    "Sources say the two owners have filed a joint grievance with the league office demanding that bye-week points be stored in a jar for later use. The league office pointed out that one of the two owners IS the league office. DR has since recused himself from his own grievance, then un-recused himself, then denied the grievance, then appealed it to Ryan, who reportedly laughed for four minutes and hung up.",
+    "Both teams return to action in Week 16 against the Round 1 winners, assuming their players can be talked out of retirement after being yelled at for playing too well."
+   ],
+   "tags": [
+    "Alec",
+    "DR",
+    "Ryan",
+    "Kyle Pitts Sr.",
+    "Braelon Allen"
+   ],
+   "basis": "Alec (The Model 5.1) and DR (Commissh) were the top two seeds at 19-9 and have first-round byes in Week 15. On Sunday, Dec. 20, DR's lineup scored 115.98 and Alec's 109.76 in games that don't count for them, with Kyle Pitts Sr. scoring 19.2 on DR's bench and Braelon Allen 20.6 on Alec's; Alec's Minnesota defense scored 3.5. Everything else is made up.",
+   "photo": {
+    "pid": "7553",
+    "espn": null,
+    "team": "ATL",
+    "name": "Kyle Pitts Sr."
+   },
+   "tip": {
+    "id": "taa7318be",
+    "from": null
+   },
+   "by": "claude-code",
+   "art": "data/news-img/2026-12-21-bye-week-betrayal.jpg"
+  },
+  {
    "id": "2026-12-21-miller-bought-amon-ra-twice",
    "written": "2026-12-21T06:55:26Z",
    "kind": "Investigation",
