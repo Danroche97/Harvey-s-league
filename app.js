@@ -527,9 +527,53 @@ async function muMedian(w, list, a, b){
     return `<span class="mmk ${tie ? '' : ok ? 'ok' : 'no'}" title="${esc(tName(m.roster_id))}: ${what}" aria-label="${esc(tName(m.roster_id))}: ${what}">${tie ? '–' : ok ? '✓' : '✗'}</span>`; };
   return `<div class="medline"${proj ? ' title="Projected: the middle of every team\'s projected final"' : ''}>${mark(a)}<span>${proj ? 'Projected median' : 'League median'} <b>${pts(med)}</b></span>${mark(b)}</div>`;
 }
+/* A playoff week Sleeper hasn't set yet: each bracket game with the teams we know and "Winner of ..." for the rest */
+async function muPreview(w){
+  const r = w - playoffStart() + 1, sub = await muSubs(w).catch(()=>()=>''), seed = rid => S.teams[rid]?.seed || 99;
+  const nm = rid => `${tName(rid)}${roleTag(rid)}`;
+  const known = (rid, k) => `<div class="side"><div class="who">${av(S.teams[rid])}<span class="nm">${nm(rid)}</span></div><span class="mrec">${sub(rid)}</span></div>`;
+  const tbd = (head, opts) => `<div class="side tbd"><div class="who"><span class="av q">?</span><span class="nm">${head}</span></div><span class="mrec">${opts}</span></div>`;
+  const or = (rids, more) => { const l = rids.map(x=>tName(x)); if (more) l.push(more); return l.length ? l.join(' or ') : 'To be decided'; };
+  const orSeed = rids => rids.map(x=>`${tName(x)} (${seed(x)})`).join(' or ');
+  // who can come out of game n of a bracket, as the winner (w) or the loser (l)
+  // (a side Sleeper hasn't filled yet, like a reseeded opponent, comes back as open:true)
+  const from = (list, n, wl) => { const g = list.find(x=>x.m===n); if (!g) return {ids:[], open:true};
+    if (g[wl]) return {ids:[g[wl]], open:false};
+    const one = (t, fr) => t ? {ids:[t], open:false} : fr ? from(list, fr.w || fr.l, fr.w ? 'w' : 'l') : {ids:[], open:true};
+    const a = one(g.t1, g.t1_from), b = one(g.t2, g.t2_from);
+    return {ids:[...a.ids, ...b.ids], open:a.open || b.open}; };
+  const games = [];
+  for (const [list, tb] of [[S.wb || [], false], [S.lb || [], true]]){
+    const rounds = Math.max(0, ...list.map(m=>m.r)), r1 = list.filter(m=>m.r===1 && !m.p);
+    for (const g of list.filter(m=>m.r===r).sort((a,b)=>(a.p||0)-(b.p||0) || a.m-b.m)){
+      const lab = tb ? (g.p===1 ? '🚽 Toilet Bowl final · best lottery odds' : g.p===3 ? 'Toilet Bowl 3rd place' : 'Toilet Bowl')
+        : g.p===1 ? '🏆 Championship' : g.p===3 ? '3rd place' : g.p===5 ? 'Grudge match · lottery odds' : r === rounds - 1 ? 'Semifinal' : 'Playoffs';
+      const side = (rid, fr, k) => {
+        if (rid) return known(rid);
+        if (fr){ const n = fr.w || fr.l, wl = fr.w ? 'w' : 'l', who = from(list, n, wl);
+          return tbd(`Week ${w-1} ${wl==='w' ? 'winner' : 'loser'}`, or(who.ids, who.open ? (who.ids.length ? 'their opponent' : '') : '')); }
+        if (g.p===5){ const src = r1[k]; return tbd(`Week ${playoffStart()} loser`, src ? or([src.t1, src.t2].filter(Boolean)) : 'A round 1 loser'); }
+        // reseeded: the best seed left plays the worst seed to come through, and so on
+        // try every way last week's games can go: the k-th best team waiting plays the k-th worst seed to win
+        const prev = list.filter(m=>m.r===r-1 && !m.p).map(m=>m.w ? [m.w] : [m.t1, m.t2].filter(Boolean));
+        const other = g.t1 || g.t2, byes = list.filter(m=>m.r===r && !m.p).map(m=>m.t1 || m.t2).filter(Boolean).sort((a,b)=>seed(a)-seed(b));
+        const at = byes.indexOf(other), can = new Set();
+        let outs = [[]]; for (const opts of prev) outs = outs.flatMap(o=>opts.map(x=>[...o, x]));
+        for (const o of outs){ const x = o.sort((a,b)=>seed(b)-seed(a))[at]; if (x) can.add(x); }
+        return tbd(`${at === 0 ? 'Lowest' : 'Highest'}-seeded winner`, orSeed([...can].sort((a,b)=>seed(b)-seed(a))) || 'To be decided');
+      };
+      games.push({lab, a:side(g.t1, g.t1_from, 0), b:side(g.t2, g.t2_from, 1)});
+    }
+  }
+  if (!games.length) return '';
+  return `<p class="mute small">Sleeper sets these matchups once Week ${w-1} is over. Until then, here's who could be playing.</p>` +
+    games.map(g=>`<div class="card mu mu1 mupre"><div class="mlab mute small">${g.lab}</div><div class="tot">${g.a}${g.b}</div></div>`).join('');
+}
+
 async function vMatchups(){
   const w = S.week, list = await matchups(w), pairs = pairUp(list);
-  if (!pairs.length) return weekBar('Matchups') + '<p class="empty">No matchups for this week.</p>';
+  if (!pairs.length){ const pre = w >= playoffStart() ? await muPreview(w) : '';
+    return weekBar('Matchups') + (pre || '<p class="empty">No matchups for this week.</p>'); }
   const pair = pairs.find(p=>p.some(m=>m.roster_id===muTeam)) || pairs[0], [a, b] = pair;
   const pick = `<select id="muPick" class="recsel" aria-label="Matchup">${pairs.map(p=>`<option value="${p[0].roster_id}" ${p===pair?'selected':''}>${
     p.map(m=>tName(m.roster_id)).join(' vs ')}</option>`).join('')}</select>`;
