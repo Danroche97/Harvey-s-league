@@ -3,6 +3,42 @@
  "skippedTips": [],
  "stories": [
   {
+   "id": "2026-12-21-miller-bought-amon-ra-twice",
+   "written": "2026-12-21T06:55:26Z",
+   "kind": "Investigation",
+   "title": "Forensic Accountants Confirm Miller Bought Amon-Ra St. Brown Twice From the Same Man; Second Receipt Includes Ashton Jeanty",
+   "dek": "A three-word tip, \"Miller got fleeced,\" sent auditors into the 2021 archives. They came back pale, holding a shoebox.",
+   "body": [
+    "It arrived at the Harvey's League Insider with no name and no punctuation: \"Miller got fleeced.\" League auditors assumed it was about one trade. It was about two, with the same man, for the same player, and investigators now describe it as \"the only recorded case of a fantasy owner being sold his own draft pick back at a markup.\"",
+    "Exhibit A, November 2021: Miller sent his 2022 1st-round pick to Mike I. for a 29-year-old Keenan Allen, who gave The Naberhood a perfectly polite 150.6 started points. Mike I. then used that pick at 1.07 on Amon-Ra St. Brown. Exhibit B, November 2022: Miller called Mike I. and bought Amon-Ra back, paying David Montgomery, a 2024 4th and his 2025 1st. \"I just wanted my pick back,\" Miller told investigators. \"Nobody told me the pick was now a guy, and the guy cost more.\"",
+    "Amon-Ra did his part, starting for 130.9 points in seven weeks. The receipts did the rest. That 2024 4th became Tank Dell at 4.02. The 2025 1st became the 1.01, Ashton Jeanty, who has 436.6 started points so far. Both were drafted by Shelly, who reportedly mailed Miller a fruit basket with a card reading \"Couldn't have done it without you\" and has asked to be listed on Miller's tax return as a dependent.",
+    "Mike I., who has since left the league, could not be reached, though auditors found a framed photo in the league office of him shaking Miller's hand twice, once in each direction. A Naberhood spokesman pointed out that the team is 18-10 and third in the standings this year, and that \"getting fleeced is only bad if you remember it.\" Miller then asked the auditors whether anyone was currently selling a 1.07."
+   ],
+   "tags": [
+    "Miller",
+    "Shelly",
+    "Mike I.",
+    "Amon-Ra St. Brown",
+    "Keenan Allen",
+    "David Montgomery",
+    "Ashton Jeanty",
+    "Tank Dell"
+   ],
+   "basis": "In November 2021 Miller traded his 2022 1st to Mike I. for Keenan Allen (150.6 started points), and that pick became 1.07 Amon-Ra St. Brown. In November 2022 Miller got Amon-Ra back for David Montgomery, a 2024 4th and his 2025 1st; the picks went on to Shelly as 4.02 Tank Dell and 1.01 Ashton Jeanty (436.6 started points so far). The Naberhood is 18-10 in 2026. The quotes, fruit basket and photo are made up.",
+   "photo": {
+    "pid": "7547",
+    "espn": null,
+    "team": "DET",
+    "name": "Amon-Ra St. Brown"
+   },
+   "tip": {
+    "id": "t41e26fe1",
+    "from": null
+   },
+   "by": "claude-code",
+   "art": "data/news-img/2026-12-21-miller-bought-amon-ra-twice.jpg"
+  },
+  {
    "id": "2026-12-21-commish-soft-on-crime",
    "written": "2026-12-21T00:55:34Z",
    "kind": "Investigation",
