@@ -378,7 +378,7 @@ async function vInsider(){
   const ready = !!S.cfg.cap?.appsScriptUrl, from = store.get('insiderFrom') ?? '';
   const owners = Object.entries(S.cfg.cap?.owners||{}).map(([uid,o])=>[uid,o.tab]).filter(x=>x[1]);
   setTimeout(drawInsider);
-  return back + `<div class="card insider"><div class="inshead"><b>👨‍🍳 Adam Chefter</b><span class="small">Harvey's League Insider</span><span class="mute small">Tips become Fake News.</span></div>
+  return back + `<div class="card insider"><div class="inshead"><b>👨‍🍳 Adam Chefter</b><span class="small">Harvey's League Insider</span><span class="mute small">Tips become Fake News. One story drops every 6 hours.</span></div>
     <div id="insChat" class="chat" aria-live="polite"></div>
     ${ready ? `<form id="insForm" class="insform">
       <select id="insFrom" class="recsel" aria-label="Who's the source?"><option value="">Who's talking?</option>${owners.map(([uid,n])=>`<option value="${esc(uid)}"${uid===from?' selected':''}>${esc(n)}</option>`).join('')}<option value="anon"${from==='anon'?' selected':''}>Anonymous source</option></select>
