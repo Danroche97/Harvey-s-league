@@ -5,6 +5,47 @@
  ],
  "stories": [
   {
+   "id": "2026-12-22-shelly-rents-the-gum",
+   "written": "2026-12-22T06:55:17Z",
+   "kind": "Locker room",
+   "title": "Running Up That Tab: Shelly's Players Revolt Over Rented Gum and Coin-Operated Air; Owner Sitting on $770",
+   "dek": "Water is rationed, breathing is metered, and the team just won its Toilet Bowl semifinal by 0.83 points, which management calls “the correct amount to win by.”",
+   "body": [
+    "Running Up That Hill is one win from the best lottery odds in the league, and its players would like to celebrate, but the cups are locked up. Sources inside the building describe an operation run by Shelly on a budget best measured in couch change. Water bottles are signed out by the sip. Chewing gum is rented by the quarter, collected at halftime in a labelled egg carton, and reissued to the next position group. “I got a piece on Sunday that had already been through the whole receiver room,” said George Kittle, who scored 14.8 points on it. “It tasted like Jameson Williams’ pregame burrito. I still had to pay a deposit.”",
+    "The breaking point was the air. Players arrived this week to find a parking meter bolted to every locker, dispensing oxygen at 25 cents a minute, exact change only. Josh Allen, who led the team with 32.54, was invoiced for “excessive panting.” Jaxon Smith-Njigba put up 17.5 while holding his breath to save up for a towel. Woody Marks finished with 4.6 and explained that he’d run out of dimes in the second quarter. Kyren Williams scored 13.9 on the bench, where breathing is half price.",
+    "This is not a poor franchise. Shelly has spent $230 of a $1,000 FAAB budget all season and is sitting on the other $770 like a dragon on a pile of fucking coupons. The splurge of the year was $55, which Shelly paid three separate times: for Keaton Mitchell, Malik Washington and the Browns defense. Mitchell and the Browns have both since been let go, reportedly after asking where the bathroom was. (It’s a dollar.) “People see $770,” Shelly said at a press conference held in the dark to save on lighting. “I see 3,080 pieces of gum.”",
+    "Even the winning is done on the cheap. Shelly beat DS 142.34 to 141.51, a margin of 0.83, and only got there because Rashee Rice scraped together 2.7 on Monday night. The accounting department called it the most efficient victory in Toilet Bowl history, then docked the offense for the 0.82 it didn’t need. DS, who lost by less than a point, has asked for an audit and been quoted a fee.",
+    "Paul is up next in the Toilet Bowl final, fresh off 160.57 points and rumored to be offering free water to anyone who’ll listen. The players have drawn up demands: one bottle each, gum with some flavor left in it, and unlimited exhaling. Management has countered with a group rate on inhaling and a pizza party, bring your own pizza. Negotiations were suspended at 4:15 when the meter ran out."
+   ],
+   "tags": [
+    "Shelly",
+    "DS",
+    "Paul",
+    "George Kittle",
+    "Josh Allen",
+    "Jaxon Smith-Njigba",
+    "Jameson Williams",
+    "Woody Marks",
+    "Kyren Williams",
+    "Rashee Rice",
+    "Keaton Mitchell",
+    "Malik Washington"
+   ],
+   "basis": "Shelly has spent $230 of the $1,000 FAAB budget this season, with a top winning bid of $55 (Keaton Mitchell, Malik Washington and the Browns defense; Mitchell and the Browns have since been dropped). In Week 15 Shelly beat DS 142.34-141.51 in the Toilet Bowl’s first round, helped by Rashee Rice’s 2.7 on Monday night (Josh Allen 32.54, Jaxon Smith-Njigba 17.5, George Kittle 14.8, Woody Marks 4.6, Kyren Williams 13.9 on the bench), and plays Paul, who scored 160.57, in the final. The gum, air meters, quotes and everything else are made up from an anonymous tip.",
+   "photo": {
+    "pid": "4217",
+    "espn": "3040151",
+    "team": "SF",
+    "name": "George Kittle"
+   },
+   "tip": {
+    "id": "tc0ab149b",
+    "from": null
+   },
+   "by": "claude-code",
+   "art": "data/news-img/2026-12-22-shelly-rents-the-gum.jpg"
+  },
+  {
    "id": "2026-12-22-the-bye-signs-extension",
    "written": "2026-12-22T00:55:11Z",
    "kind": "Transaction",
