@@ -1,7 +1,48 @@
 {
  "note": "Fake News: satire. Each story's `basis` is the real part; everything else is made up. Newest first. The app shows the latest 10 on Home and the rest in the archive. See CLAUDE.md, \"Fake News\".",
- "skippedTips": [],
+ "skippedTips": [
+  "ta51a74a5"
+ ],
  "stories": [
+  {
+   "id": "2026-12-22-the-bye-signs-extension",
+   "written": "2026-12-22T00:55:11Z",
+   "kind": "Transaction",
+   "title": "\"The Bye\" Demands Max Extension After Single-Handedly Carrying DR and Alec to the Semifinals; DS Would Have Beaten Them Both",
+   "dek": "The league’s top two seeds finished eighth and ninth in Week 15 scoring and advanced anyway. Their best player was a blank square on the calendar, and it has hired an agent.",
+   "body": [
+    "The most valuable player of the Harvey’s League playoffs has no hands, no legs and no position. It is The Bye, a blank square on the Week 15 calendar, and on Monday it walked into league headquarters with an agent, a fur coat and a demand for a fully guaranteed deal. “Look at the tape,” said the agent, holding up a tape with nothing on it. “My client shut out every opponent it faced.”",
+    "The numbers are disgusting. Alec’s The Model 5.1, the No. 1 seed, scored 118.36. DR’s Commissh, the No. 2 seed, scored 130.78. Miller put up 183.75, and going into Monday night Billy had 151.07 and Zack 148.53, so both top seeds would have been flattened by any of them. Only Nick, at 115.23, would have lost to the two best records in the league, and he missed catching The Model by just 3.13. Nick has asked to be moved to a bracket where everyone is resting.",
+    "It gets worse. DS, the 5-23 league loser, scored 134.51 before his Monday night defense had even put its shoes on, which beats both of them. Drake’s Mayo Bowl has already ordered a banner reading “BETTER THAN THE GOOD TEAMS (ONE TIME, DURING THEIR NAP).” DS was seen measuring the rafters with a baguette.",
+    "Inside the bye-week facility, witnesses describe a scene of total commitment to doing fuck all. Jared Goff turned in 6.58 points from a hammock strung between the goalposts and asked for a second pillow at halftime. CeeDee Lamb delivered 4.1 by room service. Amon-Ra St. Brown’s 6.4 arrived under a little silver lid. “People say we got lucky,” DR told reporters, wearing cucumber slices over both eyes and addressing a coat rack. “We won 19 games to earn the right to suck in private.”",
+    "The problem is Week 16, when The Bye becomes a free agent. DR draws Miller, fresh off that 183.75, and Alec gets whoever survives Billy against Zack. Both owners have offered The Bye a four-year contract, a parking spot and the starting job at superflex. The league office is still working out its cap hit, and early estimates say it’s the only thing on either roster that was worth the money."
+   ],
+   "tags": [
+    "DR",
+    "Alec",
+    "DS",
+    "Miller",
+    "Billy",
+    "Zack",
+    "Nick",
+    "Jared Goff",
+    "CeeDee Lamb",
+    "Amon-Ra St. Brown"
+   ],
+   "basis": "Alec (1 seed) and DR (2 seed), both 19-9, had first-round byes in Week 15. Alec’s lineup scored 118.36 (ninth of the ten teams) and DR’s 130.78 (eighth), even with the Monday night game (NE at KC) still to play. Miller scored 183.75, and going into Monday Billy had 151.07, Zack 148.53 and DS (5-23) 134.51; only Nick, at 115.23, scored less than both. Jared Goff scored 6.58 and Amon-Ra St. Brown 6.4 for Alec, and CeeDee Lamb 4.1 for DR. In Week 16 DR plays Miller and Alec plays the Billy-Zack winner. The contract talks, hammock and quotes are made up from an anonymous tip.",
+   "photo": {
+    "pid": "3163",
+    "espn": "3046779",
+    "team": "DET",
+    "name": "Jared Goff"
+   },
+   "tip": {
+    "id": "t9a553c38",
+    "from": null
+   },
+   "by": "claude-code",
+   "art": "data/news-img/2026-12-22-the-bye-signs-extension.jpg"
+  },
   {
    "id": "2026-12-21-bryce-young-double-agent",
    "written": "2026-12-21T18:55:35Z",
