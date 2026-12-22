@@ -5,6 +5,44 @@
  ],
  "stories": [
   {
+   "id": "2026-12-22-mayo-bowl-paper-bags",
+   "written": "2026-12-22T12:55:32Z",
+   "kind": "Front office",
+   "title": "Mayo Bowl Fans Plan Paper Bag Protest for Week 16; Raid on Draft Room Finds Only a Claw Machine and $11 in Quarters",
+   "dek": "Five straight seasons in the bottom two have broken the faithful. The bags won’t have eye holes, because organizers say everyone has “seen enough.”",
+   "body": [
+    "Every fan of Drake’s Mayo Bowl will wear a paper bag over their head for the Week 16 game, organizers confirmed, in protest of a franchise that has ended the last five regular seasons seeded ninth, ninth, tenth, ninth and tenth. Supporters now chant the sequence at home games. It has a good beat. “We talked about cutting eye holes,” said the head of the fan club, speaking from inside a bag that still smelled like a turkey club. “Then somebody read the 5-23 record out loud and we voted to leave them out.”",
+    "The anger is aimed at the draft room, where fans have long wondered who the hell is making the picks. On Monday they stormed it and got their answer. There was no scouting department. There was no big board. There was one arcade claw machine, still warm, with a pile of tiny plush rookies inside and $11 in quarters on the floor. “It explains everything,” said a fan who watched the tape. “You can see DS line up a really good one, get him halfway to the chute, and drop him.”",
+    "Records recovered from the coin tray are grim. In 2025 the claw came up with Kaleb Johnson at No. 15 overall, and he spent three weeks on the roster and produced negative 0.1 points, meaning the pick would have been better spent on a sandwich, or on nothing. In 2022 it grabbed Cam Akers at No. 17, who scored 22.9 points for the team and never started. The No. 7 pick in 2025, Travis Hunter, gave the starting lineup 5.2. DS defended the process. “Those machines are rigged,” DS said, shaking the glass. “I’m due.”",
+    "The cruel part is that the team finally played well. The Mayo Bowl put up 141.51 in the Toilet Bowl semifinal and lost to Shelly by 0.83, with Marvin Harrison Jr.’s 15.8 points on the bench and Denzel Boston’s 2.6 in the lineup. Chris Olave, who scored 19.4, came out to salute the crowd and found several thousand lunch bags staring in the wrong direction. “I waved for ten minutes,” Olave said. “One of them clapped at a hot dog stand.”",
+    "Management has misread the protest completely. Believing it to be a picnic, DS has ordered four thousand juice boxes and announced Bag Day as an annual tradition. The third-place game against Ryan still matters, since the winner gets 14 chances in the draft lottery and the loser gets 10. Fans are begging the team to win it and begging DS not to use whatever pick comes out. At press time DS was asking the league office if it could break a twenty."
+   ],
+   "tags": [
+    "DS",
+    "Shelly",
+    "Ryan",
+    "Chris Olave",
+    "Kaleb Johnson",
+    "Cam Akers",
+    "Travis Hunter",
+    "Marvin Harrison Jr.",
+    "Denzel Boston"
+   ],
+   "basis": "DS’s team finished the last five regular seasons seeded 9th, 9th, 10th, 9th and 10th (2022 to 2026) and went 5-23 this year. DS drafted Kaleb Johnson 15th overall in 2025 (-0.1 points in three weeks on the roster), Travis Hunter 7th in 2025 (5.2 points as a starter that season) and Cam Akers 17th in 2022 (22.9 points, no starts). In Week 15 DS lost to Shelly 142.34-141.51 with Marvin Harrison Jr.’s 15.8 on the bench and Denzel Boston’s 2.6 and Chris Olave’s 19.4 in the lineup, and next plays Ryan for third place in the Toilet Bowl (14 lottery chances to 10). The protest, claw machine and quotes are made up from an anonymous tip.",
+   "photo": {
+    "pid": "8144",
+    "espn": null,
+    "team": "NO",
+    "name": "Chris Olave"
+   },
+   "tip": {
+    "id": "t26bf778c",
+    "from": null
+   },
+   "by": "claude-code",
+   "art": "data/news-img/2026-12-22-mayo-bowl-paper-bags.jpg"
+  },
+  {
    "id": "2026-12-22-shelly-rents-the-gum",
    "written": "2026-12-22T06:55:17Z",
    "kind": "Locker room",
