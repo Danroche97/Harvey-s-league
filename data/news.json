@@ -5,6 +5,43 @@
  ],
  "stories": [
   {
+   "id": "2026-12-22-mayo-bowl-no-comment",
+   "written": "2026-12-22T18:55:25Z",
+   "kind": "Press conference",
+   "title": "Mayo Bowl Declines Comment on Paper Bag Protest, Citing Situation’s “Fluid Nature”; Physicists Confirm It Is a Condiment",
+   "dek": "The team’s head publicist promised to be in touch “upon the completion of the current season.” Asked whether a 5-23 season could be completed any harder, the publicist left through a window.",
+   "body": [
+    "Drake’s Mayo Bowl broke its silence on the paper bag protest Tuesday by formally announcing more silence. Commissioner DR, who has a semifinal against Miller to prepare for and chose to do this instead, personally contacted DS’s franchise for a response. Back came a statement from the head publicist. “We at the organization have no comment on the situation at the moment due to its fluid nature,” it read. “We will be in touch upon the completion of the current season. Thank you.” It was written on the back of a paper bag.",
+    "The phrase “fluid nature” set off a panic, and the league office flew in a panel of physicists. After six hours and one very long sandwich, they ruled that mayonnaise holds its shape perfectly well until someone applies the slightest pressure, at which point it slides all over the goddamn place. “So it’s our season,” said a voice from the back of the room. The voice belonged to the publicist, who then had no comment on having said it.",
+    "The follow-up press conference lasted 90 minutes and covered nothing. The publicist, also wearing a bag, declined to comment on the bags, the claw machine in the draft room, the weather, and whether the microphone was on. Khalil Shakir, who led the team with 25 points in Week 15, came to the podium to talk about his own good game and was tackled by two interns with a tarp. “I had 25,” Shakir shouted from underneath it. “That is a matter of public record.” The publicist would neither confirm nor deny the 25.",
+    "There is, irritatingly, good news being suppressed here. DS picked up Spencer Rattler and Raheim Sanders over the weekend, started both, and got 13.84 and 12.2 out of them. The team scored 141.51 and lost to Shelly by 0.83. Any normal franchise would have put that on a billboard. The Mayo Bowl put it in a filing cabinet, locked the cabinet, and issued a statement saying it had no knowledge of furniture.",
+    "That leaves the third-place game against Ryan, where 14 lottery chances go to the winner and 10 to the loser. Reporters asked if the team planned to win it. The publicist checked a binder, found every page was a drawing of a jar, and asked everyone to respect the organization’s privacy during this difficult half-decade. DR says the inquiry will stay open. The jar, sources say, has been open since September."
+   ],
+   "tags": [
+    "DS",
+    "DR",
+    "Shelly",
+    "Ryan",
+    "Miller",
+    "Khalil Shakir",
+    "Spencer Rattler",
+    "Raheim Sanders"
+   ],
+   "basis": "DS’s team is 5-23 and lost its Week 15 Toilet Bowl game to Shelly 142.34-141.51. Khalil Shakir led it with 25 points, and weekend pickups Spencer Rattler (13.84) and Raheim Sanders (12.2) both started. DS plays Ryan for third place in the Toilet Bowl (14 lottery chances to 10), and DR plays Miller in a semifinal. The “fluid nature” statement is quoted from DR’s tip; the paper bag protest it answers comes from an earlier made-up story, and the press conference, physicists and other quotes are made up too.",
+   "photo": {
+    "pid": "8134",
+    "espn": null,
+    "team": "BUF",
+    "name": "Khalil Shakir"
+   },
+   "tip": {
+    "id": "tea7564ee",
+    "from": "DR"
+   },
+   "by": "claude-code",
+   "art": "data/news-img/2026-12-22-mayo-bowl-no-comment.jpg"
+  },
+  {
    "id": "2026-12-22-mayo-bowl-paper-bags",
    "written": "2026-12-22T12:55:32Z",
    "kind": "Front office",
