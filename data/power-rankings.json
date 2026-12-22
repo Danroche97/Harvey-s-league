@@ -1,222 +1,225 @@
 {
  "note": "Power rankings for the current season: who is best right now, graded out of 5. Written from tools/power-facts.mjs. See CLAUDE.md, \"Power rankings\".",
  "season": 2026,
- "week": 15,
- "basis": "Through Week 14 (end of the regular season)",
- "written": "2026-12-18",
+ "week": 16,
+ "basis": "Through Week 15 (round 1 of the playoffs)",
+ "written": "2026-12-22",
  "by": "claude-code",
- "intro": "The regular season is done and the brackets are set. This is who's actually good right now: not who has the best record, not who has the prettiest dynasty, but who you'd least want to play. It weighs what each team has done and what Sleeper projects for its best lineup from here (injuries and new roles included). Grades are out of 5.",
+ "intro": "Four teams are left in the title race, two are playing for the best lottery odds, and the best roster in the league is already out. This is who's actually good right now: what each team has done, and what Sleeper projects for its best lineup over Weeks 16 and 17. Several of those projections still count players whose status is up in the air, and the reports say where. For eliminated teams, next season counts for more. Grades are out of 5.",
  "teams": [
   {
    "rank": 1,
-   "uid": "741830504143601664",
-   "owner": "Billy",
-   "grade": 4.5,
-   "status": "Playoffs: 4 seed, round 1 vs Zack",
-   "headline": "The hottest team in the league, and it isn't close",
-   "summary": "176.3 a week over the last four, best in the league, with the RB1 and the QB1 on the same roster.",
+   "uid": "740995002905288704",
+   "owner": "Miller",
+   "grade": 4.4,
+   "status": "Playoffs: 3 seed, semifinal vs DR",
+   "headline": "The best team left standing, whatever the projections say",
+   "summary": "Won round 1 by 68.6 with the top score of the week, and averages 168.9 over the last four, the best of anyone still in the title race.",
    "keyPath": [
-    "Jahmyr Gibbs and Brock Purdy carrying the load: they're the RB1 (29.4 a game) and QB1 (22.8) this season, and nobody else in the league has both.",
-    "Covering for Bucky Irving (Out, ankle) at RB2, with Tuten as the next man up."
+    "Jordan Love (QB5) and C.J. Stroud (QB7) both delivering: nobody else left in the title race has two top-7 quarterbacks.",
+    "Chuba Hubbard staying near his 23.5 a game. Sleeper has him at 18.8 this week, and that gap is the semifinal."
    ],
    "sections": [
     {
      "h": "Why they're No. 1",
      "p": [
-      "Billy has finished first or second in weekly scoring in each of the last two weeks (202.8, then 174.9 in a loss to Shelly's 216) and averaged 176.3 over the last four, the best in the league by 13 points. Second in points for on the season (2,342), only Alec has scored more.",
-      "The top of this roster is absurd. Jahmyr Gibbs is the RB1 at 29.4 points a game. Brock Purdy is the QB1. Matthew Golden is the WR6 and Brock Bowers is the TE1 per game (19.1). That is four position-group winners on one team.",
-      "The projections agree. Billy's best lineup projects the most points in the league over Weeks 15 to 17 (520.3), and Sleeper has Bucky Irving back for Weeks 16 and 17 (18.4, then 16.3) after a zero this week. Round 1 against Zack is closer than the form says, though: 169.2 projected to 168.6."
+      "183.8 in round 1, the highest score in the league, in the week a loss would have ended the season. Miller has now topped the weekly scoring twice in the last four weeks and finished top 3 in three of them. Alec and DR, the two teams that had byes, each averaged about 25 points a week less over those four.",
+      "There's no soft spot to attack. Hubbard is the RB2, Javonte Williams the RB7, Harold Fannin Jr. the TE6, and Tetairoa McMillan (WR7), Malik Nabers (WR11) and Zay Flowers (WR12) are all top-12 receivers. Add two real quarterbacks and this is what a superflex roster is supposed to look like."
      ]
     },
     {
      "h": "The brutal part",
      "p": [
-      "The second QB spot is a problem in a superflex league. Justin Herbert (QB19, 13.8 a game) and Geno Smith (QB15) are startable, not scary. And the wide receiver room behind Golden is held together with tape: Davante Adams and A.J. Brown are both on IR with hamstrings, and Ladd McConkey is the WR41.",
-      "Also: 16-12 with the second-most points means this team gave away games all year. No bye, so they have to win three straight."
+      "The projections aren't buying it: 157.8 this week is only 6th, and DR is favored at 165.9. This is a case where recent form and the forecast disagree, and we're siding with the team that keeps scoring.",
+      "The regular season gives the doubters some material. Miller was 5th in points for (2,181.3), 277 behind Alec, and put up a 96.5 in Week 2. Quinshon Judkins is Out with a concussion, Jalen Hurts is on IR, and Brandon McManus is the K22 per game. It's a strong lineup without much behind it."
      ]
     },
     {
      "h": "Dynasty and the cap",
      "p": [
-      "Gibbs, Irving and Golden are all on expiring deals, and Billy gets one extension. Picking between the RB1 and a 23-year-old WR6 is the best problem in the league. Every 2027 and 2028 pick is still in the building."
+      "Love, Stroud and Nabers all expire, and there's one extension. The only quarterback signed past this season is Hurts, who is on IR with a calf injury. The 2027 1st belongs to Paul and the 2nd to Ryan, so replacing whoever walks won't be easy.",
+      "That's the bill for going all in. Two more wins and nobody will care."
      ]
     }
    ],
    "projection": {
-    "thisWeek": 169.2,
-    "thisWeekRank": 3,
-    "rest": 520.3,
-    "restRank": 1,
-    "weeks": "15–17"
+    "thisWeek": 157.8,
+    "thisWeekRank": 6,
+    "rest": 318.4,
+    "restRank": 5,
+    "weeks": "16–17"
    }
   },
   {
    "rank": 2,
    "uid": "807685850866503680",
    "owner": "Alec",
-   "grade": 4.4,
-   "status": "Playoffs: 1 seed, bye to the semifinal",
-   "headline": "The best team of 2026, now just very good",
-   "summary": "Led the league in points by 116 and earned the bye, but the last six weeks have been ordinary.",
+   "grade": 4.2,
+   "status": "Playoffs: 1 seed, semifinal vs Zack",
+   "headline": "The 1 seed is living on its September reputation",
+   "summary": "First in points and first in the standings, but the bye week produced a season-low 118.4 and the best receiver has sore ribs.",
    "keyPath": [
-    "Joe Burrow (QB3) and Amon-Ra St. Brown (WR3) being the stars they've been all year: Shough is Out, so Goff is the only other QB.",
-    "Trey McBride at TE, the TE1 on the season, is the matchup edge nobody else has."
+    "Amon-Ra St. Brown (WR4) playing Monday night, or a real backup plan if he doesn't: there isn't another healthy receiver on the bench.",
+    "Joe Burrow, projected as this week's QB1 at 23, covering for whatever Jared Goff turns into."
    ],
    "sections": [
     {
      "h": "Why they're up here",
      "p": [
-      "The Model scored 2,458.5 points, 116 more than anyone, and topped the weekly scoring five times in the first eight weeks, including a 270-point week. Burrow is the QB3, St. Brown the WR3, McBride the TE1 and Christian Watson the WR5. The 1 seed and the bye were earned."
+      "2,458.5 points, 116 more than anyone else, and five weekly high scores in the first eight weeks. Burrow is the QB2, Trey McBride the TE1, St. Brown the WR4, Christian Watson the WR5 and the Vikings the DEF1. That's a top-5 player at quarterback, receiver (twice), tight end and defense.",
+      "The forecast still believes: 167.8 this week and 333.2 over the last two weeks, both 2nd in the league, and favored over Zack's 160.6."
      ]
     },
     {
      "h": "The brutal part",
      "p": [
-      "Since Week 9 this team hasn't topped the week once: 172, 159, 138, 157, 125, 174, with weekly finishes of 3rd, 5th, 7th, 6th, 6th and 4th. Puka Nacua (24.8 a game) is on IR with a knee and Tyler Shough is Out with a shoulder, so the superflex spot comes down to Jared Goff.",
-      "The running backs are a committee of fine: Jaylen Warren (RB15) leads a pack of backs who all average between 10 and 14 a game. Nobody in that room wins a week on his own.",
-      "Sleeper projects no points from Nacua or Shough for the rest of the fantasy season, so don't wait on them. This week's best lineup only projects 5th, which the bye makes irrelevant; over the three weeks it's 2nd (498.4)."
+      "Alec averaged 191.7 a week through Week 8 and 149.1 since. No weekly high in that second stretch, and the 118.4 in Week 15 was 9th in the league. The bye didn't just give this team a rest. It hid a dud.",
+      "That projection also counts 18.3 from St. Brown. Reports say his ribs aren't a long-term problem, but his status for Monday is unresolved. Puka Nacua is on IR, Watson and Garrett Wilson are the only other receivers, and the lineup needs three. Tyler Shough is Out too, so Goff is the superflex whether anyone likes it or not. The running backs are still a crowd with no star: Jaylen Warren leads them at RB17."
      ]
     },
     {
      "h": "Dynasty and the cap",
      "p": [
-      "The expiring list is a horror movie: Burrow, St. Brown, Goff and Warren all end this season, and there's one extension. At least two of the team's three best players go into the 2027 draft pool. That's next year's problem; this year, the bye buys a week to get healthy."
+      "Burrow, St. Brown, Goff and Warren all expire, and only one of them can be extended. Burrow at quarterback is hard to argue with, but it means waving goodbye to a 27-year-old top-5 receiver.",
+      "Watson (4 years), Wilson (3), McBride (2) and Nacua (2) are staying, and every 2027 pick is home plus Paul's 4th. The core survives. It just gets a lot less scary."
      ]
     }
    ],
    "projection": {
-    "thisWeek": 160.8,
-    "thisWeekRank": 5,
-    "rest": 498.4,
+    "thisWeek": 167.8,
+    "thisWeekRank": 2,
+    "rest": 333.2,
     "restRank": 2,
-    "weeks": "15–17",
-    "bye": true
+    "weeks": "16–17"
    }
   },
   {
    "rank": 3,
-   "uid": "735771372873240576",
-   "owner": "DR",
+   "uid": "741830504143601664",
+   "owner": "Billy",
    "grade": 4.1,
-   "status": "Playoffs: 2 seed, bye to the semifinal",
-   "headline": "Great skill players, a quarterback room from the bargain bin",
-   "summary": "Earned the 2 seed, but superflex teams don't usually win titles with the QB18, QB20 and QB21.",
+   "status": "Eliminated: Week 16 vs Nick",
+   "headline": "The best team that has nothing to play for",
+   "summary": "First in projections, first in recent scoring, and knocked out in round 1 anyway.",
    "keyPath": [
-    "Getting real points from the QB spots: Stafford, Daniels and Brissett are all outside the top 17, and that's the gap between this team and the top two.",
-    "CeeDee Lamb (WR2), Bijan Robinson (RB4) and James Cook (RB5) winning their matchups."
+    "Choosing the right extension: Jahmyr Gibbs, the RB1 at 29.5 a game, is one of 12 expiring deals.",
+    "Finding a quarterback to go with Brock Purdy, because neither Justin Herbert nor Geno Smith is a top-25 QB per game."
    ],
    "sections": [
     {
-     "h": "The good",
+     "h": "Why they're still this high",
      "p": [
-      "The skill-position core is as good as anyone's: Lamb is the WR2, Bijan the RB4, Cook the RB5, and Tony Pollard (RB11) and Justin Jefferson (WR10) would be WR1/RB1 types on half the teams here. 19-9, the 2 seed and a bye. Back-to-back league-high weeks in Weeks 10 and 11 (207.5, then 167.4)."
+      "Losing one game doesn't make this a bad team. Billy averaged 178.4 over the last four weeks, best in the league, and was 2nd in points for. Gibbs is the RB1, Purdy the QB2 per game, Brock Bowers the TE1 per game and Matthew Golden the WR6.",
+      "The projections put Billy 1st this week (177.9) and 1st over the last two weeks (365.9). One caution: that includes 16.9 this week from Bucky Irving, who isn't expected to play, and 14.3 from Carnell Tate, who is reported week-to-week with an ankle sprain."
      ]
     },
     {
      "h": "The brutal part",
      "p": [
-      "Look at the quarterbacks. Matthew Stafford is the QB18 at 13.8 a game, Jayden Daniels the QB20, Jacoby Brissett the QB21. In a superflex league, that's two lineup spots losing every week to Alec and Billy. The last two weeks (133.7 and 127.5) were 4th and 8th in the league.",
-      "And the Week 14 loss came with 26.6 points on the bench, including a 21.5-point Brissett. The bye is a gift; the lineup calls have to be better than that.",
-      "The projections are kinder than the season: Daniels projects as the QB9 this week (17.7) and Stafford 16.3, and DR's best lineup projects the most points in the league this week (170.7, wasted on a bye) and 3rd over Weeks 15 to 17. That's why this team moves up to 3rd. The QBs still have to actually do it."
+      "The team with the highest ceiling in the bracket is playing for 7 lottery chances out of 75. The 151.1 in round 1 was 4th in the league, a perfectly decent score that lost to Zack by 22.2.",
+      "And this was avoidable. The second-most points in the league should come with a bye. Instead Billy went 16-12, with a last-place 120.4 in Week 4 and a 9th-place 128 in Week 6, had to play in round 1, and got caught. Davante Adams could be back from IR just in time to not matter."
      ]
     },
     {
      "h": "Dynasty and the cap",
      "p": [
-      "Bijan's deal expires, which makes the one extension the easiest decision in the league. Pollard, Keenan Allen and Kyle Pitts also expire. No 2027 4th (DS has it)."
+      "Gibbs, Irving and Golden all expire, with one extension between them. It has to be Gibbs, and next year's team will feel the other two.",
+      "There's still plenty here: Purdy, Bowers and Bhayshul Tuten for another year, Tate and Ladd McConkey for three more, and every 2027 and 2028 pick."
      ]
     }
    ],
    "projection": {
-    "thisWeek": 170.7,
+    "thisWeek": 177.9,
     "thisWeekRank": 1,
-    "rest": 497.6,
-    "restRank": 3,
-    "weeks": "15–17",
-    "bye": true
+    "rest": 365.9,
+    "restRank": 1,
+    "weeks": "16–17"
    }
   },
   {
    "rank": 4,
-   "uid": "740995002905288704",
-   "owner": "Miller",
-   "grade": 4.0,
-   "status": "Playoffs: 3 seed, round 1 vs Nick",
-   "headline": "Two real quarterbacks in a superflex league. Imagine that.",
-   "summary": "Second-best scoring over the last month (162.8) and the only playoff team with two top-6 QBs.",
-   "keyPath": [
-    "Jordan Love (QB5) and C.J. Stroud (QB6) both showing up: no other team can match both QB slots.",
-    "Chuba Hubbard, the RB3 at 23.3 a game, has to keep doing Chuba Hubbard things."
-   ],
-   "sections": [
-    {
-     "h": "The case for",
-     "p": [
-      "Miller has done the boring thing right: two starting-caliber quarterbacks in a league that starts two. Love and Stroud have both scored around 20 a game, and Hubbard is the RB3. Javonte Williams (RB7), Tetairoa McMillan (WR9), Zay Flowers (WR11) and Harold Fannin Jr. (TE5) mean there's no slot to pick on.",
-      "Recent form backs it up: 189.4, 128.6 and 173.8 in the last three, and a top-3 weekly finish in three of the last four."
-     ]
-    },
-    {
-     "h": "The case against",
-     "p": [
-      "Points for is only 5th (2,181), and there's no ceiling player like Gibbs or JSN to steal a week. Quinshon Judkins is Out with a concussion and Jalen Hurts is on IR, so depth is thinner than it looks. And yes, the kicker situation got weird: Chris Boswell is Questionable with a back.",
-      "The projections cool the team down a little: Hubbard projects 17.7 a week from here, not his 23.3 so far, and Judkins projects zero this week. Still, the lineup projects 2nd in the league this week (169.8) against Nick's 155.2, so round 1 sets up well. Over Weeks 15 to 17 it's only 5th."
-     ]
-    },
-    {
-     "h": "Dynasty and the cap",
-     "p": [
-      "This is the price of going for it: no 2027 1st (it's Paul's) and no 2027 2nd (Ryan's). Love, Stroud and Malik Nabers all expire, with one extension to go around. Losing one of the two QBs could undo the whole build."
-     ]
-    }
-   ],
-   "projection": {
-    "thisWeek": 169.8,
-    "thisWeekRank": 2,
-    "rest": 486.8,
-    "restRank": 5,
-    "weeks": "15–17"
-   }
-  },
-  {
-   "rank": 5,
    "uid": "496100358313996288",
    "owner": "Zack",
-   "grade": 3.8,
-   "status": "Playoffs: 5 seed, round 1 at Billy",
-   "headline": "McCaffrey and a prayer",
-   "summary": "4th in points for and a top-3 RB pair, but the worst possible first-round draw.",
+   "grade": 4,
+   "status": "Playoffs: 5 seed, semifinal vs Alec",
+   "headline": "The giant-killer nobody took seriously, us included",
+   "summary": "Knocked out the hottest team in the league with 173.3 and is one win from the final.",
    "keyPath": [
-    "Christian McCaffrey (RB2) and Kenneth Walker III (RB3 per game) out-producing Billy's backfield in round 1.",
-    "Caleb Williams (QB8 per game) carrying a QB room where Bo Nix is the QB25 per game."
+    "Christian McCaffrey (RB3) and Kenneth Walker III (RB3 per game) running over Alec's committee: it's the biggest edge in the matchup.",
+    "Drake London's concussion protocol, and having the replacement ready if he isn't cleared."
    ],
    "sections": [
     {
      "h": "The good",
      "p": [
-      "CMC is the RB2 (312.9 points) and Walker averages 22.6, so this backfield can match anyone's. Drake London (WR8) and Tee Higgins (WR8 per game) are a real WR pair. 4th in points for, and a top-2 weekly finish in Weeks 4, 9 and 13.",
-      "Round 1 is basically a coin flip by projection: Zack's best lineup projects 168.6 to Billy's 169.2, and 4th in the league over the three weeks."
+      "Last edition's report called this \"McCaffrey and a prayer.\" The prayer went for 173.3, 2nd in the league for the week, and sent Billy home. Zack has finished 2nd in weekly scoring in two of the last three weeks.",
+      "The running back pair is as good as any left in the bracket: McCaffrey at 22.4 a game, Walker at 22.8. Rookie Jonah Coleman (15.8 a game) is a third one most teams would start. Caleb Williams is the QB6 per game and Tee Higgins the WR7 per game. The projections have Zack 4th this week and 3rd over the last two."
      ]
     },
     {
      "h": "The brutal part",
      "p": [
-      "The second QB is the hole: Bo Nix is the QB17 on the season and QB25 per game. Deebo Samuel (shoulder) and Zach Charbonnet (knee) are both Questionable. And the draw is the hottest team in the league, who has averaged 176 over the last month."
+      "Consistency isn't the brand. The last four weeks went 129.8, 181.1, 138.1, 173.3. If the pattern holds, this is the week for a bad one.",
+      "Bo Nix is the QB23 per game, so the superflex spot is a weekly shrug. The 160.6 projection trails Alec's 167.8 and counts 15.2 from London, who is in the concussion protocol. Zach Charbonnet is in it too."
      ]
     },
     {
      "h": "Dynasty and the cap",
      "p": [
-      "Walker's deal expires, and he's the obvious extension. Every 2027 and 2028 pick is still here, and London's deal runs four more years."
+      "Walker is the obvious extension: 26 years old, 22.8 a game and expiring. Pat Bryant, Josh Downs and Charbonnet are the other notable names on the way out.",
+      "The rest is in great shape. Williams, Higgins and LaPorta have three years each, London four, and every 2027 and 2028 pick is still here. Of the four teams still alive, this one has the healthiest future."
      ]
     }
    ],
    "projection": {
-    "thisWeek": 168.6,
+    "thisWeek": 160.6,
     "thisWeekRank": 4,
-    "rest": 495.7,
+    "rest": 332.6,
+    "restRank": 3,
+    "weeks": "16–17"
+   }
+  },
+  {
+   "rank": 5,
+   "uid": "735771372873240576",
+   "owner": "DR",
+   "grade": 3.8,
+   "status": "Playoffs: 2 seed, semifinal vs Miller",
+   "headline": "The Commish's best superflex option is a running back",
+   "summary": "Favored on paper this week, but three flat scores in a row and Bijan Robinson's swollen knee say otherwise.",
+   "keyPath": [
+    "Bijan Robinson's knee: he's day-to-day, he projects 16.2, and DR's whole projected edge is 8.1.",
+    "Any quarterback at all. Jayden Daniels is projected 16, and the next one on the roster is Jacoby Brissett at 11.7."
+   ],
+   "sections": [
+    {
+     "h": "The good",
+     "p": [
+      "The skill players remain excellent. CeeDee Lamb is the WR2, Bijan the RB4, James Cook the RB5, Justin Jefferson the WR9, Tony Pollard the RB11 and D'Andre Swift the RB12. That's four top-12 running backs on one roster. Cam Little is the K2.",
+      "It earned 19-9 and the 2 seed, and the forecast likes DR this week: 165.9, 3rd in the league, against Miller's 157.8."
+     ]
+    },
+    {
+     "h": "The brutal part",
+     "p": [
+      "This is a superflex league, and DR's best projected lineup starts one quarterback. The second QB spot goes to Swift at 13.5, because he projects better than Brissett (11.7) or Matthew Stafford (10.3). Nothing we could write is meaner than that.",
+      "Since the 185.2 in Week 12, the scores are 133.7, 127.5 and 130.8, finishing 4th, 8th and 8th. Miller scored 183.8 last week. Atlanta reported no structural damage in Bijan's knee, but it's stiff and swollen. Take him out, slide in Kyle Pitts, and the projection drops to 159.8: a coin flip. Daniels (arm) and Tyler Warren (concussion) are Questionable as well."
+     ]
+    },
+    {
+     "h": "Dynasty and the cap",
+     "p": [
+      "Bijan is 24, expiring, and the easiest extension call in the league. Pollard, Pitts and Little are also up.",
+      "Then go get a quarterback. Lamb (5 years), Jefferson (3) and Swift (3) are locked in, and the 2027 1st, 2nd and 3rd are all here. Stafford is 38 and has the longest deal in the room, tied with Daniels at two years. That is not a plan."
+     ]
+    }
+   ],
+   "projection": {
+    "thisWeek": 165.9,
+    "thisWeekRank": 3,
+    "rest": 331.3,
     "restRank": 4,
-    "weeks": "15–17"
+    "weeks": "16–17"
    }
   },
   {
@@ -224,205 +227,214 @@
    "uid": "793537340185374720",
    "owner": "Shelly",
    "grade": 3.6,
-   "status": "Toilet Bowl: vs DS",
-   "headline": "A contender's top three, a Toilet Bowl team's second QB",
-   "summary": "JSN and Josh Allen are a title core. The superflex spot sank the season.",
+   "status": "Toilet Bowl final vs Paul",
+   "headline": "Two No. 1 players, one win from the best lottery odds",
+   "summary": "Survived DS by 0.8 and is a heavy favorite over Paul for 23 of the 75 lottery chances.",
    "keyPath": [
-    "Winning the Toilet Bowl: it's worth the best lottery odds, and this roster is the best one in it.",
-    "Fixing the second QB spot this offseason: Anthony Richardson is the QB42 and Jaxson Dart is on IR."
+    "Josh Allen (QB1) and Jaxon Smith-Njigba (WR1) doing what they've done all year against Paul.",
+    "A second quarterback for 2027: Anthony Richardson and Jaxson Dart both expire."
    ],
    "sections": [
     {
      "h": "The good",
      "p": [
-      "Jaxon Smith-Njigba is the WR1 by a mile (25.9 a game), Josh Allen is the QB2 and George Kittle is the TE3. That's the best top three in the league. The Week 14 216.1 was the highest score of the week. Shelly also started the year 2nd, 2nd, 4th and 3rd in weekly scoring."
+      "Shelly has the QB1 and the WR1. Smith-Njigba's 354.8 points are 57 more than the next receiver, Allen is at 23.4 a game, George Kittle is the TE3 and Ashton Jeanty the RB10. Even the kicker, Jason Sanders, is the K1.",
+      "The projections say 160 this week, 5th in the league and 27.7 ahead of Paul. Nobody in either playoff semifinal is favored by that much."
      ]
     },
     {
      "h": "The brutal part",
      "p": [
-      "From Week 9 to Week 13: 115.8, 137.2, 146.8, 122.6, 82.8. The 82.8 was the lowest score of Week 13. In superflex, starting Richardson (11.2 a game) or nobody next to Allen is a weekly handicap, and it shows: 6th in points for, 7th in the standings.",
-      "The projections offer a little hope: Richardson projects 16.7 this week (QB13), a usable QB2 for once. Shelly's lineup projects 7th this week and 6th over the three weeks."
+      "A win is a win, but 142.3 against the last-place team, by 0.8, isn't a warning shot to anyone. Outside the 216.1 in Week 14, Shelly hasn't cracked the top 4 in weekly scoring since Week 8.",
+      "With this much star power, that takes some doing. The supporting cast is the reason: Rashee Rice is the WR48, Kyren Williams projects for only 8.9 this week, and Michael Wilson, Malik Washington and Dart are all on injured reserve. Richardson's 16.7 projection makes him a usable second QB, and Shelly has badly needed one."
      ]
     },
     {
      "h": "Dynasty and the cap",
      "p": [
-      "Thirteen deals expire, including Jameson Williams (WR15) and kicker Jason Sanders (K2), and the cap is full at 34 of 34. JSN (5 years), Allen (4), Kittle (3) and Ashton Jeanty (4) are locked in. This team is one QB away."
+      "Thirteen deals expire and the cap is full at 34 of 34. That sounds bad until you see who stays: Smith-Njigba (5 years), Allen (4), Jeanty (4) and Kittle (3).",
+      "Jameson Williams, the WR15 at 25, is the extension to beat. Every pick is home. Add the best lottery odds and one quarterback, and this is a contender again by September."
      ]
     }
    ],
    "projection": {
-    "thisWeek": 154.2,
-    "thisWeekRank": 7,
-    "rest": 465,
-    "restRank": 6,
-    "weeks": "15–17"
+    "thisWeek": 160,
+    "thisWeekRank": 5,
+    "rest": 318.4,
+    "restRank": 5,
+    "weeks": "16–17"
    }
   },
   {
    "rank": 7,
-   "uid": "741830222634450944",
-   "owner": "Nick",
-   "grade": 3.3,
-   "status": "Playoffs: 6 seed, round 1 at Miller",
-   "headline": "QBs: excellent. Wide receivers: a missing persons report.",
-   "summary": "Dak (QB4) and Bryce Young (QB8) are a great superflex pair. The WR room is not.",
+   "uid": "741830308315795456",
+   "owner": "Ryan",
+   "grade": 3.2,
+   "status": "Toilet Bowl 3rd place game vs DS",
+   "headline": "The quarterbacks finally showed up. The season had already left.",
+   "summary": "A 9-19 record that no longer matches the roster: Ryan projects ahead of a playoff team from here.",
    "keyPath": [
-    "Dak Prescott and Bryce Young winning the QB matchup against Love and Stroud: it's the one place Nick can match Miller.",
-    "Josh Jacobs in the lineup, not on the bench: he projects 16.6 this week (RB11)."
+    "Fernando Mendoza being for real: the rookie projects as the QB7 this week (18.1) and is signed for three years.",
+    "Beating DS for 14 lottery chances instead of 10, then spending two 2027 2nds and a 1st on running backs."
    ],
    "sections": [
     {
      "h": "The good",
      "p": [
-      "The QB pair is legit: Dak is the QB4 (20.9 a game) and Bryce Young the QB8. Jonathan Taylor (RB8) and Derrick Henry (RB12) give a real backfield, and Ka'imi Fairbairn is the K1. Made the playoffs at 16-12."
+      "Ryan has averaged 144.5 over the last four weeks, better than Alec, DR, Shelly or Nick. Ja'Marr Chase is the WR3. Isaiah Likely (TE2), Travis Kelce (TE4) and T.J. Hockenson (TE7) are three of the top seven tight ends.",
+      "Kirk Cousins is the QB9 on total points and projects 17.3 this week. With Mendoza next to him, Ryan now has two of this week's top 11 projected quarterbacks. The lineup projects 155 this week, 27.5 ahead of DS."
      ]
     },
     {
      "h": "The brutal part",
      "p": [
-      "7th in points for (2,049) and the lowest of any playoff team. The receivers are Diggs, rookie Makai Lemon (WR48), Emeka Egbuka (WR38) and Caleb Douglas (WR47), with Evans Out (Achilles). Tucker Kraft is on IR. The 92.9 in Week 13 was the third-lowest score of the week.",
-      "And Josh Jacobs scored 18.1 on the bench in Week 14. That bench is not a bunker.",
-      "The projections are the harshest here: 6th this week (155.2, against Miller's 169.8) and 8th over Weeks 15 to 17, behind two Toilet Bowl teams. And they like Jacobs: 16.6 this week, the RB11. Start him."
+      "The first four weeks finished 10th, 8th, 8th and 9th, and the season never recovered. Lamar Jackson managed five games before his thumb put him on IR.",
+      "Saquon Barkley is the RB32 at 9.2 a game, now Out with a shoulder injury, and he's under contract for another year. Meanwhile the collection of tight ends has only so many places to play. The 145.1 last week was 5th in the league, and it still lost by 15.5 to Paul."
      ]
     },
     {
      "h": "Dynasty and the cap",
      "p": [
-      "Bryce Young, Henry, Diggs and Jacobs all expire; Young is the extension that keeps the QB pair together. All picks are home."
+      "Kelce, Hockenson, Cousins, Rome Odunze and Rhamondre Stevenson all expire. Odunze, 24 and the WR17, is the extension.",
+      "The foundation is better than 9-19 suggests: George Pickens has four years, and Chase, Likely, Jackson, Mendoza and Colston Loveland three each. A healthy Lamar plus Mendoza is a real superflex pair. This is the bottom-four team most likely to jump next year outside of Shelly."
      ]
     }
    ],
    "projection": {
-    "thisWeek": 155.2,
-    "thisWeekRank": 6,
-    "rest": 448,
-    "restRank": 8,
-    "weeks": "15–17"
+    "thisWeek": 155,
+    "thisWeekRank": 7,
+    "rest": 312.7,
+    "restRank": 7,
+    "weeks": "16–17"
    }
   },
   {
    "rank": 8,
-   "uid": "741830308315795456",
-   "owner": "Ryan",
-   "grade": 3.1,
-   "status": "Toilet Bowl: vs Paul",
-   "headline": "Great tight ends, and finally a quarterback",
-   "summary": "Lamar Jackson's thumb took the season with it, but rookie Fernando Mendoza now projects as a real starter.",
+   "uid": "741830222634450944",
+   "owner": "Nick",
+   "grade": 3,
+   "status": "Eliminated: Week 16 vs Billy",
+   "headline": "Last place in the week it counted",
+   "summary": "Bowed out with 115.2, the lowest score in the league, and projects 8th from here.",
    "keyPath": [
-    "Winning the Toilet Bowl for the top lottery odds, with Cousins and rookie Fernando Mendoza (projected 15.5 to 18.8 a week) at QB.",
-    "Using the extra 2027 2nd (from Miller) and the 1st to build around Chase, Likely and Pickens."
+    "Extending Bryce Young, the QB6 and 25 years old, to keep the quarterback pair together.",
+    "Wide receivers. Several. Stefon Diggs leads the room at WR25, and he's 33 and expiring."
    ],
    "sections": [
     {
      "h": "The good",
      "p": [
-      "Ja'Marr Chase is the WR4, Isaiah Likely the TE2, Travis Kelce the TE4 and T.J. Hockenson the TE7. Weekly finishes of 3rd in Week 13 (171.8) and 2nd in Week 10 (185.8) show the ceiling."
+      "Nick made the playoffs with the lowest points total of anyone in them, which is either luck or efficiency. We'll call it efficiency, because it's Christmas.",
+      "The quarterbacks are excellent: Dak Prescott is the QB3 at 21.4 a game and Young the QB6. Jonathan Taylor (RB8) and Derrick Henry (RB13) are still a good backfield. The Seahawks are the DEF3 and Ka'imi Fairbairn the K3."
      ]
     },
     {
      "h": "The brutal part",
      "p": [
-      "9-19 and 8th in points for. Lamar is on IR (thumb) after five games, and the QB room behind him was Cousins and rookie Fernando Mendoza (QB37). Saquon Barkley is the RB31 at 9.3 a game, which is not what anyone paid for. The first two weeks (106.9, 97.8) dug a hole the team never got out of.",
-      "Here's the good news the season numbers hide: rookie Fernando Mendoza projects 15.5, 18.7 and 18.8 the next three weeks, and Cousins 17 to 18. For the Toilet Bowl, the QB room is better than it's been all year. Ryan's lineup projects 7th over Weeks 15 to 17, ahead of Nick's."
+      "A 68.6-point loss in round 1. That was Nick's second weekly last place, after Week 9, and it came one week after a respectable 167.8. The floor on this team is the basement.",
+      "After Diggs, the receivers are Emeka Egbuka (WR39), Makai Lemon (WR46) and Caleb Douglas (WR49), plus Mike Evans, who is Out with an Achilles injury. With Tucker Kraft on IR, the tight end is Chig Okonkwo, the TE33. The 145.7 projection for this week ranks 8th and still counts 14.3 from Evans. Billy's is 177.9."
      ]
     },
     {
      "h": "Dynasty and the cap",
      "p": [
-      "Kelce, Hockenson, Cousins, Rome Odunze and Rhamondre Stevenson all expire, and the cap is full. Odunze (24) is the extension that makes sense. Two 2027 2nds."
+      "Young, Henry, Josh Jacobs, Diggs and Kraft all expire. Young is the only one who should get the extension, and it isn't close.",
+      "Baker Mayfield is the QB34 per game at 12.2 points and has four years on his deal, counting this one. Every 2027 and 2028 pick is here, which helps, because the pass catchers need a full teardown."
      ]
     }
    ],
    "projection": {
-    "thisWeek": 145.8,
+    "thisWeek": 145.7,
     "thisWeekRank": 8,
-    "rest": 460.8,
-    "restRank": 7,
-    "weeks": "15–17"
+    "rest": 290.4,
+    "restRank": 8,
+    "weeks": "16–17"
    }
   },
   {
    "rank": 9,
    "uid": "422072208043540480",
    "owner": "Paul",
-   "grade": 2.4,
-   "status": "Toilet Bowl: vs Ryan",
-   "headline": "The lineup decisions are the opponent",
-   "summary": "7-21 and 9th in points, with a habit of leaving the winning points on the bench.",
+   "grade": 2.7,
+   "status": "Toilet Bowl final vs Shelly",
+   "headline": "7-21, two first-round picks, and suddenly dangerous",
+   "summary": "Dropped 160.6 on Ryan, 3rd in the league for the week, and now plays for the best lottery odds.",
    "keyPath": [
-    "Setting the right lineup: in Week 14 Paul lost by 44.8 and left 46.3 on the bench, with Sam Darnold (29.4) sitting.",
-    "Cashing in Miller's 2027 1st, which comes with two 1sts in this draft."
+    "DeVonta Smith (17.4 a game, WR8 per game) being healthy enough to play: he's Questionable with a back.",
+    "Patrick Mahomes and Cam Ward both hitting, since the running backs won't win this one."
    ],
    "sections": [
     {
      "h": "The good",
      "p": [
-      "Patrick Mahomes (QB9) and Cam Ward (QB12) are a usable QB pair, Luther Burden III (WR17) is a keeper at 23, and the Steelers D is the DEF2. The extra 2027 1st from Miller is the best asset on this page."
+      "Credit where it's due: 160.6 was Paul's third-best score of the season, and it came in an elimination game. We called the lineup decisions the real opponent last time. This one was plenty good enough.",
+      "There's a real superflex pair in Mahomes (QB10) and Ward (QB11). Luther Burden III is the WR16 at 23, Smith scores like a WR1 when he plays, and the Steelers are the DEF2. Paul also faced the most points against in the league, so 7-21 is a little harsh."
      ]
     },
     {
      "h": "The brutal part",
      "p": [
-      "7-21, 9th in points for, and 1st in points against (2,200.6), so some of it is luck. Not all of it. Week 14: DeVonta Smith started and scored 0, Darnold scored 29.4 on the bench, Chase Brown 21 on the bench. Not a single top-3 weekly finish since Week 6.",
-      "The projections don't save anyone: 9th this week and 9th over the three weeks."
+      "A little. Paul has finished in the top 3 for a week exactly three times, and scored under 100 three times. The regular-season average was 132.4, 9th in the league, and nobody schedules their way into that.",
+      "The projections aren't moved by one good week: 132.3 this week, 9th, against Shelly's 160. Chase Brown (ankle) is Questionable, and the second running back in the best projected lineup is Kyle Monangai at 8.3. David Montgomery and Jeremiyah Love are both on IR."
      ]
     },
     {
      "h": "Dynasty and the cap",
      "p": [
-      "Ward, Darnold, Kincaid and David Montgomery expire. Ward (24) is the extension. Jeremiyah Love (21) is on IR but signed four more years. No 2027 4th (Alec has it)."
+      "Two 2027 1sts, Paul's own and Miller's, are the best draft capital in the league. A Toilet Bowl win would put 23 of 75 lottery chances behind Paul's own.",
+      "Ward is 24 and the extension. Sam Darnold, Jordan Addison and Dalton Kincaid expire too. With Mahomes and Burden signed for four years each and Love, 21, for four as well, there's a proper plan here if the picks land."
      ]
     }
    ],
    "projection": {
-    "thisWeek": 139.6,
+    "thisWeek": 132.3,
     "thisWeekRank": 9,
-    "rest": 416.2,
+    "rest": 270.8,
     "restRank": 9,
-    "weeks": "15–17"
+    "weeks": "16–17"
    }
   },
   {
    "rank": 10,
    "uid": "741831358837862400",
    "owner": "DS",
-   "grade": 1.6,
-   "status": "Toilet Bowl: vs Shelly",
-   "headline": "No quarterbacks, no points, no mayo",
-   "summary": "Last in points by almost 200, and both starting QBs are Out.",
+   "grade": 1.9,
+   "status": "Toilet Bowl 3rd place game vs Ryan",
+   "headline": "Lost by 0.8 and it was somehow a good week",
+   "summary": "141.5 was the fourth-best score of the season, and it still wasn't enough.",
    "keyPath": [
-    "Surviving Week 15 with J.J. McCarthy at QB: Lawrence (concussion) and Maye (ankle) are Out, and Lawrence projects back for Weeks 16 and 17.",
-    "Winning the Toilet Bowl for the best lottery odds, then rebuilding around Maye and Chris Olave."
+    "Trevor Lawrence clearing the concussion protocol: he projects as this week's QB3 (20.7).",
+    "Getting Drake Maye and De'Von Achane healthy for 2027, because the rebuild starts with them."
    ],
    "sections": [
     {
      "h": "The good",
      "p": [
-      "Chris Olave is the WR7. Drake Maye is signed five more years, and Trevor Lawrence three. When they're healthy, there's a superflex foundation here. Week 6's 154.7 was the second-best score of the week."
+      "DS came within a point of the Toilet Bowl final with Lawrence and Maye both hurt. That deserves respect. Chris Olave is the WR8, and Khalil Shakir, the WR22, has been a quiet success.",
+      "Lawrence's coach expects him to clear the protocol in time to practice Wednesday. J.J. McCarthy (15.9) and Spencer Rattler (16.7) both project as startable this week, so for once the quarterback room has options."
      ]
     },
     {
      "h": "The brutal part",
      "p": [
-      "5-23 and last in points for at 1,654, 200 behind 9th place. Last in weekly scoring in seven of the 14 weeks, including the last week of the regular season (111.8). De'Von Achane (ACL) and TreVeyon Henderson are on IR, and Marvin Harrison Jr. is the WR73. The 'bridge QB' is the QB28.",
-      "There's a light at the end: Sleeper projects Trevor Lawrence back for Weeks 16 and 17 (22 and 20.1). This week it's McCarthy (13.9 projected) and a lineup that projects last by 18 points."
+      "It's still 5-23, with 1,654 points, 199.9 behind 9th place. DS has finished last in seven of 15 weeks and scored under 100 four times.",
+      "This week's 127.5 projection is last again, and it leans on Lawrence being cleared. The top running back is Cam Skattebo, the RB26. Marvin Harrison Jr. is the WR66 at 7.9 a game, and he's 24, so somebody will still talk themselves into it."
      ]
     },
     {
      "h": "Dynasty and the cap",
      "p": [
-      "A dozen deals expire, from DK Metcalf to Harrison and Henderson, and the cap is full. That's a lot of room to rebuild, with every 2027 pick plus DR's 4th."
+      "Twelve deals expire and the cap is full, so this roster is about to look very different. Shakir and Harrison are the extension candidates, and only one of them has played like it.",
+      "Maye (5 years), Olave (4), Lawrence (3) and Achane (3) are staying. Two quarterbacks signed for years is the hardest part of a superflex rebuild, and it's done. All the 2027 picks are here, plus DR's 4th."
      ]
     }
    ],
    "projection": {
-    "thisWeek": 121.4,
+    "thisWeek": 127.5,
     "thisWeekRank": 10,
-    "rest": 378,
+    "rest": 260.7,
     "restRank": 10,
-    "weeks": "15–17"
+    "weeks": "16–17"
    }
   }
  ]
