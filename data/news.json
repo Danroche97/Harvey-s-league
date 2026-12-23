@@ -5,6 +5,52 @@
  ],
  "stories": [
   {
+   "id": "2026-12-22-hunter-henry-revenge",
+   "written": "2026-12-23T00:55:44Z",
+   "kind": "Game recap",
+   "title": "Hunter Henry, Cut by DS on Saturday, Catches Monday Night Touchdown That Beats DS by 0.83; Asks If Now Is a Good Time to Return His Key Card",
+   "dek": "With eight seconds left at Arrowhead, the tight end DS threw overboard for Spencer Rattler scored on the Chiefs defense DS was starting. Elsewhere, Ryan’s bench won a game nobody entered it in.",
+   "body": [
+    "Drake’s Mayo Bowl was eight seconds from the Toilet Bowl final on Monday night. The Chiefs defense, in DS’s starting lineup, had held New England to 16 points. Then Tommy DeVito threw a nine-yard touchdown to Hunter Henry, whom DS had cut on Saturday to make room for Spencer Rattler. The Patriots won 23-20, the extra points knocked DS’s defense down a scoring tier from 9 to 7, and DS lost to Shelly 142.34 to 141.51. Without Henry’s touchdown, DS wins by 1.17. “I still had my key card,” said Henry, holding a cardboard box with a stapler and a fern in it. “I figured I’d drop by.”",
+    "“There was only one person I was going to with that ball,” DeVito said afterward, and DS has since had the quote framed so it can be thrown down some stairs. Henry finished with 16.25 fantasy points for nobody, since not one team in the league has him. Pat Freiermuth, who has DS’s tight end job, had 10.65. Earlier on the final drive, Kansas City appeared to strip DeVito and recover the ball, and DS had a conga line halfway out the door before replay called it an incomplete pass. Neighbors say the conga line reversed back into the house in total silence.",
+    "There was one true star at Arrowhead. Zack needed 2.54 points from Kenneth Walker III to knock Billy out of the playoffs and got 24.8, on 113 rushing yards and two touchdowns. MAC DADDY won 173.33 to 151.07 and gets Alec’s No. 1 seed in the semifinals. Billy’s hypnotist, stationed outside the stadium to whisper “fumble,” has apologized and explained that he was facing the parking lot. As of Tuesday, eleven cars and a churro stand still can’t hold on to anything.",
+    "Then there’s Ryan, who lost to Paul by 15.43 with Rhamondre Stevenson (16.4) and Travis Kelce (12.45) both sitting on the Honkin’ for Harambe bench. Start them over Tyler Allgeier (6.4) and Isaiah Likely (4.5) and Ryan wins by 2.52. The two of them watched the final score together, looked at each other, and asked for the aux cord. Paul, already ahead, got 6.46 from Patrick Mahomes, who threw for 109 yards, or roughly the distance Paul kept from the television. Rashee Rice chipped in 2.7 for Shelly, which was 0.83 more than the job required. Shelly has docked his pay for showing off.",
+    "So Shelly plays Paul for the best lottery odds in the league, and DS plays Ryan for third in what oddsmakers are calling the What The Fuck Did We Just Do Bowl. DS has changed the locks, the alarm code and the Wi-Fi password. It hasn’t helped. At press time Henry was in the Mayo Bowl break room, wide open again, making himself a sandwich."
+   ],
+   "tags": [
+    "DS",
+    "Shelly",
+    "Zack",
+    "Billy",
+    "Ryan",
+    "Paul",
+    "Alec",
+    "Hunter Henry",
+    "Kenneth Walker III",
+    "Rhamondre Stevenson",
+    "Travis Kelce",
+    "Patrick Mahomes",
+    "Rashee Rice",
+    "Spencer Rattler",
+    "Pat Freiermuth",
+    "Tyler Allgeier",
+    "Isaiah Likely"
+   ],
+   "basis": "New England won 23-20 at Kansas City on Monday, December 21 (Week 15) on Tommy DeVito’s 9-yard touchdown to Hunter Henry with eight seconds left; DeVito’s “only one person” quote is real (AP). DS dropped Henry for Spencer Rattler on Saturday night and started the Chiefs defense, which scored 7: allowing 23 points is worth 1 in our scoring and allowing 16 is worth 3, and DS lost to Shelly 142.34-141.51. Henry (16.25) is on no team. Kenneth Walker III’s 24.8 sent Zack past Billy 173.33-151.07, and Ryan lost to Paul 160.57-145.14 with Rhamondre Stevenson (16.4) and Travis Kelce (12.45) benched. The key card, conga line, hypnotist, other quotes and sandwich are made up.",
+   "photo": {
+    "pid": "3214",
+    "espn": "3046439",
+    "team": "NE",
+    "name": "Hunter Henry"
+   },
+   "covers": {
+    "type": "recap",
+    "id": "2026-12-21"
+   },
+   "by": "claude-code",
+   "art": "data/news-img/2026-12-22-hunter-henry-revenge.jpg"
+  },
+  {
    "id": "2026-12-22-mayo-bowl-no-comment",
    "written": "2026-12-22T18:55:25Z",
    "kind": "Press conference",
