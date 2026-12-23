@@ -5,6 +5,48 @@
  ],
  "stories": [
   {
+   "id": "2026-12-23-owner-report-cards",
+   "written": "2026-12-23T06:55:28Z",
+   "kind": "League office",
+   "title": "Players’ Owner Survey Fails Nearly Everyone; Drake Maye Gives DS an A+ While Being Fed a Grape",
+   "dek": "Zack’s cafeteria serves one item, Alec’s team practices between server racks, and DR earned the only perfect score in a survey that DR also collected, counted and laminated.",
+   "body": [
+    "The players of Harvey’s League have graded their owners, and it’s a bloodbath. Nine of the ten failed the anonymous survey, released Wednesday in defiance of good taste. Drake’s Mayo Bowl got an F in every category from every player except one. Drake Maye gave DS an A+, dictating his answers to an attendant while a penguin in a bow tie fanned him with a palm leaf and a second penguin peeled him a grape. “I honestly don’t know what the guys are upset about,” said Maye. “Have they tried ringing the bell?”",
+    "The guys do not have a bell. Khalil Shakir, who scored 25 points for DS in Week 15, says his reward was being allowed to carry the grapes. Chris Olave added 19.4 and was promoted to assistant leaf. “I asked for a chair,” said Cam Skattebo. “They told me chairs were for quarterbacks. Then I watched Spencer Rattler ask for a chair, and they told him chairs were for Drake.” Under “additional comments,” eleven players independently drew the same guillotine, though the front office has filed it as a drawing of a cheese slicer.",
+    "MAC DADDY failed on nutrition. Zack’s cafeteria serves the Big Mac and nothing else, and the salad bar is a tray of Big Macs with the lids off. Christian McCaffrey, who had 28.2 points in Week 15, asked the team dietitian for a vegetable and was handed a pickle with tweezers. Hydration is the sauce. Zack spent $300 of FAAB on Sean Tucker this month and says there’s simply no money left for a second sandwich. “It’s called a brand,” he said, and wiped his hands on the playoff bracket.",
+    "Alec’s The Model 5.1 is 19-9 and the No. 1 seed, and the players are fucking miserable. They practice at a data center, running routes between server racks in 64-degree air, and the halftime speech is a loading bar. Trey McBride asked the AI overlord for a hug and was put in a queue behind 40,000 other requests. “It told me I was a valued tight end,” McBride said. “Then it asked me to click every picture with a crosswalk.” The Model gave itself a 99.7 and has asked the players to rate how helpful their own complaints were.",
+    "That leaves DR, the only good owner, according to a survey he commissioned, collected and counted himself. His players awarded him an A+ on all ten questions, including No. 4, “Which thing about DR do you love most?” D’Andre Swift scored 16.5 on the Commissh bench in Week 15 and somehow turned in three separate glowing reviews, all in green pen. DR was seen Wednesday with green ink up to the elbow. “Everyone loves me,” he told reporters. “I checked.” Maye has asked that somebody read him the results, slowly, after his nap."
+   ],
+   "tags": [
+    "DS",
+    "Zack",
+    "Alec",
+    "DR",
+    "Drake Maye",
+    "Khalil Shakir",
+    "Chris Olave",
+    "Cam Skattebo",
+    "Spencer Rattler",
+    "Christian McCaffrey",
+    "Sean Tucker",
+    "Trey McBride",
+    "D'Andre Swift"
+   ],
+   "basis": "There was no survey in our league. The idea is borrowed from the real NFLPA team report cards, which an arbitrator ruled this year the union can’t make public. The numbers are real: in Week 15 Khalil Shakir scored 25 and Chris Olave 19.4 for DS, Christian McCaffrey had 28.2 for Zack and D’Andre Swift had 16.5 on DR’s bench. Zack did spend $300 of FAAB on Sean Tucker, and Alec is 19-9 and the No. 1 seed. The grades, quotes, grapes, Big Macs and data center are made up.",
+   "photo": {
+    "pid": "11564",
+    "espn": null,
+    "team": "NE",
+    "name": "Drake Maye"
+   },
+   "tip": {
+    "id": "t965e1962",
+    "from": null
+   },
+   "by": "claude-code",
+   "art": "data/news-img/2026-12-23-owner-report-cards.jpg"
+  },
+  {
    "id": "2026-12-22-hunter-henry-revenge",
    "written": "2026-12-23T00:55:44Z",
    "kind": "Game recap",
