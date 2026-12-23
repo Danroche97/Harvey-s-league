@@ -5,6 +5,41 @@
  ],
  "stories": [
   {
+   "id": "2026-12-23-maye-offer-audit",
+   "written": "2026-12-23T18:55:36Z",
+   "kind": "Investigation",
+   "title": "Independent Audit Finds DR Won the Drake Maye Trade by Being Rejected; Commish Orders a Parade for Something That Didn’t Happen",
+   "dek": "DR offered DS every 2027 draft pick he had for one quarterback. A $4 million study concludes the best move of his season was somebody else saying no.",
+   "body": [
+    "DR has released a 611-page independent analysis of the trade he didn’t make, and it finds that he crushed it. The commissioner says he offered DS all of his 2027 draft picks for Drake Maye, and DS turned him down. Researchers in lab coats spent weeks studying the rejection, which they keep in a climate-controlled vault. “It’s the finest no we’ve ever handled,” said the lead scientist, putting on a second pair of gloves. “DR had nothing to do with it. That’s what makes it his best work.”",
+    "The numbers are ugly for the quarterback. Maye gave DS 182.2 points in 10 starts, including a glorious 39.46 in Week 5, and hasn’t scored since Week 10. Meanwhile Matthew Stafford, who cost DR one second-round pick this summer, has 194.5. “So he tried to pay a whole draft for fewer points than he already had in the garage,” the report states on page 9. Pages 10 through 340 are just the word “Jesus” in a tasteful serif.",
+    "But the auditors were no kinder to the picks. DR is 19-9 and in the semifinals, so his 2027 first can’t land higher than seventh. DS already owns DR’s fourth, from the Kyle Pitts trade, meaning part of any such package today would be a gift DS had already opened. The scientists then fed all of DR’s remaining picks into a supercomputer to see who they’d become. It thought for nine hours and printed a coupon for a backup tight end.",
+    "Then came page 412, which DR has asked everyone to skip. DS drafted Maye in 2024 with the 54th pick, a sixth-rounder that used to be Ryan’s. In other words, a late pick nobody wanted turned into the very quarterback DR wanted to trade all his late picks for. The lead scientist read that sentence aloud, took off his glasses and asked if the museum was hiring. Ryan, reached for comment, honked once, very quietly, and hung up.",
+    "DS, who is 5-23, called the refusal “a franchise-defining stand” and hung the unsigned paperwork in the lobby where a trophy would go. Maye, listed as out this week with an ankle, says he only learned his price from the report. “All of them? Even the tenth-rounder?” he asked, visibly moved. “Nobody’s ever offered a tenth for me.” DR’s parade begins at noon and will not go anywhere, in honor of the trade. By press time, he had texted DS to ask if the offer was still off, just to feel something."
+   ],
+   "tags": [
+    "DR",
+    "DS",
+    "Ryan",
+    "Drake Maye",
+    "Matthew Stafford",
+    "Kyle Pitts Sr."
+   ],
+   "basis": "DR says he offered DS all of his 2027 picks for Drake Maye and was turned down; that comes from his own Insider tip, and we don’t have a date for it. The numbers are real: Maye scored 182.2 points in 10 starts for DS and none since Week 10, and he’s listed as out with an ankle injury. Matthew Stafford, DR’s second-round pick in 2026, has 194.5. DR is 19-9 and in the semifinals, DS is 5-23 and already owns DR’s 2027 4th from the Kyle Pitts trade, and DS drafted Maye 54th in 2024 with a 6th that was originally Ryan’s. The audit, the scientists, the parade and the quotes are made up.",
+   "photo": {
+    "pid": "11564",
+    "espn": null,
+    "team": "NE",
+    "name": "Drake Maye"
+   },
+   "tip": {
+    "id": "t764d05d1",
+    "from": "DR"
+   },
+   "by": "claude-code",
+   "art": "data/news-img/2026-12-23-maye-offer-audit.jpg"
+  },
+  {
    "id": "2026-12-23-model-superintelligence",
    "written": "2026-12-23T12:55:25Z",
    "kind": "Investigation",
