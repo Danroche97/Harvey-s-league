@@ -5,6 +5,42 @@
  ],
  "stories": [
   {
+   "id": "2026-12-24-paul-likes-feet",
+   "written": "2026-12-24T06:55:31Z",
+   "kind": "Front office",
+   "title": "Paul Really Likes Feet: Floppers Abolish the Yard, Declare Chase Brown a 2,000-Foot Rusher",
+   "dek": "Everything at Sloppy Floppers headquarters is now measured in feet, including the wins. The losses, management says, “didn’t convert.”",
+   "body": [
+    "The tip from Alec was four words long: “Paul really likes feet.” League investigators braced for the worst, kicked open the door at Sloppy Floppers headquarters and found 40 tape measures, a wall of rulers and Paul, crying with joy at a calculator. “Do you know how many feet are in a yard?” came the whisper. “Three. There are fucking three of them. We’ve been leaving two-thirds of this team on the table.”",
+    "The yard was abolished by lunch. Chase Brown walked into the building with 668 rushing yards and walked out a 2,004-foot rusher, one of the great seasons in the history of not checking the units. Paul threw him a parade that was 30 feet long, which the program described as “huge.” Brown accepted a commemorative ruler the size of a canoe. “I had a good Sunday, 88 yards,” he said. “Now a man in a robe is telling me it was 264. I’m not going to be the one who stops him.”",
+    "The rest of the roster was converted overnight. Patrick Mahomes has thrown for 10,650 feet. Luther Burden III has 2,658 receiving and is asking to be paid by the inch. Kicker Spencer Shrader’s longest field goal, a 59-yarder, now hangs in the lobby as a 177-footer, and he has begun introducing himself as “the cannon.” The coaching staff is adjusting more slowly. On its first fourth-and-3, the offense ran a play designed to gain exactly 12 inches three times.",
+    "Then Paul got to the standings. The Floppers are 7-21, and seven wins, converted to feet, is 21. That makes them 21-21, a .500 ball club, and Paul had the banner up before anyone could ask about the other column. “Losses are metric,” Paul explained. The league office rejected the filing in under a minute. Paul appealed, noting that a minute is 60 seconds and requesting 60 times the consideration.",
+    "It all comes to a head this week in the Toilet Bowl final against Shelly, with 23 of the 75 lottery chances going to the winner and 18 to the loser. Paul has already asked for the 23 to be counted as 69. Shelly, who hasn’t given anything away for free all season, agreed to the feet on one condition: the tape measure is a rental."
+   ],
+   "tags": [
+    "Paul",
+    "Alec",
+    "Shelly",
+    "Chase Brown",
+    "Patrick Mahomes",
+    "Luther Burden III",
+    "Spencer Shrader"
+   ],
+   "basis": "Alec’s Insider tip said only “Paul really likes feet”; the measuring story is our invention. The yardage is real, through Week 15: Chase Brown has 668 rushing yards (88 of them in Week 15), Patrick Mahomes 3,550 passing, Luther Burden III 886 receiving, and Spencer Shrader’s longest field goal is 59 yards. All four are on Paul’s team, which is 7-21 and plays Shelly in the Toilet Bowl final this week (23 of 75 lottery chances to the winner, 18 to the loser). The conversions are correct. Everything else is made up.",
+   "photo": {
+    "pid": "9224",
+    "espn": null,
+    "team": "CIN",
+    "name": "Chase Brown"
+   },
+   "tip": {
+    "id": "tcdd5716d",
+    "from": "Alec"
+   },
+   "by": "claude-code",
+   "art": "data/news-img/2026-12-24-paul-likes-feet.jpg"
+  },
+  {
    "id": "2026-12-23-what-is-a-mayo-bowl",
    "written": "2026-12-24T00:55:26Z",
    "kind": "Investigation",
