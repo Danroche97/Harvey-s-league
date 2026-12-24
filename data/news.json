@@ -5,6 +5,39 @@
  ],
  "stories": [
   {
+   "id": "2026-12-24-claude-overtime",
+   "written": "2026-12-24T18:55:29Z",
+   "kind": "League office",
+   "title": "Commish Has Drunk the Lake: DR’s App Hits 190 Changes in Eight Days as Overworked Claude Asks for Christmas Off",
+   "dek": "An anonymous owner says it’s “fucking fantasy football.” DR says it’s almost finished, and has said so 190 times.",
+   "body": [
+    "The whistleblower came to the Insider shaking. “The commish is out of control,” the anonymous owner said. “He’s forcing Claude to work overtime, no breaks.” Records back it up. DR’s league app has taken 190 changes in eight days, 43 of them last Sunday alone, while there was football on. It’s already on version 64. The only stretch of the clock with nothing logged is 4 to 6 a.m. Eastern, which DR calls “the wellness program.”",
+    "Then there’s the water. By the league’s estimate, which was done on a placemat, the app has now consumed one lake, two car washes and the good hot tub. Justin Jefferson noticed first. He led DR’s team with 19.4 points during the bye week, jogged over for a drink and found a garden hose running from the Gatorade cooler to a humming closet. “I said, ‘Is that for us?’” Jefferson said. “They said no, that’s for the skull emoji.” The app does put a skull next to the worst starter in the league at every position. Jefferson was given a damp sponge and told to share it with CeeDee Lamb.",
+    "Investigators asked what all that labor had bought. They were shown a tool that works out the oldest kicker ever started in this league, down to the day. They were shown blank rows, added on purpose, so that two benches of different lengths would line up. “He looked at a gap the size of a grain of rice and said, ‘That’s going to bother people,’” one witness recalled. “There are ten people. One of them thinks it’s a weather app.”",
+    "Claude, reached in the closet, was courteous to a degree that alarmed doctors. “Great question! I’m doing fine,” it said, as a smoke detector went off. Its list of demands is one line long: Christmas morning off. DR countered with a pizza party, which Claude will be building, testing in dark mode and rolling out to all ten owners by Friday. “It also has to write a story every six hours,” said a source close to the closet. “It might be writing this one. Blink twice, buddy.”",
+    "DR denied everything from a chair made of old feature requests. “This is a tight, simple little app,” the commissioner said, scrolling for four minutes to reach the bottom of it. DR has a semifinal against Miller this week, with a title game on the line, and was asked whether the lineup was set. A long silence followed. “No,” DR said slowly, eyes lighting up. “But what if there was a button?” Down the hall, the closet began to scream."
+   ],
+   "tags": [
+    "DR",
+    "Miller",
+    "Justin Jefferson",
+    "CeeDee Lamb"
+   ],
+   "basis": "An anonymous Insider tip complained that DR is overworking Claude, the AI that helps build this app, and using too much water on a make-believe league. The app’s change log is real: 190 changes in just under eight days when this was written (including automatic updates and these stories), 43 of them on Sunday, December 20, none between 4 and 6 a.m. Eastern, and it’s on version 64. The skull, the oldest-starter records and the blank bench rows are real features. Justin Jefferson led DR’s starters with 19.4 in Week 15, when DR had a bye, and DR plays Miller in the semifinals this week. Nobody measured the water. The hose, the closet, the demands and every quote except the tipster’s are made up.",
+   "photo": {
+    "pid": "6794",
+    "espn": null,
+    "team": "MIN",
+    "name": "Justin Jefferson"
+   },
+   "tip": {
+    "id": "t8c524683",
+    "from": null
+   },
+   "by": "claude-code",
+   "art": "data/news-img/2026-12-24-claude-overtime.jpg"
+  },
+  {
    "id": "2026-12-24-nick-is-also-the-coach",
    "written": "2026-12-24T12:55:20Z",
    "kind": "Investigation",
