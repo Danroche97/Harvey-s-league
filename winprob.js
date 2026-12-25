@@ -286,5 +286,13 @@
       return a + (byPid[pid] ? Math.max(0, projected(byPid[pid], pos, S)) : 0) * l; }, 0));
   }
 
-  root.WP = {build, finals, keysFor, scorePlay};
+  // Sleeper's projected points for the week, in this league's scoring: pid -> points, for the pids asked about
+  async function projections({season, week, pids, info, scoring:S, fetchJSON = getJSON}){
+    const want = new Set(pids), out = {};
+    const proj = await fetchJSON(`${SL}/projections/nfl/${season}/${week}?season_type=regular&position[]=QB&position[]=RB&position[]=WR&position[]=TE&position[]=K&position[]=DEF`).catch(() => []);
+    for (const r of proj || []) if (want.has(r.player_id)) out[r.player_id] = Math.max(0, projected(r.stats, info(r.player_id)[1], S));
+    return out;
+  }
+
+  root.WP = {build, finals, projections, keysFor, scorePlay};
 })(typeof window !== 'undefined' ? window : globalThis);
