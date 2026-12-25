@@ -161,6 +161,20 @@ function weekSkulls(list, st, rank){
 const roleTag = rid => { const r = S.cfg.roles?.[S.teams[rid]?.uid]; return r ? ` <abbr class="role" title="${esc(r.title)}" aria-label="${esc(r.title)}">${esc(r.tag)}</abbr>` : ''; };
 const muSide = (m, lead, extra='', sub='') => m ? `<div class="side ${m===lead && m.points>0 ? 'lead':''}"><div class="who">${av(S.teams[m.roster_id])}
       <span class="nm">${tName(m.roster_id)}${roleTag(m.roster_id)}</span></div>${sub ? `<span class="mrec">${sub}</span>` : ''}<span class="pts">${pts(m.points)}</span>${extra}</div>` : '<div class="side mute"><div class="who"><span class="nm">Bye</span></div></div>';
+// Under each player's points on the Matchups tab: Sleeper's projection for the week (muProj), and after his name
+// his injury designation from Sleeper (Q in yellow, the rest in red). The designation is today's, even for past weeks.
+let MU_PROJ = {};
+const MUP = {};
+async function muProj(w, list){
+  const k = S.league.season+'-'+w, c = MUP[k];
+  if (c && Date.now() - c.t < 10*60e3) return c.p;
+  const pids = [...new Set((list||[]).flatMap(m=>m.players||[]))].filter(id=>id && id!=='0');
+  const p = WP.projections({season:+S.league.season, week:w, pids, info:player, scoring:S.league.scoring_settings||{}});
+  MUP[k] = {t:Date.now(), p}; p.catch(()=>delete MUP[k]); return p;
+}
+const INJ = {Out:'O', IR:'IR', PUP:'PUP', Doubtful:'D', Questionable:'Q', Sus:'SUS', Suspended:'SUS', NFI:'NFI', DNR:'DNR'};
+const injTag = id => { const s = player(id)[3], t = INJ[s]; return t ? `<span class="inj${t==='Q' ? ' q' : ''}" title="${esc(s)}" aria-label="${esc(s)}">${t}</span>` : ''; };
+const projLine = id => MU_PROJ[id] != null ? `<span class="mproj" title="Sleeper's projection for the week">${pts(MU_PROJ[id])}</span>` : '';
 function muLineup(m, rank, st, skulls, bench){
   const pos = S.league?.roster_positions || [];
   return !m ? '<ol></ol>' : '<ol>'+(m.starters||[]).map((id,i)=>{
@@ -169,7 +183,7 @@ function muLineup(m, rank, st, skulls, bench){
       const v = m.starters_points?.[i], r = rank && rank(id, v), g = st?.of(id), skull = skulls?.has(id);
       const cls = [r && `hl p-${r.pos}${r.fire?' fire':''}`, (g==='pre' || g==='in') && 'st-'+g].filter(Boolean).join(' ');
       const tip = [r && `${r.fire?'Best':'#'+r.rank} ${r.pos} this week`, skull && `Lowest-scoring ${p[1]} started this week${g==='in' ? ' (so far)' : ''}`, g==='pre' && 'Yet to play', g==='in' && 'Playing now'].filter(Boolean).join(' · ');
-      return `<li${cls?` class="${cls}"`:''}${tip?` title="${esc(tip)}"`:''}><span class="pos">${esc(slot)}</span><span>${esc(p[0])}</span>${skull?'<span class="skull" aria-label="Worst starter at position">💀</span>':''}<span class="mpts">${g==='pre'||g==='in'?`<i class="gs ${g}" aria-hidden="true"></i>`:''}${pts(v)}</span></li>`;
+      return `<li${cls?` class="${cls}"`:''}${tip?` title="${esc(tip)}"`:''}><span class="pos">${esc(slot)}</span><span>${esc(p[0])}</span>${injTag(id)}${skull?'<span class="skull" aria-label="Worst starter at position">💀</span>':''}<span class="mpts"><span class="mnow">${g==='pre'||g==='in'?`<i class="gs ${g}" aria-hidden="true"></i>`:''}${pts(v)}</span>${projLine(id)}</span></li>`;
     }).join('')+'</ol>'+(bench ? muBench(m, rank, st, bench) : '');
 }
 /* Under the starters on the Matchups tab: the bench, then IR. A bench player who scored enough to be a
@@ -188,7 +202,7 @@ function muBench(m, rank, st, n){
   const {bn, ir} = benchOf(m), pp = m.players_points||{};
   const row = (id, isIr) => { const p = player(id), v = pp[id], g = st?.of(id), lol = !isIr && rank && rank(id, v);
     const tip = [lol && `Would have been ${lol.fire ? 'the best' : '#'+lol.rank} ${lol.pos} this week, on the bench`, g==='pre' && 'Yet to play', g==='in' && 'Playing now'].filter(Boolean).join(' · ');
-    return `<li class="bn${g==='pre'||g==='in' ? ' st-'+g : ''}"${tip?` title="${esc(tip)}"`:''}><span class="pos">${esc(p[1]||'')}</span><span>${esc(p[0])}</span>${lol?'<span class="lol" aria-label="Top scorer at his position, on the bench">😂</span>':''}<span class="mpts">${g==='pre'||g==='in'?`<i class="gs ${g}" aria-hidden="true"></i>`:''}${pts(v)}</span></li>`; };
+    return `<li class="bn${g==='pre'||g==='in' ? ' st-'+g : ''}"${tip?` title="${esc(tip)}"`:''}><span class="pos">${esc(p[1]||'')}</span><span>${esc(p[0])}</span>${injTag(id)}${lol?'<span class="lol" aria-label="Top scorer at his position, on the bench">😂</span>':''}<span class="mpts"><span class="mnow">${g==='pre'||g==='in'?`<i class="gs ${g}" aria-hidden="true"></i>`:''}${pts(v)}</span>${projLine(id)}</span></li>`; };
   const fill = (list, k, isIr) => list.map(id=>row(id, isIr)).join('') + (list.length ? '' : '<li class="mute">None</li>')
     + '<li class="pad" aria-hidden="true"></li>'.repeat(Math.max(0, k - Math.max(list.length, 1)));
   const nb = n?.bn ?? bn.length, ni = n?.ir ?? ir.length;
@@ -581,7 +595,8 @@ async function vMatchups(){
     p.length > 1 ? p.map(m=>tName(m.roster_id)).join(' vs ') : `${tName(p[0].roster_id)} (${soloLab(p[0].roster_id).toLowerCase()})`}</option>`).join('')}</select>`;
   const rank = weekRanks(list), lead = !b ? null : b.points > a.points ? b : a, st = await weekStates(w), skulls = weekSkulls(list, st, rank);
   const ba = benchOf(a), bb = benchOf(b), rows = {bn:Math.max(ba.bn.length, bb.bn.length, 1), ir:Math.max(ba.ir.length, bb.ir.length)};
-  const [sub, medLine] = await Promise.all([muSubs(w).catch(()=>()=>''), muMedian(w, list, a, b).catch(()=>'')]);
+  const [sub, medLine, proj] = await Promise.all([muSubs(w).catch(()=>()=>''), muMedian(w, list, a, b).catch(()=>''), muProj(w, list).catch(()=>({}))]);
+  MU_PROJ = proj;
   let R = null, err = '';
   if (b){ try { R = await wpFor(w, a, b); } catch(e){ err = e.message; } }
   clearTimeout(wpTimer);
