@@ -5,6 +5,39 @@
  ],
  "stories": [
   {
+   "id": "2026-12-25-billy-gets-coal",
+   "written": "2026-12-25T18:55:26Z",
+   "kind": "Investigation",
+   "title": "Billy Gets Coal for Christmas; Santa Releases Full Film Breakdown, Cites “The Herbert Situation”",
+   "dek": "O’ She Purdy scored the second-most points in the league and still made the naughty list. The coal is already pushing for a starting job.",
+   "body": [
+    "Billy came downstairs on Christmas morning in O’ She Purdy pajamas, reached into his stocking and pulled out a lump of coal. Then another. Then, according to an anonymous source, a third one with a Post-it on it that said “KEEP DIGGING.” It was coal to the toe. “He thought it was a kicker at first,” said the source. “He asked it to kick the water cooler.”",
+    "The North Pole usually doesn’t comment on individual cases, but Santa called a press conference for this one and brought a projector. “Second-most points in the league. 2,342. Lovely. I had a bike picked out,” Santa said, clicking to a slide of Justin Herbert on a bench. “Week 14, Herbert scores 32.58 sitting down. Geno Smith starts and gets 13.44. Fine. We all make mistakes. Week 15, Herbert scores 22.44 sitting down. Geno starts and gets 12.34. That’s when I returned the bike.” Asked whether Herbert would have won Billy either game, Santa checked his notes. “No. Lost by 41 and by 22. Wouldn’t have mattered a damn. I’m not a results guy. I’m a process guy.”",
+    "Herbert, who confirmed he had written to Santa, denied it was a complaint. “It was four pages, and most of it was drawings,” he said, toasting a marshmallow over his owner’s present. “I asked for one snap. I got a lovely fire. Honestly, this is the warmest that bench has ever been.” As of Friday afternoon, Geno was in the lineup again for Week 16. Santa was told this live at the podium, took off his hat, and asked for a minute.",
+    "Billy’s front office has decided to treat the delivery as a talent acquisition. The coal reportedly had an excellent workout, stayed exactly where the coaches put it, and has never once hurt an ankle, which puts it ahead of half the depth chart. “It’s a dynasty league,” said an assistant GM, squeezing a lump as hard as he could. “You hold it, you apply pressure, and in a billion years it’s a diamond.” Told that contracts don’t run that long, he squeezed harder. Geno Smith has asked that the coal not be allowed to compete for his job.",
+    "There’s still something to play for. Billy meets Nick this week in the grudge match, where the winner gets 7 lottery chances out of 75 and the loser gets 3. The last time they met, Billy won 202.83 to 92.88, a beating so thorough that Santa has it filed under “excessive, festive.” At press time Billy had set out fresh cookies and a handwritten apology in hopes of an appeal. Santa ate the cookies, read the letter, and left a note on the plate. It said, “START HERBERT.” It was written in coal."
+   ],
+   "tags": [
+    "Billy",
+    "Nick",
+    "Justin Herbert",
+    "Geno Smith"
+   ],
+   "basis": "An anonymous Insider tip said Billy got coal for Christmas; we haven’t confirmed it with Billy or Santa. The numbers are real: Billy went 16-12 with 2,342 points, second-most in the league. Justin Herbert scored 32.58 and 22.44 on his bench in Weeks 14 and 15 while Geno Smith started and scored 13.44 and 12.34. Billy lost those games by 41.22 to Shelly and 22.26 to Zack, so the swap wouldn’t have won either. Smith was in his Week 16 lineup on Friday afternoon. Billy plays Nick in the grudge match (7 lottery chances to the winner, 3 to the loser) and beat him 202.83-92.88 in Week 13. The press conference, the letter, the coal’s workout and every quote are made up.",
+   "photo": {
+    "pid": "6797",
+    "espn": "4038941",
+    "team": "LAC",
+    "name": "Justin Herbert"
+   },
+   "tip": {
+    "id": "t8ba136b9",
+    "from": null
+   },
+   "by": "claude-code",
+   "art": "data/news-img/2026-12-25-billy-gets-coal.jpg"
+  },
+  {
    "id": "2026-12-25-ryan-hates-horses",
    "written": "2026-12-25T12:55:54Z",
    "kind": "Investigation",
