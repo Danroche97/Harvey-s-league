@@ -5,6 +5,40 @@
  ],
  "stories": [
   {
+   "id": "2026-12-25-ryan-hates-horses",
+   "written": "2026-12-25T12:55:54Z",
+   "kind": "Investigation",
+   "title": "Ryan Hates Horses: Honkin’ for Harambe Bans the Real Ones, the Rocking Ones and the Cartoons; George Pickens Told a Cowboy Can Commute by Ostrich",
+   "dek": "Records show Ryan has secretly started a horse defense 19 times. Both of his championships came in years he did it.",
+   "body": [
+    "The rocking horse arrived at Honkin’ for Harambe headquarters on Christmas morning with a red bow on it. By 7:15 it had been escorted off the property. According to an anonymous source, Ryan hates horses. “Real horses, rocking horses, cartoon horses, doesn’t make a difference,” the source told the Insider. “Really, it’s an obsession.” Staff confirm the ban also covers seahorses, sawhorses, horseradish and the carousel music that used to play when you were on hold. The gorilla in the logo is fine. The gorilla has always been fine.",
+    "Nobody has it worse than George Pickens, who’s under contract for four years and is, professionally, a Cowboy. “First day, he looks at my helmet and says, ‘Where is it?’” Pickens said. “I said, ‘Where’s what?’ He said, ‘You know what.’ Then he checked my trunk.” Pickens now commutes by ostrich, which the front office calls “the same thing without the attitude.” The ostrich is named Kevin. Kevin bit the valet, and Ryan gave him an extension on the spot.",
+    "The policy shows up on the roster. Ryan doesn’t have a single Bronco or Colt, and neither does DS, whose Mayo Bowl he plays this week, making the Toilet Bowl’s third-place game a certified horse-free event. Zack, meanwhile, has four Broncos and what neighbors call “a smell.” Ryan has asked the league to put up a fence. “They’re just two receivers, a running back and a quarterback,” said Zack, brushing Bo Nix.",
+    "But investigators pulled the old lineups, and folks, there’s hay in them. Ryan has started the Colts or Broncos defense 19 times. In 2024 he rode one or the other for 12 straight weeks, Denver for the last nine, then cut the Broncos on December 4 and won the whole damn league without so much as a carrot. He did it in 2021, too: two weeks of Colts, out by mid-November, champion. In the three seasons he’s kept a horse-free defense, he’s won nothing, and this year he’s 9-19. “He doesn’t hate us,” said a horse, through an attorney. “He hates that it worked.”",
+    "Confronted with the findings, Ryan reportedly stared out a window for some time, saw a horse, and closed the blinds. His analytics department has drafted a plan to sign one Bronco, quietly, at night, listed on the books as “large dog.” Ryan is said to be considering it. Down in the parking lot, a tall gentleman in a trench coat has been filling out a job application since Tuesday. Under “experience,” he wrote “2021, 2024.” Under “references,” he’d eaten the form."
+   ],
+   "tags": [
+    "Ryan",
+    "DS",
+    "Zack",
+    "George Pickens",
+    "Bo Nix"
+   ],
+   "basis": "An anonymous Insider tip said Ryan hates horses of every kind; we haven’t confirmed it. The lineup history is real: since 2021 Ryan has started the Colts or Broncos defense 19 times (2 in 2021, 12 straight in 2024, 5 in 2025). He dropped the Colts on November 17, 2021 and the Broncos on December 4, 2024, and won the league both years. He never started either defense in 2022, 2023 or this season, when he went 9-19. Neither Ryan nor DS, who meet in the Toilet Bowl’s third-place game this week, has a Bronco or Colt; Zack has four Broncos. Pickens plays for Dallas and has four contract years. The ban, the ostrich, the horse’s attorney and every quote except the tipster’s are made up.",
+   "photo": {
+    "pid": "8137",
+    "espn": null,
+    "team": "DAL",
+    "name": "George Pickens"
+   },
+   "tip": {
+    "id": "t65b5987a",
+    "from": null
+   },
+   "by": "claude-code",
+   "art": "data/news-img/2026-12-25-ryan-hates-horses.jpg"
+  },
+  {
    "id": "2026-12-25-ryan-false-flag",
    "written": "2026-12-25T06:55:26Z",
    "kind": "Investigation",
