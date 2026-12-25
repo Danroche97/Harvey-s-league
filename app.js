@@ -652,11 +652,12 @@ async function muGames(w, a, b){
   return `<div class="card mu1 games"><h3 class="wph">Games to come</h3>` + games.map(g=>{
     const d = new Date(g.kick), night = d.getUTCHours() >= 23 || d.getUTCHours() < 5;
     const wx = g.ev.weather || g.c.weather;
+    const tv = [...new Set((g.c.broadcasts||[]).flatMap(b=>b.names||[]))].join(' / ') || g.c.broadcast || '';
     const weather = g.c.venue?.indoor ? '<span title="Indoors">🏟️ Indoors</span>' : wx ? `<span title="${esc(wx.displayValue||'')}">${wxIcon(wx.displayValue, night)} ${wx.temperature}°F</span>` : '';
     const when = g.st.state === 'in' ? `<span class="pill hot">Live</span> ${esc(g.away.score)}–${esc(g.home.score)} · ${esc(g.st.shortDetail||'')}`
       : d.toLocaleString(undefined, {weekday:'short', hour:'numeric', minute:'2-digit'});
     return `<div class="ngame"><div class="gh">${logo(g.away)}<b>${esc(g.teams[0])}</b><span class="mute">@</span><b>${esc(g.teams[1])}</b>${logo(g.home)}
-      <span class="gi">${when}${weather ? ' · '+weather : ''}</span></div>
+      <span class="gi">${when}${weather ? ' · '+weather : ''}${tv ? ` · <span title="Where it's on TV">📺 ${esc(tv)}</span>` : ''}</span></div>
       <div class="gcols">${(b ? [0,1] : [0]).map(k=>`<div><div class="gt">${heads[k]}</div><ol>${g.mine[k].map(row).join('') || '<li class="mute small">No one</li>'}</ol></div>`).join('')}</div></div>`;
   }).join('') + `</div>`;
 }
