@@ -5,6 +5,39 @@
  ],
  "stories": [
   {
+   "id": "2026-12-24-harolds-league",
+   "written": "2026-12-25T00:55:33Z",
+   "kind": "League office",
+   "title": "DR and Nick Plot Breakaway “Harold’s League” to Finally Win Something; Harold Fannin Jr. Asks to Be Left Out of It",
+   "dek": "The Medford boys have zero titles between them. The new league’s bylaws guarantee one each, pending a tiebreaker both are expected to lose.",
+   "body": [
+    "Harvey’s League woke up on Christmas Eve to a schism. According to an anonymous tip, the Medford boys are secretly building a rival called Harold’s League, whose founding principle is that one of them gets the trophy before the rest of us can stop laughing. The motive is not subtle. Nick just lost in the first round of the playoffs for the fourth time. DR has lost the last three championship games and, per the tipster, is preparing “to inevitably lose in the championship for the 4th straight year.” The charter was drafted on the back of a runner-up certificate. DR had spares.",
+    "The league’s reforms are sweeping. The first round has been abolished as “targeted harassment of Nick,” who’s been in it five times and gotten out once. Second place will now be called First Place (Emotional). DR points to real momentum: he lost the 2023 final by 46.31, the 2024 final by 23.75 and the 2025 final by 7.11. “That’s a trend line,” said the commissioner, tapping a chart with a pool cue. “I’m on pace to lose this one by a negative number. Do you know what that’s called? Neither do I. I’ve never seen it.”",
+    "To thicken the odds, invitations have gone out to Andy and Mark, whom the tipster classes among the “non-ball knowers.” Scouts love them. In a private workout, Andy asked which one was the quarterback and Mark tried to draft the under. “Generational,” whispered Nick, who has never felt so tall. Then the four held a practice playoff. Andy got a bye by leaving to find the bathroom, Mark started three punters and a horse, and Nick was out by lunch. DR made the final, as he does, and lost it to the horse.",
+    "The biggest snag is Harold. The founders wanted a face for the brand and approached the only one they could find, Browns tight end Harold Fannin Jr., without checking whose team he’s on. He’s on Miller’s. He dropped 20.15 on Nick in the first round last week, and this week he’s across from DR in the semifinal. “They sent a fruit basket and a crown,” Fannin said. “I said, fellas, I’m the reason one of you is here. Give me till Monday and I might be the reason for both.” He kept the crown.",
+    "There’s one more hole in the plan: to lose a fourth straight championship, DR has to beat Miller first. “People forget how hard it is to get that close to happiness,” DR said, measuring a shelf that has never held anything. Nick has already ordered the Harold’s League trophy, engraved it with his own name and dropped it in the parking lot. It’s the furthest he’s carried one. The league kicks off in the spring, or as soon as Mark finishes his question about what a down is."
+   ],
+   "tags": [
+    "DR",
+    "Nick",
+    "Miller",
+    "Harold Fannin Jr."
+   ],
+   "basis": "An anonymous Insider tip claimed the Medford boys are planning a breakaway “Harold’s League” and inviting Andy and Mark; we haven’t confirmed any of that. The records are real: Nick lost in the first round in 2021, 2023, 2025 and 2026 and got through it once, in 2022. DR lost the last three finals, to Paul by 46.31, Ryan by 23.75 and Alec by 7.11, and neither has a title. Harold Fannin Jr. scored 20.15 for Miller in the Week 15 win over Nick, and Miller plays DR in the semifinals this week. The bylaws, the workout, the horse, the crown and every quote except the tipster’s are made up.",
+   "photo": {
+    "pid": "12506",
+    "espn": null,
+    "team": "CLE",
+    "name": "Harold Fannin Jr."
+   },
+   "tip": {
+    "id": "t9fe07c50",
+    "from": null
+   },
+   "by": "claude-code",
+   "art": "data/news-img/2026-12-24-harolds-league.jpg"
+  },
+  {
    "id": "2026-12-24-claude-overtime",
    "written": "2026-12-24T18:55:29Z",
    "kind": "League office",
