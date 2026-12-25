@@ -5,6 +5,43 @@
  ],
  "stories": [
   {
+   "id": "2026-12-25-ryan-false-flag",
+   "written": "2026-12-25T06:55:26Z",
+   "kind": "Investigation",
+   "title": "Harold’s League Was an Inside Job: DR Says Ryan Phoned on Christmas Eve to Complain About the Medford Plot, Then Confessed He Made It Up",
+   "dek": "It’s the assistant’s second alleged grab for the throne in five days. He reportedly lasted four minutes before turning himself in.",
+   "body": [
+    "Harold’s League is dead, and according to the commissioner it was never alive. DR says he was woken on Christmas Eve by a call from Ryan, the Assistant to the Commissioner, who was furious about the breakaway Medford league reported in these pages. Ryan ranted about the betrayal. He ranted about the bylaws. Then, DR says, he admitted he’d made up the tip himself. “He called to report a fire, described the fire, and then asked if I liked his fire,” said DR, still in a nightcap with a small orange C on it.",
+    "Investigators have reconstructed the plan from a corkboard found in a Honkin’ for Harambe supply closet. Step one: invent a rebel league. Step two: get outraged about it. Step three: arrive at the big office as the only man who can save us from it. Step four just says “chair.” Ja’Marr Chase, Ryan’s star receiver, says he was issued a trench coat and a fake mustache and told to be “a concerned citizen of Medford.” “I asked what my motivation was,” Chase said. “Ryan said, ‘Lottery balls.’ I’ve never been to Medford. I kept calling it Medfield. Nobody checked.”",
+    "It’s Ryan’s second alleged run at the crown in five days, after the failed coup that sent DR into a bunker with three pallets of peaches. What baffles experts is that he already owns the nice stuff. He’s won this league twice, and in the 2024 final he beat DR himself by 23.75. DR has no titles and a chair. “Ryan has the rings and wants the desk. DR has the desk and wants a ring,” said a league historian. “There’s a very simple trade here, and both of them would find a way to lose it.”",
+    "They have form. On November 1 DR sent Ryan Lamar Jackson for Jayden Daniels, straight up. Through Week 15, Daniels had scored 88.32 points for DR. Jackson, now on injured reserve, had scored Ryan zero. “You want a motive? I’m holding 88.32 of them,” DR said. Ryan’s camp issued a statement denying the call, the tip and the statement. It was signed “An Anonymous Medford Man” and arrived on Honkin’ for Harambe letterhead that honks when you open it.",
+    "The league office has imposed the harshest penalty available: Ryan’s orange A will be worn slightly crooked until New Year’s. DR now turns to his semifinal against Miller, and Ryan to DS in the Toilet Bowl’s third-place game, where he’ll have a clear view of the throne and no way to reach it. As for this newspaper, we were asked if we regret printing a completely fabricated story. We’d like to direct the public to the name of the newspaper."
+   ],
+   "tags": [
+    "Ryan",
+    "DR",
+    "Nick",
+    "Miller",
+    "DS",
+    "Ja'Marr Chase",
+    "Lamar Jackson",
+    "Jayden Daniels"
+   ],
+   "basis": "In an Insider tip, DR said Ryan called on Christmas Eve and admitted he made up the earlier tip about a breakaway Medford league. That tip came in anonymously, and we haven’t confirmed who sent it or heard Ryan’s side. Ryan is the assistant to the commissioner, won the league in 2021 and 2024 (beating DR by 23.75 in the 2024 final), and went 9-19 this year; DR has no titles. DR traded Lamar Jackson to Ryan for Jayden Daniels on November 1, and through Week 15 Daniels had scored 88.32 for DR and Jackson, on injured reserve, 0 for Ryan. DR plays Miller in the semifinals this week, and Ryan plays DS in the Toilet Bowl’s third-place game. The corkboard, the disguise, the penalty and every quote are made up.",
+   "photo": {
+    "pid": "7564",
+    "espn": null,
+    "team": "CIN",
+    "name": "Ja'Marr Chase"
+   },
+   "tip": {
+    "id": "t2344c954",
+    "from": "DR"
+   },
+   "by": "claude-code",
+   "art": "data/news-img/2026-12-25-ryan-false-flag.jpg"
+  },
+  {
    "id": "2026-12-24-harolds-league",
    "written": "2026-12-25T00:55:33Z",
    "kind": "League office",
