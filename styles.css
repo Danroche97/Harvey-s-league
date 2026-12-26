@@ -609,3 +609,23 @@ table.rec td.wrap{white-space:normal}
 .rec .stk .mute{white-space:nowrap}
 .hsgrp{display:flex;flex-direction:column;gap:4px;flex:none}
 .nowrap{white-space:nowrap}
+
+/* History → Head-to-head grid, and the owner page's head-to-head cards */
+.h2hsw{display:flex;align-items:center;gap:6px;margin:6px 0 8px}
+.h2hwrap{margin:0 -4px}
+table.h2h{border-collapse:separate;border-spacing:1px;font-size:11px;font-variant-numeric:tabular-nums;width:100%}
+table.h2h th{font-weight:600;padding:4px 2px;white-space:nowrap}
+table.h2h thead th{font-size:10px;color:var(--mute);text-align:center}
+table.h2h tbody th{position:sticky;left:0;background:var(--bg);text-align:left;padding-right:4px;z-index:1;font-size:12px}
+table.h2h tbody th a{color:inherit;text-decoration:none}
+table.h2h td{text-align:center;padding:6px 1px;border-radius:5px;min-width:28px;white-space:nowrap}
+table.h2h td.up{background:rgba(34,139,34,.18)}
+table.h2h td.down{background:rgba(200,40,40,.16)}
+table.h2h td.even{background:rgba(128,128,128,.14)}
+table.h2h td.none{color:var(--mute)}
+table.h2h td.self{background:transparent}
+.h2hcard{padding:12px 14px}
+.h2hcard .small{margin-top:3px}
+.h2hhead{display:flex;justify-content:space-between;align-items:center}
+.h2hrec{font-weight:700;padding:2px 8px;border-radius:6px}
+.h2hrec.up{background:rgba(34,139,34,.18)}.h2hrec.down{background:rgba(200,40,40,.16)}.h2hrec.even{background:rgba(128,128,128,.14)}
