@@ -684,6 +684,7 @@ function records(){
       const s = oneTeam.sort((a, b) => b.pct - a.pct || b.pts - a.pts); return {top:s.slice(0, 3), tied:s.filter(x => x.pct === s[0]?.pct).length}; })(),
     teamLoyalty,
     stackHigh:top(stacks.filter(x => !x.po), 1), playoffStackHigh:top(stacks.filter(x => x.wb), 1),
+    stackLow:top(stacks.filter(x => !x.po), -1), playoffStackLow:top(stacks.filter(x => x.wb), -1), playoffLow:byPos(starts.filter(x => x.wb), -1),
     playerSeason:byPos(kept, 1),
     mostPF:seasonTop('pf', 1), fewestPF:seasonTop('pf', -1), mostPA:seasonTop('pa', 1), fewestPA:seasonTop('pa', -1),
   };
