@@ -1169,8 +1169,9 @@ function recordsView(h){
           <div class="small">${x.players.map(p=>`${esc(p.name)} <span class="mute">${esc(p.pos)} ${pts(p.pts)}</span>`).join(', ')}</div><div class="small mute">${oLink(x.uid)} · ${when(x)}</div></td></tr>`).join('')}</tbody></table>
         ${O.tied > 3 ? `<p class="mute small">${O.tied} lineups have had ${O.top[0].n} starters from one team, the most anyone's done. Ties go to the most points those players scored together.</p>` : ''}</div>`;
       o += `<div class="card rec"><h3>Each owner's most-started player</h3><p class="mute small">The player each owner has put in a starting spot the most weeks since 2021 (defenses left out), with the points he scored for them.</p>
-        <ul class="travel">${T.filter(x=>x.player?.length).map(x=>x.player.map(p=>`<li>${headshot(p.pid, p.pos)}<span class="tv"><b>${esc(p.name)}</b> <span class="mute small">${esc(p.pos)} · ${Math.round(p.pts).toLocaleString()} pts</span><br><span class="small">${oLink(x.uid)}</span></span>
-          <span class="tn"><b>${p.n}</b><span class="mute small">starts</span></span></li>`).join('')).join('')}</ul></div>`;
+        <ul class="travel">${T.filter(x=>x.player?.length).map(x=>`<li><span class="hsgrp">${x.player.map(p=>headshot(p.pid, p.pos)).join('')}</span><span class="tv">${x.player.map(p=>`<b>${esc(p.name)}</b> <span class="mute small nowrap">${esc(p.pos)} · ${Math.round(p.pts).toLocaleString()} pts</span>`).join('<br>')}
+          <br><span class="small">${oLink(x.uid)}${x.player.length > 1 ? ` <span class="pill rk">tied</span>` : ''}</span></span>
+          <span class="tn"><b>${x.player[0].n}</b><span class="mute small">starts</span></span></li>`).join('')}</ul></div>`;
       o += `<div class="card rec"><h3>Each owner's favorite and least favorite NFL team</h3>
         <p class="mute small">Share of every starting spot they've filled since 2021: regular season, playoffs, Toilet Bowl and grudge matches.</p>
         <table class="std loyal"><thead><tr><th>Owner</th><th>Most started</th><th>Least started</th></tr></thead><tbody>${T.map(x=>{
