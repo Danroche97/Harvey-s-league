@@ -289,10 +289,14 @@ for (const L of chain){
   for (const t of txs) if (t.type === 'waiver' && (t.status === 'complete' || t.status === 'failed'))
     for (const [pid, rid] of Object.entries(t.adds || {})) claims.push({season:S, week:t.leg || 0, run:t.status_updated || t.created || 0, pid,
       uid:uidOf[rid], bid:t.settings?.waiver_bid || 0, won:t.status === 'complete'});
+  // winners-bracket games (the title playoffs, 3rd place included; not the Toilet Bowl or the grudge match): week-rid -> round name
+  const wbr = {}, wbRounds = Math.max(0, ...(wb || []).map(m => m.r));
+  for (const m of wb || []) if (m.p !== 5) for (const rid of [m.t1, m.t2]) if (rid)
+    wbr[`${poStart + m.r - 1}-${rid}`] = m.p === 3 ? '3rd place' : m.r === wbRounds ? 'Final' : m.r === wbRounds - 1 ? 'Semifinal' : 'Quarterfinal';
   mups.forEach((list, i) => {
     const wk = i + 1; if (!list?.length) return;
     const reg = wk < poStart;
-    weekly[`${S}-${wk}`] = list.map(m => ({rid:m.roster_id, uid:uidOf[m.roster_id], players:m.players || [], pp:m.players_points || {}, starters:m.starters || [], sp:m.starters_points || [], pts:m.points || 0, mid:m.matchup_id ?? null, reserve:m.reserve || [], po:!reg}));
+    weekly[`${S}-${wk}`] = list.map(m => ({rid:m.roster_id, uid:uidOf[m.roster_id], players:m.players || [], pp:m.players_points || {}, starters:m.starters || [], sp:m.starters_points || [], pts:m.points || 0, mid:m.matchup_id ?? null, reserve:m.reserve || [], po:!reg, wb:wbr[`${wk}-${m.roster_id}`] || null}));
     for (const m of list) rosterAt[`${S}-${wk}-${m.roster_id}`] = m.players || [];
     const by = {}; for (const m of list) if (m.matchup_id != null) (by[m.matchup_id] ??= []).push(m);
     for (const [a, b] of Object.values(by)){
@@ -477,7 +481,7 @@ function records(){
       weeks.push({uid:m.uid, season:S, week:wk, pts:r2(m.pts), po:m.po});
       const on = new Set();
       m.starters.forEach((pid, k) => { if (!pid || pid === '0') return; on.add(pid);
-        const pos = P(pid).pos; if (POS.includes(pos)) starts.push({uid:m.uid, pid, name:P(pid).name, pos, season:S, week:wk, pts:r2(m.sp[k] || 0), po:m.po}); });
+        const pos = P(pid).pos; if (POS.includes(pos)) starts.push({uid:m.uid, pid, name:P(pid).name, pos, season:S, week:wk, pts:r2(m.sp[k] || 0), po:m.po, ...(m.wb ? {wb:m.wb} : {})}); });
       for (const pid of m.players){ if (on.has(pid) || m.reserve.includes(pid)) continue;
         const pos = P(pid).pos; if (POS.includes(pos)) bench.push({uid:m.uid, pid, name:P(pid).name, pos, season:S, week:wk, pts:r2(m.pp[pid] || 0), po:m.po}); }
     }
@@ -613,7 +617,7 @@ function records(){
     .sort((a, b) => b.count - a.count || a.season - b.season || a.week - b.week), 'count');
   return {
     weekHigh:top(weeks, 1), weekLow:top(weeks, -1), winStreak, activeStreak, journeymen, faabTop, claimWars, mostCut, mostStarts, mostPoints, oldest, youngest,
-    posHigh:byPos(starts, 1), posLow:byPos(starts, -1), benchHigh:byPos(bench, 1),
+    posHigh:byPos(starts, 1), posLow:byPos(starts, -1), benchHigh:byPos(bench, 1), playoffHigh:byPos(starts.filter(x => x.wb), 1),
     playerSeason:byPos(kept, 1),
     mostPF:seasonTop('pf', 1), fewestPF:seasonTop('pf', -1), mostPA:seasonTop('pa', 1), fewestPA:seasonTop('pa', -1),
   };
