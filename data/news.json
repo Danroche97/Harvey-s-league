@@ -5,6 +5,51 @@
  ],
  "stories": [
   {
+   "id": "2026-12-25-tank-regifted",
+   "written": "2026-12-26T00:55:38Z",
+   "kind": "Game recap",
+   "title": "Paul Regifts Tank Bigsby on Christmas Eve; DS Unwraps Him, Gets a Touchdown, Leaves the Actual Hero in the Garage",
+   "dek": "Marvin Harrison Jr. won the Texans’ 17-13 game in Philly with 46 seconds left. Mayo Bowl security has asked him to stop waving at the window.",
+   "body": [
+    "Tank Bigsby was a Sloppy Flopper for 15 hours and 45 minutes. Paul signed him Wednesday afternoon, looked him over under the tree, and at 7:46 on Christmas Eve morning put him back out on the curb to make room for Elic Ayomanor. “I still had the bow on,” said Bigsby, who has kept the bow on. By 3:26 that afternoon DS had him at the Mayo Bowl, and by the second quarter he was running in a 19-yard touchdown against Houston. He finished with 13.7 points and a gift tag reading “To: Paul,” crossed out, “To: Whoever.”",
+    "“It’s the thought that counts,” said a Floppers spokesman, “and we’d like to be clear that we didn’t have one.” Paul is playing Shelly for the Toilet Bowl title this week, and his only man on the field Thursday was DeVonta Smith, who brought home 7.4. Shelly’s Woody Marks had 9.9. Bigsby did ask that the record show he also caught two passes for minus 12 yards. “That was store credit,” he explained.",
+    "Which should have made it a perfect night for DS, a sentence this newspaper has a legal duty to follow with the word “but.” With 46 seconds left in the rain, Marvin Harrison Jr., a Philadelphia kid, caught a 29-yard touchdown in his hometown to win the game. He had 18.6 points, more than anyone else in it. He had them on DS’s bench, where he has now spent at least four straight weeks. “I looked over to see if Coach saw it,” Harrison said. “He was teaching the new guy where we keep the mayo.” DS called the bench “a place of honor” and asked how you spell Harrison.",
+    "The pass came from C.J. Stroud, whom Miller has nicknamed “WOAT” in the app and started anyway in his semifinal against DR. The WOAT gave him 14.06. Nico Collins gave him 4.3, on three catches for eight yards, and has offered to pay Miller back in walnuts. DR, for his part, watched the Texans defense put up 13.5 on his own bench. At 9:32 p.m., with that game already going, he went out and signed the Chargers defense, the fantasy version of ordering a smoke detector from the driveway.",
+    "Elsewhere, Nick’s kicker Ka’imi Fairbairn missed twice from beyond 50 yards, hit from 42 and settled for 6.2, telling reporters the uprights “had other family obligations.” And over at Honkin’ for Harambe, Ryan spent the evening watching Saquon Barkley’s replacement score a touchdown for Ryan’s opponent while Barkley sat on Ryan’s injured reserve. Ryan has asked the league whether that’s allowed. It is. Paul, meanwhile, has already sent out a thank-you card. It’s from last year, it’s addressed to someone named Linda, and there’s a tank of propane in it."
+   ],
+   "tags": [
+    "Paul",
+    "DS",
+    "Miller",
+    "DR",
+    "Shelly",
+    "Nick",
+    "Ryan",
+    "Tank Bigsby",
+    "Marvin Harrison Jr.",
+    "C.J. Stroud",
+    "Nico Collins",
+    "DeVonta Smith",
+    "Woody Marks",
+    "Ka'imi Fairbairn",
+    "Elic Ayomanor",
+    "Saquon Barkley"
+   ],
+   "basis": "Houston beat Philadelphia 17-13 on Christmas Eve, and every score, stat and time here is real. Paul signed Tank Bigsby at 4:01 p.m. ET on December 23 and dropped him for Elic Ayomanor at 7:46 the next morning; DS signed him at 3:26 p.m., started him and got 13.7 points. Marvin Harrison Jr., who is from Philadelphia, caught the winning 29-yard touchdown with 46 seconds left and scored 18.6 on DS’s bench, where he also was in Weeks 13, 14 and 15. The gift tag, the mayo lesson, the walnuts, the thank-you card and every quote are made up.",
+   "photo": {
+    "pid": "9225",
+    "espn": null,
+    "team": "PHI",
+    "name": "Tank Bigsby"
+   },
+   "covers": {
+    "type": "recap",
+    "id": "2026-12-24"
+   },
+   "by": "claude-code",
+   "art": "data/news-img/2026-12-25-tank-regifted.jpg"
+  },
+  {
    "id": "2026-12-25-billy-gets-coal",
    "written": "2026-12-25T18:55:26Z",
    "kind": "Investigation",
