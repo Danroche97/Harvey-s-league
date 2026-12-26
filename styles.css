@@ -605,3 +605,5 @@ table.loyal .lt{display:flex;align-items:center;gap:6px;margin:2px 0;white-space
 table.loyal .lt .nfllogo{width:24px;height:24px}
 table.rec td.lgc{width:36px;text-align:center}
 table.rec td.wrap{white-space:normal}
+.recsub{margin:22px 0 4px}
+.rec .stk .mute{white-space:nowrap}

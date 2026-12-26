@@ -1156,7 +1156,7 @@ function recordsView(h){
     + '<p class="mute small">Regular season only. A season counts once its regular season is over.</p>';
   if (recCat === 'best') o += POS.map(p=>table(`${p}`, R.posHigh[p]||[], player)).join('');
   // QB stacks: a QB and an RB/WR/TE from the same NFL team, started together in one week (points summed)
-  const stackT = (title, list) => !list ? '' : table(title, list, x => `<div class="stk">${esc(x.qb.name)} <span class="mute small">QB ${pts(x.qb.pts)}</span><br>+ ${esc(x.mate.name)} <span class="mute small">${esc(x.mate.pos)} ${pts(x.mate.pts)}</span></div><div class="small mute">${esc(x.team)} · ${oLink(x.uid)}</div>`);
+  const stackT = (title, list, low=false) => !list ? '' : table(title, list, x => `<div class="stk">${esc(x.qb.name)} <span class="mute small">QB ${pts(x.qb.pts)}</span><br>+ ${esc(x.mate.name)} <span class="mute small">${esc(x.mate.pos)} ${pts(x.mate.pts)}</span></div><div class="small mute">${esc(x.team)} · ${oLink(x.uid)}</div>`, low);
   if (recCat === 'best') o += stackT('QB stacks · regular season', R.stackHigh) + (R.stackHigh ? '<p class="mute small">A QB stack is a QB and an RB, WR or TE from the same NFL team, both started in the same week. The score is the two added together.</p>' : '');
   if (recCat === 'nfl'){
     const lg = t => `<img class="nfllogo" alt="" src="https://a.espncdn.com/i/teamlogos/nfl/500/${esc((ESPN_TEAM[t]||t).toLowerCase())}.png" onerror="this.style.visibility='hidden'">`;
@@ -1177,8 +1177,9 @@ function recordsView(h){
     }
   }
   if (recCat === 'playoffs') o += '<p class="mute small">The best starts at each position in a title-playoff game: quarterfinals, semifinals, the final and the 3rd-place game. The Toilet Bowl and the grudge match don\'t count.</p>'
-    + (R.playoffHigh ? POS.map(p=>table(`${p}`, R.playoffHigh[p]||[], player)).join('') + stackT('QB stacks', R.playoffStackHigh) : '<p class="empty">These will show after the next history update.</p>');
+    + (R.playoffHigh ? POS.map(p=>table(`${p}`, R.playoffHigh[p]||[], player)).join('') + stackT('QB stacks', R.playoffStackHigh) + (R.playoffLow ? '<h3 class="recsub">The worst</h3><p class="mute small">The lowest-scoring starts in the same games.</p>' + POS.map(p=>table(`${p}`, R.playoffLow[p]||[], player, true)).join('') + stackT('QB stacks', R.playoffStackLow, true) : '') : '<p class="empty">These will show after the next history update.</p>');
   if (recCat === 'worst') o += POS.map(p=>table(`${p}`, R.posLow[p]||[], player, true)).join('')
+    + stackT('QB stacks · regular season', R.stackLow, true)
     + '<p class="mute small">When more than two starts share a score, they show as one line with a count. Zeros (usually a player who sat out) are just counted.</p>';
   if (recCat === 'bench') o += '<p class="mute small">The most points a player scored while sitting on the bench, by position. Ouch.</p>' + POS.map(p=>table(`${p}`, R.benchHigh[p]||[], player)).join('');
   if (recCat === 'travel'){
@@ -1246,7 +1247,8 @@ function recordsView(h){
     const busy = (title, list, unit, note) => !list ? '' : `<div class="card rec"><h3>${title}</h3><table class="std hist rec"><tbody>${list.map((x,i)=>
       `<tr><td>${MEDAL[list.findIndex(y => y.pts === x.pts)]}</td><td><b>${x.pts}</b></td><td>${oLink(x.uid)}<div class="small mute">${unit}</div></td><td class="mute small">${x.season}${x.season === cur ? ' (so far)' : ''}</td></tr>`).join('')}</tbody></table>${note ? `<p class="mute small">${note}</p>` : ''}</div>`;
     o += busy('Most trades in a season', R.tradeSeasons, 'trades', 'Each trade counts for every team in it. Tied seasons share a medal.')
-      + busy('Most waiver and free-agent moves in a season', R.moveSeasons, 'moves', 'Every completed waiver claim or free-agent add or drop counts as one move (an add with a drop is one). Commissioner moves don\'t count.');
+      + busy('Most waiver and free-agent moves in a season', R.moveSeasons, 'moves', 'Every completed waiver claim or free-agent add or drop counts as one move (an add with a drop is one). Commissioner moves don\'t count.')
+      + busy('Fewest waiver and free-agent moves in a season', R.fewMoveSeasons, 'moves', 'Counted the same way, finished seasons only.');
     return o + `<div class="card rec"><h3>Biggest FAAB bids</h3>${list(F, x => money(x.bid), 'FAAB',
         x => `Won by ${oLink(x.uid)}` + others(x, 'Outbid:'))}</div>
       <div class="card rec"><h3>Most claims on one player</h3>${list(C, x => x.count, 'claims',
