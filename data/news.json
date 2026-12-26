@@ -5,6 +5,42 @@
  ],
  "stories": [
   {
+   "id": "2026-12-26-ryan-never-honked",
+   "written": "2026-12-26T06:55:25Z",
+   "kind": "Investigation",
+   "title": "Ryan Has Never Honked for Harambe: 95 Games, Two Titles, Zero Honks; League Refers Case to Its Disciplinary Officer, Ryan",
+   "dek": "Ja’Marr Chase, who has honked before all 82 of his starts, would like to speak to somebody. The honks were Todd’s.",
+   "body": [
+    "For six seasons, every man who has played for Honkin’ for Harambe has been asked to do one thing. It’s the first word of the name. On Friday an anonymous source told the Insider that owner Ryan has never done it himself. Not once. Not in traffic. Investigators went through the tape of all 95 games in franchise history, 50 wins and 45 losses, and found Ryan at every one of them moving his lips while an intern stood behind a curtain with a bicycle horn. “We always said he had a beautiful honk,” said one season-ticket holder, crying into a foam gorilla. “That was Todd.”",
+    "Nobody took it harder than Ja’Marr Chase, who has started 82 times for Ryan since 2021 and says he honked before each one. “I honked with a cold. I honked on a bye week, by myself, in a parking garage, for morale,” Chase said. “In 2024 we won it all and I turned around to honk with the man, and he goes, ‘You go ahead.’ I thought he was being generous.” Chase is signed for three more years. His agent has asked for back pay at the going rate, which the players’ union puts at $4 a honk, or $6 if you mean it.",
+    "The scandal has forced a second look at December 19, when Ryan banned honking across the whole organization and blamed the team horn for the injury report. At the time it was called bold. It’s now being called “a guy burning down the library because he can’t read.” The horn, which has since been donated to the Toilet Bowl, was dusted for prints. They found Chase’s, Travis Kelce’s and a raccoon’s. And that quiet honk Ryan gave this newspaper over the phone on Wednesday? The lab has identified it as a chair.",
+    "The philosophy department has collapsed entirely. (There was a philosophy department.) “If the honker doesn’t honk, for whom is the honking?” asked its chairman, carrying out a box and a ficus. “Technically, we may just be ‘For Harambe.’ Legally, we may just be ‘For.’” The gorilla on the logo has requested a trade. Rome Odunze and Tyler Bass, the only starters who’ve played so far this week, brought home 15.9 points between them in total silence, leaving Ryan behind DS 37.0 to 15.9 in the Toilet Bowl’s third-place game. “You could hear every drop of it,” said a fan.",
+    "The league confirmed it will pursue discipline to the fullest extent of the rules, and forwarded the file to the assistant to the commissioner, who is Ryan. Ryan recused himself, then un-recused himself, then found Ryan “extremely sorry and frankly very brave,” and fined him one (1) honk, payable immediately. Witnesses say he walked to the podium, squeezed the horn, and produced a long, wet quack. There was silence. Then, from the back of the room, very softly, a goose got up and left."
+   ],
+   "tags": [
+    "Ryan",
+    "DS",
+    "DR",
+    "Ja'Marr Chase",
+    "Rome Odunze",
+    "Tyler Bass",
+    "Travis Kelce"
+   ],
+   "basis": "An anonymous Insider tip said Ryan has never actually honked for Harambe; we haven’t confirmed it. The numbers are real: his team has had that name since 2021 and is 50-45 in head-to-head games, with titles in 2021 and 2024. Ja’Marr Chase has started 82 of those games and has three contract years left. Odunze (9.6) and Bass (6.3) gave Ryan 15.9 points on Christmas Day, and he trails DS 37.0-15.9 in the Toilet Bowl’s third-place game. Ryan really is the league’s assistant to the commissioner. The horn ban and the phone honk come from earlier Fake News stories, and they, Todd, the lab, the hearing and every quote are made up.",
+   "photo": {
+    "pid": "7564",
+    "espn": null,
+    "team": "CIN",
+    "name": "Ja'Marr Chase"
+   },
+   "tip": {
+    "id": "t59498d5b",
+    "from": null
+   },
+   "by": "claude-code",
+   "art": "data/news-img/2026-12-26-ryan-never-honked.jpg"
+  },
+  {
    "id": "2026-12-25-tank-regifted",
    "written": "2026-12-26T00:55:38Z",
    "kind": "Game recap",
