@@ -1158,6 +1158,11 @@ function recordsView(h){
     const mg = x => `${oLink(x.uid)} <span class="mute small">beat</span> ${oLink(x.lid)}<div class="small mute">${pts(x.wp)} to ${pts(x.lp)}</div>`;
     o += table('Closest wins', [...G].sort((a,b)=>a.pts-b.pts).slice(0,3), mg) + table('Biggest blowouts', [...G].sort((a,b)=>b.pts-a.pts).slice(0,3), mg)
       + '<p class="mute small">Winning margins in head-to-head games: regular season, playoffs and Toilet Bowl. Ties don\'t count.</p>';
+    // both teams' points added together, every game (ties count here)
+    const GT = (h.games||[]).map(([season, week, a, ap, b, bp, po]) => ({season, week, po, pts:Math.round((ap + bp) * 100) / 100, ...(ap >= bp ? {a, ap, b, bp} : {a:b, ap:bp, b:a, bp:ap})}));
+    const tot = x => `${oLink(x.a)} <span class="mute small">vs</span> ${oLink(x.b)}<div class="small mute">${pts(x.ap)} to ${pts(x.bp)}</div>`;
+    o += table('Most points in a matchup', [...GT].sort((x,y)=>y.pts-x.pts).slice(0,3), tot) + table('Fewest points in a matchup', [...GT].sort((x,y)=>x.pts-y.pts).slice(0,3), tot, true)
+      + '<p class="mute small">Both teams\' points added together, in every head-to-head game.</p>';
   }
   if (recCat === 'seasons') o += season('Most points for', R.mostPF, 'pf') + season('Fewest points for', R.fewestPF, 'pf', true)
     + season('Most points against', R.mostPA, 'pa') + season('Fewest points against', R.fewestPA, 'pa')
