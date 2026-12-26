@@ -1172,7 +1172,7 @@ function recordsView(h){
         <p class="mute small">Share of every starting spot they've filled since 2021: regular season, playoffs, Toilet Bowl and grudge matches.</p>
         <table class="std loyal"><thead><tr><th>Owner</th><th>Most started</th><th>Least started</th></tr></thead><tbody>${T.map(x=>{
           const many = (l, low) => !low ? `${l[0].n} starts` : l[0].n ? `${l[0].n} start${l[0].n>1?'s':''}` : 'never';
-          const cell = (l, low) => l.length > 4 ? `<span class="small mute">${l.length} teams, ${many(l, low)}</span>`
+          const cell = (l, low) => low && l.length > 1 ? `<span class="small mute">${l.length}-way tie, ${l[0].n ? `${l[0].n} start${l[0].n>1?'s':''} each` : 'never started'}</span>` : l.length > 4 ? `<span class="small mute">${l.length} teams, ${many(l, low)}</span>`
             : l.map(t=>`<span class="lt">${lg(t.team)}<span><b>${esc(t.team)}</b> <span class="mute small">${low ? many([t], 1) : pct(t.pct)}</span></span></span>`).join('');
           return `<tr><td>${oLink(x.uid)}<div class="small mute">${x.slots} starts</div></td><td>${cell(x.most)}</td><td>${cell(x.least, 1)}</td></tr>`; }).join('')}</tbody></table></div>`;
     }
