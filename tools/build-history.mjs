@@ -511,6 +511,33 @@ function records(){
         const pos = P(pid).pos; if (POS.includes(pos)) bench.push({uid:m.uid, pid, name:P(pid).name, pos, season:S, week:wk, pts:r2(m.pp[pid] || 0), po:m.po}); }
     }
   }
+  // NFL-team loyalty. A starter's team that week comes from TEAMAT; a defense is its own team; a starter with no stats
+  // row that week (inactive) takes his team from the nearest week of that season he has one.
+  const teamOf = (key, pid) => { if (/^[A-Z]{2,3}$/.test(pid)) return pid; if (TEAMAT[key]?.[pid]) return TEAMAT[key][pid];
+    const [S, wk] = key.split('-').map(Number);
+    for (let d = 1; d < 19; d++) for (const w of [wk - d, wk + d]) { const t = TEAMAT[`${S}-${w}`]?.[pid]; if (t) return t; }
+    return null; };
+  const oneTeam = [], loyal = {};
+  for (const [key, list] of Object.entries(weekly)){
+    const [S, wk] = key.split('-').map(Number);
+    for (const m of list){
+      if (m.mid == null || !m.uid || !m.starters.length) continue;
+      const n = {}, L = loyal[m.uid] ||= {slots:0, by:{}};
+      L.slots += m.starters.length;
+      for (const pid of m.starters){ if (!pid || pid === '0') continue; const t = teamOf(key, pid); if (!t) continue;
+        n[t] = (n[t] || 0) + 1; L.by[t] = (L.by[t] || 0) + 1; }
+      const best = Math.max(0, ...Object.values(n));
+      for (const [t, c] of Object.entries(n)) if (c === best && c > 1)
+        oneTeam.push({uid:m.uid, season:S, week:wk, team:t, n:c, of:m.starters.length, pct:r2(100 * c / m.starters.length), po:m.po, ...(m.wb ? {wb:m.wb} : {}),
+          players:m.starters.map((pid, k) => [pid, k]).filter(([pid]) => pid && pid !== '0' && teamOf(key, pid) === t).map(([pid, k]) => ({name:P(pid).name, pos:P(pid).pos, pts:r2(m.sp[k] || 0)}))});
+    }
+  }
+  const NFL = [...new Set(Object.values(TEAMAT).flatMap(Object.values))].filter(t => /^[A-Z]{2,3}$/.test(t)).sort();
+  const teamLoyalty = Object.entries(loyal).map(([uid, L]) => {
+    const all = NFL.map(t => ({team:t, n:L.by[t] || 0, pct:r2(100 * (L.by[t] || 0) / L.slots)}));
+    const hi = Math.max(...all.map(x => x.n)), lo = Math.min(...all.map(x => x.n));
+    return {uid, slots:L.slots, most:all.filter(x => x.n === hi), least:all.filter(x => x.n === lo)};
+  }).sort((a, b) => b.slots - a.slots);
   // top n, where a score shared by more than two entries becomes one {pts, count} line
   const top = (list, dir, n = 3) => {
     const sorted = [...list].sort((a, b) => dir * (b.pts - a.pts)), out = [];
@@ -643,6 +670,10 @@ function records(){
   return {
     weekHigh:top(weeks, 1), weekLow:top(weeks, -1), winStreak, activeStreak, journeymen, faabTop, claimWars, mostCut, mostStarts, mostPoints, oldest, youngest,
     posHigh:byPos(starts, 1), posLow:byPos(starts, -1), benchHigh:byPos(bench, 1), playoffHigh:byPos(starts.filter(x => x.wb), 1),
+    // the biggest share of one lineup from one NFL team; ties (common) go to the most points those players scored together
+    oneTeam:(() => { oneTeam.forEach(x => x.pts = r2(x.players.reduce((a, p) => a + p.pts, 0)));
+      const s = oneTeam.sort((a, b) => b.pct - a.pct || b.pts - a.pts); return {top:s.slice(0, 3), tied:s.filter(x => x.pct === s[0]?.pct).length}; })(),
+    teamLoyalty,
     stackHigh:top(stacks.filter(x => !x.po), 1), playoffStackHigh:top(stacks.filter(x => x.wb), 1),
     playerSeason:byPos(kept, 1),
     mostPF:seasonTop('pf', 1), fewestPF:seasonTop('pf', -1), mostPA:seasonTop('pa', 1), fewestPA:seasonTop('pa', -1),

@@ -1128,7 +1128,7 @@ async function vSeason(year){
 }
 
 // Records: top 3s, built by tools/build-history.mjs. A {pts, count} entry is a score many shared (usually 0).
-const REC_CATS = [['weeks','Team weeks'],['seasons','Seasons'],['best','Best starts by position'],['worst','Worst starts by position'],['playoffs','Playoff performances'],['bench','Wasted on the bench'],['pseason','Best player seasons'],['streaks','Longest win streaks'],['travel','Most-traveled players'],['starts','Most starts'],['careerpts','Most career points'],['cuts','Most-cut players'],['ages','Oldest and youngest starters'],['waivers','Waiver wars']];
+const REC_CATS = [['weeks','Team weeks'],['seasons','Seasons'],['best','Best starts by position'],['worst','Worst starts by position'],['playoffs','Playoff performances'],['nfl','NFL team loyalty'],['bench','Wasted on the bench'],['pseason','Best player seasons'],['streaks','Longest win streaks'],['travel','Most-traveled players'],['starts','Most starts'],['careerpts','Most career points'],['cuts','Most-cut players'],['ages','Oldest and youngest starters'],['waivers','Waiver wars']];
 function recordsView(h){
   const R = h.records;
   if (!R) return '<p class="empty">Records will show after the next history update.</p>';
@@ -1158,6 +1158,25 @@ function recordsView(h){
   // QB stacks: a QB and an RB/WR/TE from the same NFL team, started together in one week (points summed)
   const stackT = (title, list) => !list ? '' : table(title, list, x => `<div class="stk">${esc(x.qb.name)} <span class="mute small">QB ${pts(x.qb.pts)}</span><br>+ ${esc(x.mate.name)} <span class="mute small">${esc(x.mate.pos)} ${pts(x.mate.pts)}</span></div><div class="small mute">${esc(x.team)} · ${oLink(x.uid)}</div>`);
   if (recCat === 'best') o += stackT('QB stacks · regular season', R.stackHigh) + (R.stackHigh ? '<p class="mute small">A QB stack is a QB and an RB, WR or TE from the same NFL team, both started in the same week. The score is the two added together.</p>' : '');
+  if (recCat === 'nfl'){
+    const lg = t => `<img class="nfllogo" alt="" src="https://a.espncdn.com/i/teamlogos/nfl/500/${esc((ESPN_TEAM[t]||t).toLowerCase())}.png" onerror="this.style.visibility='hidden'">`;
+    const pct = v => `${Number(v).toFixed(1)}%`;
+    const O = R.oneTeam, T = R.teamLoyalty;
+    if (!O || !T) o += '<p class="empty">These will show after the next history update.</p>';
+    else {
+      o += `<div class="card rec"><h3>Most of one lineup from one NFL team</h3><table class="std hist rec"><tbody>${O.top.map((x,i)=>
+        `<tr><td>${MEDAL[i]}</td><td class="lgc">${lg(x.team)}</td><td class="wrap"><b>${x.n} of ${x.of}</b> <span class="mute small">${esc(x.team)} · ${pts(x.pts)} pts</span>
+          <div class="small">${x.players.map(p=>`${esc(p.name)} <span class="mute">${esc(p.pos)} ${pts(p.pts)}</span>`).join(', ')}</div><div class="small mute">${oLink(x.uid)} · ${when(x)}</div></td></tr>`).join('')}</tbody></table>
+        ${O.tied > 3 ? `<p class="mute small">${O.tied} lineups have had ${O.top[0].n} starters from one team, the most anyone's done. Ties go to the most points those players scored together.</p>` : ''}</div>`;
+      o += `<div class="card rec"><h3>Each owner's favorite and least favorite NFL team</h3>
+        <p class="mute small">Share of every starting spot they've filled since 2021: regular season, playoffs, Toilet Bowl and grudge matches.</p>
+        <table class="std loyal"><thead><tr><th>Owner</th><th>Most started</th><th>Least started</th></tr></thead><tbody>${T.map(x=>{
+          const many = (l, low) => !low ? `${l[0].n} starts` : l[0].n ? `${l[0].n} start${l[0].n>1?'s':''}` : 'never';
+          const cell = (l, low) => l.length > 4 ? `<span class="small mute">${l.length} teams, ${many(l, low)}</span>`
+            : l.map(t=>`<span class="lt">${lg(t.team)}<span><b>${esc(t.team)}</b> <span class="mute small">${low ? many([t], 1) : pct(t.pct)}</span></span></span>`).join('');
+          return `<tr><td>${oLink(x.uid)}<div class="small mute">${x.slots} starts</div></td><td>${cell(x.most)}</td><td>${cell(x.least, 1)}</td></tr>`; }).join('')}</tbody></table></div>`;
+    }
+  }
   if (recCat === 'playoffs') o += '<p class="mute small">The best starts at each position in a title-playoff game: quarterfinals, semifinals, the final and the 3rd-place game. The Toilet Bowl and the grudge match don\'t count.</p>'
     + (R.playoffHigh ? POS.map(p=>table(`${p}`, R.playoffHigh[p]||[], player)).join('') + stackT('QB stacks', R.playoffStackHigh) : '<p class="empty">These will show after the next history update.</p>');
   if (recCat === 'worst') o += POS.map(p=>table(`${p}`, R.posLow[p]||[], player, true)).join('')
