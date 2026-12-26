@@ -5,6 +5,50 @@
  ],
  "stories": [
   {
+   "id": "2026-12-26-expansion-kicker-fort",
+   "written": "2026-12-26T18:55:39Z",
+   "kind": "League office",
+   "title": "Harvey’s League Explores Expansion; Owners Finally Read the Rulebook, and Now Every Kicker in the League Is Living in a Pillow Fort",
+   "dek": "DR has one interested party and needs a second. The current shortlist is a Labrador, a coat rack and The Bye.",
+   "body": [
+    "Commissioner DR confirmed Saturday that somebody out there wants to join Harvey’s League on purpose. Doctors are with them now. The trouble is that one new team makes 11, which is an odd number, so the league has to find a second owner this offseason before the whole thing goes to a vote. “We’re looking for someone reliable, passionate and willing to pay $100 to be yelled at by Billy,” DR told reporters, taping a flyer to a hardware store window with those little tear-off phone numbers. By lunch, one tab was gone. A pigeon had it.",
+    "DR also suggested that owners read up on the expansion draft rules, which caused a scene, because several of them learned there were rules. The top four teams may protect two quarterbacks, two running backs, two receivers and one tight end. Everybody else gets a third back and a third receiver. Kickers and defenses don’t appear anywhere. Cam Little, who has scored 160.5 points this season and plays for the commissioner himself, read the list four times, turned it over, checked the back, and quietly began building a fort out of couch cushions at the 40-yard line. By nightfall there were ten more kickers in there and a password. One was Evan McPherson, who plays for DS and is exempt. He just liked the fort.",
+    "The rest of the league took it about as well. Ryan has Isaiah Likely and Colston Loveland both signed for three more years and can save exactly one, so he has asked if they’d consider sharing a coat. Billy, owner of four quarterbacks, was found trying to register Geno Smith as a lamp. Alec’s Model 5.1 has Puka Nacua, Garrett Wilson and Christian Watson all under contract past this season and room to protect two receivers if it finishes in the top four. It ran 11 million simulations and recommended “finishing fifth.” The only man smiling is DS, whose 5-23 record puts him in line for the last-place exemption, meaning nobody can touch a single one of his players. “Total roster security,” he said, wiping mayo off the trophy case where a trophy would go. “You people laughed at the process.”",
+    "Then somebody did the math for the new guy. He can take one player per team, tops. Last place is exempt. That’s nine players at most, for a league that starts 11, and as a reward he picks last in his first draft. “So I’d be paying to have nine guys, and three of them are kickers?” the interested party asked on a conference call. There was a long silence. “Four,” said Paul.",
+    "The search for a second owner has not gone well. The Labrador interviewed beautifully but wants final say over Pat Freiermuth. The coat rack is considered too close to DR. That leaves The Bye, the blank square on the calendar that carried DR and Alec into the semifinals, whose pitch was a chair with nobody in it. Its agent pointed out that an 11-team league would need a bye every single week, forever, so it would really rather they stopped looking. DR said he expects the vote to ruffle some feathers. At the back of the room, the goose, who had only just come back, put its coat on again."
+   ],
+   "tags": [
+    "DR",
+    "Ryan",
+    "Billy",
+    "Alec",
+    "DS",
+    "Paul",
+    "Cam Little",
+    "Evan McPherson",
+    "Isaiah Likely",
+    "Colston Loveland",
+    "Geno Smith",
+    "Puka Nacua",
+    "Garrett Wilson",
+    "Christian Watson",
+    "Pat Freiermuth"
+   ],
+   "basis": "DR told the Insider that someone is interested in joining the league, that a second new owner would be needed this offseason to keep an even number of teams, and that it would go to a vote. The expansion rules are real: the top four teams protect 2 QB, 2 RB, 2 WR and 1 TE, the others 2 QB, 3 RB, 3 WR and 1 TE, with no spots listed for kickers or defenses. The last-place team is exempt, and a new team takes at most one player from each team and picks last in its first draft. The contracts, DS’s 5-23 record and Cam Little’s 160.5 points are real too. The fort, the candidates, the conference call and every quote are made up.",
+   "photo": {
+    "pid": "11786",
+    "espn": null,
+    "team": "JAX",
+    "name": "Cam Little"
+   },
+   "tip": {
+    "id": "td9a38215",
+    "from": "DR"
+   },
+   "by": "claude-code",
+   "art": "data/news-img/2026-12-26-expansion-kicker-fort.jpg"
+  },
+  {
    "id": "2026-12-26-nick-lanyard-laser",
    "written": "2026-12-26T12:55:24Z",
    "kind": "Investigation",
