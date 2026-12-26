@@ -1247,7 +1247,8 @@ function recordsView(h){
     const busy = (title, list, unit, note) => !list ? '' : `<div class="card rec"><h3>${title}</h3><table class="std hist rec"><tbody>${list.map((x,i)=>
       `<tr><td>${MEDAL[list.findIndex(y => y.pts === x.pts)]}</td><td><b>${x.pts}</b></td><td>${oLink(x.uid)}<div class="small mute">${unit}</div></td><td class="mute small">${x.season}${x.season === cur ? ' (so far)' : ''}</td></tr>`).join('')}</tbody></table>${note ? `<p class="mute small">${note}</p>` : ''}</div>`;
     o += busy('Most trades in a season', R.tradeSeasons, 'trades', 'Each trade counts for every team in it. Tied seasons share a medal.')
-      + busy('Most waiver and free-agent moves in a season', R.moveSeasons, 'moves', 'Every completed waiver claim or free-agent add or drop counts as one move (an add with a drop is one). Commissioner moves don\'t count.');
+      + busy('Most waiver and free-agent moves in a season', R.moveSeasons, 'moves', 'Every completed waiver claim or free-agent add or drop counts as one move (an add with a drop is one). Commissioner moves don\'t count.')
+      + busy('Fewest waiver and free-agent moves in a season', R.fewMoveSeasons, 'moves', 'Counted the same way, finished seasons only.');
     return o + `<div class="card rec"><h3>Biggest FAAB bids</h3>${list(F, x => money(x.bid), 'FAAB',
         x => `Won by ${oLink(x.uid)}` + others(x, 'Outbid:'))}</div>
       <div class="card rec"><h3>Most claims on one player</h3>${list(C, x => x.count, 'claims',

@@ -676,7 +676,11 @@ function records(){
         return Object.entries(n).map(([k, c]) => { const [uid, season] = k.split('|'); return {uid, season:+season, pts:c}; }); };
       const top3t = list => { const s = list.sort((a, b) => b.pts - a.pts || a.season - b.season), cut = s[2]?.pts; return s.filter((x, i) => i < 3 || x.pts === cut); };
       return {tradeSeasons:top3t(by(trades.flatMap(t => [...new Set(t.sides.map(x => x.uid))].filter(Boolean).map(uid => ({uid, season:t.season}))))),
-        moveSeasons:top3t(by(moves))}; })(),
+        moveSeasons:top3t(by(moves)),
+        // fewest moves: finished seasons only (a season still going would look quiet), every team counted, zeros included
+        fewMoveSeasons:(() => { const n = Object.fromEntries(by(moves).map(x => [`${x.uid}|${x.season}`, x.pts]));
+          const all = seasons.filter(x => x.champion).flatMap(x => x.teams.filter(t => t.uid).map(t => ({uid:t.uid, season:x.season, pts:n[`${t.uid}|${x.season}`] || 0})));
+          const s = all.sort((a, b) => a.pts - b.pts || a.season - b.season), cut = s[2]?.pts; return s.filter((x, i) => i < 3 || x.pts === cut); })()}; })(),
     weekHigh:top(weeks, 1), weekLow:top(weeks, -1), winStreak, activeStreak, journeymen, faabTop, claimWars, mostCut, mostStarts, mostPoints, oldest, youngest,
     posHigh:byPos(starts, 1), posLow:byPos(starts, -1), benchHigh:byPos(bench, 1), playoffHigh:byPos(starts.filter(x => x.wb), 1),
     // the biggest share of one lineup from one NFL team; ties (common) go to the most points those players scored together
