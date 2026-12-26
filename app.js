@@ -1035,13 +1035,13 @@ function allTime(h){
 }
 
 // Title playoffs per owner: seasons in them (a top-6 seed; 6 teams make it), and games played and won there
-// (winners-bracket games, tagged with their round in history.json games[7]; a bye isn't a game).
+// (winners-bracket games while still alive for the title: the 3rd-place game doesn't count; round tag in history.json games[7]; a bye isn't a game).
 const PO_TEAMS = 6;
 function playoffApps(h){
   const A = {};
   for (const s of h.seasons) for (const t of s.teams){ const r = A[t.uid] ??= {uid:t.uid, seasons:0, made:0, games:0, w:0, l:0};
     r.seasons++; if (t.seed && t.seed <= PO_TEAMS) r.made++; }
-  for (const g of h.games) if (g[7]) for (const [u, me, op] of [[g[2], g[3], g[5]], [g[4], g[5], g[3]]]){ const r = A[u]; if (!r) continue;
+  for (const g of h.games) if (g[7] && g[7] !== '3rd place') for (const [u, me, op] of [[g[2], g[3], g[5]], [g[4], g[5], g[3]]]){ const r = A[u]; if (!r) continue;
     r.games++; if (me > op) r.w++; else if (me < op) r.l++; }
   return Object.values(A);
 }
@@ -1087,7 +1087,7 @@ async function vHistory(){
     const P = playoffApps(h).sort((a,b)=>b.made/b.seasons - a.made/a.seasons || b.made - a.made || b.games - a.games);
     o += `<h3 class="recsub">Playoff appearances</h3><div class="scroll"><table class="std hist"><thead><tr><th>Owner</th><th>Made it</th><th>%</th><th>Games</th><th>Record</th></tr></thead><tbody>` +
       P.map(r=>`<tr><td class="tm">${oLink(r.uid)}</td><td>${r.made} of ${r.seasons}</td><td><b>${Math.round(r.made/r.seasons*100)}%</b></td><td>${r.games || '–'}</td><td>${r.games ? `${r.w}-${r.l}` : '–'}</td></tr>`).join('') +
-      `</tbody></table></div><p class="mute small">Seasons as one of the ${PO_TEAMS} playoff seeds, this season included. Games and record count title-playoff games only (quarterfinals through the final, and the 3rd-place game); a first-round bye isn't a game.</p>`;
+      `</tbody></table></div><p class="mute small">Seasons as one of the ${PO_TEAMS} playoff seeds, this season included. Games and record count only games with the title on the line: quarterfinals, semifinals and the final (not the 3rd-place game); a first-round bye isn't a game.</p>`;
   }
 
   if (histTab === 'records') o += recordsView(h);
@@ -1217,7 +1217,7 @@ function recordsView(h){
       const P = playoffApps(h), cut = (l, n=3) => { const c = l[n-1]?.games; return l.filter((x,i)=>i<n || x.games===c); };
       const gt = (title, l, low) => `<div class="card rec"><h3>${title}</h3><table class="std hist rec"><tbody>${l.map((x,i)=>`<tr><td>${low ? `<span class="mute">${l.findIndex(y=>y.games===x.games)+1}</span>` : MEDAL[l.findIndex(y=>y.games===x.games)]||''}</td><td><b>${x.games}</b></td><td>${oLink(x.uid)}<div class="small mute">${x.w}-${x.l} · ${x.made} of ${x.seasons} seasons in</div></td></tr>`).join('')}</tbody></table></div>`;
       return gt('Most playoff games played', cut([...P].sort((a,b)=>b.games-a.games || b.w-a.w))) + gt('Fewest playoff games played', cut(P.filter(x=>cur.has(x.uid)).sort((a,b)=>a.games-b.games || a.seasons-b.seasons)), true)
-        + '<p class="mute small">Title-playoff games; a first-round bye isn\'t a game. Fewest counts current owners only. Ties for third are all shown.</p>'; })() + stackT('QB stacks', R.playoffStackHigh) + (R.playoffLow ? '<h3 class="recsub">The worst</h3><p class="mute small">The lowest-scoring starts in the same games.</p>' + POS.map(p=>table(`${p}`, R.playoffLow[p]||[], player, true)).join('') + stackT('QB stacks', R.playoffStackLow, true) : '') : '<p class="empty">These will show after the next history update.</p>');
+        + '<p class="mute small">Games with the title on the line (quarterfinals, semifinals, the final); the 3rd-place game and a first-round bye don\'t count. Fewest counts current owners only. Ties for third are all shown.</p>'; })() + stackT('QB stacks', R.playoffStackHigh) + (R.playoffLow ? '<h3 class="recsub">The worst</h3><p class="mute small">The lowest-scoring starts in the same games.</p>' + POS.map(p=>table(`${p}`, R.playoffLow[p]||[], player, true)).join('') + stackT('QB stacks', R.playoffStackLow, true) : '') : '<p class="empty">These will show after the next history update.</p>');
   if (recCat === 'worst') o += POS.map(p=>table(`${p}`, R.posLow[p]||[], player, true)).join('')
     + stackT('QB stacks · regular season', R.stackLow, true)
     + '<p class="mute small">When more than two starts share a score, they show as one line with a count. Zeros (usually a player who sat out) are just counted.</p>';
@@ -1360,7 +1360,7 @@ function h2hGrid(h){
   return `<p class="mute small">Each row is that owner's record against the owner in each column. Tap an owner for the details.</p>
     <label class="small h2hsw"><input type="checkbox" id="h2hFormer"${h2hFormer?' checked':''}> Show former owners</label>
     <h3>All games</h3><p class="mute small">Regular season, playoffs and Toilet Bowl.</p>${grid()}
-    <h3 class="recsub">Playoffs</h3><p class="mute small">Title-playoff games only: quarterfinals, semifinals, the final and the 3rd-place game (not the Toilet Bowl or the grudge match). A dash means they've never met there.</p>${grid(g => g[7])}
+    <h3 class="recsub">Playoffs</h3><p class="mute small">Games with the title on the line: quarterfinals, semifinals and the final (not the 3rd-place game, the Toilet Bowl or the grudge match). A dash means they've never met there.</p>${grid(g => g[7] && g[7] !== '3rd place')}
     <p class="mute small">Green: a winning record against that owner. Red: a losing one. Grey: even.</p>`;
 }
 
@@ -1388,7 +1388,7 @@ async function vOwner(uid){
       const big = x.games.filter(g=>g.me>g.op).sort((a,b)=>(b.me-b.op)-(a.me-a.op))[0], bad = x.games.filter(g=>g.me<g.op).sort((a,b)=>(b.op-b.me)-(a.op-a.me))[0], last = x.games.at(-1);
       const cls = x.w > x.l ? 'up' : x.w < x.l ? 'down' : 'even';
       return `<div class="card h2hcard"><div class="h2hhead"><b>${oLink(op)}</b><span class="h2hrec ${cls}">${x.w}-${x.l}${x.t?'-'+x.t:''}</span></div>
-        <div class="small mute">${pct(x.w,x.l,x.t)} · ${(() => { const P = x.games.filter(g=>g.wb); const w = P.filter(g=>g.me>g.op).length, l = P.filter(g=>g.me<g.op).length; return P.length ? `${w}-${l} in the playoffs · ` : ''; })()}${streak(x.games)}</div>
+        <div class="small mute">${pct(x.w,x.l,x.t)} · ${(() => { const P = x.games.filter(g=>g.wb && g.wb !== '3rd place'); const w = P.filter(g=>g.me>g.op).length, l = P.filter(g=>g.me<g.op).length; return P.length ? `${w}-${l} in the playoffs · ` : ''; })()}${streak(x.games)}</div>
         <div class="small">Points: <b>${Math.round(x.pf).toLocaleString()}</b> to ${Math.round(x.pa).toLocaleString()} <span class="mute">(${pts(x.pf/x.games.length)} – ${pts(x.pa/x.games.length)} a game)</span></div>
         ${big ? `<div class="small">Biggest win: ${pts(big.me)} – ${pts(big.op)} <span class="mute">${wk(big)}</span></div>` : ''}
         ${bad ? `<div class="small">Worst loss: ${pts(bad.me)} – ${pts(bad.op)} <span class="mute">${wk(bad)}</span></div>` : ''}
