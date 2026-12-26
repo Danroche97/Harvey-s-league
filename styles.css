@@ -607,3 +607,5 @@ table.rec td.lgc{width:36px;text-align:center}
 table.rec td.wrap{white-space:normal}
 .recsub{margin:22px 0 4px}
 .rec .stk .mute{white-space:nowrap}
+.hsgrp{display:flex;flex-direction:column;gap:4px;flex:none}
+.nowrap{white-space:nowrap}
