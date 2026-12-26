@@ -1128,7 +1128,7 @@ async function vSeason(year){
 }
 
 // Records: top 3s, built by tools/build-history.mjs. A {pts, count} entry is a score many shared (usually 0).
-const REC_CATS = [['weeks','Team weeks'],['seasons','Seasons'],['best','Best starts by position'],['worst','Worst starts by position'],['playoffs','Playoff performances'],['nfl','NFL team loyalty'],['bench','Wasted on the bench'],['pseason','Best player seasons'],['streaks','Longest win streaks'],['travel','Most-traveled players'],['starts','Most starts'],['careerpts','Most career points'],['cuts','Most-cut players'],['ages','Oldest and youngest starters'],['waivers','Transactions']];
+const REC_CATS = [['weeks','Team weeks'],['seasons','Seasons'],['best','Best starts by position'],['worst','Worst starts by position'],['playoffs','Playoff performances'],['nfl','Loyalty'],['bench','Wasted on the bench'],['pseason','Best player seasons'],['streaks','Longest win streaks'],['travel','Most-traveled players'],['starts','Most starts'],['careerpts','Most career points'],['cuts','Most-cut players'],['ages','Oldest and youngest starters'],['waivers','Transactions']];
 function recordsView(h){
   const R = h.records;
   if (!R) return '<p class="empty">Records will show after the next history update.</p>';
@@ -1168,6 +1168,9 @@ function recordsView(h){
         `<tr><td>${MEDAL[i]}</td><td class="lgc">${lg(x.team)}</td><td class="wrap"><b>${x.n} of ${x.of}</b> <span class="mute small">${esc(x.team)} · ${pts(x.pts)} pts</span>
           <div class="small">${x.players.map(p=>`${esc(p.name)} <span class="mute">${esc(p.pos)} ${pts(p.pts)}</span>`).join(', ')}</div><div class="small mute">${oLink(x.uid)} · ${when(x)}</div></td></tr>`).join('')}</tbody></table>
         ${O.tied > 3 ? `<p class="mute small">${O.tied} lineups have had ${O.top[0].n} starters from one team, the most anyone's done. Ties go to the most points those players scored together.</p>` : ''}</div>`;
+      o += `<div class="card rec"><h3>Each owner's most-started player</h3><p class="mute small">The player each owner has put in a starting spot the most weeks since 2021 (defenses left out), with the points he scored for them.</p>
+        <ul class="travel">${T.filter(x=>x.player?.length).map(x=>x.player.map(p=>`<li>${headshot(p.pid, p.pos)}<span class="tv"><b>${esc(p.name)}</b> <span class="mute small">${esc(p.pos)} · ${Math.round(p.pts).toLocaleString()} pts</span><br><span class="small">${oLink(x.uid)}</span></span>
+          <span class="tn"><b>${p.n}</b><span class="mute small">starts</span></span></li>`).join('')).join('')}</ul></div>`;
       o += `<div class="card rec"><h3>Each owner's favorite and least favorite NFL team</h3>
         <p class="mute small">Share of every starting spot they've filled since 2021: regular season, playoffs, Toilet Bowl and grudge matches.</p>
         <table class="std loyal"><thead><tr><th>Owner</th><th>Most started</th><th>Least started</th></tr></thead><tbody>${T.map(x=>{
