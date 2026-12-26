@@ -593,3 +593,6 @@ abbr.role{display:inline-grid;place-items:center;width:1.25em;height:1.25em;marg
 .lineups li .mproj{font-size:11px;color:var(--mute);font-weight:400}
 .lineups li .inj{flex:none;font-size:10px;font-weight:800;line-height:1;padding:2px 3px;border-radius:4px;color:#fff;background:light-dark(#d33b3b,#e05252)}
 .lineups li .inj.q{color:#3a2d00;background:light-dark(#f5c518,#e8b923)}
+
+/* Records: QB stacks, two players per line */
+.rec .stk{white-space:normal;line-height:1.3}

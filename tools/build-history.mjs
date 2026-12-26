@@ -468,12 +468,32 @@ function pickBecame(k){
 }
 for (const t of trades) for (const s of t.sides) for (const k of s.picks) Object.assign(k, pickBecame(k));
 
+/* ---------- each started player's NFL team that week (for QB stacks) ---------- */
+// From Sleeper's weekly stats, which name the team a player played for in that game. Kept in data/starter-teams.json
+// ("season-week" -> pid -> team) for the starters only; past weeks never change, so only new and recent weeks are fetched.
+const TEAMS_FILE = path.join(ROOT, 'data', 'starter-teams.json');
+let TEAMAT = {}; try { TEAMAT = JSON.parse(fs.readFileSync(TEAMS_FILE, 'utf8')); } catch {}
+async function starterTeams(){
+  const cur = Math.max(...seasons.map(x => x.season)), curDone = seasons.find(x => x.season === cur)?.weeksDone || 0;
+  const keys = Object.keys(weekly).filter(k => { const [S, wk] = k.split('-').map(Number);
+    return !TEAMAT[k] || (S === cur && wk >= curDone - 1); });
+  await pool(keys, 4, async k => {
+    const [S, wk] = k.split('-').map(Number), want = new Set(weekly[k].flatMap(m => m.starters).filter(p => p && p !== '0'));
+    let rows; try { const r = await fetch(`https://api.sleeper.app/stats/nfl/${S}/${wk}?season_type=regular`); rows = r.ok ? await r.json() : null; } catch { rows = null; }
+    if (!Array.isArray(rows)) return;
+    const m = {}; for (const x of rows) if (want.has(x.player_id) && x.team) m[x.player_id] = x.team;
+    TEAMAT[k] = m;
+  });
+  fs.writeFileSync(TEAMS_FILE, JSON.stringify(Object.fromEntries(Object.keys(TEAMAT).sort().map(k => [k, TEAMAT[k]]))).replace(/\},"/g, '},\n"'));
+}
+await starterTeams();
+
 /* ---------- records: top 3s for team weeks, seasons, positions and the bench ---------- */
 // Counts every week a team had a matchup (regular season and playoffs, Toilet Bowl included).
 // Ties at the same score (lots of 0s) collapse into one line with a count, so a list never fills up with zeros.
 function records(){
   const POS = ['QB','RB','WR','TE','K','DEF'];
-  const weeks = [], starts = [], bench = [];
+  const weeks = [], starts = [], bench = [], stacks = [];
   for (const [key, list] of Object.entries(weekly)){
     const [S, wk] = key.split('-').map(Number);
     for (const m of list){
@@ -482,6 +502,11 @@ function records(){
       const on = new Set();
       m.starters.forEach((pid, k) => { if (!pid || pid === '0') return; on.add(pid);
         const pos = P(pid).pos; if (POS.includes(pos)) starts.push({uid:m.uid, pid, name:P(pid).name, pos, season:S, week:wk, pts:r2(m.sp[k] || 0), po:m.po, ...(m.wb ? {wb:m.wb} : {})}); });
+      // QB stacks: a started QB plus a started RB, WR or TE from the same NFL team that week
+      const tm = TEAMAT[key] || {}, st = m.starters.map((pid, k) => ({pid, pos:P(pid).pos, pts:r2(m.sp[k] || 0), team:tm[pid]})).filter(x => x.pid && x.pid !== '0' && x.team);
+      for (const q of st.filter(x => x.pos === 'QB')) for (const y of st.filter(x => ['RB','WR','TE'].includes(x.pos) && x.team === q.team))
+        stacks.push({uid:m.uid, season:S, week:wk, team:q.team, pts:r2(q.pts + y.pts), qb:{pid:q.pid, name:P(q.pid).name, pts:q.pts},
+          mate:{pid:y.pid, name:P(y.pid).name, pos:y.pos, pts:y.pts}, po:m.po, ...(m.wb ? {wb:m.wb} : {})});
       for (const pid of m.players){ if (on.has(pid) || m.reserve.includes(pid)) continue;
         const pos = P(pid).pos; if (POS.includes(pos)) bench.push({uid:m.uid, pid, name:P(pid).name, pos, season:S, week:wk, pts:r2(m.pp[pid] || 0), po:m.po}); }
     }
@@ -618,6 +643,7 @@ function records(){
   return {
     weekHigh:top(weeks, 1), weekLow:top(weeks, -1), winStreak, activeStreak, journeymen, faabTop, claimWars, mostCut, mostStarts, mostPoints, oldest, youngest,
     posHigh:byPos(starts, 1), posLow:byPos(starts, -1), benchHigh:byPos(bench, 1), playoffHigh:byPos(starts.filter(x => x.wb), 1),
+    stackHigh:top(stacks.filter(x => !x.po), 1), playoffStackHigh:top(stacks.filter(x => x.wb), 1),
     playerSeason:byPos(kept, 1),
     mostPF:seasonTop('pf', 1), fewestPF:seasonTop('pf', -1), mostPA:seasonTop('pa', 1), fewestPA:seasonTop('pa', -1),
   };

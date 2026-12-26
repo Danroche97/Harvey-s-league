@@ -1155,8 +1155,11 @@ function recordsView(h){
     + season('Most points against', R.mostPA, 'pa') + season('Fewest points against', R.fewestPA, 'pa')
     + '<p class="mute small">Regular season only. A season counts once its regular season is over.</p>';
   if (recCat === 'best') o += POS.map(p=>table(`${p}`, R.posHigh[p]||[], player)).join('');
+  // QB stacks: a QB and an RB/WR/TE from the same NFL team, started together in one week (points summed)
+  const stackT = (title, list) => !list ? '' : table(title, list, x => `<div class="stk">${esc(x.qb.name)} <span class="mute small">QB ${pts(x.qb.pts)}</span><br>+ ${esc(x.mate.name)} <span class="mute small">${esc(x.mate.pos)} ${pts(x.mate.pts)}</span></div><div class="small mute">${esc(x.team)} · ${oLink(x.uid)}</div>`);
+  if (recCat === 'best') o += stackT('QB stacks · regular season', R.stackHigh) + (R.stackHigh ? '<p class="mute small">A QB stack is a QB and an RB, WR or TE from the same NFL team, both started in the same week. The score is the two added together.</p>' : '');
   if (recCat === 'playoffs') o += '<p class="mute small">The best starts at each position in a title-playoff game: quarterfinals, semifinals, the final and the 3rd-place game. The Toilet Bowl and the grudge match don\'t count.</p>'
-    + (R.playoffHigh ? POS.map(p=>table(`${p}`, R.playoffHigh[p]||[], player)).join('') : '<p class="empty">These will show after the next history update.</p>');
+    + (R.playoffHigh ? POS.map(p=>table(`${p}`, R.playoffHigh[p]||[], player)).join('') + stackT('QB stacks', R.playoffStackHigh) : '<p class="empty">These will show after the next history update.</p>');
   if (recCat === 'worst') o += POS.map(p=>table(`${p}`, R.posLow[p]||[], player, true)).join('')
     + '<p class="mute small">When more than two starts share a score, they show as one line with a count. Zeros (usually a player who sat out) are just counted.</p>';
   if (recCat === 'bench') o += '<p class="mute small">The most points a player scored while sitting on the bench, by position. Ouch.</p>' + POS.map(p=>table(`${p}`, R.benchHigh[p]||[], player)).join('');
