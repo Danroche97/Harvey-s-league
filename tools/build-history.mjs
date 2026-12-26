@@ -536,10 +536,15 @@ function records(){
     }
   }
   const NFL = [...new Set(Object.values(TEAMAT).flatMap(Object.values))].filter(t => /^[A-Z]{2,3}$/.test(t)).sort();
+  // each owner's most-started player (defenses left out), ties included
+  const favPlayer = {};
+  for (const x of starts) if (x.pos !== 'DEF'){ const f = favPlayer[x.uid] ||= {}; const e = f[x.pid] ||= {pid:x.pid, name:x.name, pos:x.pos, n:0, pts:0}; e.n++; e.pts += x.pts; }
   const teamLoyalty = Object.entries(loyal).map(([uid, L]) => {
     const all = NFL.map(t => ({team:t, n:L.by[t] || 0, pct:r2(100 * (L.by[t] || 0) / L.slots)}));
     const hi = Math.max(...all.map(x => x.n)), lo = Math.min(...all.map(x => x.n));
-    return {uid, slots:L.slots, most:all.filter(x => x.n === hi), least:all.filter(x => x.n === lo)};
+    const fp = Object.values(favPlayer[uid] || {}), top = Math.max(0, ...fp.map(x => x.n));
+    return {uid, slots:L.slots, most:all.filter(x => x.n === hi), least:all.filter(x => x.n === lo),
+      player:fp.filter(x => x.n === top).map(x => ({...x, pts:r2(x.pts)}))};
   }).sort((a, b) => b.slots - a.slots);
   // top n, where a score shared by more than two entries becomes one {pts, count} line
   const top = (list, dir, n = 3) => {
