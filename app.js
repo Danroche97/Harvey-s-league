@@ -1034,7 +1034,7 @@ function allTime(h){
     .sort((a,b)=>b.all - a.all);
 }
 
-let histTab = 'trophies', recCat = 'weeks';
+let histTab = 'trophies', recCat = 'weeks', h2hFormer = false;
 // Nickname catalog (data/nicknames.json, built with the history): filtered in place so the search box keeps focus.
 let NICKS = null, nickQ = '', nickOwner = '', nickTeam = '';
 const loadNicks = () => NICKS ??= fetch('data/nicknames.json', {cache:'no-cache'}).then(r=>r.ok ? r.json() : {nicknames:[]}).catch(()=>({nicknames:[]}));
@@ -1052,7 +1052,7 @@ function drawNicks(){
       : '<p class="empty">No nicknames match.</p>');
   });
 }
-const HTABS = [['trophies','Trophies'],['standings','Standings'],['records','Records'],['startsit','Start/sit'],['nicks','Nicknames'],['more','Trades & drafts']];
+const HTABS = [['trophies','Trophies'],['standings','Standings'],['records','Records'],['h2h','Head-to-head'],['startsit','Start/sit'],['nicks','Nicknames'],['more','Trades & drafts']];
 async function vHistory(){
   const h = await loadHistory(), rows = allTime(h);
   const done = h.seasons.filter(s=>s.status==='complete').reverse();
@@ -1073,6 +1073,7 @@ async function vHistory(){
     `</tbody></table></div><p class="mute small">Win % counts regular-season games, both head-to-head and against the league median (played since 2023). Playoff games are shown separately. Tap an owner for their head-to-head records.</p>`;
 
   if (histTab === 'records') o += recordsView(h);
+  if (histTab === 'h2h') o += h2hGrid(h);
   if (histTab === 'startsit') o += startSit(h);
   if (histTab === 'nicks'){
     const n = await loadNicks(), L = n.nicknames || [];
@@ -1307,6 +1308,40 @@ function startSit(h){
     `</tbody></table></div><p class="mute small">The share of starting spots, in regular-season weeks, filled by a player who was in that week's best possible lineup. If your 3rd-best WR sat while a worse one started, that slot is a miss. Ties count as correct. Orange is the best that year.</p>`;
 }
 
+// Head-to-head between every pair of owners, from every game in history.json (regular season, playoffs, Toilet Bowl).
+// h2hTally(h, uid) -> {opp: {w, l, t, pw, pl, pt, pf, pa, games:[{season, week, me, op, po}]}}
+function h2hTally(h, uid, only){
+  const H = {};
+  for (const g of h.games){
+    if (only && !only(g)) continue;
+    let op, me, them; if (g[2]===uid){ op=g[4]; me=g[3]; them=g[5]; } else if (g[4]===uid){ op=g[2]; me=g[5]; them=g[3]; } else continue;
+    const x = H[op] ??= {w:0,l:0,t:0,pw:0,pl:0,pt:0,pf:0,pa:0,games:[]};
+    const r = me>them ? 'w' : me<them ? 'l' : 't';
+    x[r]++; if (g[6]) x['p'+r]++;
+    x.pf += me; x.pa += them; x.games.push({season:g[0], week:g[1], me, op:them, po:!!g[6], wb:g[7]||null});
+  }
+  return H;
+}
+function h2hGrid(h){
+  const latest = Math.max(...h.seasons.map(s=>s.season));
+  const current = new Set(h.seasons.find(s=>s.season===latest).teams.map(t=>t.uid));
+  const order = allTime(h).map(x=>x.uid).filter(u => h2hFormer || current.has(u));
+  const labs = {}, used = new Set();
+  for (const u of order){ const n = oName(u); let a = n.length <= 4 ? n : n.slice(0,3);
+    if (used.has(a)) a = n[0] + (n.replace(/[^A-Z]/g,'').slice(-1) || n.slice(-1)); used.add(a); labs[u] = a; }
+  const grid = only => { const T = Object.fromEntries(order.map(u => [u, h2hTally(h, u, only)]));
+    const cell = (a, b) => { if (a===b) return '<td class="self"></td>'; const x = T[a][b]; if (!x) return '<td class="none">–</td>';
+      const cls = x.w > x.l ? 'up' : x.w < x.l ? 'down' : 'even';
+      return `<td class="${cls}">${x.w}-${x.l}${x.t?'-'+x.t:''}</td>`; };
+    return `<div class="scroll h2hwrap"><table class="h2h"><thead><tr><th></th>${order.map(u=>`<th>${esc(labs[u])}</th>`).join('')}</tr></thead><tbody>${order.map(a=>
+      `<tr><th><a href="#owner-${esc(a)}">${esc(oName(a))}</a></th>${order.map(b=>cell(a,b)).join('')}</tr>`).join('')}</tbody></table></div>`; };
+  return `<p class="mute small">Each row is that owner's record against the owner in each column. Tap an owner for the details.</p>
+    <label class="small h2hsw"><input type="checkbox" id="h2hFormer"${h2hFormer?' checked':''}> Show former owners</label>
+    <h3>All games</h3><p class="mute small">Regular season, playoffs and Toilet Bowl.</p>${grid()}
+    <h3 class="recsub">Playoffs</h3><p class="mute small">Title-playoff games only: quarterfinals, semifinals, the final and the 3rd-place game (not the Toilet Bowl or the grudge match). A dash means they've never met there.</p>${grid(g => g[7])}
+    <p class="mute small">Green: a winning record against that owner. Red: a losing one. Grey: even.</p>`;
+}
+
 async function vOwner(uid){
   const h = await loadHistory(), me = h.owners[uid];
   if (!me) return '<p class="empty">No owner with that ID.</p>';
@@ -1321,20 +1356,21 @@ async function vOwner(uid){
         <td>${t.w}-${t.l}${t.t?'-'+t.t:''}${s.median?`<div class="mute small">+${t.mw}-${t.ml} median</div>`:''}</td>
         <td>${Math.round(t.pf)}</td><td>${t.ss?Math.round(t.ss.pct)+'%':'–'}</td></tr>`; }).join('') + `</tbody></table></div>`;
 
-  const H = {};
-  for (const g of h.games){
-    let op, mp, opP;
-    if (g[2]===uid){ op=g[4]; mp=g[3]; opP=g[5]; } else if (g[4]===uid){ op=g[2]; mp=g[5]; opP=g[3]; } else continue;
-    const x = H[op] ??= {w:0,l:0,t:0,pw:0,pl:0,pf:0,pa:0,n:0,last:null};
-    const win = mp>opP, loss = mp<opP;
-    if (g[6]){ if (win) x.pw++; if (loss) x.pl++; } else { if (win) x.w++; else if (loss) x.l++; else x.t++; }
-    x.pf += mp; x.pa += opP; x.n++; x.last = g;
-  }
-  o += `<h2>Head to head</h2><div class="scroll"><table class="std hist"><thead><tr><th>Opponent</th><th>Record</th><th>Win %</th><th>Playoffs</th><th>Avg score</th></tr></thead><tbody>` +
-    Object.entries(H).sort((a,b)=>(b[1].w-b[1].l)-(a[1].w-a[1].l)).map(([op,x])=>`<tr><td class="tm">${oLink(op)}</td>
-      <td>${x.w}-${x.l}${x.t?'-'+x.t:''}</td><td>${pct(x.w,x.l,x.t)}</td><td>${x.pw+x.pl?x.pw+'-'+x.pl:'–'}</td>
-      <td class="small">${pts(x.pf/x.n)} – ${pts(x.pa/x.n)}</td></tr>`).join('') +
-    `</tbody></table></div><p class="mute small">Regular-season games only in Record; playoff and consolation-bracket games are in Playoffs.</p>`;
+  const H = h2hTally(h, uid);
+  const wk = g => `Wk ${g.week} '${String(g.season).slice(2)}${g.wb?` <span class="pill rk">${esc(g.wb)}</span>`:g.po?' <span class="pill rk">Toilet Bowl</span>':''}`;
+  const streak = gs => { const r = x => x.me>x.op ? 'W' : x.me<x.op ? 'L' : 'T'; const last = r(gs.at(-1)); let n = 0;
+    for (let k = gs.length-1; k >= 0 && r(gs[k]) === last; k--) n++;
+    return last === 'T' ? '' : n > 1 ? `${last === 'W' ? 'Won' : 'Lost'} the last ${n}` : `${last === 'W' ? 'Won' : 'Lost'} the last one`; };
+  o += `<h2>Head to head</h2><p class="mute small">Every game against each owner: regular season, playoffs and Toilet Bowl. Best record first.</p>` +
+    Object.entries(H).sort((a,b)=>(b[1].w-b[1].l)-(a[1].w-a[1].l) || b[1].w-a[1].w).map(([op,x])=>{
+      const big = x.games.filter(g=>g.me>g.op).sort((a,b)=>(b.me-b.op)-(a.me-a.op))[0], bad = x.games.filter(g=>g.me<g.op).sort((a,b)=>(b.op-b.me)-(a.op-a.me))[0], last = x.games.at(-1);
+      const cls = x.w > x.l ? 'up' : x.w < x.l ? 'down' : 'even';
+      return `<div class="card h2hcard"><div class="h2hhead"><b>${oLink(op)}</b><span class="h2hrec ${cls}">${x.w}-${x.l}${x.t?'-'+x.t:''}</span></div>
+        <div class="small mute">${pct(x.w,x.l,x.t)} · ${(() => { const P = x.games.filter(g=>g.wb); const w = P.filter(g=>g.me>g.op).length, l = P.filter(g=>g.me<g.op).length; return P.length ? `${w}-${l} in the playoffs · ` : ''; })()}${streak(x.games)}</div>
+        <div class="small">Points: <b>${Math.round(x.pf).toLocaleString()}</b> to ${Math.round(x.pa).toLocaleString()} <span class="mute">(${pts(x.pf/x.games.length)} – ${pts(x.pa/x.games.length)} a game)</span></div>
+        ${big ? `<div class="small">Biggest win: ${pts(big.me)} – ${pts(big.op)} <span class="mute">${wk(big)}</span></div>` : ''}
+        ${bad ? `<div class="small">Worst loss: ${pts(bad.me)} – ${pts(bad.op)} <span class="mute">${wk(bad)}</span></div>` : ''}
+        <div class="small">Last meeting: ${last.me>last.op?'W':last.me<last.op?'L':'T'} ${pts(last.me)} – ${pts(last.op)} <span class="mute">${wk(last)}</span></div></div>`; }).join('');
 
   const mine = h.trades.filter(t=>t.sides.some(s=>s.uid===uid)).reverse();
   o += `<h2>Trades (${mine.length})</h2>` + (mine.map(t=>tradeCard(h, t, uid)).join('') || '<p class="empty">No trades yet.</p>');
@@ -1973,6 +2009,7 @@ view.addEventListener('click', e=>{ const li = e.target.closest('.wpl li[data-x]
   s.scrollIntoView({block:'nearest', behavior:'smooth'}); });
 view.addEventListener('input', e=>{ if (e.target.id==='q'){ ruleQ = e.target.value; drawRules(); } if (e.target.id==='newsQ'){ newsQ = e.target.value; drawNews(); } if (e.target.id==='nickQ'){ nickQ = e.target.value; drawNicks(); } });
 view.addEventListener('change', e=>{ if (e.target.id==='recCat'){ recCat = e.target.value; render(); }
+  if (e.target.id==='h2hFormer'){ h2hFormer = e.target.checked; render(); }
   if (e.target.id==='alTeam'){ $('#alAll').hidden = !allTeamsUid(e.target.value); }
   if (e.target.id==='alNews'){ $('#alNewsWho').hidden = !e.target.checked; }
   if (e.target.id==='newsMonth'){ newsMonth = e.target.value; drawNews(); }

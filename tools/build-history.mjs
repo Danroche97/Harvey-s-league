@@ -304,7 +304,7 @@ for (const L of chain){
     const by = {}; for (const m of list) if (m.matchup_id != null) (by[m.matchup_id] ??= []).push(m);
     for (const [a, b] of Object.values(by)){
       if (!a || !b) continue;
-      games.push([S, wk, uidOf[a.roster_id], r2(a.points), uidOf[b.roster_id], r2(b.points), reg ? 0 : 1]);
+      games.push([S, wk, uidOf[a.roster_id], r2(a.points), uidOf[b.roster_id], r2(b.points), reg ? 0 : 1, ...(wbr[`${wk}-${a.roster_id}`] ? [wbr[`${wk}-${a.roster_id}`]] : [])]);
       if (!reg) continue;
       const A = T[a.roster_id], B = T[b.roster_id];
       A.pf += a.points; A.pa += b.points; B.pf += b.points; B.pa += a.points;
