@@ -51,6 +51,7 @@ const held = {};
 const claims = [];
 // every cut an owner made (free agent and waiver drops; commissioner moves, like the season's roster setup, don't count)
 const cuts = [];
+const moves = []; // completed waiver and free-agent transactions, one per team per transaction
 const hold = (pid, uid, when) => { if (!pid || !uid || pid === '0') return; const h = held[pid] ??= {}; if (h[uid] == null || when < h[uid]) h[uid] = when; };
 const NOW_SEASON = +chain.at(-1).season;
 
@@ -286,6 +287,8 @@ for (const L of chain){
   for (const t of txs) if (t.status === 'complete') for (const [pid, rid] of Object.entries(t.adds || {})) hold(pid, uidOf[rid], S * 100 + (t.leg || 0) + (t.created || 0) / 1e15);
   for (const t of txs) if ((t.type === 'waiver' || t.type === 'free_agent') && t.status === 'complete')
     for (const [pid, rid] of Object.entries(t.drops || {})) cuts.push({season:S, week:t.leg || 0, pid, uid:uidOf[rid]});
+  for (const t of txs) if ((t.type === 'waiver' || t.type === 'free_agent') && t.status === 'complete')
+    for (const rid of t.roster_ids || []) if (uidOf[rid]) moves.push({season:S, uid:uidOf[rid], type:t.type});
   for (const t of txs) if (t.type === 'waiver' && (t.status === 'complete' || t.status === 'failed'))
     for (const [pid, rid] of Object.entries(t.adds || {})) claims.push({season:S, week:t.leg || 0, run:t.status_updated || t.created || 0, pid,
       uid:uidOf[rid], bid:t.settings?.waiver_bid || 0, won:t.status === 'complete'});
@@ -668,6 +671,12 @@ function records(){
   const claimWars = top3(Object.values(wars).filter(g => g.bids.length > 1).map(g => ({...card(g), count:g.bids.length}))
     .sort((a, b) => b.count - a.count || a.season - b.season || a.week - b.week), 'count');
   return {
+    // busiest seasons: trades (each trade counts once for every team in it) and waiver/free-agent moves
+    ...(() => { const by = (list) => { const n = {}; for (const x of list){ const k = `${x.uid}|${x.season}`; n[k] = (n[k] || 0) + 1; }
+        return Object.entries(n).map(([k, c]) => { const [uid, season] = k.split('|'); return {uid, season:+season, pts:c}; }); };
+      const top3t = list => { const s = list.sort((a, b) => b.pts - a.pts || a.season - b.season), cut = s[2]?.pts; return s.filter((x, i) => i < 3 || x.pts === cut); };
+      return {tradeSeasons:top3t(by(trades.flatMap(t => [...new Set(t.sides.map(x => x.uid))].filter(Boolean).map(uid => ({uid, season:t.season}))))),
+        moveSeasons:top3t(by(moves))}; })(),
     weekHigh:top(weeks, 1), weekLow:top(weeks, -1), winStreak, activeStreak, journeymen, faabTop, claimWars, mostCut, mostStarts, mostPoints, oldest, youngest,
     posHigh:byPos(starts, 1), posLow:byPos(starts, -1), benchHigh:byPos(bench, 1), playoffHigh:byPos(starts.filter(x => x.wb), 1),
     // the biggest share of one lineup from one NFL team; ties (common) go to the most points those players scored together
