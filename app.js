@@ -1128,7 +1128,7 @@ async function vSeason(year){
 }
 
 // Records: top 3s, built by tools/build-history.mjs. A {pts, count} entry is a score many shared (usually 0).
-const REC_CATS = [['weeks','Team weeks'],['seasons','Seasons'],['best','Best starts by position'],['worst','Worst starts by position'],['playoffs','Playoff performances'],['nfl','NFL team loyalty'],['bench','Wasted on the bench'],['pseason','Best player seasons'],['streaks','Longest win streaks'],['travel','Most-traveled players'],['starts','Most starts'],['careerpts','Most career points'],['cuts','Most-cut players'],['ages','Oldest and youngest starters'],['waivers','Waiver wars']];
+const REC_CATS = [['weeks','Team weeks'],['seasons','Seasons'],['best','Best starts by position'],['worst','Worst starts by position'],['playoffs','Playoff performances'],['nfl','NFL team loyalty'],['bench','Wasted on the bench'],['pseason','Best player seasons'],['streaks','Longest win streaks'],['travel','Most-traveled players'],['starts','Most starts'],['careerpts','Most career points'],['cuts','Most-cut players'],['ages','Oldest and youngest starters'],['waivers','Transactions']];
 function recordsView(h){
   const R = h.records;
   if (!R) return '<p class="empty">Records will show after the next history update.</p>';
@@ -1242,6 +1242,11 @@ function recordsView(h){
       <span class="tv"><b>${esc(x.name)}</b> <span class="mute small">${esc(x.pos)} · ${wk(x)}</span><br><span class="small">${line(x)}</span></span>
       <span class="tn"><b>${big(x)}</b><span class="mute small">${unit}</span></span></li>`).join('')}</ul>` : '<p class="mute small">None yet.</p>';
     const F = R.faabTop || [], C = R.claimWars || [];
+    const cur = Math.max(...h.seasons.map(x => x.season));
+    const busy = (title, list, unit, note) => !list ? '' : `<div class="card rec"><h3>${title}</h3><table class="std hist rec"><tbody>${list.map((x,i)=>
+      `<tr><td>${MEDAL[list.findIndex(y => y.pts === x.pts)]}</td><td><b>${x.pts}</b></td><td>${oLink(x.uid)}<div class="small mute">${unit}</div></td><td class="mute small">${x.season}${x.season === cur ? ' (so far)' : ''}</td></tr>`).join('')}</tbody></table>${note ? `<p class="mute small">${note}</p>` : ''}</div>`;
+    o += busy('Most trades in a season', R.tradeSeasons, 'trades', 'Each trade counts for every team in it. Tied seasons share a medal.')
+      + busy('Most waiver and free-agent moves in a season', R.moveSeasons, 'moves', 'Every completed waiver claim or free-agent add or drop counts as one move (an add with a drop is one). Commissioner moves don\'t count.');
     return o + `<div class="card rec"><h3>Biggest FAAB bids</h3>${list(F, x => money(x.bid), 'FAAB',
         x => `Won by ${oLink(x.uid)}` + others(x, 'Outbid:'))}</div>
       <div class="card rec"><h3>Most claims on one player</h3>${list(C, x => x.count, 'claims',
