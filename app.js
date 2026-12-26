@@ -1088,12 +1088,6 @@ async function vHistory(){
     o += `<h3 class="recsub">Playoff appearances</h3><div class="scroll"><table class="std hist"><thead><tr><th>Owner</th><th>Made it</th><th>%</th><th>Games</th><th>Record</th></tr></thead><tbody>` +
       P.map(r=>`<tr><td class="tm">${oLink(r.uid)}</td><td>${r.made} of ${r.seasons}</td><td><b>${Math.round(r.made/r.seasons*100)}%</b></td><td>${r.games || '–'}</td><td>${r.games ? `${r.w}-${r.l}` : '–'}</td></tr>`).join('') +
       `</tbody></table></div><p class="mute small">Seasons as one of the ${PO_TEAMS} playoff seeds, this season included. Games and record count only games with the title on the line: quarterfinals, semifinals and the final (not the 3rd-place game); a first-round bye isn't a game.</p>`;
-    const MEDAL = ['🥇','🥈','🥉'];
-    o += (() => { const latest = Math.max(...h.seasons.map(x=>x.season)), cur = new Set(h.seasons.find(x=>x.season===latest).teams.map(t=>t.uid));
-      const P = playoffApps(h), cut = (l, n=3) => { const c = l[n-1]?.games; return l.filter((x,i)=>i<n || x.games===c); };
-      const gt = (title, l, low) => `<div class="card rec"><h3>${title}</h3><table class="std hist rec"><tbody>${l.map((x,i)=>`<tr><td>${low ? `<span class="mute">${l.findIndex(y=>y.games===x.games)+1}</span>` : MEDAL[l.findIndex(y=>y.games===x.games)]||''}</td><td><b>${x.games}</b></td><td>${oLink(x.uid)}<div class="small mute">${x.w}-${x.l} · ${x.made} of ${x.seasons} seasons in</div></td></tr>`).join('')}</tbody></table></div>`;
-      return gt('Most playoff games played', cut([...P].sort((a,b)=>b.games-a.games || b.w-a.w))) + gt('Fewest playoff games played', cut(P.filter(x=>cur.has(x.uid)).sort((a,b)=>a.games-b.games || a.seasons-b.seasons)), true)
-        + '<p class="mute small">Games with the title on the line (quarterfinals, semifinals, the final); the 3rd-place game and a first-round bye don\'t count. Fewest counts current owners only. Ties for third are all shown.</p>'; })();
   }
 
   if (histTab === 'records') o += recordsView(h);
