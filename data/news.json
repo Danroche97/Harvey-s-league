@@ -5,6 +5,43 @@
  ],
  "stories": [
   {
+   "id": "2026-12-26-nick-lanyard-laser",
+   "written": "2026-12-26T12:55:24Z",
+   "kind": "Investigation",
+   "title": "“Laser” Blinding Quarterbacks Turns Out to Be the Sun Bouncing Off Nick’s Nine Laminated Lanyards; Scheme Ruled Illegal, Also Barely Works",
+   "dek": "Bo Nix blames the glare for his minus 0.54. He has not yet explained how it threw a pick-six.",
+   "body": [
+    "For weeks, quarterbacks facing DirtyMikeObamna + da boyz have complained that somebody in the crowd was shining a laser in their eyes. The league sent two investigators, a welder’s mask and a dog. On Friday they traced the beam to the opposing sideline and found no laser at all. They found Nick, who is the owner, the head coach and seven other people, standing at a very specific angle in all nine of his staff lanyards. Each badge is laminated. Together, at noon, they can toast a bagel at 60 yards.",
+    "“It was like the Lord was trying to tell me something, and it was ‘throw it to Pittsburgh,’” said Bo Nix, who scored 24.14 against Nick in Week 3, then came back in Week 12 and scored minus 0.54. That’s two interceptions, a lost fumble and what doctors are calling “a tan, but only on one side.” Investigators asked why the Steelers’ quarterback could see fine. They also asked how Nick got to the stadium, since this is fantasy football and he was at home. Nix put on a second pair of sunglasses and ended the interview.",
+    "“He’s intentionally doing it,” former owner Mike I. said, according to the source who tipped off the Insider. “That’s why I sold my team. No one was holding him accountable.” League historians confirm that Mike I. went 1-4 against Nick and that his last game before leaving was a loss to Nick for third place. The one win came in Week 16 of 2021. It was cloudy.",
+    "Then the analytics people showed up and ruined it for everybody. Through Week 15, opposing quarterbacks have made 29 starts against Nick and averaged 17.2 points, which is only the sixth-stingiest mark in a 10-team league. DR holds quarterbacks to 15.7 and doesn’t own a single reflective surface. Joe Burrow took the full beam in Week 10 and scored 33.16. Brock Purdy had 29.32 in Week 13 while Billy hung 202.83 on the whole operation. “So he built a death ray,” said the lead investigator, closing his laptop, “and it’s slightly below average.”",
+    "Nick denied everything as owner, confessed as head coach, and as head of security confiscated his own badge, which was hot. The league has ordered him to switch to a matte finish by kickoff of his fifth-place game with Billy, whose starters include Purdy and Geno Smith. Billy’s staff isn’t taking chances and has handed out welding goggles. Smith put his on Thursday and completed 11 straight passes, all to a coat rack. “Best he’s looked all year,” Billy said. “Nobody take those off him.”"
+   ],
+   "tags": [
+    "Nick",
+    "Billy",
+    "DR",
+    "Mike I.",
+    "Bo Nix",
+    "Joe Burrow",
+    "Brock Purdy",
+    "Geno Smith"
+   ],
+   "basis": "An anonymous Insider tip said sunlight glaring off Nick has been blinding opposing quarterbacks, and gave the quotes from former owner Mike I.; we haven’t confirmed any of it, and the lanyards (from an earlier Fake News story) are our invention. The numbers are real: through Week 15, quarterbacks started against Nick averaged 17.2 points in 29 starts, sixth-lowest in the league, and DR’s opponents were lowest at 15.7. Bo Nix scored 24.14 for Zack against Nick in Week 3 and -0.54 in Week 12, when he threw two interceptions, one returned for a touchdown, and lost a fumble against Pittsburgh. Mike I. owned a team in 2021 and 2022 and went 1-4 against Nick. Nick plays Billy in the grudge match for fifth place this week. The investigation, the death ray, the goggles and the other quotes are made up.",
+   "photo": {
+    "pid": "11563",
+    "espn": null,
+    "team": "DEN",
+    "name": "Bo Nix"
+   },
+   "tip": {
+    "id": "t517389d1",
+    "from": null
+   },
+   "by": "claude-code",
+   "art": "data/news-img/2026-12-26-nick-lanyard-laser.jpg"
+  },
+  {
    "id": "2026-12-26-ryan-never-honked",
    "written": "2026-12-26T06:55:25Z",
    "kind": "Investigation",
