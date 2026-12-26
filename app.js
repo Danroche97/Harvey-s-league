@@ -1150,7 +1150,15 @@ function recordsView(h){
     `<tr><td>${low ? `<span class="mute">${i+1}</span>` : MEDAL[i]}</td><td><b>${pts(x[k])}</b></td><td>${oLink(x.uid)}</td><td class="mute small">${x.season} · ${x.w}-${x.l}</td></tr>`).join('')}</tbody></table></div>`;
   let o = `<label class="small mute" for="recCat">Show</label>
     <select id="recCat" class="recsel">${REC_CATS.map(([k,l])=>`<option value="${k}"${k===recCat?' selected':''}>${l}</option>`).join('')}</select>`;
-  if (recCat === 'weeks') o += table('Most points in a week', R.weekHigh, team) + table('Fewest points in a week', R.weekLow, team, true);
+  if (recCat === 'weeks'){
+    o += table('Most points in a week', R.weekHigh, team) + table('Fewest points in a week', R.weekLow, team, true);
+    // head-to-head margins, from every game (ties left out)
+    const G = (h.games||[]).map(([season, week, a, ap, b, bp, po]) => ap > bp ? {season, week, uid:a, wp:ap, lid:b, lp:bp, po} : {season, week, uid:b, wp:bp, lid:a, lp:ap, po})
+      .filter(g => g.wp !== g.lp).map(g => ({...g, pts:Math.round((g.wp - g.lp) * 100) / 100}));
+    const mg = x => `${oLink(x.uid)} <span class="mute small">beat</span> ${oLink(x.lid)}<div class="small mute">${pts(x.wp)} to ${pts(x.lp)}</div>`;
+    o += table('Closest wins', [...G].sort((a,b)=>a.pts-b.pts).slice(0,3), mg) + table('Biggest blowouts', [...G].sort((a,b)=>b.pts-a.pts).slice(0,3), mg)
+      + '<p class="mute small">Winning margins in head-to-head games: regular season, playoffs and Toilet Bowl. Ties don\'t count.</p>';
+  }
   if (recCat === 'seasons') o += season('Most points for', R.mostPF, 'pf') + season('Fewest points for', R.fewestPF, 'pf', true)
     + season('Most points against', R.mostPA, 'pa') + season('Fewest points against', R.fewestPA, 'pa')
     + '<p class="mute small">Regular season only. A season counts once its regular season is over.</p>';
