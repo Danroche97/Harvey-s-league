@@ -5,6 +5,61 @@
  ],
  "stories": [
   {
+   "id": "2026-12-26-wrong-grinch",
+   "written": "2026-12-27T00:56:01Z",
+   "kind": "Game recap",
+   "title": "Bears Clear Man in Grinch Suit of Stealing D’Andre Swift’s Christmas; Search Moves to DR’s Bench, Where Swift Was Found With 22 Points",
+   "dek": "Swift tied Walter Payton and Gale Sayers for a franchise record on Friday. The Commissh had him holding coats.",
+   "body": [
+    "Micah Parsons came to Soldier Field on Christmas Day dressed as the Grinch, so when D’Andre Swift’s Christmas went missing, everybody looked at Micah Parsons. It took detectives four hours to clear him. He had two sacks, a green fur alibi and no access to DR’s lineup. Swift, meanwhile, ran for two touchdowns in a 21-19 win over Green Bay, giving him 14 on the ground this season and a tie with Walter Payton and Gale Sayers for the Bears’ single-season record. He scored 22 points. He scored them on the Commissh bench, in a semifinal, between a cooler and a man selling programs.",
+    "“Payton, Sayers and me,” said Swift, counting on his fingers. “And of the three of us, I’m the only one who couldn’t crack a lineup with Tony Pollard in it.” It’s the third time this season DR has sat Swift in a week he played, and those three games add up to 66.4 points. DR did start James Cook, who had 13.6, and says he feels great about it. Asked whether his heart had grown three sizes that day, the commissioner checked with the cap office and said there wasn’t room. Luckily for him, Miller also left a present in the car: Blake Corum had 15.5 on the Naberhood bench. Miller’s nickname for Corum in the app is “Kyren Backup.” Kyren Backup beat Kyren Williams by 4.9.",
+    "The best gift of the day went to Zack, who paid $35 for Pat Bryant in November, then left him in the box for a 31.5 in Week 13 and a 17.9 in Week 14. On Friday Zack finally took him out and Bryant caught 10 balls for 131 yards and a touchdown in Denver’s 24-20 loss to Buffalo. That’s 27.1 points with a lost fumble already taken out. With Bo Nix adding 18.44, MAC DADDY banked 52.94 on the day against Alec’s 10.06, all of it from Christian Watson, who also completed a nine-yard pass. The Model 5.1 has reviewed the film, ignored the receiving entirely and listed Watson as its quarterback of the future.",
+    "In the Toilet Bowl final, Shelly unwrapped Jaxon Smith-Njigba (27.2), Josh Allen (26.14) and the Bears defense (9) for 62.34. Paul unwrapped Luther Burden III (5.2) and a sweater. Paul’s own bench had Seattle’s Emanuel Wilson, who ran for 113 yards and 13.9 points and then ran another 40 or so trying to get Paul’s attention. “I waved,” Wilson said. “He waved back. He thought I was a neighbor.” In the third-place game, DS got 23.3 from Khalil Shakir, his fourth straight week of 20 or more, and immediately asked if something was wrong with him.",
+    "That left Billy and Nick, playing for fifth. Billy got a touchdown from Matthew Golden and a 57-yard field goal from Jason Myers. Nick got 5.6 from Josh Jacobs, on 16 carries for 29 yards, a pace at which he’d reach the end zone by Easter. As for Swift, the league has recovered his Christmas from under DR’s bench, lightly chewed, and will return it once the paperwork clears. The paperwork goes through the commissioner. At press time a small, hopeful knock was heard at DR’s door. It was Swift, in a Santa hat, with a fruitcake and a printed copy of his stats. DR turned off the lights and lay down on the floor until he left."
+   ],
+   "tags": [
+    "DR",
+    "Miller",
+    "Zack",
+    "Alec",
+    "Shelly",
+    "Paul",
+    "DS",
+    "Billy",
+    "Nick",
+    "D'Andre Swift",
+    "Micah Parsons",
+    "James Cook III",
+    "Tony Pollard",
+    "Blake Corum",
+    "Kyren Williams",
+    "Pat Bryant",
+    "Bo Nix",
+    "Christian Watson",
+    "Jaxon Smith-Njigba",
+    "Josh Allen",
+    "Luther Burden III",
+    "Emanuel Wilson",
+    "Khalil Shakir",
+    "Matthew Golden",
+    "Jason Myers",
+    "Josh Jacobs"
+   ],
+   "basis": "All the Christmas Day scores and stats are real. Parsons did arrive dressed as the Grinch, per the AP’s game recap, and Swift’s two touchdowns gave him 14 rushing this season, tying Walter Payton and Gale Sayers for the Bears’ single-season record. DR had him on the bench in his semifinal with Miller, as he did in Week 8 (27.9 points) and during his Week 15 bye (16.5). Zack won Bryant off waivers for $35 in November, and “Kyren Backup” is Miller’s real nickname for Corum in Sleeper. The missing Christmas, the detectives, the fruitcake and every quote are made up.",
+   "photo": {
+    "pid": "6790",
+    "espn": "4259545",
+    "team": "CHI",
+    "name": "D'Andre Swift"
+   },
+   "covers": {
+    "type": "recap",
+    "id": "2026-12-25"
+   },
+   "by": "claude-code",
+   "art": "data/news-img/2026-12-26-wrong-grinch.jpg"
+  },
+  {
    "id": "2026-12-26-expansion-kicker-fort",
    "written": "2026-12-26T18:55:39Z",
    "kind": "League office",
