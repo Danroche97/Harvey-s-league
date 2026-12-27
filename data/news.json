@@ -5,6 +5,53 @@
  ],
  "stories": [
   {
+   "id": "2026-12-27-perine-brings-bench",
+   "written": "2026-12-27T18:55:54Z",
+   "kind": "Game recap",
+   "title": "Samaje Perine, Evicted Seven Times by This League, Scores 31.6 for Billy’s Bench and Asks to Keep the Bench",
+   "dek": "Paul has cut Perine three times, owns the injured guy Perine replaced, and would like everyone to stop bringing it up.",
+   "body": [
+    "Samaje Perine was Saturday’s best player in the NFL and will not be receiving any points for it. The 31-year-old Bengal ran for a career-high 137 yards, caught three passes, scored twice in a 41-23 win over the Colts and finished with 31.6, all of it on Billy’s bench. Billy didn’t have a single starter playing that day. The two who’d already gone, Matthew Golden and kicker Jason Myers, had 28.1 between them. “I’d like to thank the bench,” said Perine, who had it strapped to his back. “It’s the only thing in this league that’s ever supported me.”",
+    "Perine has been cut seven times by three different owners, and now travels with his own mailbox. Ryan did it three times, once a day after winning him for $5. DS kept him for ten days in November, which Perine calls “the marriage.” The other three were Paul, who also happens to own Chase Brown, the running back Perine was filling in for. Paul had both of them in October and let Perine go after six days. His nickname in Paul’s app is still “Samaje Perine (weird already).” “It was weird then,” said Paul, watching a 58-yard run on the second snap of the game through a gap in the curtains. “It’s so much weirder now.” Paul’s one starter that day was kicker Spencer Shrader, who missed an extra point and scored 4.1.",
+    "Over in Minnesota, Alec was at war with Alec. The Model 5.1 started the Vikings defense in a playoff semifinal and benched Washington’s Jacory Croskey-Merritt, who ran straight through the Vikings defense for 128 yards, a touchdown and 21.2 points. “The Model saw this coming from both sides,” said Alec, high-fiving one hand with the other. Joe Burrow helped by throwing four touchdowns on only 117 yards, a stat line that looks like a typo and was worth 21.48. DR, chasing a spot in the final, got 23.05 from Tyler Warren and immediately scheduled a press conference to congratulate the commissioner.",
+    "The biggest haul of the day, 64.24 points from five starters, went to Ryan, who is using it to try to finish third in the Toilet Bowl. Part of that was the Bengals defense, which picked off Anthony Richardson four times. Richardson starts for Shelly, ran for 83 yards anyway and still finished with 16.42, making him the first man to be robbed five times in one evening and leave with more than he came with. Nick started Stefon Diggs, who caught one pass for seven yards. Nick has requested the pass be framed.",
+    "Billy held a hearing Sunday to decide what to do about Perine, who’d spent the previous three weeks on that same bench scoring 12.4 in total. “Everyone says they’d have started him,” said Billy. “Seven times, everyone said the opposite, in writing.” Billy offered him a real spot in the lineup next week. Perine thought about it, looked at the cup holder he’d installed, and asked if the bench could come too. Movers arrived at noon. Out of habit, they’d already packed his things."
+   ],
+   "tags": [
+    "Billy",
+    "Paul",
+    "Ryan",
+    "DS",
+    "Alec",
+    "DR",
+    "Shelly",
+    "Nick",
+    "Samaje Perine",
+    "Chase Brown",
+    "Jacory Croskey-Merritt",
+    "Joe Burrow",
+    "Tyler Warren",
+    "Anthony Richardson Sr.",
+    "Stefon Diggs",
+    "Spencer Shrader",
+    "Matthew Golden",
+    "Jason Myers"
+   ],
+   "basis": "A recap of Saturday, December 26: Bengals 41, Colts 23 and Commanders 17, Vikings 10. Samaje Perine, starting for the injured Chase Brown, ran for a career-high 137 yards, scored twice and had the day’s best fantasy score, 31.6, on Billy’s bench. Owners really have cut him seven times since 2021 (Paul three, Ryan three, DS once), Paul owns Brown and had Perine for six days in October, and the nickname is Paul’s. The points, stat lines and lineups are real; the hearing, the movers and every fantasy-league quote are made up.",
+   "photo": {
+    "pid": "4147",
+    "espn": "3116389",
+    "team": "CIN",
+    "name": "Samaje Perine"
+   },
+   "covers": {
+    "type": "recap",
+    "id": "2026-12-26"
+   },
+   "by": "claude-code",
+   "art": "data/news-img/2026-12-27-perine-brings-bench.jpg"
+  },
+  {
    "id": "2026-12-27-museum-of-mike-b",
    "written": "2026-12-27T12:55:38Z",
    "kind": "Front office",
