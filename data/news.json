@@ -5,6 +5,45 @@
  ],
  "stories": [
   {
+   "id": "2026-12-27-museum-of-mike-b",
+   "written": "2026-12-27T12:55:38Z",
+   "kind": "Front office",
+   "title": "DS Has a Losing Record Against Every Owner in the League; Opens Museum to the One Time They Beat Mike B.",
+   "dek": "Trevor Lawrence is your tour guide. The tour takes four seconds. The gift shop takes an hour.",
+   "body": [
+    "Drake’s Mayo Bowl cut the ribbon Sunday morning on the Museum of Mike B., a 40,000-square-foot marble hall containing one item. An anonymous tipster had pointed out that DS has a losing record against all nine other owners in the league, 29-62 put together, and the front office moved quickly to change the subject. “People love to talk about the nine,” said DS, holding enormous scissors. “Nobody talks about Mike B. Undefeated. One and oh. Mike B. never solved us.” Mike B. played one season, went 3-13 and left. DS considers this a retirement forced by DS.",
+    "The item is the box score from Week 6 of 2021: DS 152.88, Mike B. 130.76. It sits on a velvet cushion behind four lasers and a man named Curtis. Historians call it an extraordinary piece, and also point out that DS left Jaylen Waddle’s 29 points on the bench in it. “That’s how you know it’s authentic,” said the curator. Not one of the 11 starters from that day is still on the team. The last was tight end Hunter Henry, who came back this season, got cut, and scored the touchdown that beat DS two days later. He’s been offered free parking.",
+    "Quarterback Trevor Lawrence, who thought he was signing up for football, gives the tours. “On your left, nothing,” he told a group of schoolchildren. “On your right, also nothing. That’s the Shelly Wing.” DS is 0-7 against Shelly, most recently by 0.83. The Miller Wing (2-10) is closed because of flooding. The DR Wing is the saddest: DS won the first four games of that series, commissioned a mural, then lost the next five while the paint was drying. The mural now shows DS from behind, leaving.",
+    "DS has also filed a motion with the league office to play Mike B. every week starting in 2027. Told that Mike B. hasn’t had a team since 2021, DS said that was “exactly the kind of matchup we’re looking for.” Under questioning, DS conceded they’d still be a slight underdog. A backup proposal, in which the other nine owners would each legally change their team name to Mike B., was voted down 9-1. That makes DS 0-1 against the motion.",
+    "There’s one complication. DS is playing Ryan this very week, for third place in the Toilet Bowl, and that series stands at 6-7. Win, and it’s 7-7, which isn’t a losing record, and the whole premise of the building collapses. Ryan led 80.14 to 51.10 on Sunday morning, but DS still had seven starters to go, including Lawrence, and including Pat Freiermuth, who’s listed as Out. DS has already ordered a second pedestal. “It’s a stool,” said Lawrence, straightening his little name tag. “But I’ve seen how DS looks at it, and I’d really like to put something on that stool.” Curtis has been told to get ready for a crowd of up to five."
+   ],
+   "tags": [
+    "DS",
+    "Mike B.",
+    "Ryan",
+    "Shelly",
+    "Miller",
+    "DR",
+    "Trevor Lawrence",
+    "Hunter Henry",
+    "Jaylen Waddle",
+    "Pat Freiermuth"
+   ],
+   "basis": "An anonymous Insider tip pointed it out, and it’s true. Counting the regular season, playoffs and Toilet Bowl since 2021, DS has a losing record against all nine other current owners (29-62 in total, including 0-7 against Shelly, 2-10 against Miller, 4-5 against DR after a 4-0 start, and 6-7 against Ryan), and is 1-0 against former owner Mike B., a 152.88 to 130.76 win in Week 6 of 2021 with Jaylen Waddle’s 29 on the bench. Mike B. went 3-13 in his only season. DS trailed Ryan 80.14 to 51.10 in their Week 16 Toilet Bowl third-place game on Sunday morning with seven starters still to play. The museum, the motion, Curtis and every quote are made up.",
+   "photo": {
+    "pid": "7523",
+    "espn": null,
+    "team": "JAX",
+    "name": "Trevor Lawrence"
+   },
+   "tip": {
+    "id": "tf662791e",
+    "from": null
+   },
+   "by": "claude-code",
+   "art": "data/news-img/2026-12-27-museum-of-mike-b.jpg"
+  },
+  {
    "id": "2026-12-27-mayo-bowl-prophet",
    "written": "2026-12-27T06:55:46Z",
    "kind": "League office",
