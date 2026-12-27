@@ -5,6 +5,41 @@
  ],
  "stories": [
   {
+   "id": "2026-12-27-mayo-bowl-prophet",
+   "written": "2026-12-27T06:55:46Z",
+   "kind": "League office",
+   "title": "DS Named Team After Mayo Bowl a Year Before Belichick Lost One; League Panel Asked to Rule: Psychic, Wizard or Alien",
+   "dek": "The owner of Drake’s Mayo Bowl can see the entire future, except for the part where you set a lineup.",
+   "body": [
+    "North Carolina lost the Duke’s Mayo Bowl 35-14 to Illinois on Saturday, and within the hour a league panel had DS sitting in a folding chair with a colander on. The facts are chilling. DS runs a team called Drake’s Mayo Bowl. Its quarterback is Drake Maye, who used to play for North Carolina. North Carolina is now coached by Bill Belichick, who used to coach the Patriots, who now employ Drake Maye. The team has had that name since 2025. “Either this is the greatest act of prophecy in human history,” said the panel’s chair, unspooling red yarn, “or it’s a pun. We’ve ruled out the pun.”",
+    "It goes deeper. On September 5, 2023, DS got a sixth-round pick from Ryan in a swap nobody remembers. That December, North Carolina lost a different Mayo Bowl, 30-10, with Maye sitting it out to get ready for the draft. Nine months later DS used Ryan’s pick, 54th overall, on Maye. “I sold a man his destiny for two fourth-rounders and a fifth,” said Ryan, staring into a jar. “I didn’t even look at it. It was humming.”",
+    "The psychic theory fell apart first. A psychic would be expected to know which players were about to score points, and DS put the wrong guy in 28 of 154 lineup spots this regular season on the way to 5-23. “I don’t get lineups,” DS explained, eyes rolling back. “I only get condiments.” The wizard theory lasted until DS was handed a wand and started Denzel Boston with it. That left alien, which polled well with the panel, since it would explain why someone might travel an unimaginable distance to a planet full of running backs and come home with Kaleb Johnson.",
+    "Investigators then noticed that Belichick has just finished his fourth straight losing season. DS has just finished a fifth. “Coach is the greatest who ever lived,” DS said, hand on heart, hoodie sleeves already cut off. “And I’m a year ahead of him.” Asked whether losing was part of the plan, DS produced a sealed envelope dated last summer. Inside was a slip of paper reading “we will lose,” and behind it 22 more. The panel called it the most accurate forecast in fantasy football. The five wins had come as a complete shock, and are being appealed.",
+    "The panel closed by asking for one more prophecy. DS gripped the bowl, stirred it twice and went pale. “In 2023 I called my team Three Olaves,” DS whispered. “There’s only been one.” The lights flickered. In the parking lot a car door shut, and then another. Chris Olave, who’d been waiting to give DS a ride home, looked out of the window and saw two men in his jersey walking slowly toward the building, waving. DS has asked the cap office if they come as a set."
+   ],
+   "tags": [
+    "DS",
+    "Ryan",
+    "Drake Maye",
+    "Chris Olave",
+    "Denzel Boston",
+    "Kaleb Johnson"
+   ],
+   "basis": "An anonymous Insider tip pointed out the coincidence. North Carolina, coached by Bill Belichick, really did lose the Duke’s Mayo Bowl 35-14 to Illinois on December 26, 2026, his fourth straight losing season, and lost the 2023 game 30-10 to West Virginia with Drake Maye sitting out. DS’s team has been Drake’s Mayo Bowl since 2025 and was Three Olaves in 2023. DS drafted Maye 54th overall in 2024 with a sixth-round pick that came from Ryan in a September 5, 2023 trade, went 5-23 this season, got 28 of 154 lineup spots wrong in hindsight, and has had five straight losing seasons. The panel, the envelopes, the extra Olaves and every quote are made up.",
+   "photo": {
+    "pid": "11564",
+    "espn": null,
+    "team": "NE",
+    "name": "Drake Maye"
+   },
+   "tip": {
+    "id": "t58801b23",
+    "from": null
+   },
+   "by": "claude-code",
+   "art": "data/news-img/2026-12-27-mayo-bowl-prophet.jpg"
+  },
+  {
    "id": "2026-12-26-wrong-grinch",
    "written": "2026-12-27T00:56:01Z",
    "kind": "Game recap",
