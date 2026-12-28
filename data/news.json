@@ -5,6 +5,38 @@
  ],
  "stories": [
   {
+   "id": "2026-12-28-laporta-is-a-fern",
+   "written": "2026-12-28T18:55:41Z",
+   "kind": "Transaction",
+   "title": "Alec’s Model Updates Jared Goff So Sam LaPorta Looks Like a Potted Fern; Zack’s Tight End Reports Being Wide Open and Watered",
+   "dek": "The Model 5.1 needs 40.80 points from two Lions tonight. Unfortunately, a third Lion works for MAC DADDY.",
+   "body": [
+    "Jared Goff installed a mandatory software update Monday morning and can no longer see Sam LaPorta. According to the release notes, The Model 5.1 has patched its quarterback so that the Lions’ tight end now appears as “a medium fern, indirect light.” Alec trails Zack 141.24 to 100.44 in the title semifinal, with only Goff and Amon-Ra St. Brown left to play. Zack has LaPorta left. They all share a huddle. “We’ve got a lovely plant on third down,” said Goff. “I don’t know who keeps bringing it, but it runs a hell of a seam route.”",
+    "The Model ran the numbers and had to lie down. If Goff throws a 10-yard touchdown to St. Brown, Alec gets 12.4 points. If he throws the same pass to LaPorta, Goff earns 4.4, LaPorta earns 8.25, and Alec has watched his own quarterback throw a touchdown that put him 3.85 further behind. “So a Lions touchdown is bad,” said Alec, rubbing his temples in front of a whiteboard. “Unless it’s good. I need everyone in Detroit to check with me before celebrating.”",
+    "There is precedent, if not much of it. Goff and St. Brown have outscored LaPorta by more than 40.80 in three of their 14 games this season: Weeks 2, 10 and 14. Last week they managed it by 5.43, and LaPorta’s 7.55 beat each of them individually. The fern was not consulted about any of this. “He waved at me, then he misted me,” said LaPorta, who was wide open at the walkthrough and is now in a terracotta pot. “Honestly, it’s the most attention I’ve had since October.”",
+    "Zack, who took LaPorta with the 22nd pick this year, has responded by sending Goff a pair of glasses, a laminated photo of LaPorta and a Big Mac with “THROW IT TO HIM” written in sauce. He hasn’t forgotten last season’s semifinal, when Alec beat him 211.94 to 185.63 and went on to win the title. “I’m up 40.80 and I’ve still checked the app 600 times,” said Zack. “I’m rooting for a houseplant. I’ve bought it fertilizer. I’ve never felt so alive.”",
+    "Alec’s staff would like it known that none of this was necessary. Jacory Croskey-Merritt scored 21.2 on The Model’s bench and Braelon Allen scored 20, which comes to 41.2, or 0.40 more than the entire fucking deficit. Asked why it left them there, The Model said it had identified both running backs as ficuses. A second update is scheduled for halftime. It’s expected to fix the problem by turning Zack’s lead into a decorative bowl of pears."
+   ],
+   "tags": [
+    "Alec",
+    "Zack",
+    "Jared Goff",
+    "Sam LaPorta",
+    "Amon-Ra St. Brown",
+    "Jacory Croskey-Merritt",
+    "Braelon Allen"
+   ],
+   "basis": "Alec’s The Model 5.1 really does trail Zack’s MAC DADDY 141.24 to 100.44 in the title semifinal going into Monday night’s Giants-Lions game. Alec has Jared Goff and Amon-Ra St. Brown (listed as questionable, ribs) left, and Zack has Sam LaPorta. The scoring math, the season and bench numbers, LaPorta’s draft spot and last year’s semifinal score are real; the software update, the fern and every quote are made up.",
+   "photo": {
+    "pid": "3163",
+    "espn": "3046779",
+    "team": "DET",
+    "name": "Jared Goff"
+   },
+   "by": "claude-code",
+   "art": "data/news-img/2026-12-28-laporta-is-a-fern.jpg"
+  },
+  {
    "id": "2026-12-28-naberhood-watch",
    "written": "2026-12-28T12:55:29Z",
    "kind": "Front office",
