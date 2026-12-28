@@ -5,6 +5,45 @@
  ],
  "stories": [
   {
+   "id": "2026-12-27-devito-exact-change",
+   "written": "2026-12-28T00:55:46Z",
+   "kind": "Press conference",
+   "title": "DR Starts Tommy DeVito in a Semifinal, Gets 1.96; Quarterback Delivers It in Person, in Coins",
+   "dek": "The Commish cut a working quarterback on Christmas morning to make this happen. There is no gift receipt.",
+   "body": [
+    "Tommy DeVito walked into Commissh headquarters Sunday evening, set a small envelope on the podium and slid it toward DR. Inside was $1.96: seven quarters, two dimes and a penny. “That’s everything,” said DeVito, who had just thrown for 49 yards in a 34-0 loss to the Jets. “I checked my other pants.” DR counted it twice, held the penny up to the light and asked if there was any chance of a tip.",
+    "The crime began on Christmas. At 9:07 that morning, while other households were opening presents, DR cut Jacoby Brissett and signed DeVito for the biggest game of the year. Brissett took it well, went to Baltimore, beat Cleveland in overtime and scored 11.98. “I did think it was odd to be handed my coat before the stockings,” said Brissett. “DR said they were going in a different direction. I’ve now seen the direction. It was backwards, three times, for 23 yards.”",
+    "DR defended the process with a 64-slide presentation. DeVito had won three of his last four, slide 9 pointed out. Slide 10 was a photo of D’Andre Swift, who had 22 on the bench and was eligible for the same spot, and DR clicked past it so hard the remote broke. Kyle Pitts, also on the bench, had 7.35. Matthew Stafford had 3.64 and was described by witnesses as “smug about it.” The only one of DR’s benchwarmers to put up points and still lose to DeVito was Romeo Doubs, with 1.7. Doubs is a Patriots receiver. The person throwing to him was DeVito.",
+    "Even New England saw the problem. The Patriots pulled DeVito early in the fourth quarter, down 31-0, and sent in a rookie. DR petitioned the league office for the same right, and the league office, which is DR, spent an hour deliberating in the bathroom mirror before ruling against it. “The Commish was very fair,” said DR. “I hate that guy.” Historians confirmed it’s the second-worst quarterback start ever in a Harvey’s League title game or the rounds leading up to it. The worst, Jaxson Dart’s 0.02 last year, came in a semifinal against DR, who sent flowers and laughed for a week.",
+    "It isn’t over. DR trailed Miller 126.21 to 112.33 going into Sunday night, with CeeDee Lamb, Parker Washington and kicker Cam Little to play against Miller’s Javonte Williams and Malik Nabers. Win, and DR reaches a fourth straight final, having lost the last three. Miller, who nicknamed the Patriots defense “QB1” on Sleeper, says people should have asked why the job was open. DeVito has offered to stay on through next week. DR has put the $1.96 in a jar marked “2027 quarterback,” and Stafford has already asked whether it’s negotiable."
+   ],
+   "tags": [
+    "DR",
+    "Miller",
+    "Tommy DeVito",
+    "Jacoby Brissett",
+    "D'Andre Swift",
+    "Kyle Pitts Sr.",
+    "Matthew Stafford",
+    "Romeo Doubs",
+    "Jaxson Dart",
+    "CeeDee Lamb",
+    "Parker Washington",
+    "Cam Little",
+    "Javonte Williams",
+    "Malik Nabers"
+   ],
+   "basis": "DR really did cut Jacoby Brissett for Tommy DeVito at 9:07 AM ET on Christmas and start DeVito in the Week 16 title semifinal against Miller. DeVito went 9 of 13 for 49 yards with three sacks for 23 yards lost, was replaced early in the fourth quarter of New England’s 34-0 loss to the Jets, and scored 1.96; Brissett scored 11.98 in Baltimore’s 23-20 overtime win over Cleveland. The bench points, the 126.21 to 112.33 score before Sunday night’s game, Dart’s 0.02 against DR last year, DR’s three straight lost finals and Miller’s “QB1” nickname are real. The coins, the slides, the petition and every quote are made up.",
+   "photo": {
+    "pid": "11292",
+    "espn": null,
+    "team": "NE",
+    "name": "Tommy DeVito"
+   },
+   "by": "claude-code",
+   "art": "data/news-img/2026-12-27-devito-exact-change.jpg"
+  },
+  {
    "id": "2026-12-27-perine-brings-bench",
    "written": "2026-12-27T18:55:54Z",
    "kind": "Game recap",
