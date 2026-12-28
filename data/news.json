@@ -5,6 +5,39 @@
  ],
  "stories": [
   {
+   "id": "2026-12-28-naberhood-watch",
+   "written": "2026-12-28T12:55:29Z",
+   "kind": "Front office",
+   "title": "The Naberhood Is Down to One Nabers: Miller’s HOA Calls Emergency Meeting, Finds Malik Nabers Is the Only Resident Who Hasn’t Gone to Bed",
+   "dek": "He needs 11.72 points to save the street. He has also been asked about his hedges.",
+   "body": [
+    "Every house in The Naberhood is dark except one. Miller trails DR 143.83 to 132.11 in the title semifinal, ten of the eleven starters have finished, and the only name left on Monday’s schedule is the one on the sign at the entrance. The homeowners association held an emergency meeting at 6 a.m. and voted 10 to 0 to make it Malik Nabers’s problem. “I thought the name was an honor,” said Nabers, who was handed a leaf blower and a binder. “I’m now seeing it was a co-sign.”",
+    "Relations on the street were already tense. Miller left Nabers on the bench last week and he scored 21.4 there, which the HOA classified as “loud activity in an unapproved area” and fined him $40. Nabers appealed on the grounds that the whole development is named after him. The appeal was denied by the welcome committee, which is Chuba Hubbard and a plate of lemon bars. “We love Malik,” said Hubbard, who put up 17.7 and considers his chores done. “But rules are rules, and his mailbox is teal.”",
+    "The math has torn the community apart. Nabers has played 14 games this year and cleared 11.72 in eight of them. In Week 12 he had 11.7, which on Monday would lose the semifinal by 0.02. An 11.8 would win it by 0.08. To land exactly on 11.72 he’d have to throw a pass, because receivers don’t score in hundredths, and Miller has reportedly drawn that play up on the back of a parking permit. “Three yards. That’s all it takes,” Miller whispered through a hedge. “Then ten more points of normal football.”",
+    "Longtime residents say it’s risky to be the name on the sign. The place was LAMAR GOAT RB1 for two seasons, and Lamar now lives across town with Ryan. Then it was HURTS GOAT RB1, followed by two years as HURTS TO POOP, a name that did nothing for property values and is still on the water tower. Jalen Hurts never moved out. He keeps a lawn chair at the end of the cul-de-sac and has begun telling Nabers, unprompted, “They’ll change the letterhead by August.”",
+    "DR isn’t waiting for kickoff. The Commish was seen Monday morning pacing off Miller’s front yard with a tape measure and an architect’s drawing labeled “Commissh Heights, Phase 1.” DR has lost three straight finals and would like a fourth chance, and also a pool. “Lovely street. Terrible quarterback situation, but who am I to talk,” said DR, who started a man who scored 1.96. Nabers has agreed to leave the porch light on until the Giants and Lions are done in Detroit. The HOA has asked him to use a softer bulb."
+   ],
+   "tags": [
+    "Miller",
+    "DR",
+    "Ryan",
+    "Malik Nabers",
+    "Chuba Hubbard",
+    "Lamar Jackson",
+    "Jalen Hurts",
+    "Tommy DeVito"
+   ],
+   "basis": "Miller’s team, The Naberhood, really does trail DR 143.83 to 132.11 in the title semifinal with only Malik Nabers left to play, Monday night for the Giants in Detroit, so he needs 11.72 to tie. He has topped that in 8 of his 14 games, had 11.7 in Week 12 and scored 21.4 on Miller’s bench last week. Miller’s past team names, DR’s three straight lost finals and DeVito’s 1.96 are real too; the HOA, the fine, the trick play and every quote are made up.",
+   "photo": {
+    "pid": "11632",
+    "espn": null,
+    "team": "NYG",
+    "name": "Malik Nabers"
+   },
+   "by": "claude-code",
+   "art": "data/news-img/2026-12-28-naberhood-watch.jpg"
+  },
+  {
    "id": "2026-12-28-jeanty-hauls-toilet",
    "written": "2026-12-28T06:56:05Z",
    "kind": "Game recap",
