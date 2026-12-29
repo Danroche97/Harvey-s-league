@@ -5,6 +5,44 @@
  ],
  "stories": [
   {
+   "id": "2026-12-29-no-rock-unturned",
+   "written": "2026-12-29T18:55:32Z",
+   "kind": "Front office",
+   "title": "O’ She Purdy Launches Nationwide Search for New Management, Vows to Leave No Rock Unturned; Billy Applies for the Job and Goes Out in the First Round",
+   "dek": "The finalists are a former owner, a computer and a salamander. Brock Purdy has flipped 4,112 rocks and would like it noted that several were boulders.",
+   "body": [
+    "The ownership group of O’ She Purdy has opened a nationwide search for new management, and when it said no rock would go unturned, somebody in the building took that as a work order. Brock Purdy, who scored 2.64 for the team named after him in Week 16, was handed a pair of gardening gloves and a map of the United States. By Tuesday he’d cleared Nebraska. “They told me it was a figure of speech around rock nine hundred,” said Purdy, setting down a piece of Kansas. “Then they told me to keep going.”",
+    "The group cites several disappointing seasons, and it brought a chart. O’ She Purdy has made the playoffs three years in a row and gone home in the quarterfinals three years in a row: by 16.79 to Zack, by 44.41 to DR and by 22.26 to Zack again. This year’s team scored 2,342 points, second-most in the league, which is a hell of a way to finish fifth. Billy, who currently runs the team, applied to run the team. The committee called it a strong application, seeded it fourth and eliminated it in the first round.",
+    "Three outside candidates have been interviewed. “Little” Mike I., who had a team here in 2021 and 2022, is itching to get back in and has the best résumé of the lot: 2-0 against Billy, plus an actual quarterfinal win, which the committee passed around the table and took turns holding. Gary B. answered every question with “depends who’s asking,” and is considered a lock for a second interview because nobody is sure how to end the first one. The third is a new computer prototype from Alec’s lab, wheeled in wearing a clip-on tie.",
+    "The prototype was dazzling for eleven minutes. Asked for its greatest weakness, it printed a photo of Billy. Asked where it saw itself in five years, it said, “In the final. You will be in the quarterfinal.” Then the committee asked for a sample transaction, and it proposed sending Jahmyr Gibbs to Alec for a stapler, with Alec to retain the staples. “That’s a glitch,” said Alec, who had brought a trailer. “But as long as he’s packed.”",
+    "That left the rocks. Under No. 4,112, outside Tulsa, Purdy found a spotted salamander, and with no other plans that afternoon the committee gave it the lineup test. They laid two photos on the floor: Samaje Perine, who scored 31.6 on Billy’s bench last week, and Tre Tucker, who started and scored 1.8. The salamander walked over and sat on Perine. Grown men wept. It was offered full control of the roster, a parking space and a damp towel, and asked for one night to look over the team’s history. By morning it was back under the rock. Purdy has been told to put them all back where he found them."
+   ],
+   "tags": [
+    "Billy",
+    "Alec",
+    "Zack",
+    "DR",
+    "Mike I.",
+    "Brock Purdy",
+    "Jahmyr Gibbs",
+    "Samaje Perine",
+    "Tre Tucker"
+   ],
+   "basis": "An anonymous Insider tip said O’ She Purdy is searching for new management and has interviewed a Gary B., former owner Mike I. and a computer prototype of Alec’s; we haven’t confirmed any of it. The numbers are real: Billy lost quarterfinals to Zack in 2024 (150.32-133.53), DR in 2025 (162.71-118.30) and Zack in 2026 (173.33-151.07), was the 4 seed with 2,342 points, second-most in the league, and beat Nick for fifth. Mike I. owned a team in 2021 and 2022, went 2-0 against Billy and won a 2022 quarterfinal. In Week 16 Brock Purdy scored 2.64, Tre Tucker started and scored 1.8, and Samaje Perine scored 31.6 on the bench. The interviews, the rocks, the salamander and every quote are made up.",
+   "photo": {
+    "pid": "8183",
+    "espn": null,
+    "team": "SF",
+    "name": "Brock Purdy"
+   },
+   "tip": {
+    "id": "t338895fd",
+    "from": null
+   },
+   "by": "claude-code",
+   "art": "data/news-img/2026-12-29-no-rock-unturned.jpg"
+  },
+  {
    "id": "2026-12-29-trophy-lift-practice",
    "written": "2026-12-29T12:55:37Z",
    "kind": "Locker room",
