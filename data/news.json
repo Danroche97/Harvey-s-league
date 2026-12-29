@@ -5,6 +5,42 @@
  ],
  "stories": [
   {
+   "id": "2026-12-29-matrick-pahomes",
+   "written": "2026-12-29T00:55:30Z",
+   "kind": "Investigation",
+   "title": "Patrick Mahomes Locked Out of Sloppy Floppers Facility; Badge Paul Issued Him Says “Matrick Pahomes”",
+   "dek": "Paul has swapped the first letters of 77 names since 2021. Samaje Perine was let off with a note that says “weird already.”",
+   "body": [
+    "Patrick Mahomes spent four hours in a lobby on Monday because the Sloppy Floppers have no record of a Patrick Mahomes. They do have a Matrick Pahomes. He has a locker, a parking space and a dental plan. “I showed the guard my license, my jersey and a Super Bowl highlight,” said Mahomes, sitting on a decorative bench with a visitor sticker on his chest. “He said I looked a lot like Matrick, and that Matrick was running late.”",
+    "Investigators traced the problem to Paul, who has been switching the first letters of his players’ names in Sleeper since 2021. The file runs to 77 victims. Dak Prescott is Prak Descott. JuJu Smith-Schuster is SmuSchu Jith-Juster. The entire Philadelphia defense is Deagles E. Greg Zuerlein, known for years as Greg the Leg, was entered as Leg the Greg, and nobody has been able to reach him by phone since, because the phone is answered by a leg. DeVonta Smith learned from a pharmacist that he’s SmeVonta Dith. “She asked how long I’d had it,” said Smith.",
+    "Only one man has beaten the system. When Paul got to Samaje Perine in 2021, he studied the name for some time, typed “Samaje Perine (weird already)” and went to lunch. Perine now has it on his business cards. Tua Tagovailoa’s entry says “Cant do it with him,” followed by an unimpressed emoji, and experts still can’t agree on whether that’s about the name.",
+    "The awful part is that it might work. In the Toilet Bowl final, where Paul trails Shelly 164.76 to 98.79, the six starters with flipped names averaged 10.42 points. The five who still have their own averaged 7.25. That has started a panic among the unflipped. Cam Ward, who scored 8.5 as Cam Ward, was seen outside Paul’s office with a pen and a completed form. “Wam Card. It’s right there. It’s a greeting you can microwave,” said Ward. “What the hell does a guy have to do?”",
+    "Paul denied everything at a press conference that required two interpreters. “I’m not some kind of bucking fully,” he said, before walking into a closet he believed was the exit. As the owner of the Floppy Sloppers, he’s agreed to give Mahomes a corrected badge, and it arrived by courier just before dinner. It says “Hatrick Pamomes,” and the photo is of Drew Lock. The guard looked at it, looked at Mahomes and waved him straight through. “Evening, Lew,” he said."
+   ],
+   "tags": [
+    "Paul",
+    "Shelly",
+    "Patrick Mahomes",
+    "Samaje Perine",
+    "Cam Ward",
+    "DeVonta Smith",
+    "Dak Prescott",
+    "JuJu Smith-Schuster",
+    "Greg Zuerlein",
+    "Tua Tagovailoa",
+    "Drew Lock"
+   ],
+   "basis": "Paul really has given 77 players and defenses scrambled nicknames in Sleeper since 2021, including Matrick Pahomes, Prak Descott, SmuSchu Jith-Juster, Leg the Greg and Lew Drock, plus “Samaje Perine (weird already).” Paul trails Shelly 164.76 to 98.79 in the Toilet Bowl final, and the six starters with scrambled names did average 10.42 points to 7.25 for the other five. The lobby, the badge, the leg and every quote are made up.",
+   "photo": {
+    "pid": "4046",
+    "espn": "3139477",
+    "team": "KC",
+    "name": "Patrick Mahomes"
+   },
+   "by": "claude-code",
+   "art": "data/news-img/2026-12-29-matrick-pahomes.jpg"
+  },
+  {
    "id": "2026-12-28-laporta-is-a-fern",
    "written": "2026-12-28T18:55:41Z",
    "kind": "Transaction",
