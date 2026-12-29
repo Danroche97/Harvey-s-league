@@ -5,6 +5,40 @@
  ],
  "stories": [
   {
+   "id": "2026-12-29-trophy-lift-practice",
+   "written": "2026-12-29T12:55:37Z",
+   "kind": "Locker room",
+   "title": "DR Is in a Fourth Straight Final and Nobody in the Building Knows How to Lift a Trophy; Justin Jefferson Spends the Morning Practicing on a Water Heater",
+   "dek": "The first eleven lifts were flawless. On all eleven, Jefferson then turned around and handed it to the other team.",
+   "body": [
+    "Commissh opened championship week on Tuesday with a full-pads trophy-lifting practice, after an internal review found that nobody on staff had ever done it. DR has played in the last three Harvey’s League finals and come home from each with a firm handshake. With no trophy on the premises, and no idea what one weighs, the coaches unscrewed the water heater from the basement and gave it to Justin Jefferson. “I asked if it was this big,” said Jefferson, hugging 50 gallons. “They said they’d only ever seen it from across the room.”",
+    "The rest of the program is world class. DR’s congratulatory handshake has been refined over three seasons with Paul in 2023, Ryan in 2024 and Alec in 2025, and scouts consider it the best in the sport. DR can clap for someone else for eleven minutes without blinking. The equipment room has a labeled bin of other people’s confetti. “Ask us to stand politely near a celebration and we’ll run you off the damn field,” said Tony Pollard, who scored 20.5 in the semifinal and was then taught how to nod.",
+    "DR insists the trend is good, and has a chart. Paul won the 2023 final by 46.31. Ryan won the next one by 23.75. Alec won last year’s by 7.11. “We’re losing much better,” said DR, tapping the line with a pool cue as it dropped toward zero. Asked whether that means DR wins this year or loses by about two, the analytics department looked at its shoes. As of Tuesday morning the lineup for the final still had Tommy DeVito in it, fresh off 1.96, and somebody had quietly taped him to the chart to hold it on the wall.",
+    "Across town, Zack held no such practice. Zack lost the 2021 final to Ryan, won the 2022 final over Miller by 5.76, and says the skill comes back to you. “It has handles,” said Zack. DR’s staff wrote this down, underlined it twice and asked how many. MAC DADDY then sent over a gift basket containing one (1) handle.",
+    "By noon Jefferson was getting the water heater overhead cleanly, and that’s when the real problem showed up. Every time he got it up there, muscle memory took over: he turned to his left, said “great season, you guys earned it,” and handed it to whoever was standing there. The coaches tried it with an empty field. Jefferson walked it out to the parking lot and gave it to a mailman. The mailman, who isn’t in the league, is now considered the favorite. Practice resumes Wednesday, assuming he gives it back. Nobody at the facility has had a hot shower since."
+   ],
+   "tags": [
+    "DR",
+    "Zack",
+    "Paul",
+    "Ryan",
+    "Alec",
+    "Miller",
+    "Justin Jefferson",
+    "Tony Pollard",
+    "Tommy DeVito"
+   ],
+   "basis": "DR plays Zack in the Week 17 final, DR’s fourth in a row. DR really did lose the last three, to Paul in 2023 (191.18-144.87), Ryan in 2024 (176.18-152.43) and Alec in 2025 (156.36-149.25). Zack lost the 2021 final to Ryan and beat Miller 167.01-161.25 in 2022. Tony Pollard’s 20.5 and Tommy DeVito’s 1.96 last week are real, and DeVito was still in DR’s Week 17 lineup on Tuesday morning. The practice, the water heater, the mailman and every quote are made up.",
+   "photo": {
+    "pid": "6794",
+    "espn": "4262921",
+    "team": "MIN",
+    "name": "Justin Jefferson"
+   },
+   "by": "claude-code",
+   "art": "data/news-img/2026-12-29-trophy-lift-practice.jpg"
+  },
+  {
    "id": "2026-12-29-missing-083-found",
    "written": "2026-12-29T06:55:55Z",
    "kind": "Game recap",
