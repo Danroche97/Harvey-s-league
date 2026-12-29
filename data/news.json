@@ -5,6 +5,56 @@
  ],
  "stories": [
   {
+   "id": "2026-12-29-missing-083-found",
+   "written": "2026-12-29T06:55:55Z",
+   "kind": "Game recap",
+   "title": "DS Lost by 0.83 Last Monday. On Monday Night the Missing 0.83 Turned Up in Ryan’s Couch",
+   "dek": "Isaiah Likely scored 24.35, searched every cushion and came up one catch short. DS has identified the 0.83 by its smell.",
+   "body": [
+    "The 0.83 that went missing from Drake’s Mayo Bowl on December 21 has been recovered safe and well from a couch belonging to Ryan. It’s gold, fuzzy and about the size of a hamster. DS lost to Shelly by exactly 0.83 last Monday and had put up flyers. This Monday, DS beat Ryan 156.26 to 155.43 for third place in the Toilet Bowl, which is a margin of, sweet Jesus, 0.83. “That’s my boy,” said DS, holding it up to the light. “He’s lost weight.”",
+    "Ryan nearly kept it. Isaiah Likely, whom DR’s Sleeper page lists as “Isiah Rarely,” caught a 40-yard touchdown for the Giants and still trailed DS by 7.98 with 1:26 to go. Then he caught an 8-yarder, a 21-yarder on fourth-and-18 and a 5-yarder that put DS within 0.83. One more catch of any length wins it. With two seconds left, Jameis Winston threw the ball into the end zone, where it hit the grass. “I had my whole arm in the couch,” said Likely, who finished with 24.35. “I could feel it. I got a remote, a grape and Travis Kelce.”",
+    "Kelce had been down there since kickoff. He scored 13.5 on Ryan’s bench, Jordyn Tyson scored 14.6 and Tyler Allgeier scored 15.5, and any one of them would have won it. Allgeier’s case is special. Last week Ryan started him over Rhamondre Stevenson and picked the wrong one. This week Ryan learned from that, started Stevenson over Allgeier and picked the wrong one. “We’ve now tried both,” said Ryan, who plans to spend the offseason looking for a third option.",
+    "DS owes it all to a man they fired. Hunter Henry was cut on December 19, caught the touchdown that lost DS the first 0.83, and was rehired on Sunday morning. He scored 4.2. Cam Skattebo scored 4.3, including a 5-yard catch in the third quarter that was worth 1.5, or one 0.83 and some change for the bus. DS finishes with 14 lottery chances out of 75 to Ryan’s 10. Henry has asked for his old key card back. He was told he never returned it.",
+    "Elsewhere, Detroit won 17-10 and everyone’s fate got notarized. Miller needed 11.72 from Malik Nabers to tie DR, and got 6.6, so DR won 143.83 to 138.71 and is in a fourth straight final after losing the last three. A caterer has been told to keep the receipt. The opponent is Zack, who survived Alec 147.49 to 128.84; Jared Goff and Amon-Ra St. Brown combined for 28.4 when the defending champion needed a hell of a lot more. Jahmyr Gibbs scored 24.4, the night’s best, as Billy won the grudge match over Nick 132.31 to 103.46. Shelly got 16 from Jameson Williams, finished with a league-high 180.76 and is officially the Toilet Bowl champion. As for the 0.83, it’s home now, asleep in a shoebox with airholes. At press time DS had gone to check on it, and the box was empty."
+   ],
+   "tags": [
+    "DS",
+    "Ryan",
+    "DR",
+    "Miller",
+    "Zack",
+    "Alec",
+    "Billy",
+    "Nick",
+    "Shelly",
+    "Isaiah Likely",
+    "Hunter Henry",
+    "Cam Skattebo",
+    "Travis Kelce",
+    "Jordyn Tyson",
+    "Tyler Allgeier",
+    "Rhamondre Stevenson",
+    "Malik Nabers",
+    "Jared Goff",
+    "Amon-Ra St. Brown",
+    "Jahmyr Gibbs",
+    "Jameson Williams"
+   ],
+   "basis": "A recap of Monday, December 28, when the Lions beat the Giants 17-10. DS really did lose to Shelly by 0.83 in Week 15 (142.34-141.51) and beat Ryan by 0.83 in Week 16 (156.26-155.43) for third in the Toilet Bowl. Isaiah Likely’s 24.35 and three catches on the last drive, Ryan’s bench points, Hunter Henry’s cut and return, the other scores and DR’s three straight lost finals are real. The couch, the hamster-sized 0.83, the shoebox and every quote are made up.",
+   "photo": {
+    "pid": "8131",
+    "espn": null,
+    "team": "NYG",
+    "name": "Isaiah Likely"
+   },
+   "covers": {
+    "type": "recap",
+    "id": "2026-12-28"
+   },
+   "by": "claude-code",
+   "art": "data/news-img/2026-12-29-missing-083-found.jpg"
+  },
+  {
    "id": "2026-12-29-matrick-pahomes",
    "written": "2026-12-29T00:55:30Z",
    "kind": "Investigation",
