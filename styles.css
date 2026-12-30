@@ -151,8 +151,9 @@ td.tm{white-space:normal}
 .bt.lost{opacity:.55}
 
 /* lottery */
-.odds{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.odds{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
 .odds b{font:800 22px/1 "Barlow Condensed",sans-serif}
+.odds .nm b{font-family:inherit;font-weight:700;font-size:16px;line-height:1.25}
 .obar{height:10px;background:var(--line);border-radius:5px;overflow:hidden}
 .obar i{display:block;height:100%;background:var(--pylon)}
 

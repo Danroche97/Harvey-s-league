@@ -242,8 +242,8 @@ function lottery(){
   const fin = lb.find(m=>m.p===1 && m.t1_from), third = lb.find(m=>m.p===3 && m.t1_from);
   const grudge = (S.wb || []).find(m=>m.p===5);
   const who = [fin?.w, fin?.l, third?.w, third?.l, grudge?.w, grudge?.l];
-  return `<h2>Draft lottery odds</h2><div class="card">`+L.map((x,i)=>`<div class="odds"><span class="nm">${esc(x.place)}<br>
-    <span class="mute small">${who[i] ? tName(who[i]) : 'To be decided'}</span></span>
+  return `<h2>Draft lottery odds</h2><div class="card">`+L.map((x,i)=>`<div class="odds"><span class="nm">${who[i] ? `<b>${tName(who[i])}</b>` : '<span class="mute">To be decided</span>'}<br>
+    <span class="mute small">${esc(x.place)}</span></span>
     <span class="obar"><i style="width:${(x.chances/23*100).toFixed(0)}%"></i></span><b>${esc(x.chances)}/75</b></div>`).join('')+
     `<p class="mute small">Top 3 picks of rounds 1 and 2 are drawn. The grudge match is between the two teams that lose in round 1 of the playoffs.</p></div>`;
 }
