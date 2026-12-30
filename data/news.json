@@ -5,6 +5,38 @@
  ],
  "stories": [
   {
+   "id": "2026-12-30-estime-last-dollar",
+   "written": "2026-12-30T12:55:58Z",
+   "kind": "Press conference",
+   "title": "Zack Spends His Last $164 on Audric Estime; Asked Why $164, Explains That’s How Much There Was",
+   "dek": "MAC DADDY heads into the championship with a hot new running back, $0 and one working light bulb. DR has $739 left and is using it as a footstool.",
+   "body": [
+    "Zack introduced Audric Estime to the media on Wednesday in a room lit by a phone. The Saints back went for $164, and the first question was how the front office landed on that number. “Analytics,” said Zack. Pressed for the analytics, he opened his wallet and turned it upside down. A moth came out, looked around and went back in. “If there’d been $165, he’d be a $165 running back,” said Zack. “I don’t set the market. I just shake it until it stops making noise.”",
+    "There was no other bid. MAC DADDY started the season with $1,000, and the last of it left the building at 3:05 a.m., accompanied by an armored truck Zack couldn’t afford to send back. Estime rode in it, buckled in next to a mason jar of quarters. “They told me I was the jar’s plus-one,” said Estime. His new locker is a cardboard box. His welcome dinner was a very sincere description of a steak.",
+    "The man least surprised by any of this was DS, who had Estime for free and cut him two weeks ago to sign J.J. McCarthy, whom Zack had just thrown out. McCarthy gave DS 8.52 points and was gone by Christmas Eve. Estime has scored 21.3 and 23.7 since he was let go. “So Zack paid $24 for McCarthy, I got McCarthy for nothing, I lost Estime for nothing, and Zack paid $164 for Estime,” said DS, drawing arrows on a napkin. “Which one of us got robbed?” An accountant took the napkin, studied it and set it on fucking fire.",
+    "The Buccaneers defense was cut to make room, 12.5 points after helping Zack win the semifinal. All eleven of them asked for bus fare. Zack offered them the moth. Then came the austerity plan for championship week: the Gatorade is now a rumor, the whistle is Zack saying “tweet,” and Christian McCaffrey and Kenneth Walker III will be sharing one shoelace. “It’s the final,” said Zack. “What the hell am I saving it for, a nicer final?”",
+    "Across town, DR has $739 unspent and no idea what to do with it. Staff say it’s currently holding a door open. Asked why he didn’t drop $165 on Estime just to keep him from Zack, DR stared at the wall for a full minute, said “huh,” and went to lie down on the money. Estime, meanwhile, opens the week on Zack’s bench, which was repossessed at noon. He’s standing."
+   ],
+   "tags": [
+    "Zack",
+    "DR",
+    "DS",
+    "Audric Estime",
+    "J.J. McCarthy",
+    "Christian McCaffrey",
+    "Kenneth Walker III"
+   ],
+   "basis": "Zack’s $164 waiver claim for Audric Estime went through early Wednesday, with the Buccaneers defense dropped to make room. It was the only claim for him and the last of Zack’s $1,000 FAAB budget; DR, Zack’s opponent in the final, has $739 left. DS picked Estime up for free in November and dropped him on December 16 for J.J. McCarthy, whom Zack had bought for $24 and cut three days earlier. McCarthy scored 8.52 in his one start for DS and was cut on December 24, while Estime scored 21.3 and 23.7 in Weeks 15 and 16. The Bucs scored 12.5 in Zack’s semifinal win, and Estime is on Zack’s bench as of Wednesday morning. The moth, the truck, the shoelace and every quote are made up.",
+   "photo": {
+    "pid": "11579",
+    "espn": null,
+    "team": "NO",
+    "name": "Audric Estime"
+   },
+   "by": "claude-code",
+   "art": "data/news-img/2026-12-30-estime-last-dollar.jpg"
+  },
+  {
    "id": "2026-12-30-tremble-returns-counter",
    "written": "2026-12-30T06:55:45Z",
    "kind": "Transaction",
