@@ -5,6 +5,39 @@
  ],
  "stories": [
   {
+   "id": "2026-12-30-zack-outbid-zack",
+   "written": "2026-12-30T00:55:43Z",
+   "kind": "Investigation",
+   "title": "Pat Bryant Hunts for the Mystery Owner Who Lost Him to Zack in November’s Bidding War; It Was Zack",
+   "dek": "The winning bid was $35. The losing bid was $0, came from the same phone and had an eleven-second head start.",
+   "body": [
+    "Pat Bryant has 48.5 points in two playoff starts for MAC DADDY, a spot in the championship lineup and one question he can’t shake: who else wanted him? League records show two claims for Bryant on the night of November 18. One won. The other was turned away with a form letter reading, “This player was claimed by another owner.” Bryant found that letter last week and hasn’t slept since. “Somebody out there believed in me and got their heart broken,” said Bryant, buying a trench coat. “I’d like to send a fruit basket.”",
+    "He ran a hell of an investigation. He strung 300 feet of red yarn across the locker room, some of it through Bo Nix. He cleared Paul, who thought he was being asked about a different Pat. He cleared Alec, whose Model confirmed it spends its money on Isaac TeSlaa. DR was held for six hours on the grounds of being next on the schedule. Then the phone records came back. At 12:33 a.m., somebody bid $0 for Bryant. Eleven seconds later, somebody panicked and bid $35. Both of them were Zack.",
+    "“I could feel another bidder in the room,” said Zack, who was alone in the room. “I put in my zero, and I thought, what if some maniac goes to one? So I went to thirty-five. You have to scare them off early.” It worked. The other bidder folded on the spot and is said to have taken it badly. Zack has since described the rival as “cheap,” “gutless” and “a good-looking son of a bitch, from what I could see in the window.”",
+    "Investigators say it wasn’t the first time. One week earlier, Zack bid $25 for J.J. McCarthy, then came back fifteen seconds later and bid $24. The $24 won. Economists at three universities have asked to see the paperwork, and one has asked to lie down. “In a normal market the bigger number gets the player,” said a league accountant, removing his glasses. “Zack has found a way to be underbid by Zack. We can’t tax it, because we don’t know who made the money.”",
+    "Bryant took the news quietly. His one secret admirer had turned out to be his boss, and had valued him at nothing. Then he pointed out that the $35 version sat him on the bench for a 31.5 and a 17.9 before starting him, so maybe the zero guy deserved a shot. The two sides have agreed to share custody through the final against DR. Zack will handle the lineup. Zack gets weekends. The fruit basket was delivered Tuesday, and there’s already a dispute over it: Zack signed for it eleven seconds before Zack did."
+   ],
+   "tags": [
+    "Zack",
+    "DR",
+    "Alec",
+    "Paul",
+    "Pat Bryant",
+    "Bo Nix",
+    "J.J. McCarthy",
+    "Isaac TeSlaa"
+   ],
+   "basis": "Zack really did put in the only two claims for Pat Bryant on November 18: $0 at 12:33:59 a.m. Eastern and $35 about eleven seconds later. The $35 won, and Sleeper rejected the $0 with “This player was claimed by another owner.” A week earlier Zack’s $25 claim for J.J. McCarthy failed because the roster would have been too full, and Zack’s $24 claim, which dropped a player, went through. Bryant scored 31.5 and 17.9 on Zack’s bench in Weeks 13 and 14, then 21.4 and 27.1 as a playoff starter, and is in the lineup for the final against DR. The investigation, the fruit basket and every quote are made up.",
+   "photo": {
+    "pid": "12492",
+    "espn": null,
+    "team": "DEN",
+    "name": "Pat Bryant"
+   },
+   "by": "claude-code",
+   "art": "data/news-img/2026-12-30-zack-outbid-zack.jpg"
+  },
+  {
    "id": "2026-12-29-no-rock-unturned",
    "written": "2026-12-29T18:55:32Z",
    "kind": "Front office",
