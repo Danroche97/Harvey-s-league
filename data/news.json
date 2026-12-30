@@ -5,6 +5,37 @@
  ],
  "stories": [
   {
+   "id": "2026-12-30-tremble-returns-counter",
+   "written": "2026-12-30T06:55:45Z",
+   "kind": "Transaction",
+   "title": "Nick Tries to Return Tommy Tremble After Christmas, Learns He Owes the Store a Tenth of a Point",
+   "dek": "The tight end cost nothing, scored minus 0.1 and doesn’t fit back in the box. Nick has been offered store credit, also negative.",
+   "body": [
+    "The line at the returns counter was forty deep on Tuesday when Nick reached the front, lifted a 26-year-old tight end onto the scanner and asked for his money back. The clerk scanned Tommy Tremble twice, frowned and turned the screen around. “Sir, you got him for free, and he scored minus 0.1,” she said. “So if I take him back, that’ll be a tenth of a point.” Nick asked if there was a manager. There was. The manager wanted two-tenths.",
+    "Receipts show Nick picked Tremble up at 7:08 p.m. on Christmas, a well-known danger hour for shopping on your phone, and cut Chig Okonkwo to make room. Okonkwo scored 5.1 the next day. Tremble played 66 snaps on Sunday, saw three passes and caught none of them. Then there was his one carry, on third-and-1 from the Pittsburgh 7. He needed a yard. He got a yard. It was the wrong one. “The box said ‘moves the chains,’” Nick told the clerk. “It didn’t say which way, for fuck’s sake.”",
+    "“I’d like it noted that I was one of the most accurate people in the building,” said Tremble, seated on the counter with a gift bow on his helmet. “They asked for exactly one yard and I delivered exactly one yard. If you hold the field up to a mirror, that’s a first down.” Asked if he wanted to go home with Nick, he said he’d already gotten comfortable next to the air fryers, and that one of them had asked for his autograph.",
+    "Things got worse when security looked in the cart. Under a blanket they found Derrick Henry, listed in Nick’s system as TRACTORCITO, who had turned 17 carries into 24 yards, lost a fumble and scored 0.4. Nick insisted the tractor worked fine in September, when it put up 35.3 in Week 1, and that he’d only used it on grass. The clerk ruled that 15 weeks of plowing counts as normal wear. Together the two items came to 0.3 points, which the store says is the smallest total its register has ever printed without catching fire.",
+    "Emeka Egbuka, who scored 22.9 on Nick’s bench, had been waiting in the car the whole time with the window cracked. Nick lost to Billy, 132.31 to 103.46, and store analysts confirmed that Egbuka for Henry would only have made it closer, which Nick asked them to put in writing and then asked them to shred. He left at closing time with both players, a coupon and an outstanding balance. The tenth of a point is due by the draft. Tremble has offered to run it over to the store himself, and is expected to arrive a yard behind where he started."
+   ],
+   "tags": [
+    "Nick",
+    "Billy",
+    "Tommy Tremble",
+    "Derrick Henry",
+    "Emeka Egbuka",
+    "Chig Okonkwo"
+   ],
+   "basis": "Nick really did add Tommy Tremble as a free agent at 7:08 p.m. Eastern on Christmas and drop Chig Okonkwo, who scored 5.1 on Saturday. Tremble started for Nick in Week 16 and scored minus 0.1: no catches on three targets and one carry for a loss of a yard, on third-and-1 at the Pittsburgh 7. Derrick Henry ran 17 times for 24 yards, lost a fumble and scored 0.4, after 35.3 in Week 1. Emeka Egbuka’s 22.9 on the bench, the 132.31-103.46 loss to Billy and Nick’s “TRACTORCITO” nickname for Henry are real too. The store, the returns counter and every quote are made up.",
+   "photo": {
+    "pid": "7694",
+    "espn": null,
+    "team": "CAR",
+    "name": "Tommy Tremble"
+   },
+   "by": "claude-code",
+   "art": "data/news-img/2026-12-30-tremble-returns-counter.jpg"
+  },
+  {
    "id": "2026-12-30-zack-outbid-zack",
    "written": "2026-12-30T00:55:43Z",
    "kind": "Investigation",
