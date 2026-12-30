@@ -5,6 +5,38 @@
  ],
  "stories": [
   {
+   "id": "2026-12-30-mumpfield-same-164",
+   "written": "2026-12-30T18:55:45Z",
+   "kind": "Transaction",
+   "title": "Zack Bid the Same $164 on Two Players; Konata Mumpfield Recalls Watching His Half Leave on a Fishing Line",
+   "dek": "Six hours later DR walked by and took him for nothing. The two teams meet in the final on Sunday, and Mumpfield has brought questions.",
+   "body": [
+    "Konata Mumpfield would like to describe the money. It was $164, it was sitting on his kitchen table, and it had a piece of fishing line tied to it. “I reached for it and it scooted,” said the Rams receiver. “I reached again and it went under the door.” He chased it down the driveway in his socks and got to the corner just in time to see it climb into an armored truck with Audric Estime.",
+    "League records back him up. On Tuesday afternoon Zack bid $164 on Estime. Sixty-eight seconds later, with exactly $164 to his name, he bid $164 on Mumpfield. “I had two guys I liked and one $164,” said Zack, winding a reel. “Rich people do this all the time. It’s called leverage.” It didn’t come to that. Zack had also forgotten to cut anybody to make room, so at 3:05 a.m. Sleeper sent the claim back with a note saying his roster would have too many players. It’s believed to be the first bid in league history to be short a chair and a wallet at the same time.",
+    "That left Mumpfield on the curb with a suitcase, and at 9:11 a.m. along came DR, Zack’s opponent in the final, who had $739 in his pocket and was in a shopping mood. DR had already picked up the Rams defense and Jameis Winston in the previous 42 seconds. Mumpfield was by the register. “How much?” asked DR. He was told the receiver was free. DR checked for a string, didn’t find one and put him in the cart next to the gum.",
+    "Nobody took this harder than Paul, who paid a real $43 for Mumpfield on December 2, with no string on it whatsoever, and cut him two days before Christmas to sign Tank Bigsby. Mumpfield spent Christmas catching six passes for 73 yards. “So he’s gone for forty-three dollars, a hundred and sixty-four imaginary dollars and zero dollars, all in one month,” said Paul. “What the hell is he worth?” Mumpfield has asked the same thing, and has been referred to a pawn shop.",
+    "DR, having successfully kept Mumpfield away from Zack, sat him on the bench, where he can’t hurt anyone. He’s been told his role on Sunday is to be visible. The coaches have put him in a folding chair at midfield, facing Zack, eating a sandwich slowly. Zack says it won’t bother him. By late morning Mumpfield felt a small tug on his sleeve, looked down and found a hook in it. He’s cut the line. He’s keeping the bobber."
+   ],
+   "tags": [
+    "Zack",
+    "DR",
+    "Paul",
+    "Konata Mumpfield",
+    "Audric Estime",
+    "Jameis Winston",
+    "Tank Bigsby"
+   ],
+   "basis": "Zack really did put in two $164 claims 68 seconds apart on Tuesday afternoon, with $164 of FAAB left: Audric Estime, which went through, and Konata Mumpfield, which Sleeper rejected at 3:05 a.m. Eastern on Wednesday because it named nobody to drop and the roster would have been too full. DR, Zack’s opponent in the final, added Mumpfield as a free agent at 9:11 a.m., 42 seconds after adding the Rams defense, with Jameis Winston in between, and still has $739. Paul paid $43 for Mumpfield on December 2 and cut him on December 23 for Tank Bigsby, and he caught six passes for 73 yards on Christmas. He’s on DR’s bench as of Wednesday afternoon. The fishing line, the folding chair and every quote are made up.",
+   "photo": {
+    "pid": "12718",
+    "espn": null,
+    "team": "LAR",
+    "name": "Konata Mumpfield"
+   },
+   "by": "claude-code",
+   "art": "data/news-img/2026-12-30-mumpfield-same-164.jpg"
+  },
+  {
    "id": "2026-12-30-estime-last-dollar",
    "written": "2026-12-30T12:55:58Z",
    "kind": "Press conference",
