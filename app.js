@@ -265,21 +265,29 @@ async function payouts(){
   if (fin?.w && T[fin.w]){ T[fin.w].place = M.first; T[fin.w].placeLbl = '1st'; }
   if (fin?.l && T[fin.l]){ T[fin.l].place = M.second; T[fin.l].placeLbl = '2nd'; }
   const usd = n => (n < 0 ? '−$' : '$') + (Math.round(Math.abs(n)*100)/100).toLocaleString();
+  // Commish fines (league.json money.fines): each goes into the 1st-place purse and comes off the fined team's net
+  const ridOf = label => +Object.keys(S.teams).find(r => S.cfg.cap?.owners?.[S.teams[r].uid]?.tab === label);
+  const fines = (M.fines || []).filter(f => f.amount > 0).map(f => ({...f, rid:ridOf(f.owner)}));
+  const fineSum = fines.reduce((a, f) => a + f.amount, 0), first = M.first + fineSum;
+  for (const f of fines) if (T[f.rid]) T[f.rid].fine = (T[f.rid].fine || 0) + f.amount;
+  if (fin?.w && T[fin.w]) T[fin.w].place = first;
   const rows = Object.values(T).map(t=>({...t, total:t.wkUsd + t.place})).sort((a,b)=>b.total-a.total || b.wk-a.wk);
-  const paid = rows.reduce((s,t)=>s+t.total, 0), pot = M.buyIn * rows.length;
+  const paid = rows.reduce((s,t)=>s+t.total, 0), pot = M.buyIn * rows.length + fineSum;
   const tbd = '<span class="mute">To be decided</span>';
   return `<h2>Payouts</h2><div class="card pay">
-    <div class="prow"><span>1st place</span><span>${fin?.w ? tName(fin.w) : tbd}</span><b>${usd(M.first)}</b></div>
+    <div class="prow"><span>1st place${fineSum ? `<div class="mute small">${usd(M.first)} + ${usd(fineSum)} in fines</div>` : ''}</span><span>${fin?.w ? tName(fin.w) : tbd}</span><b>${usd(first)}</b></div>
     <div class="prow"><span>2nd place</span><span>${fin?.l ? tName(fin.l) : tbd}</span><b>${usd(M.second)}</b></div>
     <details open><summary class="prow"><span>Weekly high</span><span>Weeks ${M.weeklyFrom}–${M.weeklyTo}</span><b>${usd(M.weeklyHigh)}/wk</b></summary>
       ${weeks.map(x=>`<div class="prow small"><span>Week ${x.w}</span><span>${x.rids.map(tName).join(' &amp; ')} · ${pts(x.top)}${x.final?'':' <span class="pill">leading</span>'}</span><b>${x.final?usd(M.weeklyHigh/x.rids.length):''}</b></div>`).join('') || '<p class="mute small">No games yet.</p>'}
-    </details></div>
+    </details>
+    ${fines.length ? `<details open><summary class="prow"><span>Fines</span><span>Added to 1st place</span><b>${usd(fineSum)}</b></summary>
+      ${fines.map(f=>`<div class="prow small"><span>${esc(f.owner)}</span><span>${f.rid ? tName(f.rid) : ''}${f.reason ? ` <span class="mute">· ${esc(f.reason)}</span>` : ''}</span><b>${usd(f.amount)}</b></div>`).join('')}</details>` : ''}</div>
     <h2>Money by team</h2><div class="scroll"><table class="std hist money"><thead><tr><th>Team</th><th>Weekly</th><th>Place</th><th>Total</th><th>Net</th></tr></thead><tbody>` +
     rows.map(t=>`<tr><td class="tm">${tName(t.rid)}</td><td>${t.wkUsd ? usd(t.wkUsd)+`<div class="mute small">${t.wk} wk${t.wk>1?'s':''}</div>` : ''}</td>
       <td>${t.place ? usd(t.place)+`<div class="mute small">${t.placeLbl}</div>` : ''}</td><td><b>${usd(t.total)}</b></td>
-      <td class="${t.total - M.buyIn > 0 ? 'up' : 'down'}">${t.total - M.buyIn > 0 ? '+' : ''}${usd(t.total - M.buyIn)}</td></tr>`).join('') +
+      <td class="${t.total - M.buyIn - (t.fine||0) > 0 ? 'up' : 'down'}">${t.total - M.buyIn - (t.fine||0) > 0 ? '+' : ''}${usd(t.total - M.buyIn - (t.fine||0))}${t.fine ? `<div class="mute small">incl. ${usd(t.fine)} fine</div>` : ''}</td></tr>`).join('') +
     `</tbody><tfoot><tr><td>Paid out</td><td></td><td></td><td><b>${usd(paid)}</b></td><td class="mute small">of ${usd(pot)}</td></tr></tfoot></table></div>
-    <p class="mute small">${usd(M.buyIn)} buy-in from each team, so ${usd(pot)} in all. Net is money won minus the buy-in. Teams that tie for a week split the ${usd(M.weeklyHigh)}.</p>`;
+    <p class="mute small">${usd(M.buyIn)} buy-in from each team, so ${usd(pot)} in all. Net is money won minus the buy-in${fineSum ? ' and any fines' : ''}. Teams that tie for a week split the ${usd(M.weeklyHigh)}.</p>`;
 }
 
 /* ---------- views ---------- */
