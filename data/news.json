@@ -5,6 +5,43 @@
  ],
  "stories": [
   {
+   "id": "2026-12-31-nabers-sandbags",
+   "written": "2026-12-31T18:55:38Z",
+   "kind": "Investigation",
+   "title": "Source Says Malik Nabers Intentionally Sandbagged Miller; Investigators Find 6.6 Feet of Sandbags, All of Them on Miller’s Lawn",
+   "dek": "“Of course it was intentional,” said Nabers. “Do you think a guy does this by accident?”",
+   "body": [
+    "The anonymous tip was short and ugly: Malik Nabers intentionally sandbagged Miller. League investigators raced to The Naberhood on Thursday with a warrant and a sniffer dog named Trevor, and they had their answer before they’d parked. There was a wall of sandbags around Miller’s house. Nabers was standing on it in waders, holding a shovel. “Yeah, I sandbagged Miller,” he said. “There was a FLOOD coming. What the hell did the rest of you do?”",
+    "The flood was DR, who crested at 143.83 in the semifinal. By Monday night, Miller’s side was 11.72 feet too low, and everybody else on the street had already gone in and put their slippers on. So Nabers went out alone with eight loads of sand and got three of them onto the pile. The wall topped out at 6.6 feet. DR came over it at about 11 p.m. on an inflatable flamingo, waving, and floated off to a fourth straight final. “Terrific wall,” said DR. “I barely spilled my drink.”",
+    "That should have closed the case. Then Trevor started barking at the back of the property, where investigators found a second wall. This one is 21.4 feet high, it’s beautifully built, and it protects a bench. Nabers put it up in Week 15, when Miller sat him in a game The Naberhood won by 68.52. “I was told to work on the bench, so I worked on the bench,” said Nabers. It’s the driest bench in North America. Miller has asked if the wall could be moved. It could have been, last Monday.",
+    "Detectives also opened Blake Corum’s garage and found another 15.5 feet of sandbags, stacked, labeled and never used. “I texted,” said Corum. “I sent a photo.” Miller had gone with Javonte Williams, who contributed 5.9 feet and a beach towel. Swap those two and the house is dry, Miller’s in the final and DR is a man on a flamingo in a parking lot. “I don’t want to point fingers,” said Miller, who was up to the waist in the kitchen and pointing at everyone.",
+    "That leaves the motive. Nabers’s contract with Miller runs out after this season, Miller gets one extension to hand out, and quarterbacks Jordan Love and C.J. Stroud are in the same boat, which is now an actual boat. Nabers denies he was sending a message, although the sandbags do spell “PAY ME” from the air. He was cleared of all charges and told to start stacking again before Sunday, when The Naberhood plays Alec for third place. Trevor has been offered a four-year deal."
+   ],
+   "tags": [
+    "Miller",
+    "DR",
+    "Alec",
+    "Malik Nabers",
+    "Blake Corum",
+    "Javonte Williams",
+    "Jordan Love",
+    "C.J. Stroud"
+   ],
+   "basis": "Miller lost the Week 16 semifinal to DR 143.83 to 138.71. Malik Nabers, Miller’s last player left on Monday night, needed 11.72 to tie and scored 6.6, catching three of eight targets. The week before, he scored 21.4 on Miller’s bench in a 68.52-point win over Nick. Blake Corum had 15.5 on the bench in the semifinal while Javonte Williams started and scored 5.9, and that swap would have won it. Nabers, Jordan Love and C.J. Stroud are all on expiring deals, and each team gets one extension. There’s no evidence that Nabers held anything back: the sandbagging, the walls, the dog and every quote are made up.",
+   "photo": {
+    "pid": "11632",
+    "espn": null,
+    "team": "NYG",
+    "name": "Malik Nabers"
+   },
+   "tip": {
+    "id": "tdcb7ef32",
+    "from": null
+   },
+   "by": "claude-code",
+   "art": "data/news-img/2026-12-31-nabers-sandbags.jpg"
+  },
+  {
    "id": "2026-12-31-higgins-ball-drop",
    "written": "2026-12-31T12:56:02Z",
    "kind": "Press conference",
