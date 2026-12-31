@@ -5,6 +5,46 @@
  ],
  "stories": [
   {
+   "id": "2026-12-31-jameis-bench-speech",
+   "written": "2026-12-31T06:56:31Z",
+   "kind": "Locker room",
+   "title": "DR Finally Signs a Quarterback With a Job, Puts Him on the Bench Behind Tony Pollard; Jameis Winston Is Now 16 Hours Into His Pregame Speech",
+   "dek": "The game is Sunday. Matthew Stafford has aged visibly. Keenan Allen has asked if there’s an intermission.",
+   "body": [
+    "Jameis Winston was told on Wednesday morning that he’d be on the bench for the Harvey’s League final. He heard only the word “bench,” climbed on top of it and started talking. That was at 9:11. “GREATNESS,” he told a room containing Matthew Stafford, Keenan Allen, Kyle Pitts, Romeo Doubs and Konata Mumpfield, “is a CASSEROLE.” As of early Thursday he was still up there, and he was still on the casserole.",
+    "On paper it’s DR’s best quarterback move in weeks, which is a low bar with Tommy DeVito’s 1.96 lying next to it. DeVito got cut to make room. Winston will start for the Giants on Sunday, and Sleeper projects him for 16.77 points, a hair behind Jayden Daniels at 16.89. So DR studied the open superflex spot, a position invented so that you can start a second quarterback, and as of Thursday morning it belonged to running back Tony Pollard, projected for 15.09. “I got burned by a quarterback there last week,” said DR. “So I’ve moved on from the concept.”",
+    "None of this is new to Winston, who has now been cut eight times by four different owners in this league. Paul did half of them. Paul’s finest work came on October 3: letting Winston go one day before the man threw three touchdowns, then watching him throw three more the next week. Paul ran back, signed him, started him, got 6.48 and cut him again. “I’ve never once been on the right side of that guy,” said Paul. Nick started him in 2024 and received minus 0.36. Alec had him for 31 hours in 2022. “And I gave Alec a thirty-hour speech,” said Winston. “Alec missed the damn ending.”",
+    "By 1 a.m. the speech had covered perseverance, gravel, his feelings about the moon and a duck he once believed in. Pitts cried twice. Doubs took notes, ran out of paper and continued on Mumpfield. Stafford, who’s projected for 14.23 and is now the third quarterback on a team that starts one, tried to leave through a window and was hugged back in. The staff has moved New Year’s Eve into the locker room, since nobody can get to the door, and Winston has agreed to pause for the last ten seconds of the year. He wants to do the counting. He’s rehearsing it with a middle section.",
+    "There’s a wrinkle. Winston’s Giants are in Dallas on Sunday, and the Cowboys have CeeDee Lamb, who starts for DR. “So I’m rooting for him, against him, near him and spiritually as him,” said Winston. DR has until 1 p.m. Eastern that day to change the lineup, and says there’ll be a decision as soon as anyone can get a word in. Asked if the noise was a worry, Zack said you can’t hear it from the MAC DADDY facility. Then Zack went quiet for a second and asked who was talking about a duck."
+   ],
+   "tags": [
+    "DR",
+    "Paul",
+    "Nick",
+    "Alec",
+    "Zack",
+    "Jameis Winston",
+    "Tony Pollard",
+    "Matthew Stafford",
+    "Tommy DeVito",
+    "CeeDee Lamb",
+    "Jayden Daniels",
+    "Kyle Pitts",
+    "Keenan Allen",
+    "Romeo Doubs",
+    "Konata Mumpfield"
+   ],
+   "basis": "DR really did sign Jameis Winston for Tommy DeVito at 9:10 a.m. Eastern on Wednesday, ahead of Sunday’s final against Zack. Winston is confirmed as the Giants’ Week 17 starter in Dallas with J.J. McCarthy hurt. As of early Thursday he’s on DR’s bench with Tony Pollard in the superflex spot, and Sleeper’s projections in our scoring are 16.77 for Winston, 16.89 for Jayden Daniels, 15.09 for Pollard and 14.23 for Matthew Stafford. Since 2021 Winston has been dropped eight times in this league: four times by Paul, twice by Nick and once each by Ryan and Alec, who had him for about 31 hours. Paul cut him on October 3, he threw three touchdowns in each of the next two weeks, and Paul re-signed him, started him for 6.48 and cut him again. Nick’s minus 0.36 start came in Week 15 of 2024. The speech, the duck and every quote are made up.",
+   "photo": {
+    "pid": "2306",
+    "espn": "2969939",
+    "team": "NYG",
+    "name": "Jameis Winston"
+   },
+   "by": "claude-code",
+   "art": "data/news-img/2026-12-31-jameis-bench-speech.jpg"
+  },
+  {
    "id": "2026-12-30-boswell-revolving-door",
    "written": "2026-12-31T00:56:18Z",
    "kind": "Front office",
