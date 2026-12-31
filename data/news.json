@@ -5,6 +5,38 @@
  ],
  "stories": [
   {
+   "id": "2026-12-30-boswell-revolving-door",
+   "written": "2026-12-31T00:56:18Z",
+   "kind": "Front office",
+   "title": "Miller Fires the Defense That Shut Out Chris Boswell, Uses the Opening to Hire Chris Boswell",
+   "dek": "The Panthers scored 21 points on Sunday and got a cardboard box on Wednesday. It’s their second cardboard box this month. They’ve kept the first one.",
+   "body": [
+    "The Naberhood’s revolving door was going so fast on Wednesday morning that it briefly generated electricity. At 10:45, eleven Carolina Panthers came out of it carrying one potted plant. Twenty-three seconds later Chris Boswell went in, passing kicker Brandon McManus, who was coming out sideways. “I said hi to everybody,” said Boswell. “I know these guys. They beat the crap out of us on Sunday.”",
+    "He does, and they did. The Panthers defense went to Pittsburgh, picked off five passes and held Boswell’s Steelers to six points. Boswell contributed none of them. He tried one field goal, and it went somewhere else. The Panthers’ 21 points were the most any defense has given Miller all season. Miller watched the whole thing, stood up, pointed at the television and said, “Get me the guy who’s losing.”",
+    "This is not the Panthers’ first time in the box. Miller paid $69 for them on December 9, cut them on December 16, brought them back for free on December 23 and cut them again on December 30. Those are all Wednesdays. “We used to cry,” said a linebacker, peeling a name tag off his shirt and sticking it neatly to the wall for next time. “Now we just call it trash day.” Boswell understands. Miller signed him on December 16, too, and let him go four days later without seeing him kick anything. His old visitor’s pass still worked.",
+    "The defense of all this came from behind a desk that was also being replaced. “We lost the semifinal by 5.12,” said Miller. “Somebody has to answer for that.” An aide slid over a sheet showing that the team’s three top scorers were Tetairoa McMillan, the Panthers defense and Chuba Hubbard, Panthers all, with 60.4 points between them. Miller read it twice. “So it’s a Panthers problem,” came the ruling. McMillan and Hubbard have been hiding in a supply closet since lunch.",
+    "The new defense is Denver, which DR threw out last Wednesday before knocking Miller out of the title race without them. If they start on Sunday, the Broncos will be the eighth defense Miller has used this year, and they’ve asked whether there’s parking. They’ve been told there’s a third-place game against Alec and to leave the engine running. Outside, the Panthers sat down on the curb with their plant and checked the calendar. “Next Wednesday,” said the linebacker. “Wear something nice.”"
+   ],
+   "tags": [
+    "Miller",
+    "DR",
+    "Alec",
+    "Chris Boswell",
+    "Brandon McManus",
+    "Tetairoa McMillan",
+    "Chuba Hubbard"
+   ],
+   "basis": "On Wednesday at 10:45 a.m. Eastern, Miller dropped the Panthers defense for the Broncos and, 23 seconds later, Brandon McManus for Chris Boswell. The Panthers had scored 21 for The Naberhood in Week 16, its best from a defense this season, by intercepting five passes in a 16-6 win over Boswell’s Steelers; Boswell went 0-for-1 on field goals and scored nothing. Miller got the Panthers for $69 on December 9, cut them on December 16, re-signed them on December 23 and cut them again on December 30, and also had Boswell from December 16 to 20 without starting him. Miller lost the semifinal to DR by 5.12, The Naberhood’s top three scorers were all Panthers (60.4 points), and it plays Alec for third place. DR dropped the Broncos on December 23. The revolving door, the plant and every quote are made up.",
+   "photo": {
+    "pid": "1945",
+    "espn": "17372",
+    "team": "PIT",
+    "name": "Chris Boswell"
+   },
+   "by": "claude-code",
+   "art": "data/news-img/2026-12-30-boswell-revolving-door.jpg"
+  },
+  {
    "id": "2026-12-30-mumpfield-same-164",
    "written": "2026-12-30T18:55:45Z",
    "kind": "Transaction",
