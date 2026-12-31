@@ -247,7 +247,13 @@
     "second": 200,
     "weeklyHigh": 20,
     "weeklyFrom": 1,
-    "weeklyTo": 14
+    "weeklyTo": 14,
+    "_finesNote": "Fines the commish levies this season. owner = the cap tab name; reason is optional. Every fine goes into the 1st-place purse.",
+    "fines": [
+      {"owner": "Shelly", "amount": 40, "reason": ""},
+      {"owner": "DR", "amount": 5, "reason": ""},
+      {"owner": "Ryan", "amount": 5, "reason": ""}
+    ]
   },
   "draftBoardSheet": "1I4DXgxiGnvdw9L7xoCL--5r9WiO_nHqYfTkseOf10Fk",
   "draftBoardFixes": {
