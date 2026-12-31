@@ -5,6 +5,37 @@
  ],
  "stories": [
   {
+   "id": "2026-12-31-higgins-ball-drop",
+   "written": "2026-12-31T12:56:02Z",
+   "kind": "Press conference",
+   "title": "On the One Night America Throws a Party for a Dropped Ball, Zack Begs Tee Higgins Not to Get Any Ideas",
+   "dek": "The Harvey’s League final kicks off tonight with exactly one starter in it. DR has bought a party hat for the empty chair.",
+   "body": [
+    "The championship of Harvey’s League begins at 8:15 tonight, and the only person who has to be there is Tee Higgins. The Bengals host the Ravens, Higgins starts for Zack, and the other 21 starters in the final are off until the weekend. “I walked into the title game and the lights were on a timer,” said Higgins, who has been asked to bring his own chair, sing the anthem and flip the coin. He called heads. He also called tails. He’s 1-0.",
+    "What’s keeping Zack up is the date. “Tonight a million people are going to stand in the cold and scream with joy because somebody dropped a ball,” Zack told reporters, sweating through a paper crown. “They count down to it. They KISS. What kind of message does that send to a wide receiver?” MAC DADDY has blacked out Higgins’s windows, confiscated his calendar and told him it’s the 14th of March. Higgins has two drops on 92 targets this season. Zack has watched both of them today, in slow motion, with the word “AULD” muted.",
+    "To be safe, Higgins has spent the day carrying a six-foot mirrored ball around the facility. He’s eaten lunch with it. He’s been through a revolving door with it, twice, because the first time went so well. “It’s very shiny and I can’t feel my arms,” said Higgins, who scored 26.8 the last time he saw Baltimore. Zack has had him since the league’s first draft in 2021 and still has him listed in Sleeper as “Jamar #2.” Asked how it feels to carry the final alone under another receiver’s name, Higgins shifted his grip. “Jamar’s going to be there tonight, too,” he said. “He plays for Ryan. Ryan isn’t in the damn final.”",
+    "Across town, DR will ring in the new year by watching a championship game against nobody, with nobody. Eight of the ten owners have a Raven or a Bengal on the roster. DR and Shelly are the other two, and Shelly’s season is over. “So for three hours my job is to sit here and hope a man I’ve never met has a quiet evening,” said DR, who’s hosting a watch party with eleven empty chairs, each wearing a little hat. DR has lost three finals in a row, and tonight offers a head start on the fourth. “It’s a real time-saver,” said DR.",
+    "The game should wrap up before midnight, which is when the plan gets shaky. Higgins has to give the ball back to its owners, and he won’t. He’s been told not to let go, and nobody at MAC DADDY has the nerve to tell him otherwise with a title on the line. Several cities have called. As of press time the official countdown had been changed to end at one and then just sort of stay there. “Happy March,” said Higgins, squeezing."
+   ],
+   "tags": [
+    "Zack",
+    "DR",
+    "Ryan",
+    "Shelly",
+    "Tee Higgins",
+    "Ja'Marr Chase"
+   ],
+   "basis": "The Bengals host the Ravens at 8:15 p.m. Eastern on New Year’s Eve, and as the lineups stand on Thursday morning Zack’s Tee Higgins is the only starter on either side of the DR-Zack final who plays before Saturday. DR and Shelly are the only owners with no Raven or Bengal on the roster. Higgins has two drops on 92 targets this season in Sleeper’s stats and scored 26.8 in our scoring against Baltimore in Week 7. Zack drafted him in 2021 and has him nicknamed “Jamar #2”; Ja’Marr Chase is on Ryan’s team. DR has lost the last three finals. The mirrored ball, the blacked-out windows, the hats and every quote are made up.",
+   "photo": {
+    "pid": "6801",
+    "espn": "4239993",
+    "team": "CIN",
+    "name": "Tee Higgins"
+   },
+   "by": "claude-code",
+   "art": "data/news-img/2026-12-31-higgins-ball-drop.jpg"
+  },
+  {
    "id": "2026-12-31-jameis-bench-speech",
    "written": "2026-12-31T06:56:31Z",
    "kind": "Locker room",
