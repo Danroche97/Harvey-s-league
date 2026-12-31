@@ -293,7 +293,7 @@ async function payouts(){
 /* ---------- views ---------- */
 async function vHome(){
   const c = S.cfg, ann = c.announcements || [];
-  let h = ann.slice(0,2).map(a=>`<div class="card notice"><div class="mute small">${fmtDate(a.date)} · from the commish</div>
+  let h = ann.slice(0,1).map(a=>`<div class="card notice"><div class="mute small">${fmtDate(a.date)} · from the commish</div>
     <h3 style="margin:4px 0">${esc(a.title)}</h3>${md(a.body)}</div>`).join('');
   const capNow = await loadCap().catch(()=>null);
   if (capNow) h = overList(capNow) + h;
