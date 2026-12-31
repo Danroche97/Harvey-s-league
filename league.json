@@ -75,6 +75,11 @@
     }
   ],
   "announcements": [
+  {
+   "date": "2026-12-31",
+   "title": "Shelly wins the Toilet Bowl. Title game this week",
+   "body": "**Running Up That Hill (Shelly) won the Toilet Bowl**, beating Sloppy Floppers 180.76 to 98.79, and takes the best draft lottery odds (23 of 75). Sloppy Floppers get 18, Drake's Mayo Bowl 14 (they beat Honkin' for Harambe by 0.83 for 3rd), Honkin' for Harambe 10. O' She Purdy won the grudge match over DirtyMikeObamna + da boyz, 7 to 3.\n\n**Week 17 is the championship.** MAC DADDY (5 seed) knocked off the top seed, 147.49 to 128.84, to face Commissh (2 seed), who beat The Naberhood 143.83 to 138.71. The winner takes **$570** (the $520 purse plus $50 in fines); the runner-up gets $200. The Model 5.1 and The Naberhood play for 3rd.\n\nGames start **tonight, Thursday at 8:15 PM ET**, with Saturday games at 4:30 and 8:00, Sunday's full slate and Monday night at 8:15. Set your lineups before Thursday's kickoff if you have anyone playing."
+  },
     {
       "date": "2026-12-17",
       "title": "Toilet Bowl: play to win",
@@ -250,9 +255,9 @@
     "weeklyTo": 14,
     "_finesNote": "Fines the commish levies this season. owner = the cap tab name; reason is optional. Every fine goes into the 1st-place purse.",
     "fines": [
-      {"owner": "Shelly", "amount": 40, "reason": ""},
-      {"owner": "DR", "amount": 5, "reason": ""},
-      {"owner": "Ryan", "amount": 5, "reason": ""}
+      {"owner": "Shelly", "amount": 40, "reason": "Turned in drafted players' contracts incredibly late"},
+      {"owner": "DR", "amount": 5, "reason": "Negligence"},
+      {"owner": "Ryan", "amount": 5, "reason": "Negligence"}
     ]
   },
   "draftBoardSheet": "1I4DXgxiGnvdw9L7xoCL--5r9WiO_nHqYfTkseOf10Fk",
