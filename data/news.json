@@ -5,6 +5,49 @@
  ],
  "stories": [
   {
+   "id": "2027-01-01-chase-beats-nobody",
+   "written": "2027-01-01T18:55:40Z",
+   "kind": "Game recap",
+   "title": "Ja’Marr Chase Has the Best Game of the League’s Entire Season Against Nobody; Ryan Leads Nobody 52-0 and Is Worried About the Second Half",
+   "dek": "“Nobody believed in us,” said Ryan, pointing at the folding chair across the field. “And frankly, he’s been a class act about it.”",
+   "body": [
+    "Ja’Marr Chase caught 12 passes for 185 yards and three touchdowns on Thursday night as the Bengals beat the Ravens 37-30 in overtime and won the AFC North. It was worth 48.5 points, the most any starter has scored in Harvey’s League all season. It was also worth absolutely nothing, because Ryan’s season ended in Week 16 and Ryan doesn’t have a game this week. To get it on the books anyway, the league set up a folding chair on the other sideline and listed Ryan’s opponent as Nobody. With the Bengals defense chipping in 3.5, Honkin’ for Harambe leads 52-0.",
+    "Ryan refused to celebrate. Ryan went 9-19 this year, lost by 0.83 in Week 16 and has learned to respect everyone. “Nobody’s dangerous,” Ryan told reporters. “Nobody’s got a full lineup left to play. Nobody has watched more film on me than Nobody.” Ryan has nine starters to go and a 52-point lead over a chair, and still spent Friday morning drawing up a prevent defense. Chase was told about the chair in the locker room, still holding the ball. “I had 14 last week, when we needed one more point,” he said. “So who the hell did I just do that to?” The chair declined to gloat.",
+    "Chase wasn’t alone. Six owners had somebody starting on Thursday, and three of them have no opponent. Derrick Henry ran for 109 yards, two touchdowns and 24.7 points for Nick, then jogged over to shake hands with the other team and shook hands with a shrub. Evan McPherson hit from 53, 45 and 54 and scored 19.2 for DS, who went 5-23 and called it the most complete performance of the year by a man kicking into an empty calendar. All told, 95.9 points were scored for teams with no game and 73.1 for teams with one. The 95.9 has been placed in a bucket. No one knows whose bucket it is.",
+    "In the games that do exist, Joe Burrow threw for 410 yards and four touchdowns, giving Alec 32.6 and the early lead for third place over Miller, who got 22.9 from Zay Flowers. Alec would like it known that three of those touchdowns went to Chase, and has sent Ryan an invoice for the delivery. Zack is the only finalist on the board: Tee Higgins had 17.6, and DR has every starter still to play. Burrow also ran out of time trying to spike the ball at the end of regulation. “I respect it,” said Ryan. “I’ve been trying to stop the clock since September.”",
+    "The Ravens, for their part, won the overtime coin toss, chose to kick and never got the lead back, which Ryan called “the first decision all year I recognized as my own.” Ryan’s game resumes Sunday. Oddsmakers have Ryan as a 52-point favorite, and the money is pouring in on the chair. By Friday afternoon the chair had been offered a contract extension, a spot in the rookie draft and, in a three-way deal, Paul."
+   ],
+   "tags": [
+    "Ryan",
+    "Nick",
+    "DS",
+    "Alec",
+    "Miller",
+    "Zack",
+    "DR",
+    "Paul",
+    "Ja'Marr Chase",
+    "Joe Burrow",
+    "Derrick Henry",
+    "Evan McPherson",
+    "Zay Flowers",
+    "Tee Higgins"
+   ],
+   "basis": "The Bengals beat the Ravens 37-30 in overtime on Thursday, December 31, and won the AFC North; the Ravens won the overtime toss and chose to kick. Ja’Marr Chase’s 48.5 points for Ryan are the most by any starter in the league this season, but Ryan, Nick and DS have no game in Week 17. Thursday’s starters scored 52 for Ryan (Chase and the Bengals defense), 32.6 for Alec (Joe Burrow), 24.7 for Nick (Derrick Henry), 22.9 for Miller (Zay Flowers), 19.2 for DS (Evan McPherson) and 17.6 for Zack (Tee Higgins). Alec plays Miller for third place, and Zack plays DR in the final. The chair, the bucket, the odds and every quote are made up.",
+   "photo": {
+    "pid": "7564",
+    "espn": null,
+    "team": "CIN",
+    "name": "Ja'Marr Chase"
+   },
+   "covers": {
+    "type": "recap",
+    "id": "2026-12-31"
+   },
+   "by": "claude-code",
+   "art": "data/news-img/2027-01-01-chase-beats-nobody.jpg"
+  },
+  {
    "id": "2027-01-01-zack-dr-introduced",
    "written": "2027-01-01T12:56:20Z",
    "kind": "League office",
