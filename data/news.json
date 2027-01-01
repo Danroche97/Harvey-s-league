@@ -5,6 +5,41 @@
  ],
  "stories": [
   {
+   "id": "2027-01-01-zack-dr-introduced",
+   "written": "2027-01-01T12:56:20Z",
+   "kind": "League office",
+   "title": "Zack and DR Have Never Met in the Playoffs, So Deebo Samuel Hosts a Dinner to Introduce Them; He Has Lost This Matchup for Both",
+   "dek": "“DR, this is Zack. Zack, DR. I’ve let you both down.”",
+   "body": [
+    "With the championship already under way, league officials found a serious breach of etiquette on Friday: the two finalists have never been introduced. Zack and DR have played nine times since 2021, and Zack leads 5-4, but every one of those was in the regular season. Under league protocol that only counts as nodding at each other in a parking lot. An emergency dinner was called, with name tags, a cheese course and a mediator. Since nobody active would touch it, the job went to Deebo Samuel, who has worked for both of them and had Friday free. Zack cut him on Christmas.",
+    "Samuel’s credentials are unmatched. He has started four games in this rivalry, three for DR and one for Zack, and his side has lost all four. “I don’t play favorites,” said Samuel, pulling out both chairs at once and somehow missing with each. “I gave DR 23.1 in the very first one, in 2021, and DR lost by seven. So I changed teams to help Zack, scored 2.5, and Zack lost by fifty.” In Week 14 Zack finally tried leaving him on the bench, and won. Samuel proposed a toast to that and the glass fell apart.",
+    "The mystery is how these two kept missing each other, since they’ve been in the same title bracket four years running. In 2023 Zack got as far as the semifinal and lost to Paul, who then walked down the hall and beat DR in the final. In 2024 it was Ryan, in 2025 it was Alec, and both did exactly the same damn thing. “For three years I’ve been waiting in that final for Zack,” said DR, “and for three years somebody else has come through the door, eating Zack’s sandwich.” Zack confirmed the sandwiches.",
+    "Things soured over the appetizers, when each of them tried to claim the head of the table. Zack cited the 5-4 record. DR unrolled a tablecloth covered in arithmetic and announced that across the nine games DR has actually outscored Zack, 1,305.05 to 1,291.97, and is therefore winning the rivalry by 13.08 points while losing it. Zack asked to see that again and then ate it. Samuel ruled that both of them were correct, which, in keeping with his record, meant both of them lost.",
+    "By dessert they’d shaken hands, exchanged business cards and agreed that it was lovely to finally meet and that they hoped never to do it again. The final ends this weekend, and the winner keeps the trophy and the leftover brie. Both owners then asked Samuel, separately and in a whisper, who he’d be rooting for. He said he hadn’t decided. Each of them slid him a hundred dollars to pick the other one."
+   ],
+   "tags": [
+    "Zack",
+    "DR",
+    "Paul",
+    "Ryan",
+    "Alec",
+    "Deebo Samuel Sr."
+   ],
+   "basis": "An anonymous tip pointed out that Zack and DR have never met in the playoffs and that Zack leads the regular-season series 5-4; both are true. Across those nine games DR has outscored Zack 1,305.05 to 1,291.97. Deebo Samuel started four of them, for DR in Week 8 of 2021 (23.1 points) and Weeks 5 and 14 of 2022, and for Zack in Week 5 of 2026 (2.5), and his team lost all four; he was on Zack’s bench for the Week 14 win this season, and Zack dropped him on December 25. In 2023, 2024 and 2025 the owner who beat Zack in the semifinal (Paul, Ryan, then Alec) went on to beat DR in the final. The dinner, the etiquette rule, the cash and every quote are made up.",
+   "photo": {
+    "pid": "5872",
+    "espn": "3126486",
+    "team": "SF",
+    "name": "Deebo Samuel Sr."
+   },
+   "tip": {
+    "id": "ta764bb16",
+    "from": null
+   },
+   "by": "claude-code",
+   "art": "data/news-img/2027-01-01-zack-dr-introduced.jpg"
+  },
+  {
    "id": "2027-01-01-new-years-resolutions",
    "written": "2027-01-01T06:55:58Z",
    "kind": "League office",
