@@ -31,12 +31,20 @@
  * the team the phone picked for alerts or the Insider if any, the kind of device and
  * the screen's name: nothing else). They're counted per day in Script properties and
  * kept 60 days. Only the commish can read them (usageSummary needs the passcode).
+ *
+ * Locker Room (the app's #chat): a league-wide message board. Posts and replies go in a "Chat"
+ * tab that the script makes on the first post. A post carries the username the phone chose, or
+ * none (anonymous), and a scrambled id for the phone (a hash, so it can't be traced back) that
+ * lets that phone delete its own posts and vote once per post. A post voted down to -5 disappears.
+ * The commish can delete any post with the passcode. Anyone can read the feed (?chat=feed).
  */
 const PASSCODE = 'change-me';
 const ALERTS_KEY = 'change-me-too';
 const MAX_PHONES = 150;
 const MAX_TIPS = 60, TIP_DAYS = 45;
 const USE_DAYS = 60, USE_MAX_BYTES = 8000;
+const CHAT_TAB = 'Chat', CHAT_HEAD = ['Id', 'When', 'Name', 'Text', 'Reply to', 'Phone', 'Votes', 'Gone'];
+const CHAT_MAX = 280, CHAT_NAME_MAX = 20, CHAT_DAYS = 30, CHAT_GAP_SECONDS = 10, CHAT_BURY = -5;
 const TAB = 'App Ledger';
 const HEAD = ['When', 'Type', 'Team', 'Player', 'Years', 'Season', 'Note', 'Id'];
 
@@ -64,6 +72,7 @@ function out_(o) {
 function doGet(e) {
   if (e && e.parameter && e.parameter.alerts === 'summary') return out_({ ok: true, phones: alertSummary_() });
   if (e && e.parameter && e.parameter.insider === 'queue') return out_({ ok: true, tips: tips_() });
+  if (e && e.parameter && e.parameter.chat === 'feed') return out_({ ok: true, posts: chatFeed_(String(e.parameter.me || '')) });
   return out_({ ok: true, rows: rows_() });
 }
 
@@ -163,6 +172,85 @@ function insider_(b) {
   } finally { lock.releaseLock(); }
 }
 
+/* ---------- Locker Room chat ---------- */
+// One row per post or reply: Id, When (ISO), Name ('' = anonymous), Text, Reply to (a post id or ''),
+// Phone (a hash of the phone's random id, never the id itself), Votes (JSON {phoneHash: 1 or -1}), Gone ('' or who deleted it).
+function chatSheet_() {
+  const ss = SpreadsheetApp.getActive();
+  let sh = ss.getSheetByName(CHAT_TAB);
+  if (!sh) {
+    sh = ss.insertSheet(CHAT_TAB);
+    sh.getRange(1, 1, 1, CHAT_HEAD.length).setValues([CHAT_HEAD]).setFontWeight('bold');
+    sh.setFrozenRows(1);
+    sh.getRange('A:H').setNumberFormat('@');           // plain text, so a post starting with "=" is never a formula
+  }
+  return sh;
+}
+function chatHash_(phone) {
+  if (!/^[a-z0-9]{8,16}$/.test(phone)) return '';
+  let salt = props_().getProperty('chatSalt');
+  if (!salt) { salt = Utilities.getUuid(); props_().setProperty('chatSalt', salt); }
+  const d = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, salt + phone);
+  return Utilities.base64EncodeWebSafe(d).slice(0, 16);
+}
+function chatRows_() {
+  const sh = SpreadsheetApp.getActive().getSheetByName(CHAT_TAB);
+  if (!sh || sh.getLastRow() < 2) return [];
+  return sh.getRange(2, 1, sh.getLastRow() - 1, CHAT_HEAD.length).getValues().map((r, i) => {
+    let votes = {};
+    try { votes = JSON.parse(r[6] || '{}'); } catch (err) {}
+    return { row: i + 2, id: String(r[0]), at: String(r[1]), name: String(r[2]), text: String(r[3]), parent: String(r[4]), phone: String(r[5]), votes, gone: String(r[7]) };
+  }).filter(p => p.id);
+}
+const chatScore_ = p => Object.keys(p.votes).reduce((a, k) => a + (p.votes[k] > 0 ? 1 : -1), 0);
+function chatFeed_(me) {
+  const mine = chatHash_(me), cutoff = new Date(Date.now() - CHAT_DAYS * 864e5).toISOString();
+  const all = chatRows_(), live = {};
+  for (const p of all) if (!p.parent && !p.gone && p.at >= cutoff && chatScore_(p) > CHAT_BURY) live[p.id] = true;
+  return all.filter(p => !p.gone && chatScore_(p) > CHAT_BURY && (p.parent ? live[p.parent] : live[p.id]))
+    .map(p => ({ id: p.id, at: p.at, name: p.name || null, text: p.text, parent: p.parent || null, score: chatScore_(p),
+      my: mine ? (p.votes[mine] || 0) : 0, mine: !!mine && p.phone === mine }));
+}
+function chat_(b) {
+  const me = chatHash_(String(b.phone || ''));
+  if (!me) return out_({ ok: false, error: 'Bad phone id' });
+  const lock = LockService.getScriptLock(); lock.waitLock(10000);
+  try {
+    const sh = chatSheet_();
+    if (b.action === 'chatPost') {
+      const text = String(b.text || '').replace(/\r/g, '').replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim();
+      if (!text) return out_({ ok: false, error: 'Say something first' });
+      if (text.length > CHAT_MAX) return out_({ ok: false, error: 'Keep it under ' + CHAT_MAX + ' characters' });
+      const name = String(b.name || '').replace(/\s+/g, ' ').trim().slice(0, CHAT_NAME_MAX);
+      const parent = String(b.parent || '');
+      if (parent && !chatRows_().some(p => p.id === parent && !p.parent && !p.gone)) return out_({ ok: false, error: 'That post is gone' });
+      const cache = CacheService.getScriptCache();
+      if (cache.get('chatgap:' + me)) return out_({ ok: false, error: 'Easy there. Wait a few seconds between posts.' });
+      cache.put('chatgap:' + me, '1', CHAT_GAP_SECONDS);
+      const id = 'c' + Utilities.getUuid().slice(0, 8);
+      sh.getRange(sh.getLastRow() + 1, 1, 1, CHAT_HEAD.length).setNumberFormat('@')
+        .setValues([[id, new Date().toISOString(), name, text, parent, me, '{}', '']]);
+      return out_({ ok: true, id, posts: chatFeed_(String(b.phone)) });
+    }
+    const p = chatRows_().find(x => x.id === String(b.id || ''));
+    if (!p || p.gone) return out_({ ok: false, error: 'That post is gone' });
+    if (b.action === 'chatVote') {
+      const v = Number(b.v);
+      if (v !== 1 && v !== -1 && v !== 0) return out_({ ok: false, error: 'Bad vote' });
+      if (v) p.votes[me] = v; else delete p.votes[me];
+      sh.getRange(p.row, 7).setValue(JSON.stringify(p.votes));
+      return out_({ ok: true, score: chatScore_(p), my: v });
+    }
+    if (b.action === 'chatDelete') {
+      const boss = b.pass && b.pass === PASSCODE && PASSCODE !== 'change-me';
+      if (p.phone !== me && !boss) return out_({ ok: false, error: 'You can only delete your own posts' });
+      sh.getRange(p.row, 8).setValue(p.phone === me ? 'poster' : 'commish');
+      return out_({ ok: true });
+    }
+    return out_({ ok: false, error: 'Unknown action' });
+  } finally { lock.releaseLock(); }
+}
+
 /* ---------- usage stats ---------- */
 // one Script property per day, 'use:YYYY-MM-DD' (Eastern time) → {phoneId: {t: team uid, d: device, n: views, s: {screen: views}, l: last ISO time}}
 function usage_(b) {
@@ -202,6 +290,7 @@ function doPost(e) {
   if (String(b.action || '').indexOf('alerts') === 0) return alerts_(b);
   if (String(b.action || '').indexOf('insider') === 0) return insider_(b);
   if (String(b.action || '').indexOf('usage') === 0) return usage_(b);
+  if (String(b.action || '').indexOf('chat') === 0) return chat_(b);
   if (b.pass !== PASSCODE || PASSCODE === 'change-me') return out_({ ok: false, error: 'Wrong passcode' });
   const lock = LockService.getScriptLock(); lock.waitLock(10000);
   try {

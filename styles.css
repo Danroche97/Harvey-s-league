@@ -630,3 +630,32 @@ table.h2h td.self{background:transparent}
 .h2hhead{display:flex;justify-content:space-between;align-items:center}
 .h2hrec{font-weight:700;padding:2px 8px;border-radius:6px}
 .h2hrec.up{background:rgba(34,139,34,.18)}.h2hrec.down{background:rgba(200,40,40,.16)}.h2hrec.even{background:rgba(128,128,128,.14)}
+
+/* Locker Room (#chat) */
+.chatlink>span:first-child{color:var(--ink);font-size:inherit}
+.chatlink .mute{color:var(--mute);font-size:14px}
+.chatbox{display:flex;flex-direction:column;gap:10px}
+.chatbox .chips{padding-bottom:0}
+.chatname,.chatbox textarea,.yakreply textarea{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+.chatbox textarea{resize:vertical;min-height:72px}
+.chatsend{display:flex;align-items:center;gap:10px}
+.chatsend .err{flex:1;margin:0}
+.chatsend .btn{margin-left:auto}
+#chatFeed{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.yak{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:start}
+.yakby{font-size:14px}
+.yakby .anon{color:var(--mute);font-weight:600}
+.yaktext{margin:4px 0 6px;font-size:16px;line-height:1.4;overflow-wrap:anywhere}
+.yakfoot{display:flex;gap:16px;align-items:center}
+.linkish{background:none;border:0;padding:6px 0;min-height:32px;color:var(--mute);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.linkish[data-chatdel]{color:var(--pylon)}
+.vote{display:flex;flex-direction:column;align-items:center;gap:0;min-width:40px}
+.vote button{background:none;border:0;min-width:40px;min-height:34px;color:var(--mute);font-size:18px;cursor:pointer;border-radius:8px}
+.vote button[aria-pressed=true][data-v="1"]{color:var(--win)}
+.vote button[aria-pressed=true][data-v="-1"]{color:var(--pylon)}
+.vote b{font-size:16px;font-variant-numeric:tabular-nums}
+.yakthread{grid-column:1 / -1;border-top:1px solid var(--line);padding-top:8px;display:flex;flex-direction:column;gap:8px}
+.yak.reply{padding-left:12px;border-left:3px solid var(--line)}
+.yak.reply .yaktext{font-size:15px}
+.yakreply{display:flex;gap:8px;align-items:flex-end}
+.yakreply textarea{flex:1;resize:vertical;min-height:44px}

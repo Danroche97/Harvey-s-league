@@ -297,6 +297,7 @@ async function vHome(){
     <h3 style="margin:4px 0">${esc(a.title)}</h3>${md(a.body)}</div>`).join('');
   const capNow = await loadCap().catch(()=>null);
   if (capNow) h = overList(capNow) + h;
+  if (S.cfg.cap?.appsScriptUrl) h += `<a class="card link chatlink" href="#chat"><span>💬 <b>Locker Room</b><br><span class="mute small">Talk trash with the whole league. Anonymous if you want.</span></span><span>›</span></a>`;
   if (postseason() && S.seeds.length){
     const L = loserTeam();
     h += `<div class="card loser">${av(L)}<div><span class="mute small">League loser · lowest seed</span><h3>${esc(L.name)}</h3>
@@ -1888,8 +1889,115 @@ function wpRead(q, sw, A, B){
   return `<div class="mute small"><b>${esc(dayClock(t))}</b> · ${esc(A)} ${wpPct(p)}% (${pts(sc[0])}) · ${esc(B)} ${wpPct(1-p)}% (${pts(sc[1])})</div><div class="rp">${play}</div>`;
 }
 
+/* ----- Locker Room (#chat): a league-wide message board, Yik Yak style. Posts and replies live in the Apps Script's
+   "Chat" tab (chatPost, chatVote, chatDelete; read with ?chat=feed&me=<phone id>). No sign-in: a post carries the username this
+   phone chose (kept on this phone, change it any time) or none. The phone id (the same random one usage stats use) lets a phone
+   vote once per post and delete its own posts; the script only keeps a scrambled version of it. -5 votes and a post disappears. ----- */
+const CHAT_MAX = 280;
+let CHAT = {posts:null, err:'', sort: store.get('chatSort') || 'hot', open:new Set(), busy:false}, chatTimer = null;
+function phoneId(){
+  let phone = store.get('phoneId');
+  if (!phone){ phone = Array.from(crypto.getRandomValues(new Uint8Array(6)), b => (b % 36).toString(36)).join('') + Date.now().toString(36).slice(-4); store.set('phoneId', phone); }
+  return phone;
+}
+const chatName = () => store.get('chatAnon') === false ? (store.get('chatName') || '').trim() : '';
+const chatAgo = iso => { const m = Math.max(0, (Date.now() - Date.parse(iso)) / 6e4);
+  return m < 1 ? 'now' : m < 60 ? Math.floor(m) + 'm' : m < 1440 ? Math.floor(m / 60) + 'h' : Math.floor(m / 1440) + 'd'; };
+async function chatCall(body){
+  const r = await fetch(S.cfg.cap.appsScriptUrl, {method:'POST', headers:{'Content-Type':'text/plain'}, body:JSON.stringify({...body, phone:phoneId()})}).then(r=>r.json());
+  if (!r.ok) throw new Error(r.error || 'Something went wrong');
+  return r;
+}
+async function chatLoad(){
+  try {
+    const j = await fetch(S.cfg.cap.appsScriptUrl + '?chat=feed&me=' + encodeURIComponent(phoneId())).then(r=>r.json());
+    if (!j.ok) throw new Error(j.error || 'no feed');
+    CHAT.posts = j.posts || []; CHAT.err = '';
+  } catch(e) { if (!CHAT.posts) CHAT.err = "Couldn't load the Locker Room. Pull down or tap ↻ to try again."; }
+}
+const chatBy = p => (p.name ? `<b>${esc(p.name)}</b>` : '<span class="anon">Anonymous</span>') + (p.mine ? ' <span class="pill">You</span>' : '');
+const chatText = t => esc(t).replace(/\n/g, '<br>');
+function chatVotes(p){
+  return `<div class="vote" role="group" aria-label="Votes">
+    <button data-chatvote="${esc(p.id)}" data-v="1" aria-pressed="${p.my===1}" aria-label="Upvote">▲</button>
+    <b aria-label="Score ${p.score}">${p.score}</b>
+    <button data-chatvote="${esc(p.id)}" data-v="-1" aria-pressed="${p.my===-1}" aria-label="Downvote">▼</button></div>`;
+}
+function chatDel(p){ return p.mine || isCommish() ? `<button class="linkish" data-chatdel="${esc(p.id)}">Delete</button>` : ''; }
+function drawChat(){
+  const el = $('#chatFeed'); if (!el) return;
+  if (CHAT.err){ el.innerHTML = `<p class="err">${esc(CHAT.err)}</p>`; return; }
+  if (!CHAT.posts){ el.innerHTML = '<p class="empty">Loading the Locker Room…</p>'; return; }
+  const top = CHAT.posts.filter(p=>!p.parent), kids = {};
+  for (const p of CHAT.posts) if (p.parent) (kids[p.parent] ||= []).push(p);
+  const hot = p => (p.score + 1 + (kids[p.id]||[]).length * 0.5) / Math.pow((Date.now() - Date.parse(p.at)) / 36e5 + 2, 1.5);
+  top.sort(CHAT.sort === 'new' ? (a,b)=>a.at < b.at ? 1 : -1 : (a,b)=>hot(b) - hot(a) || (a.at < b.at ? 1 : -1));
+  el.innerHTML = top.map(p=>{
+    const rs = (kids[p.id]||[]).sort((a,b)=>a.at < b.at ? -1 : 1), open = CHAT.open.has(p.id);
+    return `<article class="card yak" data-post="${esc(p.id)}">
+      <div class="yakmain"><div class="yakby">${chatBy(p)} <span class="mute small">· ${chatAgo(p.at)}</span></div>
+        <p class="yaktext">${chatText(p.text)}</p>
+        <div class="yakfoot"><button class="linkish" data-chatopen="${esc(p.id)}" aria-expanded="${open}">💬 ${rs.length ? rs.length + (rs.length === 1 ? ' reply' : ' replies') : 'Reply'}</button>${chatDel(p)}</div></div>
+      ${chatVotes(p)}
+      ${open ? `<div class="yakthread">${rs.map(r=>`<div class="yak reply"><div class="yakmain"><div class="yakby">${chatBy(r)} <span class="mute small">· ${chatAgo(r.at)}</span></div>
+          <p class="yaktext">${chatText(r.text)}</p>${chatDel(r) ? `<div class="yakfoot">${chatDel(r)}</div>` : ''}</div>${chatVotes(r)}</div>`).join('')}
+        <form class="yakreply" data-chatreply="${esc(p.id)}"><textarea rows="1" maxlength="${CHAT_MAX}" placeholder="Reply${chatName() ? ' as ' + esc(chatName()) : ' anonymously'}…" aria-label="Reply"></textarea><button class="btn">Reply</button></form></div>` : ''}
+    </article>`; }).join('') || '<p class="empty">Nothing yet. Start something.</p>';
+}
+function chatAsLine(){
+  const anon = store.get('chatAnon') !== false, nm = (store.get('chatName') || '').trim();
+  return `<div class="chips" role="group" aria-label="Post as"><button data-chatmode="anon" aria-pressed="${anon}">Anonymous</button><button data-chatmode="name" aria-pressed="${!anon}">${nm && !anon ? esc(nm) : 'Username'}</button></div>
+    ${anon ? '' : `<input id="chatName" class="chatname" maxlength="20" autocomplete="nickname" placeholder="Pick a username" value="${esc(nm)}" aria-label="Username">`}`;
+}
+async function vChat(){
+  const back = '<a class="back" href="#home">‹ Home</a>';
+  if (!S.cfg.cap?.appsScriptUrl) return back + `<h2>Locker Room</h2><p class="mute">The Locker Room isn't connected yet: the commish still has to finish setting up the app's Google Apps Script.</p>`;
+  clearInterval(chatTimer);
+  chatTimer = setInterval(async ()=>{
+    if (location.hash !== '#chat'){ clearInterval(chatTimer); return; }
+    if (document.hidden || CHAT.busy) return;
+    const typing = [...document.querySelectorAll('#chatFeed textarea')].some(t=>t.value || t === document.activeElement);
+    await chatLoad(); if (!typing) drawChat();
+  }, 30e3);
+  chatLoad().then(drawChat);
+  setTimeout(drawChat);
+  return back + `<h2>Locker Room</h2>
+    <div class="card chatbox"><div id="chatAs">${chatAsLine()}</div>
+      <form id="chatForm"><textarea id="chatText" rows="3" maxlength="${CHAT_MAX}" placeholder="Say something to the whole league…" aria-label="New post"></textarea>
+        <div class="chatsend"><span class="mute small" id="chatCount">0/${CHAT_MAX}</span><span class="err small" id="chatMsg" role="status"></span><button class="btn" id="chatPost">Post</button></div></form></div>
+    <div class="chips" role="group" aria-label="Sort">${[['hot','Hot'],['new','New']].map(([k,l])=>`<button data-chatsort="${k}" aria-pressed="${CHAT.sort===k}">${l}</button>`).join('')}</div>
+    <div id="chatFeed" aria-live="polite"></div>
+    <p class="mute small">Everyone in the league sees every post. "Anonymous" means no name is sent at all; your username stays on this phone and you can change it any time. Your phone gets a scrambled id so it can vote once per post and delete its own posts. Posts voted down to −5 disappear, and the commish can delete any post. Keep it to fantasy football and league trash talk: nothing about anyone's real job, family or love life. Posts older than 30 days drop off.</p>`;
+}
+async function chatSend(text, parent, btn, msg){
+  text = text.trim(); if (!text || CHAT.busy) return false;
+  CHAT.busy = true; if (btn) btn.disabled = true; if (msg) msg.textContent = '';
+  try {
+    const r = await chatCall({action:'chatPost', text, name:chatName(), parent:parent || ''});
+    CHAT.posts = r.posts; if (parent) CHAT.open.add(parent);
+    return true;
+  } catch(e) { if (msg) msg.textContent = e.message; else alert(e.message); return false; }
+  finally { CHAT.busy = false; if (btn) btn.disabled = false; }
+}
+async function chatVote(id, v){
+  const p = CHAT.posts?.find(x=>x.id === id); if (!p) return;
+  const want = p.my === v ? 0 : v, was = {score:p.score, my:p.my};
+  p.score += want - p.my; p.my = want; drawChat();
+  try { const r = await chatCall({action:'chatVote', id, v:want}); p.score = r.score; p.my = r.my; }
+  catch(e) { Object.assign(p, was); alert(e.message); }
+  if (p.score <= -5) CHAT.posts = CHAT.posts.filter(x=>x.id !== id && x.parent !== id);
+  drawChat();
+}
+async function chatDelete(id){
+  const p = CHAT.posts?.find(x=>x.id === id); if (!p) return;
+  if (!confirm(p.mine ? 'Delete your post?' : 'Delete this post for everyone?')) return;
+  try { await chatCall({action:'chatDelete', id, pass: p.mine ? undefined : store.get('pass')});
+    CHAT.posts = CHAT.posts.filter(x=>x.id !== id && x.parent !== id); drawChat(); }
+  catch(e) { alert(e.message); }
+}
+
 /* ---------- router ---------- */
-const routes = { alerts:vAlerts, home:vHome, matchups:vMatchups, standings:vStandings, cap:vCap, moves:vMoves, rules:vRules, commish:vCommish, history:vHistory, insider:vInsider, trades:vTrades, drafts:vDrafts, caphistory:vCapHistory, pool:vPool, news:vNews };
+const routes = { alerts:vAlerts, home:vHome, matchups:vMatchups, standings:vStandings, cap:vCap, moves:vMoves, rules:vRules, commish:vCommish, history:vHistory, insider:vInsider, chat:vChat, trades:vTrades, drafts:vDrafts, caphistory:vCapHistory, pool:vPool, news:vNews };
 // Pages that sit under a tab: team-<rid> under Cap, owner-<uid> and trade-<id> under History.
 const sub = h => h.startsWith('team-') ? ['cap', ()=>vTeam(h.slice(5))] : h.startsWith('owner-') ? ['history', ()=>vOwner(h.slice(6))]
   : h.startsWith('story-') ? ['home', ()=>vStory(h.slice(6))] : h.startsWith('power-') ? ['standings', ()=>vPower(h.slice(6))] : h.startsWith('season-') ? ['history', ()=>vSeason(h.slice(7))]
@@ -1901,7 +2009,7 @@ const sub = h => h.startsWith('team-') ? ['cap', ()=>vTeam(h.slice(5))] : h.star
 // "Don't count this phone" on the Commish page turns it off (store 'noCount').
 const USE_SCREENS = {home:'Home', matchups:'Matchups', standings:'Standings', power:'Power rankings', cap:'Cap', team:'Team cap pages',
   commish:'Commish', caphistory:'Cap history', pool:'Draft pool', history:'History', owner:'Owner pages', season:'Season pages',
-  trades:'Trade blog', trade:'Trade pages', drafts:'Drafts', news:'Fake News archive', story:'Fake News stories', insider:'Insider',
+  trades:'Trade blog', trade:'Trade pages', drafts:'Drafts', news:'Fake News archive', story:'Fake News stories', insider:'Insider', chat:'Locker Room',
   alerts:'Alerts', moves:'Moves', rules:'Rules'};
 const myTeam = () => { const a = store.get('alerts')?.team, i = store.get('insiderFrom'); return a || (i && i !== 'anon' ? i : ''); };
 function deviceKind(){
@@ -1916,8 +2024,7 @@ function countView(screen){
   if (!url || store.get('noCount') || !USE_SCREENS[screen]) return;
   if (screen === lastHit.screen && Date.now() - lastHit.t < 60e3) return;     // a refresh or a quick back-and-forth counts once
   lastHit = {screen, t:Date.now()};
-  let phone = store.get('phoneId');
-  if (!phone){ phone = Array.from(crypto.getRandomValues(new Uint8Array(6)), b => (b % 36).toString(36)).join('') + Date.now().toString(36).slice(-4); store.set('phoneId', phone); }
+  const phone = phoneId();
   fetch(url, {method:'POST', keepalive:true, headers:{'Content-Type':'text/plain'},
     body:JSON.stringify({action:'usageHit', phone, screen, team:myTeam(), device:deviceKind()})}).catch(()=>{});
 }
@@ -1926,7 +2033,7 @@ async function render(){
   const h = location.hash.slice(1) || 'home', sp = sub(h);
   const tab = sp ? sp[0] : (routes[h] ? h : 'home');
   countView(sp ? h.split('-')[0] : tab);
-  document.querySelectorAll('#tabs a').forEach(a=>a.toggleAttribute('aria-current', a.dataset.t===({alerts:'home',moves:'home',news:'home',insider:'home',commish:'cap',caphistory:'cap',pool:'cap',trades:'history',drafts:'history'}[tab]||tab)));
+  document.querySelectorAll('#tabs a').forEach(a=>a.toggleAttribute('aria-current', a.dataset.t===({alerts:'home',moves:'home',news:'home',insider:'home',chat:'home',commish:'cap',caphistory:'cap',pool:'cap',trades:'history',drafts:'history'}[tab]||tab)));
   if (tab === 'rules'){ view.innerHTML = vRules(); drawRules(); return; }
   if (!S.league){ view.innerHTML = vSetup(S.err); return; }
   if (tab === 'cap' || tab === 'commish') view.innerHTML = '<p class="empty">Working out the cap…</p>';
@@ -1990,6 +2097,14 @@ const useShow = e => { const g = e.target.closest?.('.usechart .ub'); if (!g || 
 view.addEventListener('pointerover', useShow); view.addEventListener('pointerdown', useShow);
 view.addEventListener('click', e=>{
   const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.chatvote){ chatVote(b.dataset.chatvote, +b.dataset.v); return; }
+  if (b.dataset.chatdel){ chatDelete(b.dataset.chatdel); return; }
+  if (b.dataset.chatopen){ const id = b.dataset.chatopen; CHAT.open.has(id) ? CHAT.open.delete(id) : CHAT.open.add(id); drawChat();
+    if (CHAT.open.has(id)) view.querySelector(`form[data-chatreply="${id}"] textarea`)?.focus(); return; }
+  if (b.dataset.chatsort){ CHAT.sort = b.dataset.chatsort; store.set('chatSort', CHAT.sort);
+    view.querySelectorAll('[data-chatsort]').forEach(x=>x.setAttribute('aria-pressed', x === b)); drawChat(); return; }
+  if (b.dataset.chatmode){ store.set('chatAnon', b.dataset.chatmode === 'anon'); $('#chatAs').innerHTML = chatAsLine();
+    if (b.dataset.chatmode === 'name') $('#chatName')?.focus(); drawChat(); return; }
   if (b.id==='insAnyway'){ sendTip(true); return; }
   if (b.id==='insAsIs'){ sendTip(false, true); return; }
   if (b.id==='noCount'){ store.set('noCount', !store.get('noCount')); render(); return; }
@@ -2033,7 +2148,10 @@ view.addEventListener('click', e=>{ const li = e.target.closest('.wpl li[data-x]
   const P = JSON.parse(s.dataset.pts), t = +li.dataset.x, q = P.filter(p=>p[2] <= t).at(-1) || P[0];
   const box = s.getBoundingClientRect(); wpHover(s, box.left + q[0]/s.viewBox.baseVal.width*box.width + 0.01);
   s.scrollIntoView({block:'nearest', behavior:'smooth'}); });
-view.addEventListener('input', e=>{ if (e.target.id==='q'){ ruleQ = e.target.value; drawRules(); } if (e.target.id==='newsQ'){ newsQ = e.target.value; drawNews(); } if (e.target.id==='nickQ'){ nickQ = e.target.value; drawNicks(); } });
+view.addEventListener('input', e=>{
+  if (e.target.id==='chatText'){ const c = $('#chatCount'); if (c) c.textContent = e.target.value.length + '/' + CHAT_MAX; }
+  if (e.target.id==='chatName'){ store.set('chatName', e.target.value.slice(0, 20)); const bn = view.querySelector('[data-chatmode="name"]'); if (bn) bn.textContent = e.target.value.trim() || 'Username'; }
+  if (e.target.id==='q'){ ruleQ = e.target.value; drawRules(); } if (e.target.id==='newsQ'){ newsQ = e.target.value; drawNews(); } if (e.target.id==='nickQ'){ nickQ = e.target.value; drawNicks(); } });
 view.addEventListener('change', e=>{ if (e.target.id==='recCat'){ recCat = e.target.value; render(); }
   if (e.target.id==='h2hFormer'){ h2hFormer = e.target.checked; render(); }
   if (e.target.id==='alTeam'){ $('#alAll').hidden = !allTeamsUid(e.target.value); }
@@ -2048,6 +2166,13 @@ view.addEventListener('change', e=>{ if (e.target.id==='recCat'){ recCat = e.tar
 view.addEventListener('submit', async e=>{
   if (e.target.id==='alertForm'){ e.preventDefault(); saveAlerts(); return; }
   if (e.target.id==='insForm'){ e.preventDefault(); sendTip(); return; }
+  if (e.target.id==='chatForm'){ e.preventDefault(); const t = $('#chatText');
+    if (await chatSend(t.value, '', $('#chatPost'), $('#chatMsg'))){ t.value = ''; $('#chatCount').textContent = '0/' + CHAT_MAX; CHAT.sort === 'new' || (CHAT.sort = 'new', store.set('chatSort', 'new'),
+      view.querySelectorAll('[data-chatsort]').forEach(x=>x.setAttribute('aria-pressed', x.dataset.chatsort === 'new'))); drawChat(); }
+    return; }
+  if (e.target.dataset.chatreply){ e.preventDefault(); const t = e.target.querySelector('textarea');
+    if (await chatSend(t.value, e.target.dataset.chatreply, e.target.querySelector('button'))) drawChat();
+    return; }
   if (e.target.id==='passForm'){
     e.preventDefault(); const pw = $('#pass').value; if (!pw) return;
     if (canWrite()){ try { await Cap.writeLedger(S.cfg.cap, pw, {action:'check'}); } catch(err){ alert(err.message); return; } }
