@@ -5,6 +5,50 @@
  ],
  "stories": [
   {
+   "id": "2027-01-01-new-years-resolutions",
+   "written": "2027-01-01T06:55:58Z",
+   "kind": "League office",
+   "title": "All Ten Owners Make New Year’s Resolutions and Hire Derrick Henry as Their Trainer; Nine Are Broken by 12:20",
+   "dek": "Shelly has promised to hand in paperwork on time. The promise is expected any day now.",
+   "body": [
+    "At midnight, all ten owners of Harvey’s League met in Nick’s garage to swear off their worst habits in front of Derrick Henry, who’d come straight from a game in Cincinnati and was still in his pads. Nick went first and resolved to peak on time. It’s a sore subject. Henry gave Nick 0.4 points in Week 16, with a game to win, and 24.7 on Thursday night, when Nick’s season was already over. “You’re welcome,” said Henry, flipping a tractor tire onto Nick’s car. Ryan made the same vow through clenched teeth. Ryan didn’t have a weekly high all year, and Ja’Marr Chase just scored 48.5 in a week when Ryan doesn’t have an opponent. Ryan high-fived a rake.",
+    "Then came the addicts. Paul made 76 pickups this season, two short of Paul’s own league record, and swore to quit cold turkey. Paul lasted four minutes, and was found behind the water heater trying to claim the water heater. Zack resolved to save money, which should be easy, since Zack spent all $1,000 of the FAAB budget and arrived at the garage by asking strangers for a push. Miller is cutting back on giving things away, having already shipped off next year’s first- and second-round picks. Miller then held the door for somebody and lost the door.",
+    "Alec’s resolution is to commit. There are two quarterbacks on the roster, Joe Burrow and Jared Goff, and neither one is signed past this season. “I’m ready for something serious,” Alec told them both, at the same time, in the same text. Billy vowed to spend more time on the bench, and Henry had to explain that he meant the exercise kind. Billy left 41.9 points on the other kind in Week 16. Samaje Perine had 31.6 that day and has been lying under a barbell since Sunday, waiting for a spotter. “I can SEE Billy,” said Perine. “Billy’s eating a damn sandwich.”",
+    "DS, who went 5-23, was told to start small. DS lost by 0.83 in Week 15 and won by 0.83 in Week 16, so the goal for 2027 is 0.84. Henry wept and called it the bravest thing he’d heard all night. Shelly, fined $40 this year for turning in drafted players’ contracts incredibly late, resolved to meet every deadline. We’d love to quote it, but it isn’t in yet. Shelly’s office says it’s in the mail, along with the one from 2026.",
+    "By 12:20 Henry had blown the whistle on nine broken resolutions and was eating the celery himself. Only DR’s was still standing. DR has vowed not to lose a single championship game in 2027, which sounded terrific until somebody pointed out that this year’s final is being finished in 2027. It ends this weekend. DR has lost three in a row, already trails Zack 17.6 to nothing, and asked Henry whether a resolution can start on a Tuesday. Henry handed DR the tire."
+   ],
+   "tags": [
+    "Nick",
+    "Ryan",
+    "Paul",
+    "Zack",
+    "Miller",
+    "Alec",
+    "Billy",
+    "DS",
+    "Shelly",
+    "DR",
+    "Derrick Henry",
+    "Ja'Marr Chase",
+    "Joe Burrow",
+    "Jared Goff",
+    "Samaje Perine"
+   ],
+   "basis": "A league member asked for New Year’s resolutions for every team. The numbers are real: Derrick Henry scored 0.4 for Nick in Week 16 and 24.7 on Thursday night, after Nick’s season ended; Ja’Marr Chase had 48.5 for Ryan, who has no game this week and had no weekly high through Week 16. Paul has made 76 waiver and free-agent moves (the record is Paul’s 78 in 2024), Zack has spent the whole $1,000 FAAB budget, and Miller has traded away the 2027 first- and second-round picks. Alec’s two quarterbacks are on expiring deals, Billy left 41.9 points on the bench in Week 16, when Samaje Perine scored 31.6 there, and DS lost by 0.83 and then won by 0.83. Shelly was fined $40 for late contracts. DR has lost three straight finals and trails Zack 17.6 to 0 with every other starter still to play. The garage, the resolutions and every quote are made up.",
+   "photo": {
+    "pid": "3198",
+    "espn": "3043078",
+    "team": "BAL",
+    "name": "Derrick Henry"
+   },
+   "tip": {
+    "id": "t7faad3fe",
+    "from": null
+   },
+   "by": "claude-code",
+   "art": "data/news-img/2027-01-01-new-years-resolutions.jpg"
+  },
+  {
    "id": "2026-12-31-dr-sad-commercial",
    "written": "2027-01-01T00:55:45Z",
    "kind": "Front office",
