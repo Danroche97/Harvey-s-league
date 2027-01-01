@@ -5,6 +5,45 @@
  ],
  "stories": [
   {
+   "id": "2026-12-31-dr-sad-commercial",
+   "written": "2027-01-01T00:55:45Z",
+   "kind": "Front office",
+   "title": "DR’s Plan for a Fourth Straight Lost Final Is to Cry, Eat and Watch ASPCA Commercials; the Dogs Have Seen DR’s Tape and Started a Collection",
+   "dek": "“Hi, I’m Bijan Robinson,” says the new ad, over slow piano. “Every winter, a commissioner goes home in second place.”",
+   "body": [
+    "Good front offices plan for the worst, and DR has had three years of practice. With the final against Zack getting under way Thursday night, Commissh circulated a one-page document on what happens if DR loses a fourth championship in a row. It lists three options: cry, eat my feelings, and watch ASPCA commercials on repeat. There’s no fourth option. There’s a box marked “win,” but it’s in the section for office use only.",
+    "Crying was tested first and ruled out on volume. Eating the feelings went to Adam Chefter, who read the file and came back with a tasting menu. It opens with the 2024 final: 34.36 points of Drew Lock, served cold on the bench where DR left him, beside a warm 9.16 of Matthew Stafford. DR lost that one by 23.75. “Swap the two plates and you win by 1.45,” said Chefter, setting down a tiny spoon. The main course is 2025, when Rhamondre Stevenson’s 27.2 stayed in the kitchen, James Cook’s 8.7 went out to the table, and DR lost by 7.11. DR asked if anything on the menu was light. Chefter said there’s a sorbet, but it’s also Drew Lock.",
+    "That left the commercials, and it’s where the plan fell apart. DR got a blanket, turned on the TV for a practice run and waited for the sad dogs. The piano started. The lights came up on Bijan Robinson, on a stool, in full uniform. “Hi, I’m Bijan Robinson,” he said. “This is DR.” The screen filled with slow-motion footage of DR shaking hands with Paul, then Ryan, then Alec. “DR has been to three straight finals. DR has never been picked.”",
+    "It turns out the dogs had been watching DR for years, and they couldn’t take it anymore. A group of eleven shelter mutts paid for the spot themselves, and a beagle named Gravy directed. “We’d be lying there in the kennel, feeling pretty low, and then that 2025 tape would come on,” said Gravy. “Robinson scores 39.9 and they STILL lose? Jesus. Two of the puppies had to leave the room.” Robinson agreed to host for free. He and Cook are the only two players who’ve started all three losses, and he says he already had the face.",
+    "The phones haven’t stopped. For the low price of $200, which is exactly what second place pays, a caller can sponsor one commissioner through the offseason and will receive a photo, a tote bag and a handwritten letter about the waiver wire. Zack pledged early and asked if the gift could be made in advance. DR called the whole thing humiliating, demanded it be taken off the air, and then watched it nine more times. As of press time DR was under the blanket, sobbing, with a fistful of cold Drew Lock, and a spokesperson confirmed that all three options are now in use. DR hasn’t actually lost yet."
+   ],
+   "tags": [
+    "DR",
+    "Zack",
+    "Paul",
+    "Ryan",
+    "Alec",
+    "Bijan Robinson",
+    "James Cook",
+    "Drew Lock",
+    "Matthew Stafford",
+    "Rhamondre Stevenson"
+   ],
+   "basis": "The storyline is DR’s own tip, which wondered whether a fourth straight lost final would mean crying, eating feelings or watching ASPCA commercials on repeat. DR lost the finals to Paul in 2023, Ryan in 2024 (176.18-152.43) and Alec in 2025 (156.36-149.25), and plays Zack for this year’s title in Week 17. In the 2024 final Drew Lock scored 34.36 on DR’s bench while Matthew Stafford started and scored 9.16, and in 2025 Rhamondre Stevenson had 27.2 on the bench to James Cook’s 8.7; either swap would have won that final. Bijan Robinson scored 39.9 in the 2025 loss, and he and Cook are the only players who started all three. Second place pays $200. The commercial, the dogs, the tasting menu and every quote are made up.",
+   "photo": {
+    "pid": "9509",
+    "espn": null,
+    "team": "ATL",
+    "name": "Bijan Robinson"
+   },
+   "tip": {
+    "id": "tef991462",
+    "from": "DR"
+   },
+   "by": "claude-code",
+   "art": "data/news-img/2026-12-31-dr-sad-commercial.jpg"
+  },
+  {
    "id": "2026-12-31-nabers-sandbags",
    "written": "2026-12-31T18:55:38Z",
    "kind": "Investigation",
