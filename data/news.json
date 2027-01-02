@@ -5,6 +5,43 @@
  ],
  "stories": [
   {
+   "id": "2027-01-01-zack-no-kicker",
+   "written": "2027-01-02T00:55:40Z",
+   "kind": "Locker room",
+   "title": "Zack Reaches the Championship With Eight Wide Receivers and No Kicker; Matt Gay Is Outside the Window, Holding a Ball and Waving",
+   "dek": "“We’ve looked everywhere,” said Zack, closing the blinds on him.",
+   "body": [
+    "MAC DADDY’s preparations for the final hit a snag Friday night when somebody asked who was kicking and the whole room looked at the floor. Zack cut Matt Gay at 6:48 p.m. on Thursday and replaced him with no one. The roster now holds eight wide receivers, six running backs and, in the kicker’s spot of the starting lineup, a zero. “That’s not a zero,” said Zack. “That’s an O. It stands for Options.”",
+    "Gay hasn’t gone far. He scored 10.8 points in last week’s semifinal win, was thanked with a trip to the curb, and has been standing outside the locker room window ever since in full Raiders uniform, with a ball on a tee. He’s a free agent. He costs nothing, which is also Zack’s entire remaining budget. Every few minutes he knocks. “Somebody’s at the window,” reported Drake London. “Ignore it,” said Zack. “It’s probably just a branch.” The branch then hit a 50-yarder over the parking lot and looked back to see if anyone was watching.",
+    "It’s a strange time to go cheap on feet. Zack has burned through four kickers this season and spent $77 on them, including $25 for Cairo Santos in November and then, after cutting him a week later, $50 for Cairo Santos. Together the four of them gave Zack 139.6 points and never missed a week. “It’s a lot of money to spend on a guy’s shoe,” said Zack, who has also just cut Audric Estime, the back who cost the last $164 in the building. Estime was a member of MAC DADDY for just under 64 hours, which works out to $2.57 an hour. He never played a snap for them. He’s asked if he can at least have the cardboard box.",
+    "The money’s gone, but the shopping hasn’t stopped. On Friday evening Zack signed receivers Ryan Flournoy and Antonio Williams less than five minutes apart. Flournoy plays for Dallas behind CeeDee Lamb, who is doubtful for Sunday and is still sitting in DR’s starting lineup, so Zack now employs the understudy to DR’s own star. “Brilliant,” said Flournoy. “Diabolical. So am I starting?” He’s on the bench. Then a coach rolled a football on a tee into the middle of the room, and all eight receivers formed a circle around it. Jaylen Waddle poked it with a broom. Tee Higgins, whose 17.6 is every point anybody has in this final so far, tried to catch it. “It’s not moving,” he whispered. “What the hell does it want?”",
+    "DR, who has a kicker, was asked for comment and said it very slowly: “I have a kicker.” It’s the most confident anyone’s heard DR sound in a final since 2023. Zack isn’t worried. There’s time to fix it before Sunday, and the team already has a contingency plan, in which Kenneth Walker III scores and everybody goes for two forever. At press time Gay had fogged up the glass and was drawing a field goal on it with his finger. He drew it good. Zack said it looked wide left."
+   ],
+   "tags": [
+    "Zack",
+    "DR",
+    "Matt Gay",
+    "Audric Estime",
+    "Ryan Flournoy",
+    "Antonio Williams",
+    "CeeDee Lamb",
+    "Cairo Santos",
+    "Tee Higgins",
+    "Drake London",
+    "Jaylen Waddle",
+    "Kenneth Walker III"
+   ],
+   "basis": "Zack dropped kicker Matt Gay at 6:48 p.m. Eastern on Thursday without adding another, and as of Friday night has eight wide receivers, six running backs and an empty kicker spot in the lineup for the final against DR. Gay scored 10.8 in the semifinal win and is a free agent. Zack’s four kickers this season (Tyler Loop, Cairo Santos, Chris Boswell and Gay) scored 139.6 points in 16 starts and cost $77 in waiver bids: $25 and then $50 for Santos, and $2 for Gay. Audric Estime, claimed for Zack’s last $164 early Wednesday, was dropped Friday evening for Antonio Williams, a few minutes after Zack added Ryan Flournoy. Flournoy’s Dallas teammate CeeDee Lamb is listed as doubtful and is still in DR’s lineup. Zack leads 17.6 to 0. The window, the two-point plan and every quote are made up.",
+   "photo": {
+    "pid": "6083",
+    "espn": "4249087",
+    "team": "LV",
+    "name": "Matt Gay"
+   },
+   "by": "claude-code",
+   "art": "data/news-img/2027-01-01-zack-no-kicker.jpg"
+  },
+  {
    "id": "2027-01-01-chase-beats-nobody",
    "written": "2027-01-01T18:55:40Z",
    "kind": "Game recap",
