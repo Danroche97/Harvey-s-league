@@ -5,6 +5,38 @@
  ],
  "stories": [
   {
+   "id": "2027-01-02-caleb-rubber-chicken",
+   "written": "2027-01-02T12:56:08Z",
+   "kind": "Locker room",
+   "title": "Caleb Williams Plays for Zack, D’Andre Swift Plays for DR, and Both Play for the Bears; Williams Spends Friday Practicing the Handoff With a Rubber Chicken",
+   "dek": "“He’ll get the ball when the league championship is over,” said Zack, who has no authority over the Chicago Bears.",
+   "body": [
+    "The Harvey’s League final has a workplace problem. Zack is starting Caleb Williams at quarterback. DR is starting D’Andre Swift at running back. On Sunday afternoon against Detroit, one of them will be asked, over and over, to walk up to the other and politely hand him the ball. “I’ve run the numbers on a handoff,” said Zack. “I get nothing. DR gets a running back with a football. Whose goddamn idea was this?” Told it was invented more than a century ago, Zack asked if it was too late to speak to somebody.",
+    "Passing to him is worse. If Williams throws Swift a one-yard touchdown, Zack gets 4.04 points and DR gets 7.1. “So my guy does all the work, and DR gets the bigger half,” said Zack, who has now banned the screen pass, the checkdown and eye contact. In their place, MAC DADDY has installed a package called the Chicken. Williams takes the snap, turns, presses a rubber chicken firmly into Swift’s stomach and runs the other way with the ball. Swift ran it eleven times on Friday morning. He averaged 4.3 yards and squeaked the entire time.",
+    "DR’s staff has countered by sending Swift to work in a shirt reading “OPEN,” front and back, and a small bell. Commissh would like to see more of Week 12, when Swift caught seven passes, scored 29.2 and everybody got along, Williams included, with 25.3. Zack prefers Week 9. Williams threw for 279 yards and two touchdowns that day, Swift didn’t catch a single pass and finished with 3.1, and Zack has had the box score framed, and has asked the frame to speak to Williams privately.",
+    "The two owners have met twice this season and somehow dodged this both times. Williams didn’t play in Week 5, when DR won 179.57 to 129.65. Swift didn’t play in Week 14, when Zack won 138.13 to 127.45. “We’ve had a beautiful working relationship built on one of us not being there,” said Williams. And it isn’t only Chicago. Atlanta has Drake London for Zack and Bijan Robinson for DR, who now split the huddle with a strip of masking tape. In Buffalo, Zack has the whole defense and DR has James Cook III, so eleven men have been told to clap for him, but sarcastically.",
+    "The Bears were asked which side they’re on. A spokesman said the team is “trying to win a football game,” and both owners called that selfish. Zack leads 17.6 to 0 and has asked only that Williams do what’s right. DR has asked only that he do his job. Williams left the facility at noon with the chicken under his arm. Swift was waiting by the car, hands out, in perfect position. Nobody spoke for a while. Then, very faintly, a bell."
+   ],
+   "tags": [
+    "Zack",
+    "DR",
+    "Caleb Williams",
+    "D'Andre Swift",
+    "Drake London",
+    "Bijan Robinson",
+    "James Cook III"
+   ],
+   "basis": "In the final, Zack is starting Bears quarterback Caleb Williams and DR is starting Bears running back D’Andre Swift, who host Detroit on Sunday. They also split the Falcons (Drake London for Zack, Bijan Robinson for DR) and the Bills (the defense for Zack, James Cook III for DR). In league scoring, a one-yard touchdown pass to Swift would be worth 4.04 to Zack and 7.1 to DR. DR won their Week 5 meeting 179.57 to 129.65 without Williams playing, and Zack won in Week 14, 138.13 to 127.45, without Swift playing. The Week 9 and Week 12 numbers are real, and Zack leads 17.6 to 0. The chicken, the bell and every quote are made up.",
+   "photo": {
+    "pid": "11560",
+    "espn": null,
+    "team": "CHI",
+    "name": "Caleb Williams"
+   },
+   "by": "claude-code",
+   "art": "data/news-img/2027-01-02-caleb-rubber-chicken.jpg"
+  },
+  {
    "id": "2027-01-02-allen-third-place-trophy",
    "written": "2027-01-02T06:55:41Z",
    "kind": "Press conference",
