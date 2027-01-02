@@ -5,6 +5,38 @@
  ],
  "stories": [
   {
+   "id": "2027-01-02-allen-third-place-trophy",
+   "written": "2027-01-02T06:55:41Z",
+   "kind": "Press conference",
+   "title": "Josh Allen Refuses to Hand Over the Third-Place Trophy After Three Straight Wins; Alec and Miller Are Playing for a Thing He Has Handcuffed to a Radiator",
+   "dek": "“You don’t just get to be third,” said Allen. “You have to lose at exactly the right time. It’s a craft.”",
+   "body": [
+    "Running Up That Hill called a press conference for the middle of the night, and Josh Allen arrived carrying a large bronze trophy in a baby sling. Shelly’s team has won the third-place game three years in a row, and Allen started at quarterback in all of them: 21.16 points in 2023, 22.98 in 2024, 23.18 in 2025. “That’s 67.32 points of pure bronze,” said Allen, rocking it gently. “I get a little better at this every year. Name one other person who’s improving at third.” He was then asked to return it, because Shelly isn’t in the game this season. He looked at the exit, then at the trophy, and began to hum to it.",
+    "The title now passes to whoever wins between Alec and Miller, and the league office has sent both of them a picture of it from a safe distance. Alec won the whole damn league last year, came back with the top seed and the most points of anyone, and is playing for a prize of zero dollars. First pays $520. Second pays $200. Third pays what Shelly calls “the feeling.” Alec’s model was asked to put a value on the feeling. It ran for six hours and returned a picture of a shrug.",
+    "Miller is taking it more seriously, having won the first third-place game ever played, over DS in 2021. “I’ve been to the mountaintop,” said Miller. “Well, I’ve been to the gift shop.” Alec leads 32.6 to 22.9 after Thursday, with ten starters left on each side, and won their Week 9 meeting by 4.75. Allen has offered to coach them both. His seminar, “So You’ve Blown a Semifinal,” runs four hours and includes a module on clapping for other people.",
+    "Only one teammate understands. Kyren Williams also started all three wins and had 30.1 in the first one, and he’s been sitting beside Allen on the radiator, holding the key. Shelly beat Zack every single time, by 55.87, then 46.42, then 23.73, so the trophy’s base is engraved with the word “Zack” three times in small, sorry letters. Zack is in the real final this year and has asked if the trophy could please stop looking at them.",
+    "Shelly tried to settle it with a trade, pointing out that the team just won the Toilet Bowl and has a perfectly good solid gold toilet to carry around. Allen considered the toilet. He lifted it. He tried it in the sling. “It’s heavier,” he said, “but it’s not bronze.” Negotiators left at 2 a.m. with a compromise in which this week’s winner gets the trophy on alternating weekends. Allen has asked that it be home by eight, that nobody polish it against the grain, and that Alec never, ever tell it there was a first place."
+   ],
+   "tags": [
+    "Shelly",
+    "Alec",
+    "Miller",
+    "Zack",
+    "DS",
+    "Josh Allen",
+    "Kyren Williams"
+   ],
+   "basis": "Shelly won the third-place game in 2023 (170.01 to 114.14), 2024 (190.18 to 143.76) and 2025 (160.76 to 137.03), beating Zack each time, and Josh Allen (21.16, 22.98 and 23.18 points) and Kyren Williams (30.1 in 2023) started all three. This year Shelly missed the playoffs and won the Toilet Bowl, so Alec, last season’s champion and this year’s top seed and top scorer, plays Miller for third, which pays nothing: first gets $520 and second $200. Alec leads 32.6 to 22.9 and won their Week 9 game 172.09 to 167.34. Miller beat DS in the first third-place game in 2021. The trophy, the sling, the radiator and every quote are made up.",
+   "photo": {
+    "pid": "4984",
+    "espn": "3918298",
+    "team": "BUF",
+    "name": "Josh Allen"
+   },
+   "by": "claude-code",
+   "art": "data/news-img/2027-01-02-allen-third-place-trophy.jpg"
+  },
+  {
    "id": "2027-01-01-zack-no-kicker",
    "written": "2027-01-02T00:55:40Z",
    "kind": "Locker room",
